@@ -15,6 +15,6 @@ paddleocr==3.4.1     # screenshot OCR (PP-OCRv5 mobile models in models/ocr); ne
 paddlex==3.4.3       # PaddleOCR's model runner, the version paddleocr 3.4.1 was proven with; reads models only from models/ocr
 graphviz==0.21       # builds the money-trail graph (DOT text) that st.graphviz_chart draws in the browser
 networkx==3.7        # trail graph analysis: layers, loops, reachability, fan-out
-requests==2.34.2     # talks to the local Ollama server (http://localhost:11434), the offline AI fallback; no cloud calls
+requests==2.34.2     # talks to the local Ollama server , the offline AI fallback; no cloud calls
 pytest==9.2.0        # tests: SOP Annexure V acceptance tests, split invariants, one check per module
 ruff==0.17.8         # one code style and lint for everyone (dev only)
