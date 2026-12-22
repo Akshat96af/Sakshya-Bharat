@@ -1,0 +1,8 @@
+# One code style for everyone (design D-30). Check:  .venv\Scripts\ruff.exe check code
+# Rules: pycodestyle errors/warnings, pyflakes, import order, bugbear, pyupgrade, implicit string concatenation.
+# Not selected on purpose: BLE (the engine catches errors at module boundaries and turns them into checks, D-23).
+target-version = "py312"
+line-length = 120
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "ISC"]
