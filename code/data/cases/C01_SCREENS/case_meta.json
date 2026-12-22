@@ -1,0 +1,25 @@
+{
+  "case_id": "C01_SCREENS",
+  "fir_no": "0102",
+  "fir_year": 2026,
+  "fir_date": "2026-11-16",
+  "ncrp_ack_nos": [
+    "31511260000101",
+    "31511260000102"
+  ],
+  "zero_fir": null,
+  "e_zero_fir": false,
+  "cnr": null,
+  "police_station": "Cyber Crime Police Station (synthetic)",
+  "district": "Dehradun",
+  "state": "Uttarakhand",
+  "io_name": "Synthetic IO",
+  "io_rank": "Inspector",
+  "offence_sections": [
+    "318(4) BNS",
+    "66D IT Act"
+  ],
+  "legal_basis": "s106_seizure",
+  "revision": 0,
+  "display_name": "UPI fraud with victims' screenshots, Dehradun, FIR 0102/2026"
+}

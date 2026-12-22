@@ -1,0 +1,94 @@
+# Sakshya-Trail officer app: one port, offline, white with graphite text and forest green (uv, 21 Dec) (context/research/2026-12-19_app-design.md).
+# Streamlit reads this file from the folder it is started in: run_demo.ps1 starts the app from code/.
+
+[server]
+port = 8503
+address = "127.0.0.1"
+headless = false
+fileWatcherType = "none"
+runOnSave = false
+maxUploadSize = 50
+# serves app/static/ (the bundled Noto Sans font) at app/static/...
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+serverAddress = "localhost"
+serverPort = 8503
+
+[client]
+toolbarMode = "viewer"
+# Errors show the app's own diagnosis (app/errors.py), never links to outside services (Google, ChatGPT).
+showErrorLinks = false
+showErrorDetails = "full"
+
+[theme]
+# A light and a dark theme (feedback A12): with both defined, the menu (top right) offers the theme switch. The app
+# opens in the theme of the PC's own setting; the look and its colours are in app/look.py (light-dark()).
+# Shared by both themes:
+# Noto Sans, the font of India's government design system (UX4G), bundled so it works offline
+# (app/static/fonts/README.md); Segoe UI only if the file cannot load
+font = "'Noto Sans', 'Segoe UI', system-ui, sans-serif"
+headingFont = "'Noto Sans', 'Segoe UI', system-ui, sans-serif"
+codeFont = "'Cascadia Mono', Consolas, monospace"
+baseFontSize = 15
+headingFontSizes = ["24px", "18px", "15px", "15px", "14px", "14px"]
+headingFontWeights = [600, 600, 600, 600, 600, 600]
+baseRadius = "3px"
+buttonRadius = "3px"
+showWidgetBorder = true
+showSidebarBorder = true
+linkUnderline = false
+# The gap under Streamlit's header (feedback B1): Streamlit adds the header's own height, so the sidebar arrow and
+# the menu never sit on the case title. Quoted strings; an unquoted number is ignored.
+paddingTop = "1rem"
+paddingBottom = "2.5rem"
+
+[[theme.fontFaces]]
+family = "Noto Sans"
+url = "app/static/fonts/NotoSans-Latin-VF.woff"
+weight = "400 700"
+style = "normal"
+
+[theme.light]
+# Graphite and forest green (uv, 21 Dec): white page, light grey panel, text in graphite (no blue), forest green for
+# the main action (6.4:1 with white text). Same values as look.LIGHT.
+primaryColor = "#1E6B4F"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F6F5"
+textColor = "#1C1F23"
+linkColor = "#1E6B4F"
+# A control's outline at 3:1 or more against the page (WCAG 2.2 SC 1.4.11, feedback B4): #8A908C is 3.26:1 on white,
+# 3.01:1 on the grey panel. Table rules keep their hairline (a divider is not a control).
+borderColor = "#8A908C"
+dataframeBorderColor = "#E1E4E1"
+dataframeHeaderBackgroundColor = "#F5F6F5"
+codeBackgroundColor = "#F5F6F5"
+redColor = "#B42318"
+orangeColor = "#8F5A00"
+greenColor = "#1E6B4F"
+# Muted text: 5.8:1 on white, 5.4:1 on the grey panel.
+grayColor = "#5F6670"
+
+[theme.light.sidebar]
+backgroundColor = "#F5F6F5"
+secondaryBackgroundColor = "#FFFFFF"
+
+[theme.dark]
+primaryColor = "#5BBF93"
+backgroundColor = "#17191A"
+secondaryBackgroundColor = "#1F2221"
+textColor = "#ECEDEC"
+linkColor = "#5BBF93"
+borderColor = "#7C827E"
+dataframeBorderColor = "#343836"
+dataframeHeaderBackgroundColor = "#1F2221"
+codeBackgroundColor = "#1F2221"
+redColor = "#F97066"
+orangeColor = "#E0B04A"
+greenColor = "#5BBF93"
+grayColor = "#B2B7B4"
+
+[theme.dark.sidebar]
+backgroundColor = "#1F2221"
+secondaryBackgroundColor = "#17191A"

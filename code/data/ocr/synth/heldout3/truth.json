@@ -1,0 +1,182 @@
+{
+ "_how": "make_synth.py --seed 1912: random values on the twelve layout families; see ../../samples/truth.json for the fields",
+ "samples": [
+  {
+   "file": "credit_sms.png",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "629571841469",
+   "amount_paise": 6130050,
+   "payer": "prakash.r31@paytm",
+   "payee": "acct:2023",
+   "ts": "2026-12-02T00:00:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "debit_sms.png",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "632097125095",
+   "amount_paise": 4390000,
+   "payer": "acct:6286",
+   "payee": null,
+   "ts": "2026-12-10T13:07:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "app_status.png",
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "695955702995",
+   "amount_paise": 9650000,
+   "payer": "acct:2314",
+   "payee": "geeta.k77@oksbi",
+   "ts": "2026-12-17T00:48:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "bank_transfer.png",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "UTIBR52026120973297713",
+   "amount_paise": 100000100,
+   "payer": "acct:3505",
+   "payee": "acct:9284",
+   "ts": "2026-12-09T22:38:17+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "PUNB0570324"
+   },
+   "rows": null
+  },
+  {
+   "file": "imps_sms.png",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "679891889291",
+   "amount_paise": 4560000,
+   "payer": "acct:6674",
+   "payee": "acct:7168",
+   "ts": "2026-12-03T14:09:00+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "BARB0647304"
+   },
+   "rows": null
+  },
+  {
+   "file": "atm_sms.png",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "621849700481",
+   "amount_paise": 1200000,
+   "payer": "acct:3804",
+   "payee": null,
+   "ts": "2026-12-16T13:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "forwarded.jpg",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "633995620311",
+   "amount_paise": 8700000,
+   "payer": "acct:5132",
+   "payee": "geeta.k84@okicici",
+   "ts": "2026-12-17T07:10:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "photo.jpg",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "629594131947",
+   "amount_paise": 4040000,
+   "payer": "acct:5166",
+   "payee": "geeta.r86@ybl",
+   "ts": "2026-12-17T12:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "cropped.png",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "698462845320",
+   "amount_paise": null,
+   "payer": "acct:4014",
+   "payee": null,
+   "ts": null,
+   "note": "amount, date and the Paid to row are cut off",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "history.png",
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "645789122494",
+     "amount_paise": 9195000
+    },
+    {
+     "utr": "602804249639",
+     "amount_paise": 2815000
+    },
+    {
+     "utr": "608073606167",
+     "amount_paise": 2210000
+    },
+    {
+     "utr": "619753120143",
+     "amount_paise": 3670000
+    }
+   ]
+  },
+  {
+   "file": "hindi_sms.png",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "658524877414",
+   "amount_paise": 3570050,
+   "payer": "acct:5987",
+   "payee": null,
+   "ts": "2026-12-17T07:11:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "chat.png",
+   "kind": "chat_instruction",
+   "status": null,
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": "imran.s93@paytm",
+   "ts": null,
+   "note": "",
+   "extras": {},
+   "rows": null
+  }
+ ]
+}

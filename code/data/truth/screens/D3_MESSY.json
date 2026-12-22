@@ -1,0 +1,80 @@
+{
+ "_how": "data/build_case_screenshots.py (seed 1): pictures of case D3_MESSY's own payments; images in data/cases/D3_MESSY/screenshots/",
+ "samples": [
+  {
+   "file": "V1_debit_sms.png",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "634310120501",
+   "amount_paise": 4500000,
+   "payer": "acct:0501",
+   "payee": null,
+   "ts": "2026-12-09T10:12:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null,
+   "expected": "supports its payment"
+  },
+  {
+   "file": "V2_fund_transfer.png",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "HDFCN26343000502",
+   "amount_paise": 3000000,
+   "payer": "acct:0502",
+   "payee": "acct:000601",
+   "ts": "2026-12-09T10:41:00+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "BARB0RISHIK"
+   },
+   "rows": null,
+   "expected": "supports its payment"
+  },
+  {
+   "file": "V1_failed_attempt.png",
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "634310050499",
+   "amount_paise": 4500000,
+   "payer": "acct:0501",
+   "payee": "eleven.25@oksbi",
+   "ts": "2026-12-09T10:05:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null,
+   "expected": "REVERSED_OR_FAILED"
+  },
+  {
+   "file": "V2_payment_not_in_trail.png",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "634312300777",
+   "amount_paise": 500000,
+   "payer": "acct:0502",
+   "payee": "fifteen.94@oksbi",
+   "ts": "2026-12-09T12:30:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null,
+   "expected": "CLAIM_NOT_FOUND"
+  },
+  {
+   "file": "chat_instruction.png",
+   "kind": "chat_instruction",
+   "status": null,
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": "acct:999200000601",
+   "ts": null,
+   "note": "",
+   "extras": {
+    "payee_account": "999200000601",
+    "ifsc": "BARB0RISHIK"
+   },
+   "rows": null,
+   "expected": "evidence only"
+  }
+ ]
+}

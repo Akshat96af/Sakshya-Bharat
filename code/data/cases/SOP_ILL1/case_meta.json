@@ -1,0 +1,26 @@
+{
+  "case_id": "SOP_ILL1",
+  "display_name": "SOP Annexure V, Illustration 1 (sequence rule), FIR 0201/2024",
+  "fir_no": "0201",
+  "fir_year": 2024,
+  "fir_date": "2024-12-16",
+  "ncrp_ack_nos": [
+    "31512240000001",
+    "31512240000002",
+    "31512240000003"
+  ],
+  "zero_fir": null,
+  "e_zero_fir": false,
+  "cnr": null,
+  "police_station": "Cyber Crime Police Station (synthetic)",
+  "district": "Dehradun",
+  "state": "Uttarakhand",
+  "io_name": "Synthetic IO",
+  "io_rank": "Inspector",
+  "offence_sections": [
+    "318(4) BNS",
+    "66D IT Act"
+  ],
+  "legal_basis": "s106_seizure",
+  "revision": 0
+}

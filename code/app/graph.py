@@ -1,0 +1,164 @@
+"""The money trail as a Graphviz graph (D-31), drawn in the browser by st.graphviz_chart.
+
+Victims on the left, layers left to right, cash exits on the right. Boxes show the bank, the account ending and
+the holder; arrows show the amount and time. The colours are the app's own light palette (look.LIGHT), never the
+theme's, so the graph looks and prints the same in both themes: white boxes on the light grey surface, graphite text,
+borders and arrows (never pale grey), and a forest green border on an account with money to hold, since green means
+"act here" across the app (uv, 21 Dec: one simple palette). Serious items are named in red text. An account with
+no statement has a dashed border; a payment seen only in the trail report has a dashed arrow; a reversed or failed
+payment is dotted and counts for nothing.
+"""
+
+from __future__ import annotations
+
+from app.look import LIGHT, esc, rs
+
+INK, BODY, MUTED, SERIOUS, PAPER, SURFACE, ACCENT, TINT, HAIR = (LIGHT[k] for k in (
+    "ink", "body", "muted", "serious", "page", "surface", "accent", "tint", "hair"))
+LINE = INK                      # box borders: graphite, 16.5:1 on white, so every box stands out (uv, 21 Dec)
+ARROW = BODY                    # arrows: dark graphite, readable on the grey surface
+FONT = "Noto Sans"              # the app's font (config.toml); the saved file falls back to Segoe UI, Arial
+
+
+def _q(s: str) -> str:
+    return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def _hm(ts) -> str:
+    return f"{ts.day} {ts:%b}, {ts:%H:%M}"
+
+
+def _victims_by_account(v) -> dict:
+    """Each victim's account, from the victim's own payments (confirmed seeds, then proposed ones); a name is used
+    only when it belongs to one victim alone, so two victims with one name never share a loss."""
+    out: dict = {}
+    by_id = {t.transfer_id: t for t in v.transfers}
+    for x in v.victims:
+        for tid in x.seed_transfer_ids:
+            if tid in by_id:
+                out.setdefault(by_id[tid].from_entity, x)
+    for p in v.payments:
+        x = next((y for y in v.victims if y.victim_id == p.victim_id), None)
+        if x is not None:
+            out.setdefault(p.from_entity, x)
+    for eid, e in v.entities.items():
+        if e.party_class.value == "victim" and eid not in out:
+            named = [x for x in v.victims if x.name_label in e.names]
+            if len(named) == 1:
+                out[eid] = named[0]
+    return out
+
+
+LIMIT = 12          # boxes that stay readable in the window; above it the trail is drawn one victim at a time
+
+
+def _shown(v, victim: str | None, fold: bool) -> list:
+    """The payments drawn: all, or those on one victim's trail (from the victim's account onward); with fold, the
+    payments of accounts with only ordinary traffic (genuine parties) are left out of the drawing."""
+    # a row that names no other party (interest, a charge, cash at the counter) is money in or out of the account,
+    # not a payment between two accounts: it stays in the payments table, never as a box here (review B2)
+    out = [t for t in v.transfers if not (t.from_entity.startswith("unknown:") or t.to_entity.startswith("unknown:"))]
+    if fold:
+        genuine = {eid for eid, e in v.entities.items() if e.party_class.value == "genuine"}
+        out = [t for t in out if t.from_entity not in genuine and t.to_entity not in genuine]
+    if victim is None:
+        return out
+    reach = {eid for eid, x in _victims_by_account(v).items() if x.victim_id == victim}
+    keep, grew = [], True
+    while grew:
+        grew = False
+        for t in out:
+            if t.from_entity in reach and t not in keep:
+                keep.append(t)
+                if t.status.value == "ok" and t.to_entity not in reach:
+                    reach.add(t.to_entity)
+                grew = True
+    return keep
+
+
+def too_large(v, limit: int = LIMIT) -> bool:
+    """True when the whole trail has more boxes than can be read in the window."""
+    return len({t.from_entity for t in v.transfers} | {t.to_entity for t in v.transfers}) > limit
+
+
+def dot(v, rule: str | None = None, victim: str | None = None, fold: bool = False) -> str:
+    """The DOT text for the case's trail. rule picks whose holds are written in the boxes (default: in use);
+    victim draws only that victim's trail; fold leaves out accounts with only ordinary traffic."""
+    rule = rule or (v.rule.value if v.rule else "sequence")
+    holds = {a.entity_id: a for a in v.splits.get(rule, [])}
+    serious_t = {t for k in v.serious for t in k.transfer_ids}
+    serious_e = {e for k in v.serious for e in k.entity_ids}
+    shown = _shown(v, victim, fold)
+    used = {t.from_entity for t in shown} | {t.to_entity for t in shown}
+    victim_of = _victims_by_account(v)
+    lines = [
+        "digraph trail {",
+        (f'  graph [rankdir=LR, bgcolor="{SURFACE}", fontname="{FONT}", nodesep=0.35, ranksep=0.7, pad=0.2, '
+         'forcelabels=true];'),
+        # boxes made extra clear (uv, 21 Dec): rounded, a dark 1.4 pt border, more room inside; victims on a light
+        # green wash (where the money starts), cash exits on grey (where it leaves the banks), accounts white
+        (f'  node [shape=box, style="rounded,filled", fillcolor="{PAPER}", color="{LINE}", fontcolor="{INK}", '
+        f'fontname="{FONT}", fontsize=12.5, margin="0.36,0.10", penwidth=1.4];'),
+        f'  edge [color="{ARROW}", fontcolor="{BODY}", fontname="{FONT}", fontsize=10.5, arrowsize=0.6, penwidth=1];',
+    ]
+    ranks: dict[str, list[str]] = {}
+    to_hold: set[str] = set()
+    for eid in sorted(used):
+        e = v.entities.get(eid)
+        cls = e.party_class.value if e else "unknown"
+        name = v.entity_name(eid)
+        rows = [f"<b>{esc(name)}</b>"]
+        if cls == "victim":
+            victim = victim_of.get(eid)
+            if victim:
+                rows.append(f'<font point-size="10" color="{MUTED}">loss {esc(rs(victim.loss_net_paise))}</font>')
+            rank = "victims"
+        elif cls == "cashout_point":
+            rows.append(f'<font point-size="10" color="{MUTED}">cash out, not recoverable</font>')
+            rank = "exits"
+        else:
+            st_ = v.statement_for(eid)
+            if e and e.layer:
+                rows.append(f'<font point-size="10" color="{MUTED}">layer {e.layer}'
+                            + ("" if st_ else ", no statement yet") + "</font>")
+            a = holds.get(eid)
+            if a is not None and a.hold_paise:
+                kind = "hold" if a.hold_kind.value == "exact" else "hold up to"
+                rows.append(f'<font point-size="11" color="{ACCENT}"><b>{kind} {esc(rs(a.hold_paise))}</b></font>')
+                to_hold.add(eid)
+            rank = f"layer{e.layer if e and e.layer else 9}"
+        if eid in serious_e:
+            rows.append(f'<font point-size="10" color="{SERIOUS}">serious check open</font>')
+        style = 'style="rounded,filled,dashed", ' if cls not in ("victim", "cashout_point") \
+            and not v.statement_for(eid) else ""
+        if cls == "victim":
+            style += f'fillcolor="{TINT}", '
+        elif cls == "cashout_point":
+            style += f'fillcolor="{HAIR}", '
+
+        full = ", ".join((e.accounts + e.upi_ids) if e else []) or name   # the whole number on hover (U2-16)
+        mark = f'color="{ACCENT}", penwidth=2.6, ' if eid in to_hold else ""      # money to hold: act here
+        lines.append(f"  {_q(eid)} [{style}{mark}tooltip={_q(full)}, label=<{'<br/>'.join(rows)}>];")
+        ranks.setdefault(rank, []).append(eid)
+    for rank, ids in ranks.items():
+        where = "source" if rank == "victims" else "sink" if rank == "exits" else "same"
+        lines.append(f"  {{ rank={where}; " + " ".join(_q(i) for i in ids) + " }")
+    rank_of = {eid: rank for rank, ids in ranks.items() for eid in ids}
+    for t in sorted(shown, key=lambda x: x.order_key):
+        # between two accounts of one layer the arrow is short and upright: a centred label would sit on it, so it
+        # goes beside the arrow head, at an angle off the line (uv's test, 21 Dec)
+        same = rank_of.get(t.from_entity) == rank_of.get(t.to_entity)
+        lab = "headlabel" if same else "label"
+        if t.status.value != "ok":
+            attrs = [f'{lab}="{rs(t.amount_paise)} {t.status.value}"', 'style="dotted"', f'fontcolor="{MUTED}"']
+        else:
+            attrs = [f'{lab}="{rs(t.amount_paise)}\\n{_hm(t.ts)}"']
+        if same:                       # set off to the side of the arrow head, never on the line
+            attrs += ["labelangle=-60", "labeldistance=6", "labelfontsize=10.5"]
+        if t.status.value == "ok" and t.seen_in.value == "report_only":
+            attrs.append('style="dashed"')
+        if t.transfer_id in serious_t:
+            attrs += [f'fontcolor="{SERIOUS}"']
+        lines.append(f"  {_q(t.from_entity)} -> {_q(t.to_entity)} [{', '.join(attrs)}];")
+    lines.append("}")
+    return "\n".join(lines)

@@ -1,0 +1,182 @@
+{
+ "_how": "see ../../samples/truth.json; plus status (success|failed|pending|null) and rows for transaction lists",
+ "samples": [
+  {
+   "file": "credit_sms_a.png",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "435188822910",
+   "amount_paise": 1500000,
+   "payer": "vikas.m99@ybl",
+   "payee": "acct:3321",
+   "ts": "2026-12-17T00:00:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "failed_app_a.png",
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "435199004411",
+   "amount_paise": 1200000,
+   "payer": "acct:1188",
+   "payee": "sunil.traders@ybl",
+   "ts": "2026-12-15T20:14:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "neft_receipt_a.png",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "SBINN26350123456",
+   "amount_paise": 15000000,
+   "payer": "acct:9081",
+   "payee": "acct:4410",
+   "ts": "2026-12-16T12:40:11+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "HDFC0001234"
+   },
+   "rows": null
+  },
+  {
+   "file": "imps_sms_a.png",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "435160012345",
+   "amount_paise": 2500000,
+   "payer": "acct:1234",
+   "payee": "acct:5566",
+   "ts": "2026-12-16T18:21:00+05:30",
+   "note": "payee shown only as a masked account in an IMPS SMS: acct:5566",
+   "extras": {
+    "ifsc": "PUNB0123400"
+   },
+   "rows": null
+  },
+  {
+   "file": "atm_sms_a.png",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "435212345678",
+   "amount_paise": 1000000,
+   "payer": "acct:4821",
+   "payee": null,
+   "ts": "2026-12-18T07:55:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "dark_app_a.png",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "435230099881",
+   "amount_paise": 750000,
+   "payer": "acct:8810",
+   "payee": "anil.v@okicici",
+   "ts": "2026-12-18T09:30:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "whatsapp_fwd_a.jpg",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "435255501234",
+   "amount_paise": 3100000,
+   "payer": "acct:6619",
+   "payee": "dinesh.p@axl",
+   "ts": "2026-12-17T16:05:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "photo_sms_a.jpg",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "435277788990",
+   "amount_paise": 560000,
+   "payer": "acct:9048",
+   "payee": null,
+   "ts": "2026-12-18T11:04:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "cropped_a.png",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "435290011223",
+   "amount_paise": null,
+   "payer": "acct:4410",
+   "payee": "zoya.k@okhdfcbank",
+   "ts": null,
+   "note": "amount and date are in the cut-off half",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "history_a.png",
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "435281902847",
+     "amount_paise": 4850000
+    },
+    {
+     "utr": "435188822910",
+     "amount_paise": 1500000
+    },
+    {
+     "utr": "435160012345",
+     "amount_paise": 2500000
+    },
+    {
+     "utr": "435199004411",
+     "amount_paise": 1200000
+    }
+   ]
+  },
+  {
+   "file": "hindi_sms_a.png",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "435281900001",
+   "amount_paise": 500000,
+   "payer": "acct:4821",
+   "payee": null,
+   "ts": "2026-12-18T15:20:00+05:30",
+   "note": "Hindi words; digits, ₹, XX4821 and the date are in Latin script",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "chat_upi_a.png",
+   "kind": "chat_instruction",
+   "status": null,
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": "kyc.update.help@axl",
+   "ts": null,
+   "note": "amount asked (Rs 10) is not a payment",
+   "extras": {},
+   "rows": null
+  }
+ ]
+}

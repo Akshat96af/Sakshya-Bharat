@@ -1,0 +1,85 @@
+{
+ "_how": "One entry per screenshot. Values are what a careful human reads off the image; null = the screenshot does not show it. Accounts: write 'acct:' + the visible last digits (masks like XX/•• are ignored when scoring). UPI IDs: as shown. ts: IST, ISO format, seconds only if shown. kind: sms_alert | payment_app | chat_instruction (a chat telling the victim where to pay: no payment happened, so utr/amount/ts are null).",
+ "samples": [
+  {
+   "file": "sbi_sms_01.jpg",
+   "app": "SBI SMS alert (debit)",
+   "utr": "435281902847",
+   "amount_paise": 4850000,
+   "payer": "acct:4821",
+   "payee": null,
+   "ts": "2026-12-18T15:20:14+05:30",
+   "note": "payee shown only as a name (RAVI KUMAR), so null",
+   "kind": "sms_alert"
+  },
+  {
+   "file": "gpay_01.jpg",
+   "app": "Google Pay (payment details)",
+   "utr": "435281902847",
+   "amount_paise": 4850000,
+   "payer": "acct:4821",
+   "payee": "ravikumar842@okaxis",
+   "ts": "2026-12-18T15:20:00+05:30",
+   "kind": "payment_app"
+  },
+  {
+   "file": "phonepe_01.jpg",
+   "app": "PhonePe (transaction details)",
+   "utr": "435281902847",
+   "amount_paise": 4850000,
+   "payer": "acct:4821",
+   "payee": "ravikumar842@okaxis",
+   "ts": "2026-12-18T15:20:00+05:30",
+   "kind": "payment_app"
+  },
+  {
+   "file": "axis_sms_01.jpg",
+   "app": "Axis Bank SMS (debit, iPhone)",
+   "kind": "sms_alert",
+   "utr": "435271928405",
+   "amount_paise": 11200000,
+   "payer": "acct:9048",
+   "payee": null,
+   "ts": "2026-12-18T11:24:08+05:30",
+   "note": "payee only a name (RAMESH K.)"
+  },
+  {
+   "file": "hdfc_sms_01.jpg",
+   "app": "HDFC Bank SMS (debit)",
+   "kind": "sms_alert",
+   "utr": "435290184752",
+   "amount_paise": 7835000,
+   "payer": "acct:7812",
+   "payee": null,
+   "ts": "2026-12-18T16:12:30+05:30",
+   "note": "payee only a name (RAHUL SHARMA); 18002586161 is a helpline"
+  },
+  {
+   "file": "paytm_01.jpg",
+   "app": "Paytm (money sent)",
+   "kind": "payment_app",
+   "utr": "435291084271",
+   "amount_paise": 3240000,
+   "payer": "acct:5139",
+   "payee": "rajeshverma88@paytm",
+   "ts": "2026-12-18T11:38:00+05:30",
+   "note": "PT261218113842901 is Paytm's own ID; XXXXXXXX9024 is the payee's bank account"
+  },
+  {
+   "file": "whatsapp_instruction_01.jpg",
+   "app": "WhatsApp chat (scammer's payment instructions)",
+   "kind": "chat_instruction",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": "ravikumar842@okaxis",
+   "ts": null,
+   "extras": {
+    "payee_account": "38421049281",
+    "ifsc": "SBIN0001234",
+    "payee_name": "RAVI KUMAR"
+   },
+   "note": "no payment in it; +91 98765 43210 is a phone number, not a UTR; links the UPI ID to a full account + IFSC"
+  }
+ ]
+}

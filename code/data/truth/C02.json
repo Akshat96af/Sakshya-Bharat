@@ -1,0 +1,322 @@
+{
+  "case_id": "C02",
+  "victims": [
+    {
+      "victim_id": "V1",
+      "loss_gross_paise": 6000000,
+      "loss_net_paise": 6000000,
+      "seed_utrs": [
+        "433700000101"
+      ]
+    },
+    {
+      "victim_id": "V2",
+      "loss_gross_paise": 2000000,
+      "loss_net_paise": 2000000,
+      "seed_utrs": [
+        "PUNBN26337000102"
+      ]
+    }
+  ],
+  "file_kinds": [
+    {
+      "file": "statements/M1_bob.pdf",
+      "kind": "statement"
+    },
+    {
+      "file": "statements/M2_canara_scan.pdf",
+      "kind": "statement"
+    },
+    {
+      "file": "trail_report/31511260000301.xlsx",
+      "kind": "trail_report"
+    },
+    {
+      "file": "trail_report/31511260000302.xlsx",
+      "kind": "trail_report"
+    },
+    {
+      "file": "complaints/31511260000301.pdf",
+      "kind": "ncrp_complaint"
+    },
+    {
+      "file": "complaints/31511260000302.pdf",
+      "kind": "ncrp_complaint"
+    },
+    {
+      "file": "screenshots/V1_receipt.png",
+      "kind": "screenshot"
+    },
+    {
+      "file": "screenshots/V2_fund_transfer.png",
+      "kind": "screenshot"
+    },
+    {
+      "file": "screenshots/V1_failed_attempt.png",
+      "kind": "screenshot"
+    },
+    {
+      "file": "screenshots/V2_payment_not_in_trail.png",
+      "kind": "screenshot"
+    },
+    {
+      "file": "screenshots/chat_instruction.png",
+      "kind": "screenshot"
+    }
+  ],
+  "transfers": [
+    {
+      "utr": "433700000101",
+      "from": "999100000301",
+      "to": "999200000401",
+      "amount_paise": 6000000
+    },
+    {
+      "utr": "PUNBN26337000102",
+      "from": "999100000302",
+      "to": "999200000401",
+      "amount_paise": 2000000
+    },
+    {
+      "utr": "433710000201",
+      "from": "999200000401",
+      "to": "999200000402",
+      "amount_paise": 2000000
+    },
+    {
+      "utr": "433710000202",
+      "from": "999200000401",
+      "to": "999200000403",
+      "amount_paise": 4000000
+    },
+    {
+      "utr": "433600000777",
+      "from": "payer.0777@okaxis",
+      "to": "999200000402",
+      "amount_paise": 150000
+    }
+  ],
+  "row_classes": [
+    {
+      "file": "statements/M1_bob.pdf",
+      "row": 9,
+      "class": "unrelated"
+    },
+    {
+      "file": "statements/M1_bob.pdf",
+      "row": 11,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M1_bob.pdf",
+      "row": 13,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M1_bob.pdf",
+      "row": 15,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M1_bob.pdf",
+      "row": 17,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M1_bob.pdf",
+      "row": 19,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M2_canara_scan.pdf",
+      "row": 9,
+      "class": "genuine"
+    },
+    {
+      "file": "statements/M2_canara_scan.pdf",
+      "row": 11,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M2_canara_scan.pdf",
+      "row": 13,
+      "class": "trail"
+    }
+  ],
+  "party_classes": [
+    {
+      "account_or_upi": "999100000301",
+      "class": "victim",
+      "layer": null
+    },
+    {
+      "account_or_upi": "999100000302",
+      "class": "victim",
+      "layer": null
+    },
+    {
+      "account_or_upi": "999200000401",
+      "class": "mule",
+      "layer": 1
+    },
+    {
+      "account_or_upi": "999200000402",
+      "class": "mule",
+      "layer": 2
+    },
+    {
+      "account_or_upi": "999200000403",
+      "class": "mule",
+      "layer": 2
+    },
+    {
+      "account_or_upi": "payer.0777@okaxis",
+      "class": "genuine",
+      "layer": null
+    }
+  ],
+  "splits": {
+    "sequence": {
+      "holds": [
+        {
+          "account_or_upi": "999200000401",
+          "hold_paise": 1200000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000402",
+          "hold_paise": 800000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000403",
+          "hold_paise": 4000000,
+          "hold_kind": "ceiling"
+        }
+      ],
+      "shares": [
+        {
+          "victim_id": "V1",
+          "total_paise": 1200000
+        },
+        {
+          "victim_id": "V2",
+          "total_paise": 800000
+        }
+      ]
+    },
+    "pro_rata": {
+      "holds": [
+        {
+          "account_or_upi": "999200000401",
+          "hold_paise": 1200000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000402",
+          "hold_paise": 800000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000403",
+          "hold_paise": 4000000,
+          "hold_kind": "ceiling"
+        }
+      ],
+      "shares": [
+        {
+          "victim_id": "V1",
+          "total_paise": 1500000
+        },
+        {
+          "victim_id": "V2",
+          "total_paise": 500000
+        }
+      ]
+    }
+  },
+  "next_notices": [
+    {
+      "account_or_upi": "999200000403",
+      "ceiling_paise": 4000000
+    }
+  ],
+  "action_order": [
+    "999200000403",
+    "999200000401",
+    "999200000402"
+  ],
+  "planted": [
+    {
+      "id": "P1",
+      "kind": "disputed_amount_differs",
+      "file": "trail_report/31511260000301.xlsx",
+      "expect_check": "DISPUTED_VS_COMPUTED",
+      "is_decoy": false
+    },
+    {
+      "id": "D1",
+      "kind": "disputed_amount_of_mixed_money",
+      "file": "trail_report/31511260000302.xlsx",
+      "expect_check": "DISPUTED_VS_COMPUTED",
+      "is_decoy": true
+    },
+    {
+      "id": "S1",
+      "kind": "screenshot_reversed_or_failed",
+      "file": "screenshots/V1_failed_attempt.png",
+      "expect_check": "REVERSED_OR_FAILED",
+      "is_decoy": false
+    },
+    {
+      "id": "S2",
+      "kind": "screenshot_claim_not_found",
+      "file": "screenshots/V2_payment_not_in_trail.png",
+      "expect_check": "CLAIM_NOT_FOUND",
+      "is_decoy": false
+    }
+  ],
+  "fields": [
+    {
+      "file": "screenshots/V1_receipt.png",
+      "utr": "433700000101",
+      "amount_paise": 6000000,
+      "payer": "acct:0301",
+      "payee": "four.40@okicici",
+      "ts": "2026-12-03T09:15:00+05:30"
+    },
+    {
+      "file": "screenshots/V2_fund_transfer.png",
+      "utr": "PUNBN26337000102",
+      "amount_paise": 2000000,
+      "payer": "acct:0302",
+      "payee": "acct:000401",
+      "ts": "2026-12-03T09:40:00+05:30"
+    },
+    {
+      "file": "screenshots/V1_failed_attempt.png",
+      "utr": "433700000099",
+      "amount_paise": 2500000,
+      "payer": "acct:0301",
+      "payee": "four.74@paytm",
+      "ts": "2026-12-03T09:05:00+05:30"
+    },
+    {
+      "file": "screenshots/V2_payment_not_in_trail.png",
+      "utr": "433700000188",
+      "amount_paise": 900000,
+      "payer": "acct:0302",
+      "payee": "six.21@oksbi",
+      "ts": "2026-12-03T11:10:00+05:30"
+    },
+    {
+      "file": "screenshots/chat_instruction.png",
+      "utr": null,
+      "amount_paise": null,
+      "payer": null,
+      "payee": "prakash.42@paytm",
+      "ts": null
+    }
+  ],
+  "sop_illustration": null
+}

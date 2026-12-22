@@ -1,0 +1,265 @@
+{
+  "case_id": "SOP_ILL2",
+  "victims": [
+    {
+      "victim_id": "V1",
+      "loss_gross_paise": 8532600,
+      "loss_net_paise": 8532600,
+      "seed_utrs": [
+        "435300000001"
+      ]
+    },
+    {
+      "victim_id": "V2",
+      "loss_gross_paise": 3844300,
+      "loss_net_paise": 3844300,
+      "seed_utrs": [
+        "435300000002"
+      ]
+    },
+    {
+      "victim_id": "V3",
+      "loss_gross_paise": 5000000,
+      "loss_net_paise": 5000000,
+      "seed_utrs": [
+        "435300000003"
+      ]
+    },
+    {
+      "victim_id": "V4",
+      "loss_gross_paise": 5000000,
+      "loss_net_paise": 5000000,
+      "seed_utrs": [
+        "435300000004"
+      ]
+    },
+    {
+      "victim_id": "V5",
+      "loss_gross_paise": 3000000,
+      "loss_net_paise": 3000000,
+      "seed_utrs": [
+        "435300000005"
+      ]
+    }
+  ],
+  "file_kinds": [
+    {
+      "file": "statements/M_statement.csv",
+      "kind": "statement"
+    },
+    {
+      "file": "trail_report/31512240000011.xlsx",
+      "kind": "trail_report"
+    },
+    {
+      "file": "trail_report/31512240000012.xlsx",
+      "kind": "trail_report"
+    },
+    {
+      "file": "trail_report/31512240000013.xlsx",
+      "kind": "trail_report"
+    },
+    {
+      "file": "trail_report/31512240000014.xlsx",
+      "kind": "trail_report"
+    },
+    {
+      "file": "trail_report/31512240000015.xlsx",
+      "kind": "trail_report"
+    }
+  ],
+  "transfers": [
+    {
+      "utr": "435300000001",
+      "from": "999100002001",
+      "to": "999200002100",
+      "amount_paise": 8532600
+    },
+    {
+      "utr": "435300000002",
+      "from": "999100002002",
+      "to": "999200002100",
+      "amount_paise": 3844300
+    },
+    {
+      "utr": "435300000003",
+      "from": "999100002003",
+      "to": "999200002100",
+      "amount_paise": 5000000
+    },
+    {
+      "utr": "435300000004",
+      "from": "999100002004",
+      "to": "999200002100",
+      "amount_paise": 5000000
+    },
+    {
+      "utr": "435300000005",
+      "from": "999100002005",
+      "to": "999200002100",
+      "amount_paise": 3000000
+    },
+    {
+      "utr": "435300000006",
+      "from": "999200002100",
+      "to": "999200002201",
+      "amount_paise": 4722600
+    }
+  ],
+  "row_classes": [
+    {
+      "file": "statements/M_statement.csv",
+      "row": 7,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M_statement.csv",
+      "row": 8,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M_statement.csv",
+      "row": 9,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M_statement.csv",
+      "row": 10,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M_statement.csv",
+      "row": 11,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M_statement.csv",
+      "row": 12,
+      "class": "trail"
+    }
+  ],
+  "party_classes": [
+    {
+      "account_or_upi": "999100002001",
+      "class": "victim",
+      "layer": null
+    },
+    {
+      "account_or_upi": "999100002002",
+      "class": "victim",
+      "layer": null
+    },
+    {
+      "account_or_upi": "999100002003",
+      "class": "victim",
+      "layer": null
+    },
+    {
+      "account_or_upi": "999100002004",
+      "class": "victim",
+      "layer": null
+    },
+    {
+      "account_or_upi": "999100002005",
+      "class": "victim",
+      "layer": null
+    },
+    {
+      "account_or_upi": "999200002100",
+      "class": "mule",
+      "layer": 1
+    },
+    {
+      "account_or_upi": "999200002201",
+      "class": "mule",
+      "layer": 2
+    }
+  ],
+  "splits": {
+    "sequence": {
+      "holds": [
+        {
+          "account_or_upi": "999200002100",
+          "hold_paise": 20654300,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200002201",
+          "hold_paise": 4722600,
+          "hold_kind": "ceiling"
+        }
+      ],
+      "shares": [
+        {
+          "victim_id": "V1",
+          "total_paise": 8532600
+        },
+        {
+          "victim_id": "V2",
+          "total_paise": 3844300
+        },
+        {
+          "victim_id": "V3",
+          "total_paise": 5000000
+        },
+        {
+          "victim_id": "V4",
+          "total_paise": 3277400
+        },
+        {
+          "victim_id": "V5",
+          "total_paise": 0
+        }
+      ]
+    },
+    "pro_rata": {
+      "holds": [
+        {
+          "account_or_upi": "999200002100",
+          "hold_paise": 20654300,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200002201",
+          "hold_paise": 4722600,
+          "hold_kind": "ceiling"
+        }
+      ],
+      "shares": [
+        {
+          "victim_id": "V1",
+          "total_paise": 6944697
+        },
+        {
+          "victim_id": "V2",
+          "total_paise": 3128882
+        },
+        {
+          "victim_id": "V3",
+          "total_paise": 4069508
+        },
+        {
+          "victim_id": "V4",
+          "total_paise": 4069508
+        },
+        {
+          "victim_id": "V5",
+          "total_paise": 2441705
+        }
+      ]
+    }
+  },
+  "next_notices": [
+    {
+      "account_or_upi": "999200002201",
+      "ceiling_paise": 4722600
+    }
+  ],
+  "action_order": [
+    "999200002100",
+    "999200002201"
+  ],
+  "planted": [],
+  "fields": [],
+  "sop_illustration": "annex5_ill2"
+}

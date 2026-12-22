@@ -1,0 +1,166 @@
+{
+ "_how": "see ../../samples/truth.json; plus status (success|failed|pending|null) and rows for transaction lists",
+ "samples": [
+  {
+   "file": "credit_sms_b.png",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "435177001245",
+   "amount_paise": 250000,
+   "payer": "ramesh.k@oksbi",
+   "payee": "acct:7710",
+   "ts": "2026-12-16T21:05:44+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "pending_app_b.png",
+   "kind": "payment_app",
+   "status": "pending",
+   "utr": "435166220087",
+   "amount_paise": 900000,
+   "payer": "acct:6402",
+   "payee": "meera.store@paytm",
+   "ts": "2026-12-14T13:47:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "rtgs_receipt_b.png",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "HDFCR52026121600012345",
+   "amount_paise": 60000000,
+   "payer": "acct:2278",
+   "payee": "acct:0093",
+   "ts": "2026-12-16T11:02:00+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "UTIB0000456"
+   },
+   "rows": null
+  },
+  {
+   "file": "atm_sms_b.png",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "435200987611",
+   "amount_paise": 2000000,
+   "payer": "acct:7812",
+   "payee": null,
+   "ts": "2026-12-17T22:31:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "dark_app_b.png",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "435241100772",
+   "amount_paise": 4200000,
+   "payer": "acct:3005",
+   "payee": "pooja.n@ybl",
+   "ts": "2026-12-18T10:44:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "whatsapp_fwd_b.jpg",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "435266612345",
+   "amount_paise": 1875000,
+   "payer": "acct:2210",
+   "payee": null,
+   "ts": "2026-12-17T14:12:09+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "photo_app_b.jpg",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "435288899001",
+   "amount_paise": 1250000,
+   "payer": "acct:5139",
+   "payee": "tarun.g@paytm",
+   "ts": "2026-12-18T12:20:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "cropped_b.png",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "435301122334",
+   "amount_paise": null,
+   "payer": "acct:7744",
+   "payee": null,
+   "ts": null,
+   "note": "amount, date and the Paid to row are cut off",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "history_b.png",
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "435241100772",
+     "amount_paise": 4200000
+    },
+    {
+     "utr": "435230099881",
+     "amount_paise": 750000
+    },
+    {
+     "utr": "435255501234",
+     "amount_paise": 3100000
+    }
+   ]
+  },
+  {
+   "file": "hindi_sms_b.png",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "435290000777",
+   "amount_paise": 1100000,
+   "payer": "acct:1188",
+   "payee": null,
+   "ts": "2026-12-17T10:10:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "chat_bank_b.png",
+   "kind": "chat_instruction",
+   "status": null,
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": "acct:556677889900",
+   "ts": null,
+   "note": "",
+   "extras": {
+    "payee_account": "556677889900",
+    "ifsc": "KKBK0000812"
+   },
+   "rows": null
+  }
+ ]
+}
