@@ -55,7 +55,7 @@ class Ctx:
         from sakshya_trail import pipeline
 
         if not self.can_decide:
-            st.session_state["flash"] = "Nothing recorded: enter your name in the sidebar (Officer) first."
+            st.session_state["flash"] = "Nothing recorded: enter your name in the Officer box at the top first."
             st.rerun()
         with st.spinner("Saving and opening the next one…" if advance else "Saving…"):
             try:
@@ -98,7 +98,7 @@ def sec_head(title: str, about: str | None = None, extra: str = "") -> str:
             + (info(about, f"About {title}") if about else "") + (f"&ensp;{extra}" if extra else "") + "</div>")
 
 
-NEED_NAME = "Enter your name in the sidebar (Officer) to record decisions."
+NEED_NAME = "Enter your name in the Officer box at the top to record decisions."
 
 
 def need_name(ctx: Ctx) -> None:
@@ -159,43 +159,46 @@ def source_buttons(sources, key: str, limit: int = 3) -> None:
 
 # ------------------------------------------------------------------ sidebar
 
-def sidebar(cases: list, case_id: str | None) -> str | None:
-    with st.sidebar:
-        st.html('<div class="sub" style="margin-top:0">Sakshya-Trail</div>'
-                '<div class="small">Money trail and holds for cyber fraud cases</div>')
+def casebar():
+    """The bar across the top of every step (no sidebar): the app's name, the case picker, the officer's name, the
+    checks, the process log and the words used. Returns its container; sidebar() and sidebar_case() fill it."""
+    bar = st.container(key="casebar", horizontal=True, gap="small", vertical_alignment="bottom")
+    with bar:
+        st.html('<div class="brand"><b>Sakshya-Trail</b><span class="small">Money trail and holds for cyber fraud '
+                "cases</span></div>", width="content")
+    return bar
+
+
+def sidebar(cases: list, case_id: str | None, bar=None) -> str | None:
+    with bar if bar is not None else st.sidebar:
         if not cases:
             st.html('<p class="say">No case folders found.</p>')
             return None
         ids = [m.case_id for m in cases]
         names = {m.case_id: cs.picker_name(m) for m in cases}
         index = ids.index(case_id) if case_id in ids else 0
-        picked = st.selectbox("Case", ids, index=index, format_func=lambda c: names[c], key="case_pick")
+        picked = st.selectbox("Case", ids, index=index, format_func=lambda c: names[c], key="case_pick",
+                              width=380)
         return picked
 
 
-def sidebar_case(ctx: Ctx) -> None:
+def sidebar_case(ctx: Ctx, bar=None) -> None:
     v = ctx.v
-    with st.sidebar:
-        live = [e for e in v.evidence if e.evidence_id not in v.removed]
-        last = max((e.added_at for e in v.evidence), default=None)
-        st.html('<dl class="facts">'
-                f"<dt>FIR</dt><dd>{esc(v.meta.fir_no)}/{v.meta.fir_year}</dd>"
-                f"<dt>Victims</dt><dd>{len(v.victims) or len(v.meta.ncrp_ack_nos)}</dd>"
-                f"<dt>Files</dt><dd>{len(live)} in the case</dd>"
-                f"<dt>Revision</dt><dd>{v.revision}</dd>"
-                + (f"<dt>Last file</dt><dd>{esc(when(last))}</dd>" if last else "") + "</dl>")
+    with bar if bar is not None else st.sidebar:
+        st.text_input("Officer", key="officer", help="Your name and rank, recorded with every decision you make.",
+                      width=230)
         serious = len(v.serious)
         label = f"Checks ({len(group_checks(v))})" + (f", {serious} serious" if serious else "")
-        if st.button(label, key="open-checks", width="stretch"):
+        if st.button(label, key="open-checks", icon=":material/rule:"):
             open_dialog("checks")
-        if st.button("Process log", key="open-log", width="stretch"):
+        if st.button("Process log", key="open-log", icon=":material/history:"):
             open_dialog("log")
-        st.text_input("Officer", key="officer", help="Your name and rank, recorded with every decision you make.")
-        with st.popover("Words used", width="stretch"):
+        with st.popover("Words used"):
             st.html('<table class="tbl"><tr><th>Word</th><th>Meaning</th></tr>' + "".join(
                 f"<tr><td>{word(w)}</td><td>{esc(m)}</td></tr>" for w, m in WORDS.items()) + "</table>")
-        with st.expander("Developer", expanded=False):
-            developer(v)
+        if not cs.ROUND1:                       # Round 1: no expected answers anywhere in the running app
+            with st.popover("Developer"):
+                developer(v)
 
 
 def developer(v) -> None:
@@ -254,7 +257,7 @@ def header(v) -> None:
                     f"<dt>District</dt><dd>{esc(m.district)}</dd><dt>State</dt><dd>{esc(m.state)}</dd></dl>")
         with st.popover(f"IO {m.io_rank} {m.io_name}", icon=":material/info:", type="tertiary"):
             st.html(f'<p class="small">The Investigating Officer named in the case file: {esc(m.io_rank)} '
-                    f"{esc(m.io_name)}. Decisions record the name entered in the sidebar.</p>")
+                    f"{esc(m.io_name)}. Decisions record the name entered in the Officer box at the top.</p>")
         with st.popover(", ".join(m.offence_sections) or "Sections", icon=":material/info:", type="tertiary"):
             st.html('<p class="small">The offence sections in the FIR, as written there.</p>'
                     + "".join(f"<div>{esc(s)}</div>" for s in m.offence_sections))
@@ -569,5 +572,5 @@ def money(paise) -> str:
 def skipped_cases(skipped: list[tuple[str, str]]) -> None:
     """Case folders the picker cannot open, each with its reason (a folder never disappears without one)."""
     if skipped:
-        st.sidebar.html('<p class="small"><b>Case folders not opened:</b></p><ul class="small">'
+        st.html('<p class="small"><b>Case folders not opened:</b></p><ul class="small">'
                         + "".join(f"<li><b>{esc(name)}</b>: {esc(why)}</li>" for name, why in skipped) + "</ul>")

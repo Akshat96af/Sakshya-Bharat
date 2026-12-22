@@ -28,6 +28,7 @@ from sakshya_trail.contracts import (
     Severity,
     case_title,
 )
+from sakshya_trail.read import READ_KINDS, ROUND1  # noqa: F401  one list for the engine and the app (cs.ROUND1)
 from sakshya_trail.store import Store
 
 CODE = Path(__file__).resolve().parents[1]
@@ -37,7 +38,6 @@ UPLOADS = "uploads"
 MAX_UPLOAD = 50 * 1024 * 1024                # the same as server.maxUploadSize in code/.streamlit/config.toml
 NAME_CHARS = re.compile(r'[<>:"/\\|?*\x00-\x1f]')    # not allowed in a Windows file name (':' would be a stream)
 DEVICE_NAMES = {"CON", "PRN", "AUX", "NUL", *(f"COM{n}" for n in range(1, 10)), *(f"LPT{n}" for n in range(1, 10))}
-READ_KINDS = (EvidenceKind.statement, EvidenceKind.trail_report, EvidenceKind.screenshot, EvidenceKind.ncrp_complaint)
 FILE_PROBLEMS = (CheckCode.FILE_UNREADABLE, CheckCode.UNKNOWN_LAYOUT, CheckCode.HASH_CHANGED,
                  CheckCode.PASSWORD_PENDING)
 

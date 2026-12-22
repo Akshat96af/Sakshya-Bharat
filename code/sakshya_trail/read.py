@@ -30,6 +30,7 @@ rows are actions on the row's account. Date-only times are kept at 00:00 with ra
 """
 
 import hashlib
+import os
 import re
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
@@ -1084,7 +1085,11 @@ class _Reading:
                 provenance=Provenance(method=ProvenanceMethod.parser)))
 
 
-READ_KINDS = (EvidenceKind.statement, EvidenceKind.trail_report, EvidenceKind.screenshot, EvidenceKind.ncrp_complaint)
+# Round 1 demo (SAKSHYA_ROUND1=1, set by run_round1.ps1): screenshots and chat pictures are kept in the case with
+# their sha256 but not read; their OCR and review return in Round 2. Scanned statements are still read by OCR.
+ROUND1 = os.environ.get("SAKSHYA_ROUND1") == "1"
+READ_KINDS = (EvidenceKind.statement, EvidenceKind.trail_report, EvidenceKind.ncrp_complaint) + (
+    () if ROUND1 else (EvidenceKind.screenshot,))
 
 
 def removed_files(db) -> set[str]:

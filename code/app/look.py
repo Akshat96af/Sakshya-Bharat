@@ -185,6 +185,10 @@ p.small, p.lead, p.say {{ max-width: 75ch; }}  /* a line the eye can follow back
 .facts dt {{ color: var(--muted); }} .facts dd {{ margin: 0; color: var(--ink); }}
 .rule-serious {{ box-shadow: inset 2px 0 0 var(--serious); padding-left: 12px; }}
 .rule-warn {{ box-shadow: inset 2px 0 0 var(--hair2); padding-left: 12px; }}
+/* the case bar across the top (Round 1 UI: no sidebar) */
+.st-key-casebar {{ border-bottom: 1px solid var(--hair); padding-bottom: 10px; margin-bottom: 2px; flex-wrap: wrap; }}
+.brand {{ display: flex; flex-direction: column; margin: 0 22px 4px 0; line-height: 1.25; }}
+.brand b {{ font-size: 19px; color: var(--ink); letter-spacing: .01em; }}
 .line {{ padding: 7px 0 7px 12px; border-bottom: 1px solid var(--hair); }}
 .tbl {{ width: 100%; border-collapse: collapse; font-size: 14px; margin: .2rem 0 .6rem 0; }}
 .tbl th {{ background: var(--surface); color: var(--muted); font-weight: 600; font-size: 12.5px; text-align: left;

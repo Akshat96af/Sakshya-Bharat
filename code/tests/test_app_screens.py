@@ -526,3 +526,13 @@ def test_a_confirmed_picture_reading_can_still_be_corrected_and_the_step_stays_d
     page = " ".join(str(h.value) for h in at.get("html"))
     assert "was read as: ₹20,000" in page and "₹21,000" in page        # the value in use, and what was read
     assert at.text_input(key=f"f-amt-{oid}")                           # and it can be corrected again
+
+
+def test_a_refresh_comes_back_to_the_open_case_and_step(runs):
+    """Round 1: the case and step are kept in the address, so reloading the page does not jump to the first case."""
+    at = AppTest.from_file(APP, default_timeout=120)       # a fresh page load, address already set
+    at.query_params["case"] = "SOP_ILL2"
+    at.query_params["step"] = "trail"
+    at.run()
+    assert not at.exception
+    assert at.session_state["case"] == "SOP_ILL2" and at.session_state["step"] == "trail"

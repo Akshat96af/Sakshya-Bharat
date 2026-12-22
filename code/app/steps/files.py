@@ -11,7 +11,7 @@ from app.look import esc, short, when, word
 from app.steps import readings
 from sakshya_trail import review
 from sakshya_trail.common import plural
-from sakshya_trail.contracts import Source
+from sakshya_trail.contracts import EvidenceKind, Source
 
 TYPES = ["csv", "xlsx", "xlsm", "pdf", "png", "jpg", "jpeg", "webp", "bmp", "gif", "tif", "tiff"]
 
@@ -39,6 +39,11 @@ def show(ctx: frame.Ctx, state, states) -> None:
             st.rerun()
 
     live = [e for e in v.evidence if e.evidence_id not in v.removed]
+    pics = [e for e in live if e.kind == EvidenceKind.screenshot]
+    if cs.ROUND1 and pics:                                # Round 1 demo: pictures are kept, not read (read.ROUND1)
+        st.html(f'<div class="strip">{plural(len(pics), "screenshot or chat picture")} kept in the case with '
+                f"{'its' if len(pics) == 1 else 'their'} sha256 but not read in this version: "
+                f"{esc(', '.join(e.file for e in pics))}. Nothing in a picture is used as a payment.</div>")
     gone = [e for e in v.evidence if e.evidence_id in v.removed]
     listed = live + gone
     rows = [{"File": e.file, "Kind": cs.KIND_NAMES.get(e.kind, "Not sorted"), "Status": v.file_word(e),
