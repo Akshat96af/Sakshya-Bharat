@@ -1,2 +1,15 @@
+# Case files are evidence: git keeps them byte for byte (no line-ending change on any clone), so every
+# clone gets the same sha256 for every case file (leader decision #32, 19 Dec 2026).
+code/data/cases/** -text
+code/data/heldout/** -text
+
+# Pictures, PDFs and spreadsheets are binary everywhere.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
 *.xlsx binary
+*.xls binary
+
+# CSV files keep their exact bytes too (no line-ending change).
 *.csv -text
