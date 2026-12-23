@@ -368,4 +368,3 @@ def test_the_whole_trail_is_drawn_at_once(read_case):
     store, _ = read_case
     v = cs.load(store, store.get("case_meta", store.case_id))
     assert not graph.too_large(v)
-    assert graph.dot(v).count("->") >= 6

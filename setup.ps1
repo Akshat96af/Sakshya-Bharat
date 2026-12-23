@@ -118,7 +118,7 @@ if (-not $VenvOk) {
     $stamp = Join-Path $Root '.venv\sakshya_requirements.sha256'
     $have = ''
     if (Test-Path $stamp) { $have = (Get-Content $stamp -Raw).Trim() }
-    $imports = 'import pydantic, streamlit, pdfplumber, openpyxl, PIL, pytesseract, graphviz, networkx, requests, pytest'
+    $imports = 'import pydantic, pdfplumber, openpyxl, PIL, pytesseract, graphviz, networkx, requests, pytest'
     if ($WithExtras) { $imports += ', docx, reportlab' }
     & $VenvPy -c $imports 2>$null
     $importsOk = ($LASTEXITCODE -eq 0)

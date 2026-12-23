@@ -34,10 +34,8 @@ from sakshya_trail.contracts import (
 from sakshya_trail.store import Store
 
 CODE = Path(__file__).resolve().parents[1]
-STEPS = (("files", "Files"), ("readings", "Readings"), ("trail", "Money trail"), ("split", "Split"),
-         ("approve", "Approve"), ("papers", "Papers"))
 UPLOADS = "uploads"
-MAX_UPLOAD = 50 * 1024 * 1024                # the same as server.maxUploadSize in code/.streamlit/config.toml
+MAX_UPLOAD = 50 * 1024 * 1024                # per file, for uploads on the website
 NAME_CHARS = re.compile(r'[<>:"/\\|?*\x00-\x1f]')    # not allowed in a Windows file name (':' would be a stream)
 DEVICE_NAMES = {"CON", "PRN", "AUX", "NUL", *(f"COM{n}" for n in range(1, 10)), *(f"LPT{n}" for n in range(1, 10))}
 READ_KINDS = (EvidenceKind.statement, EvidenceKind.trail_report, EvidenceKind.screenshot, EvidenceKind.ncrp_complaint)
@@ -142,16 +140,6 @@ def picker_name(meta: CaseMeta) -> str:
     return f"{fir} · {rest}" if rest else fir
 
 
-TABLE_KEYS = ("files-table", "trail-table")        # and rows-<evidence id> on Readings, files-table-<order> on Files
-
-
-def clear_selections(state) -> None:
-    """Forget every table's ticked row: they are kept by row number, so on another case they would tick another
-    file (uv's test, 21 Dec)."""
-    for k in [k for k in state if k in TABLE_KEYS or str(k).startswith(("rows-", "files-table-"))]:
-        del state[k]
-
-
 def first_open(case_id: str) -> tuple[bool, int]:
     """(the case has never been read on this PC, how many pictures its folder holds): the pictures are what take
     time on a first open (OCR)."""
@@ -163,14 +151,6 @@ def first_open(case_id: str) -> tuple[bool, int]:
         return True, 0
     folder = cases_dir() / case_id
     return True, sum(1 for p in pipeline.case_files(folder) if p.suffix.lower() in intake.IMAGE_SUFFIXES)
-
-
-def opening_message(title: str, first: bool, pictures: int) -> str:
-    if not first:
-        return f"Opening {title}…"
-    with_pictures = f", with {pictures} picture{'s' if pictures != 1 else ''}" if pictures else ""
-    return (f"Opening {title}: copying, hashing and reading its files{with_pictures} (first time only; later visits "
-            "open at once)…")
 
 
 def open_store(case_id: str) -> Store:

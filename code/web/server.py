@@ -9,14 +9,14 @@ and each case's earlier work is set aside in runs/_earlier/. That run writes not
 opens as Not started, and the log holds only what is done in the browser, timed by this PC's clock.
 The officer signs in (web/auth.py); every decision is recorded under the signed-in officer's name.
 
-The same engine as the Streamlit app, called the same way: every figure comes from the engine (app/case.py loads the
+Every figure comes from the engine (app/case.py loads the
 case; the step modules' pure helpers word it), every decision goes through review/approve/drafts with the officer's
 name, every file is copied and hashed by intake, every step is written to the hash-chained process log. The site only
 shows it. Python's own http.server is enough for one officer on one PC, so nothing new is installed.
 
 Safety: it listens on 127.0.0.1 only and answers only requests addressed to this PC by name (a page on another site
 cannot reach it through a renamed address); a write must come from this site's own page. Requests are handled one at a
-time (one lock), as the Streamlit app did, so two clicks never write the case at once.
+time (one lock), so two clicks never write the case at once.
 """
 
 from __future__ import annotations
@@ -565,7 +565,7 @@ def _claim(v, e, read_as, now: dict, noun: str = "picture", chat: bool = False) 
         shown = [x for x in shown if x[0].startswith("counterparty")]
     d = item.decision if item else None
     fixed = set(d.new_value_json or {}) if d is not None and d.action.value == "correct" else set()
-    # the second reader's part, as the Streamlit app marks it (readings.py): a value it filled is "AI", never "OCR"
+    # the second reader's part (readings.py): a value it filled is "AI", never "OCR"
     agreed, filled = ({k for k in (o.raw.get(f"second_reader_{x}") or "").split(", ") if k}
                       for x in ("agreed", "filled"))
     fields = []
@@ -739,7 +739,7 @@ def gr_seen(value: str) -> str:
 
 
 def trail_graph(v, victim: str | None = None, fold: bool = False) -> dict:
-    """The trail as boxes and arrows (the same content as app/graph.dot): the page lays them out in columns."""
+    """The trail as boxes and arrows (the trail the engine traced, read-only): the page lays them out in columns."""
     rule = v.rule.value if v.rule else "sequence"
     holds = {a.entity_id: a for a in v.splits.get(rule, [])}
     serious_t = {t for k in v.serious for t in k.transfer_ids}

@@ -1,5 +1,5 @@
 """App check 2 (22 Dec, D1_CLEAN to D3_MESSY): the Approve step's wording and order, the sorter's words for an empty
-or damaged file, and the popovers that must shut when a dialog opens (Streamlit app and website).
+or damaged file, on the website.
 
 Run: pytest -q tests/test_app_check2.py
 """
@@ -10,7 +10,6 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from streamlit.testing.v1 import AppTest
 
 from app import case as cs
 from app.steps import approve as ap
@@ -20,7 +19,6 @@ from web import server as web
 
 CODE = Path(__file__).resolve().parents[1]
 CASES = CODE / "data" / "extra_reference" / "cases"
-APP = str(CODE / "app" / "main.py")
 BY = "Inspector Synthetic IO"
 
 
@@ -87,7 +85,7 @@ def _meta(case_id):
 
 
 def test_the_website_approve_step_lists_money_in_time_order_and_words_stale_text(d1):
-    """Bugs 1 and 3 on the website: the Approve step's JSON carries the same words as the Streamlit app."""
+    """Bugs 1 and 3 on the website: the Approve step's JSON carries the plain words."""
     with Store("D1_CLEAN", d1) as store:
         body = web.approve_body(cs.load(store, _meta("D1_CLEAN")))
     assert any(len(h["came_in"].split("; ")) > 1 for h in body["holds"])
@@ -135,72 +133,4 @@ def test_the_checks_for_an_empty_and_a_damaged_file_say_so_in_plain_words(tmp_pa
     assert "damaged or not really an Excel file" in bad and "BadZipFile" not in bad, bad
 
 
-# ------------------------------------------------------------------ popovers and dialogs (Streamlit app)
 
-@pytest.fixture
-def runs(tmp_path, monkeypatch):
-    cases = tmp_path / "cases"
-    shutil.copytree(CASES / "C01", cases / "C01")
-    monkeypatch.setenv("SAKSHYA_CASES", str(cases))
-    monkeypatch.setenv("SAKSHYA_RUNS", str(tmp_path / "runs"))
-    with Store("C01", tmp_path / "runs"):
-        pass
-    return tmp_path / "runs"
-
-
-def _app() -> AppTest:
-    at = AppTest.from_file(APP, default_timeout=120)
-    at.run()
-    assert not at.exception, at.exception
-    at.selectbox(key="case_pick").set_value("C01").run()
-    return at
-
-
-def _at_approve(runs) -> AppTest:
-    """C01 on the Approve step, every payment confirmed: the holds, their Sources and Do not approve show."""
-    with Store("C01", runs) as s:
-        review.confirm_statements(s, BY)
-        pipeline.confirm_proposed_seeds(s, BY)
-        pipeline.recompute(s)
-    at = _app()
-    at.session_state["step"] = "approve"
-    at.run()
-    at.button(key="confirm-all-payments").click().run()                   # the holds wait for the payments
-    assert not at.exception, at.exception
-    return at
-
-
-def test_a_sources_popover_shuts_when_the_source_dialog_opens(runs):
-    """Bug 7: a Sources popover (Split, Approve) stayed on top of the Source dialog and covered the picture. Each
-    one opened from frame.popover shuts when open_dialog() leaves a dialog for the next run."""
-    at = _at_approve(runs)
-    pops = [k for k in at.session_state.keys() if str(k).startswith("hold-pop-")]
-    assert pops, "the Sources popovers keep their open state under a key"
-    key = pops[0]
-    at.session_state[key] = True
-    at.run()
-    assert at.session_state[key] is True                    # an open popover stays open through a rerun
-    at.session_state["dialog"] = ("checks", None)           # what open_dialog() leaves for the next run
-    at.run()
-    assert not at.exception, at.exception
-    assert at.session_state[key] is False
-    at.session_state["step"] = "split"
-    at.run()
-    assert any(str(k).startswith("split-pop-") for k in at.session_state.keys())   # Split's use the same popover
-
-
-def test_the_do_not_approve_popover_keeps_its_open_state_through_a_rerun(runs):
-    """Bug 6: Enter in the reason closed the popover, so the next click could land on another hold's button. The
-    popover's open state is now kept under its own key: the rerun that Enter starts leaves it open."""
-    at = _at_approve(runs)
-    pops = [k for k in at.session_state.keys() if str(k).startswith("hold-no-pop-")]
-    assert len(pops) >= 2, pops
-    at.session_state[pops[0]] = True
-    at.run()
-    why = next(t for t in at.text_input if t.key == pops[0].replace("hold-no-pop-", "hold-why-"))
-    why.set_value("the account was closed before the fraud").run()   # what Enter does: the value is sent, a rerun
-    assert not at.exception, at.exception
-    assert at.session_state[pops[0]] is True and not any(at.session_state[k] for k in pops[1:])
-    hc = pops[0].replace("hold-no-pop-", "")
-    assert not next(b for b in at.button if b.key == f"hold-no-{hc}").disabled
-    assert next(b for b in at.button if b.key == f"hold-no-{pops[1].replace('hold-no-pop-', '')}").disabled

@@ -20,6 +20,7 @@ data.
 | Every file a victim sends: ZIP, 7Z and emails taken apart, HEIC pictures, videos refused with a reason | [archives-uploads.md](archives-uploads.md) | `FILE_UNREADABLE` (warn) for files inside not taken or a damaged container, `PASSWORD_PENDING` (warn) for a locked one |
 | Loading bar: one percent bar on the long waits, quick from the start and speeding up towards the end, never past the work done | [progress-bar.md](progress-bar.md) | none: in memory only, never in the log |
 | Who is the victim: a statement alone, files with no backstory; the IO names the victim's payment (search, suggestions with reasons), the trail without a victim | [who-is-the-victim.md](who-is-the-victim.md) | none new |
+| Remove a case: the Cases page button moves a case and its work aside, never deletes it | [remove-case.md](remove-case.md) | none |
 
 Every feature of the tool, built or planned, is listed in [master-feature-list.md](master-feature-list.md).
 

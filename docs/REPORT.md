@@ -222,8 +222,8 @@ translated.
 | Tests | pytest |
 | Setup | `setup.ps1` (eight checked steps, pinned versions) and `run_demo.ps1` (tests, then the website) |
 
-The source is organised as an engine package (`code/sakshya_trail`), the website (`code/web`), a Streamlit app whose
-view helpers the website also uses (`code/app`), data (`code/data`) and tests (`code/tests`).
+The source is organised as an engine package (`code/sakshya_trail`), the website (`code/web`), the
+helpers the website uses to word each step (`code/app`), data (`code/data`) and tests (`code/tests`).
 
 ---
 

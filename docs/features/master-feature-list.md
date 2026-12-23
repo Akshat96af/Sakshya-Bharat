@@ -10,7 +10,8 @@ State on 23 Dec 2026. Features with their own page in this folder are linked bel
 
 **Built on 23 Dec:** bank hold check and release request, signs of editing in the app, reused or copied picture,
 UTR claimed twice, cross-case warning, account behaviour by rules, CONTRACTS v2.4, Hindi OCR pass, Indian-language
-reading rules, language dropdown, archives and uploads, any file type, Open a new case, case 5.
+reading rules, language dropdown, archives and uploads, any file type, Open a new case, case 5, loading bar,
+who is the victim, remove a case.
 
 ---
 
@@ -116,6 +117,7 @@ reading rules, language dropdown, archives and uploads, any file type, Open a ne
 - ✅ Confirm, correct or reject each reading; reason and name logged
 - ✅ Add a payment a complaint lists but the app could not read
 - ✅ Confirm victim payments
+- ✅ **Who is the victim:** for a statement with no complaint or trail report, the IO searches the payments, sees suggestions with reasons and names the victim's payment ([page](who-is-the-victim.md))
 - ✅ Officer recommends a sharing rule to the court (optional, can be changed)
 - ✅ Approve each hold; an approval goes stale when a later file or correction changes the hold
 - 🟡 Legal basis (s.106 / s.107): read from the case's `case_meta.json` and decides which papers are drafted; shown in Case details, not editable on the website
@@ -142,11 +144,13 @@ reading rules, language dropdown, archives and uploads, any file type, Open a ne
 - ✅ Source viewer: opens the file at the page, row and box
 - ✅ Trail drawing: per victim, one victim at a time when large, full account labels, save as SVG
 - ✅ Process log view
+- ✅ **Loading bar** with a percent on the long waits ([page](progress-bar.md))
+- ✅ **Remove a case** from the Cases page: moved aside with its work, never deleted ([page](remove-case.md))
 - ✅ Plain error panel with an error number; full report saved
 - ✅ Every action recorded under the signed-in officer
 - ✅ Developer panel: truth, Reset (work set aside in `runs/_earlier`; the five most recent sets are kept)
 - ✅ Look: white, graphite and forest green, Noto Sans, no glow
-- ✅ One interface: the officer website (the earlier Streamlit screens are no longer started; their view helpers in `code/app` are shared)
+- ✅ One interface: the officer website (the earlier Streamlit screens were removed; the view helpers in `code/app` are kept and shared)
 - ✅ **5 languages: English, हिन्दी, বাংলা, मराठी, తెలుగు**
   - dropdown top-right (sign-in page and top bar), remembered for the next visit
   - 668 texts per language; values (names, amounts, UTRs, dates, accounts) never translated

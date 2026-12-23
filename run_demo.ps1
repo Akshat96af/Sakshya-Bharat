@@ -14,7 +14,7 @@ What it does:
   2. runs all tests (pytest -q), the screenshot OCR smoke test (a warning only: the app falls back to
      Tesseract) and, once it exists, the smoke test on the case
   3. if everything passes, starts the officer website at http://localhost:8510 (only this computer can open it;
-     the browser opens by itself). The older Streamlit app is never started.
+     the browser opens by itself).
   4. if something fails, saves the details in local\last_error.txt and stops
 #>
 param([string]$Case = 'C01', [switch]$NoApp, [switch]$Fresh)
@@ -118,7 +118,7 @@ if ($Fresh) {
         if (Test-Path $old) { Write-Host "== Old case runs moved to $old; the cases start fresh." -ForegroundColor Cyan }
     }
 }
-# the officer website (code\web): the only interface; the older Streamlit app is not started
+# the officer website (code\web): the only interface
 Write-Host '== Starting the officer website at http://localhost:8510 (close this window to stop it) ...' -ForegroundColor Cyan
 Push-Location $CodeDir
 Start-Process 'http://localhost:8510'

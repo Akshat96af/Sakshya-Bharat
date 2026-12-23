@@ -128,6 +128,7 @@ code/
   data/            synthetic cases, truth files, OCR test sets, evaluation scripts
   tests/           pytest suite
 docs/              architecture, setup, user guide, evaluation, feature pages, project report
+presentation/      final presentation (PPTX and PDF)
 setup.ps1          one-time setup with a PASS/FAIL table
 run_demo.ps1       run every check, then open the website
 requirements*.txt  pinned dependencies; constraints.txt freezes every sub-dependency
@@ -140,7 +141,8 @@ requirements*.txt  pinned dependencies; constraints.txt freezes every sub-depend
 - [User guide](docs/user-guide.md): the officer's six steps on the website
 - [Evaluation](docs/evaluation.md): test cases, measured results, limitations
 - [Features](docs/features/README.md): one page per feature, with its tests and measured results
-- [Project report](docs/REPORT.md)
+- [Project report](docs/REPORT.md) (also as [Word](docs/Sakshya-Trail_Project_Report.docx))
+- [Presentation](presentation/Sakshya-Trail-Judges-Day-2.pdf) ([PowerPoint](presentation/Sakshya-Trail-Judges-Day-2.pptx))
 
 ## Limitations
 

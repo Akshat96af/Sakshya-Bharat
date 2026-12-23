@@ -110,7 +110,6 @@ shapely==2.2.0
 six==1.17.0
 soupsieve==4.1.6
 starlette==1.10.0
-streamlit==1.68.0
 striprtf==0.0.35
 texttable==1.7.6
 tinycss2==1.5.1

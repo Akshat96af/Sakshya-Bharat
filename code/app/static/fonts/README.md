@@ -6,4 +6,4 @@
 - Cut once with fontTools 4.62 (not a project dependency): Latin, Latin-1, Latin Extended-A, common punctuation,
   the rupee sign and arrows; width fixed at normal; weight kept variable from 400 to 700. 2.0 MB -> 46 KB (WOFF).
 - Why Noto Sans: the font of India's government design system (UX4G); it has a Devanagari sister font for Hindi
-  papers later. Served by Streamlit's static serving (`[server] enableStaticServing`, `[[theme.fontFaces]]`).
+  papers later. Served by the website at `/fonts/` (web/server.py) and used by web/static/site.css.

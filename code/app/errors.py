@@ -1,9 +1,7 @@
 """Errors the officer can act on: what went wrong, what kind of error it is, where it happened, why it may have
 happened and what to do, with an error number that points to a saved report. No links to outside services.
 
-    d = errors.diagnose(exc, step="Money trail")      plain facts about one error (no Streamlit needed)
-    errors.show(d)                                    the panel in the app
-    errors.inline(exc, "The file cannot be shown")    one short line for small places (previews)
+    d = errors.diagnose(exc, step="Money trail")      plain facts about one error, shown by the website
 
 Each error is saved in full (time, step, the traceback) to code/data/runs/errors/<error number>.txt, which never
 leaves the machine; the panel names that file so the report can be read or handed over.
@@ -97,7 +95,7 @@ def _kind(exc: BaseException) -> tuple[str, list[str], list[str]]:
 
 
 def _where(exc: BaseException) -> str:
-    """The deepest line of this project's own code in the traceback (not Streamlit's or a library's)."""
+    """The deepest line of this project's own code in the traceback (not a library's)."""
     best = None
     for fr in traceback.extract_tb(exc.__traceback__):
         p = Path(fr.filename)
@@ -143,33 +141,3 @@ def diagnose(exc: BaseException, step: str = "", case_id: str = "", save: bool =
     return d
 
 
-def show(d: Diagnosis) -> None:
-    """The error panel: plain facts first, the traceback folded away."""
-    import streamlit as st
-
-    from app.look import esc
-
-    st.html(
-        '<div class="err-panel" style="border-left:4px solid #A4262C;padding:.6rem 1rem;margin:.5rem 0;'
-        'background:light-dark(#FDF3F3,#2A1B1B)">'
-        f'<p style="margin:0 0 .3rem;font-weight:600">Something went wrong on the {esc(d.step)} step</p>'
-        f'<p style="margin:.15rem 0"><b>Kind of error:</b> {esc(d.kind)}</p>'
-        f'<p style="margin:.15rem 0"><b>What happened:</b> {esc(d.what)}</p>'
-        f'<p style="margin:.15rem 0"><b>Where:</b> <span class="mono">{esc(d.where)}</span></p>'
-        '<p style="margin:.4rem 0 .1rem"><b>Why it may have happened</b> (most likely first):</p><ul>'
-        + "".join(f"<li>{esc(x)}</li>" for x in d.likely)
-        + '</ul><p style="margin:.2rem 0 .1rem"><b>What to do:</b></p><ul>'
-        + "".join(f"<li>{esc(x)}</li>" for x in d.todo) + "</ul>"
-        f'<p style="margin:.2rem 0" class="small">Error number <span class="mono">{esc(d.error_id)}</span>; '
-        f'full report: <span class="mono">{esc(d.report)}</span>. Nothing in the case folder was changed.</p></div>')
-    with st.expander("Technical details (for the person fixing the program)"):
-        st.code(d.technical, language="text")
-
-
-def inline(exc: BaseException, what: str, step: str = "") -> str:
-    """One short HTML line: '<what>: <kind> (<message>). Error number E..., report saved.'"""
-    from app.look import esc
-
-    d = diagnose(exc, step=step)
-    return (f'<p class="small">{esc(what)}: {esc(d.kind)} ({esc(d.what)}). {esc(d.likely[0]) if d.likely else ""} '
-            f'Error number <span class="mono">{esc(d.error_id)}</span>, report in {esc(d.report)}.</p>')

@@ -5,7 +5,6 @@
 # Adding a library: say why in the journal, then regenerate constraints.txt (see its header).
 
 pydantic==2.14.4     # shared data shapes (contracts.py): enums, integer paise, +05:30 times, JSON round-trip
-streamlit==1.68.0    # the code/app screens; the officer website (code/web) reuses their modules
 pdfplumber==0.11.11  # rows from text-PDF bank statements; brings pypdfium2, which renders pages for the source viewer
 openpyxl==3.1.5      # reads the trail report and Excel statements; writes the case workbook
 pillow==13.0.0       # images: EXIF at intake, clean-up before OCR, highlight boxes in the source viewer

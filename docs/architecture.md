@@ -94,8 +94,7 @@ officer decision.
 - `web/static/`: the interface in plain HTML, CSS and JavaScript. `i18n.js` and `lang/` hold the Hindi, Bengali,
   Marathi and Telugu texts over the English page. Values (names, amounts, UTRs, dates), the court report, the papers,
   the process log, check sentences and the source viewer are never translated.
-- `app/`: view helpers shared with the website (case state, step status, report, trail graph). They were first
-  written for an earlier Streamlit interface, which `run_demo.ps1` no longer starts.
+- `app/`: helpers the website uses: case state, step status, the report, and which parts of the trail to draw.
 
 ## Offline and safety measures
 

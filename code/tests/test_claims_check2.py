@@ -136,16 +136,3 @@ def test_the_second_readers_time_is_not_added_to_the_ocr_time(tmp_path, fake_ocr
     assert ("timed out after 75 s" in words) if answer is None else words.endswith("the local AI model m, 78.1 s")
 
 
-# ---------------------------------------------------------------- bug 13: no cell of the payments table cut
-def test_each_payments_column_is_as_wide_as_its_longest_cell():
-    rows = [{"When": "1 Dec 2026, 00:15", "From": "No other party named", "To": "YESB0091, Muzaffarnagar",
-             "Amount": "₹45,000", "Type": "Other", "UTR": "HDFCN26343000502 · OCR · report only"},
-            {"When": "9 Dec 2026, 10:05", "From": "payer.0888@okicici", "To": "Canara Bank …0712", "Amount": "₹500",
-             "Type": "UPI", "UTR": "634310120501"}]
-    w = trail.widths(rows)
-    assert list(w) == list(rows[0])
-    for col, px in w.items():
-        longest = max(len(r[col]) for r in rows)
-        assert px >= longest * trail.CHAR_PX + trail.CELL_PX, (col, px)
-    assert w["From"] > 140 and w["To"] > 150 and w["UTR"] > 168           # the old fixed widths cut these
-    assert trail.widths([]) == {}

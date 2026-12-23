@@ -263,7 +263,7 @@ def test_agreement_is_recorded_on_the_claim_with_the_models_provenance(
 
 
 def test_the_website_tags_what_the_second_reader_read(tmp_path, fake_ocr, ollama, monkeypatch):  # noqa: F811
-    """The website marks the second reader's part as the Streamlit app does: a value it filled is "AI" (to compare
+    """The website marks the second reader's part this way: a value it filled is "AI" (to compare
     with the picture), never "OCR"; a value both read is "OCR+AI" (22 Dec integration check)."""
     from types import SimpleNamespace
 
@@ -281,47 +281,6 @@ def test_the_website_tags_what_the_second_reader_read(tmp_path, fake_ocr, ollama
     low = {f["label"] for f in web._claim(v, None, claim, {})["fields"] if f["low"]}
     assert marks["UTR"] == "OCR+AI" and marks["Amount"] == "OCR+AI" and marks["Paid to"] == "AI"
     assert "Paid to" in low
-
-
-def test_the_readings_screen_tags_what_the_second_reader_read(tmp_path, fake_ocr, ollama, monkeypatch):  # noqa: F811
-    """The officer sees which values the local model read the same (OCR+AI) and which it filled (AI, to compare with
-    the picture); the tags are short so a narrow column keeps them whole (22 Dec check: "Second reader" was cut)."""
-    from pathlib import Path
-
-    from streamlit.testing.v1 import AppTest
-
-    from sakshya_trail import ocr
-
-    code = Path(__file__).resolve().parents[1]
-    folder = tmp_path / "cases" / "CX"
-    (folder / "screenshots").mkdir(parents=True)
-    (folder / "screenshots" / "V1_receipt.png").write_bytes(png())
-    c01 = code / "data" / "extra_reference" / "cases" / "C01"
-    meta = json.loads((c01 / "case_meta.json").read_text(encoding="utf-8"))
-    (folder / "case_meta.json").write_text(json.dumps(dict(meta, case_id="CX")), encoding="utf-8")
-    monkeypatch.setenv("SAKSHYA_CASES", str(tmp_path / "cases"))
-    monkeypatch.setenv("SAKSHYA_RUNS", str(tmp_path / "runs"))
-    analyse = ocr.analyse
-
-    def payer_missed(result, prov):                                # OCR misses the payer the picture shows
-        out = analyse(result, prov)
-        out["fields"] = dict(out["fields"], payer=None)
-        return out
-
-    monkeypatch.setattr(ocr, "analyse", payer_missed)
-    ollama.answer = json.dumps({"utr": "435100000001", "amount": "₹20,000", "date_time": "", "payer": "victim1@oksbi",
-                                "payee": "holder1@okaxis"})
-    at = AppTest.from_file(str(code / "app" / "main.py"), default_timeout=120)
-    at.run()
-    at.selectbox(key="case_pick").set_value("CX").run()
-    at.session_state["step"] = "readings"
-    at.run()
-    assert not at.exception, at.exception
-    page = " ".join(str(h.value) for h in at.get("html"))
-    assert f"then by a second reader, the local AI model {MODEL}" in page
-    assert page.count(">OCR+AI</span>") == 3                     # UTR, amount and payee: both read the same
-    assert ">AI</span>" in page and "found in this line of the OCR text" in page    # the payer, filled
-    assert "2 readers" not in page and "Second reader<" not in page and ollama.chats == 1
 
 
 def test_a_value_not_in_the_picture_text_is_only_a_suggestion(tmp_path, fake_ocr, ollama):  # noqa: F811
