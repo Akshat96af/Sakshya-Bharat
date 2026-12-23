@@ -55,7 +55,7 @@ class Ctx:
         from sakshya_trail import pipeline
 
         if not self.can_decide:
-            st.session_state["flash"] = "Nothing recorded: enter your name in the Officer box at the top first."
+            st.session_state["flash"] = "Nothing recorded: enter your name in the sidebar (Officer) first."
             st.rerun()
         with st.spinner("Saving and opening the next one…" if advance else "Saving…"):
             try:
@@ -98,7 +98,7 @@ def sec_head(title: str, about: str | None = None, extra: str = "") -> str:
             + (info(about, f"About {title}") if about else "") + (f"&ensp;{extra}" if extra else "") + "</div>")
 
 
-NEED_NAME = "Enter your name in the Officer box at the top to record decisions."
+NEED_NAME = "Enter your name at the top (Officer) to record decisions."
 
 
 def need_name(ctx: Ctx) -> None:
@@ -110,6 +110,15 @@ def need_name(ctx: Ctx) -> None:
 def open_dialog(kind: str, arg=None) -> None:
     st.session_state["dialog"] = (kind, arg)
     st.rerun()
+
+
+def popover(label: str, key: str, **kw):
+    """A popover that shuts when a dialog opens (app check 2: Split's Source popover stayed on top of the Source
+    dialog and covered the picture). Its open state is kept under its key, so it also stays open through a rerun
+    started inside it and never closes under the officer's next click."""
+    if st.session_state.get("dialog") is not None and st.session_state.get(key):
+        st.session_state[key] = False                  # set before it is drawn in this run: allowed
+    return st.popover(label, key=key, on_change="rerun", **kw)
 
 
 # ------------------------------------------------------------------ places and sources
@@ -152,53 +161,57 @@ def source_buttons(sources, key: str, limit: int = 3) -> None:
     for n, s in enumerate(seen[:limit]):
         button(n, s)
     if len(seen) > limit:
-        with st.popover(plural(len(seen) - limit, "more place"), type="tertiary"):
+        with popover(plural(len(seen) - limit, "more place"), f"{key}-more", type="tertiary"):
             for n, s in enumerate(seen[limit:], limit):
                 button(n, s)
 
 
-# ------------------------------------------------------------------ sidebar
+# ------------------------------------------------------------------ top bar and sidebar
+# uv, 22 Dec: the six steps are the sidebar (the process the officer follows, always in view); the case, the officer's
+# name, the checks and the process log sit in one slim bar at the top, with fewer details than the old sidebar.
 
-def casebar():
-    """The bar across the top of every step (no sidebar): the app's name, the case picker, the officer's name, the
-    checks, the process log and the words used. Returns its container; sidebar() and sidebar_case() fill it."""
-    bar = st.container(key="casebar", horizontal=True, gap="small", vertical_alignment="bottom")
-    with bar:
-        st.html('<div class="brand"><b>Sakshya-Trail</b><span class="small">Money trail and holds for cyber fraud '
-                "cases</span></div>", width="content")
-    return bar
+def topbar():
+    """The bar at the top of the page: the case picker goes in first, the tools once the case is open."""
+    return st.container(horizontal=True, gap="small", vertical_alignment="bottom", key="topbar")
 
 
 def sidebar(cases: list, case_id: str | None, bar=None) -> str | None:
-    with bar if bar is not None else st.sidebar:
-        if not cases:
-            st.html('<p class="say">No case folders found.</p>')
-            return None
-        ids = [m.case_id for m in cases]
-        names = {m.case_id: cs.picker_name(m) for m in cases}
-        index = ids.index(case_id) if case_id in ids else 0
-        picked = st.selectbox("Case", ids, index=index, format_func=lambda c: names[c], key="case_pick",
-                              width=380)
-        return picked
+    """The case picker, in the top bar. Returns the case picked, or None when there is none."""
+    with st.sidebar:
+        st.html('<div class="sub" style="margin-top:0">Sakshya-Trail</div>'
+                '<div class="small">Money trail and holds for cyber fraud cases</div>')
+    if not cases:
+        st.html('<p class="say">No case folders found.</p>')
+        return None
+    ids = [m.case_id for m in cases]
+    names = {m.case_id: cs.picker_name(m) for m in cases}
+    index = ids.index(case_id) if case_id in ids else 0
+    with bar if bar is not None else st.container():
+        return st.selectbox("Case", ids, index=index, format_func=lambda c: names[c], key="case_pick", width=440)
 
 
 def sidebar_case(ctx: Ctx, bar=None) -> None:
+    """The officer's name, the checks and the process log, in the top bar."""
     v = ctx.v
-    with bar if bar is not None else st.sidebar:
-        st.text_input("Officer", key="officer", help="Your name and rank, recorded with every decision you make.",
-                      width=230)
+    with bar if bar is not None else st.container():
+        st.text_input("Officer", key="officer", width=230,
+                      help="Your name and rank, recorded with every decision you make.")
         serious = len(v.serious)
         label = f"Checks ({len(group_checks(v))})" + (f", {serious} serious" if serious else "")
-        if st.button(label, key="open-checks", icon=":material/rule:"):
+        if st.button(label, key="open-checks", type="primary" if serious else "secondary"):
             open_dialog("checks")
-        if st.button("Process log", key="open-log", icon=":material/history:"):
+        if st.button("Process log", key="open-log"):
             open_dialog("log")
-        with st.popover("Words used"):
+
+
+def sidebar_foot(v) -> None:
+    """Under the steps: the words used, and the team's developer panel."""
+    with st.sidebar, st.container(key="sidefoot"):
+        with st.popover("Words used", width="stretch"):
             st.html('<table class="tbl"><tr><th>Word</th><th>Meaning</th></tr>' + "".join(
                 f"<tr><td>{word(w)}</td><td>{esc(m)}</td></tr>" for w, m in WORDS.items()) + "</table>")
-        if not cs.ROUND1:                       # Round 1: no expected answers anywhere in the running app
-            with st.popover("Developer"):
-                developer(v)
+        with st.expander("Developer", expanded=False):
+            developer(v)
 
 
 def developer(v) -> None:
@@ -257,7 +270,7 @@ def header(v) -> None:
                     f"<dt>District</dt><dd>{esc(m.district)}</dd><dt>State</dt><dd>{esc(m.state)}</dd></dl>")
         with st.popover(f"IO {m.io_rank} {m.io_name}", icon=":material/info:", type="tertiary"):
             st.html(f'<p class="small">The Investigating Officer named in the case file: {esc(m.io_rank)} '
-                    f"{esc(m.io_name)}. Decisions record the name entered in the Officer box at the top.</p>")
+                    f"{esc(m.io_name)}. Decisions record the name entered in the sidebar.</p>")
         with st.popover(", ".join(m.offence_sections) or "Sections", icon=":material/info:", type="tertiary"):
             st.html('<p class="small">The offence sections in the FIR, as written there.</p>'
                     + "".join(f"<div>{esc(s)}</div>" for s in m.offence_sections))
@@ -305,15 +318,16 @@ def page_scripts() -> None:
 
 
 def stepbar(states: list, current: str) -> str:
-    with st.container(key="stepbar"):
-        cols = st.columns(len(states), gap="small")
-        for n, (col, s) in enumerate(zip(cols, states, strict=True), 1):
-            with col:
-                key = f"stepcur-{s.key}" if s.key == current else f"step-{s.key}"
-                with st.container(key=key, gap=None):
-                    if st.button(f"{n}\u2002{s.name}", key=f"go-{s.key}", type="tertiary", help=s.hover):
-                        go(s.key)
-                    st.html(word(s.word, s.hover))
+    """The six steps down the sidebar, in order, each with its status word; the open one is marked."""
+    with st.sidebar, st.container(key="stepnav", gap=None):
+        st.html('<p class="navhead">Steps</p>')
+        for n, s in enumerate(states, 1):
+            key = f"stepcur-{s.key}" if s.key == current else f"step-{s.key}"
+            with st.container(key=key, gap=None):
+                if st.button(f"{n}\u2002{s.name}", key=f"go-{s.key}", type="tertiary", help=s.hover,
+                             width="stretch"):
+                    go(s.key)
+                st.html(word(s.word, s.hover))
     return current
 
 
@@ -572,5 +586,5 @@ def money(paise) -> str:
 def skipped_cases(skipped: list[tuple[str, str]]) -> None:
     """Case folders the picker cannot open, each with its reason (a folder never disappears without one)."""
     if skipped:
-        st.html('<p class="small"><b>Case folders not opened:</b></p><ul class="small">'
+        st.sidebar.html('<p class="small"><b>Case folders not opened:</b></p><ul class="small">'
                         + "".join(f"<li><b>{esc(name)}</b>: {esc(why)}</li>" for name, why in skipped) + "</ul>")

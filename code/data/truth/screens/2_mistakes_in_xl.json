@@ -1,0 +1,64 @@
+{
+ "_how": "data/build_test_sets.py: case D1_CLEAN's pictures, degraded (blur = Gaussian radius in pixels, scale = share of the 720 x 1440 size, quality = JPEG quality); images in data/cases/2_mistakes_in_xl/screenshots/",
+ "samples": [
+  {
+   "file": "V1_receipt_blurred.jpg",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "634310120501",
+   "amount_paise": 4500000,
+   "payer": "acct:0501",
+   "payee": "eleven.99@okicici",
+   "ts": "2026-12-09T10:12:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null,
+   "expected": "supports its payment",
+   "degraded": {
+    "blur": 1.6,
+    "quality": 60
+   }
+  },
+  {
+   "file": "V2_fund_transfer_lowres.jpg",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "HDFCN26343000502",
+   "amount_paise": 3000000,
+   "payer": "acct:0502",
+   "payee": "acct:000601",
+   "ts": "2026-12-09T10:41:00+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "BARB0RISHIK"
+   },
+   "rows": null,
+   "expected": "supports its payment",
+   "degraded": {
+    "scale": 0.42,
+    "quality": 60
+   }
+  },
+  {
+   "file": "chat_instruction_forwarded.jpg",
+   "kind": "chat_instruction",
+   "status": null,
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": "acct:999200000601",
+   "ts": null,
+   "note": "",
+   "extras": {
+    "payee_account": "999200000601",
+    "ifsc": "BARB0RISHIK"
+   },
+   "rows": null,
+   "expected": "evidence only",
+   "degraded": {
+    "scale": 0.6,
+    "quality": 15
+   }
+  }
+ ]
+}

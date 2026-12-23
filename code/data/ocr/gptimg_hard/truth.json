@@ -1,0 +1,13 @@
+{
+  "_how": "Hard, distorted GPT image generation pictures (see prompts.json); each entry is what a careful person reads off the finished picture, same rules as ../samples/truth.json; a value hidden or unreadable on the picture is null. Scored once, unseen.",
+  "samples": [
+    {"file": "blur_handheld.jpg", "kind": "payment_app", "status": "success", "utr": "533817640295", "amount_paise": 725000, "payer": "acct:2864", "payee": "sunil.bhatt3@oksbi", "ts": "2026-12-05T18:18:00+05:30", "note": "hand-held photo, soft focus and motion blur", "extras": {}, "rows": null},
+    {"file": "moire_laptop.jpg", "kind": "payment_app", "status": "success", "utr": "634920175583", "amount_paise": 3860000, "payer": "acct:7391", "payee": "acct:4058", "ts": "2026-12-10T14:56:33+05:30", "note": "photo of a laptop screen at an angle, moire waves and pixel grid", "extras": {"ifsc": "VEGA0207719"}, "rows": null},
+    {"file": "cracked_screen.jpg", "kind": "payment_app", "status": "success", "utr": "734261908815", "amount_paise": 1999900, "payer": "acct:5527", "payee": "rapidkart.help@ybl", "ts": "2026-12-08T13:37:00+05:30", "note": "cracks cross the amount and several lines", "extras": {}, "rows": null},
+    {"file": "low_light.jpg", "kind": "sms_alert", "status": "success", "utr": "434177025961", "amount_paise": 1400000, "payer": "acct:9035", "payee": "quickcash.88@ibl", "ts": "2026-12-07T22:48:00+05:30", "note": "night photo with lamp light; 22:50 is the phone clock", "extras": {}, "rows": null},
+    {"file": "steep_angle.jpg", "kind": "payment_app", "status": "success", "utr": "533702914486", "amount_paise": 5500000, "payer": "acct:6610", "payee": "globaltraders@axl", "ts": "2026-12-03T10:05:00+05:30", "note": "phone on a bed shot from a steep angle", "extras": {}, "rows": null},
+    {"file": "thumb_covered.jpg", "kind": "payment_app", "status": "success", "utr": "735018276640", "amount_paise": 299900, "payer": "acct:8142", "payee": "offers.prize@paytm", "ts": null, "note": "a thumb hides the date and time", "extras": {}, "rows": null},
+    {"file": "notification_overlap.jpg", "kind": "payment_app", "status": "success", "utr": "434069128857", "amount_paise": 640000, "payer": "acct:3378", "payee": "kiran.d72@okaxis", "ts": "2026-12-06T16:12:00+05:30", "note": "an OTP notification ('Rs 500', OTP 482913) sits over the header: a trap for the amount and UTR rules", "extras": {}, "rows": null},
+    {"file": "printed_crumpled.jpg", "kind": "payment_app", "status": "success", "utr": "KOSIR26341298870", "amount_paise": 12000000, "payer": "acct:2219", "payee": "acct:7746", "ts": "2026-12-09T11:20:45+05:30", "note": "crumpled printed receipt photographed on a desk", "extras": {"ifsc": "VEGA0450021"}, "rows": null}
+  ]
+}

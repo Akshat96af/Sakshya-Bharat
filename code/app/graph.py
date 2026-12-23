@@ -77,8 +77,11 @@ def _shown(v, victim: str | None, fold: bool) -> list:
 
 
 def too_large(v, limit: int = LIMIT) -> bool:
-    """True when the whole trail has more boxes than can be read in the window."""
-    return len({t.from_entity for t in v.transfers} | {t.to_entity for t in v.transfers}) > limit
+    """True when the whole trail, as drawn, has more boxes than can be read in the window. A payment naming no
+    other party (a printed statement's hundreds of UPI senders with no account) is never a box, so it does not count
+    (case 7: 8 boxes drawn, 441 parties in its payments)."""
+    shown = _shown(v, None, False)
+    return len({t.from_entity for t in shown} | {t.to_entity for t in shown}) > limit
 
 
 def dot(v, rule: str | None = None, victim: str | None = None, fold: bool = False) -> str:

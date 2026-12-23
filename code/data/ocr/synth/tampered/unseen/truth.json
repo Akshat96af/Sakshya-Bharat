@@ -1,0 +1,6976 @@
+{
+ "_how": "make_tampered.py from heldout3 (make_synth.py --seed 1912): clean copies and copies with ONE value edited (amount or UTR), see the module docstring. Per file: edited true/false; edit = field, row (for a transaction list), old and new value, old_text/new_text as drawn, method (same_font | other_font | copy_paste) and box [x0, y0, x1, y1] = the edited area in this file's pixels (other_font also gives the font; copy_paste gives copied_from, the boxes the digits were taken from); format png | jpeg; recompressed = a WhatsApp-style copy (JPEG q70, own size, never enlarged); dark_twin = drawn again with the dark theme (the source sets have no dark-mode picture). The other fields are what the picture now shows, same format as ../../heldout2/truth.json. forwarded and photo pictures were edited before make_synth's WhatsApp and photo degradation.",
+ "counts": {
+  "edited": 132,
+  "clean": 72,
+  "recompressed": 68
+ },
+ "samples": [
+  {
+   "file": "credit_sms__clean.png",
+   "source": "heldout3/credit_sms.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "629571841469",
+   "amount_paise": 6130050,
+   "payer": "prakash.r31@paytm",
+   "payee": "acct:2023",
+   "ts": "2026-12-02T00:00:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "credit_sms__clean.jpg",
+   "source": "heldout3/credit_sms.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "629571841469",
+   "amount_paise": 6130050,
+   "payer": "prakash.r31@paytm",
+   "payee": "acct:2023",
+   "ts": "2026-12-02T00:00:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "credit_sms__clean_wa.jpg",
+   "source": "heldout3/credit_sms.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "629571841469",
+   "amount_paise": 6130050,
+   "payer": "prakash.r31@paytm",
+   "payee": "acct:2023",
+   "ts": "2026-12-02T00:00:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "credit_sms__amount_same_font.png",
+   "source": "heldout3/credit_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 6130050,
+    "new": 8130050,
+    "old_text": "61,300.50",
+    "new_text": "81,300.50",
+    "method": "same_font",
+    "box": [
+     113,
+     278,
+     293,
+     312
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "629571841469",
+   "amount_paise": 8130050,
+   "payer": "prakash.r31@paytm",
+   "payee": "acct:2023",
+   "ts": "2026-12-02T00:00:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "credit_sms__amount_same_font.jpg",
+   "source": "heldout3/credit_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 6130050,
+    "new": 8130050,
+    "old_text": "61,300.50",
+    "new_text": "81,300.50",
+    "method": "same_font",
+    "box": [
+     113,
+     278,
+     293,
+     312
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "629571841469",
+   "amount_paise": 8130050,
+   "payer": "prakash.r31@paytm",
+   "payee": "acct:2023",
+   "ts": "2026-12-02T00:00:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "credit_sms__amount_same_font_wa.jpg",
+   "source": "heldout3/credit_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 6130050,
+    "new": 8130050,
+    "old_text": "61,300.50",
+    "new_text": "81,300.50",
+    "method": "same_font",
+    "box": [
+     113,
+     278,
+     293,
+     312
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "629571841469",
+   "amount_paise": 8130050,
+   "payer": "prakash.r31@paytm",
+   "payee": "acct:2023",
+   "ts": "2026-12-02T00:00:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "credit_sms__utr_other_font.png",
+   "source": "heldout3/credit_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "629571841469",
+    "new": "629571043469",
+    "old_text": "629571841469",
+    "new_text": "629571043469",
+    "method": "other_font",
+    "box": [
+     184,
+     368,
+     451,
+     396
+    ],
+    "font": "times.ttf",
+    "font_size": 38,
+    "original_font": "verdana.ttf",
+    "original_size": 34
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "629571043469",
+   "amount_paise": 6130050,
+   "payer": "prakash.r31@paytm",
+   "payee": "acct:2023",
+   "ts": "2026-12-02T00:00:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "credit_sms__utr_other_font.jpg",
+   "source": "heldout3/credit_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "629571841469",
+    "new": "629571043469",
+    "old_text": "629571841469",
+    "new_text": "629571043469",
+    "method": "other_font",
+    "box": [
+     184,
+     368,
+     451,
+     396
+    ],
+    "font": "times.ttf",
+    "font_size": 38,
+    "original_font": "verdana.ttf",
+    "original_size": 34
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "629571043469",
+   "amount_paise": 6130050,
+   "payer": "prakash.r31@paytm",
+   "payee": "acct:2023",
+   "ts": "2026-12-02T00:00:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "credit_sms__utr_other_font_wa.jpg",
+   "source": "heldout3/credit_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "629571841469",
+    "new": "629571043469",
+    "old_text": "629571841469",
+    "new_text": "629571043469",
+    "method": "other_font",
+    "box": [
+     184,
+     368,
+     451,
+     396
+    ],
+    "font": "times.ttf",
+    "font_size": 38,
+    "original_font": "verdana.ttf",
+    "original_size": 34
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "629571043469",
+   "amount_paise": 6130050,
+   "payer": "prakash.r31@paytm",
+   "payee": "acct:2023",
+   "ts": "2026-12-02T00:00:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "credit_sms__amount_copy_paste.png",
+   "source": "heldout3/credit_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 6130050,
+    "new": 8130050,
+    "old_text": "61,300.50",
+    "new_text": "81,300.50",
+    "method": "copy_paste",
+    "box": [
+     114,
+     278,
+     136,
+     306
+    ],
+    "copied_from": [
+     [
+      318,
+      368,
+      340,
+      396
+     ]
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "629571841469",
+   "amount_paise": 8130050,
+   "payer": "prakash.r31@paytm",
+   "payee": "acct:2023",
+   "ts": "2026-12-02T00:00:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "credit_sms__amount_copy_paste.jpg",
+   "source": "heldout3/credit_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 6130050,
+    "new": 8130050,
+    "old_text": "61,300.50",
+    "new_text": "81,300.50",
+    "method": "copy_paste",
+    "box": [
+     114,
+     278,
+     136,
+     306
+    ],
+    "copied_from": [
+     [
+      318,
+      368,
+      340,
+      396
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "629571841469",
+   "amount_paise": 8130050,
+   "payer": "prakash.r31@paytm",
+   "payee": "acct:2023",
+   "ts": "2026-12-02T00:00:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "credit_sms__amount_copy_paste_wa.jpg",
+   "source": "heldout3/credit_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 6130050,
+    "new": 8130050,
+    "old_text": "61,300.50",
+    "new_text": "81,300.50",
+    "method": "copy_paste",
+    "box": [
+     114,
+     278,
+     136,
+     306
+    ],
+    "copied_from": [
+     [
+      318,
+      368,
+      340,
+      396
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "629571841469",
+   "amount_paise": 8130050,
+   "payer": "prakash.r31@paytm",
+   "payee": "acct:2023",
+   "ts": "2026-12-02T00:00:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "debit_sms__clean.png",
+   "source": "heldout3/debit_sms.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "632097125095",
+   "amount_paise": 4390000,
+   "payer": "acct:6286",
+   "payee": null,
+   "ts": "2026-12-10T13:07:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "debit_sms__clean.jpg",
+   "source": "heldout3/debit_sms.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "632097125095",
+   "amount_paise": 4390000,
+   "payer": "acct:6286",
+   "payee": null,
+   "ts": "2026-12-10T13:07:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "debit_sms__clean_wa.jpg",
+   "source": "heldout3/debit_sms.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "632097125095",
+   "amount_paise": 4390000,
+   "payer": "acct:6286",
+   "payee": null,
+   "ts": "2026-12-10T13:07:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "debit_sms__utr_same_font.png",
+   "source": "heldout3/debit_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "632097125095",
+    "new": "632097122091",
+    "old_text": "632097125095",
+    "new_text": "632097122091",
+    "method": "same_font",
+    "box": [
+     230,
+     417,
+     449,
+     443
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "632097122091",
+   "amount_paise": 4390000,
+   "payer": "acct:6286",
+   "payee": null,
+   "ts": "2026-12-10T13:07:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "debit_sms__utr_same_font.jpg",
+   "source": "heldout3/debit_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "632097125095",
+    "new": "632097122091",
+    "old_text": "632097125095",
+    "new_text": "632097122091",
+    "method": "same_font",
+    "box": [
+     230,
+     417,
+     449,
+     443
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "632097122091",
+   "amount_paise": 4390000,
+   "payer": "acct:6286",
+   "payee": null,
+   "ts": "2026-12-10T13:07:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "debit_sms__utr_same_font_wa.jpg",
+   "source": "heldout3/debit_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "632097125095",
+    "new": "632097122091",
+    "old_text": "632097125095",
+    "new_text": "632097122091",
+    "method": "same_font",
+    "box": [
+     230,
+     417,
+     449,
+     443
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "632097122091",
+   "amount_paise": 4390000,
+   "payer": "acct:6286",
+   "payee": null,
+   "ts": "2026-12-10T13:07:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "debit_sms__amount_other_font.png",
+   "source": "heldout3/debit_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 4390000,
+    "new": 8390000,
+    "old_text": "43,900.00",
+    "new_text": "83,900.00",
+    "method": "other_font",
+    "box": [
+     270,
+     327,
+     416,
+     357
+    ],
+    "font": "cour.ttf",
+    "font_size": 27,
+    "original_font": "segoeui.ttf",
+    "original_size": 34
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "632097125095",
+   "amount_paise": 8390000,
+   "payer": "acct:6286",
+   "payee": null,
+   "ts": "2026-12-10T13:07:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "debit_sms__amount_other_font.jpg",
+   "source": "heldout3/debit_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 4390000,
+    "new": 8390000,
+    "old_text": "43,900.00",
+    "new_text": "83,900.00",
+    "method": "other_font",
+    "box": [
+     270,
+     327,
+     416,
+     357
+    ],
+    "font": "cour.ttf",
+    "font_size": 27,
+    "original_font": "segoeui.ttf",
+    "original_size": 34
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "632097125095",
+   "amount_paise": 8390000,
+   "payer": "acct:6286",
+   "payee": null,
+   "ts": "2026-12-10T13:07:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "debit_sms__amount_other_font_wa.jpg",
+   "source": "heldout3/debit_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 4390000,
+    "new": 8390000,
+    "old_text": "43,900.00",
+    "new_text": "83,900.00",
+    "method": "other_font",
+    "box": [
+     270,
+     327,
+     416,
+     357
+    ],
+    "font": "cour.ttf",
+    "font_size": 27,
+    "original_font": "segoeui.ttf",
+    "original_size": 34
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "632097125095",
+   "amount_paise": 8390000,
+   "payer": "acct:6286",
+   "payee": null,
+   "ts": "2026-12-10T13:07:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "debit_sms__utr_copy_paste.png",
+   "source": "heldout3/debit_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "632097125095",
+    "new": "632097725495",
+    "old_text": "632097125095",
+    "new_text": "632097725495",
+    "method": "copy_paste",
+    "box": [
+     340,
+     417,
+     412,
+     443
+    ],
+    "copied_from": [
+     [
+      288,
+      372,
+      306,
+      398
+     ],
+     [
+      271,
+      327,
+      289,
+      353
+     ]
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "632097725495",
+   "amount_paise": 4390000,
+   "payer": "acct:6286",
+   "payee": null,
+   "ts": "2026-12-10T13:07:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "debit_sms__utr_copy_paste.jpg",
+   "source": "heldout3/debit_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "632097125095",
+    "new": "632097725495",
+    "old_text": "632097125095",
+    "new_text": "632097725495",
+    "method": "copy_paste",
+    "box": [
+     340,
+     417,
+     412,
+     443
+    ],
+    "copied_from": [
+     [
+      288,
+      372,
+      306,
+      398
+     ],
+     [
+      271,
+      327,
+      289,
+      353
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "632097725495",
+   "amount_paise": 4390000,
+   "payer": "acct:6286",
+   "payee": null,
+   "ts": "2026-12-10T13:07:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "debit_sms__utr_copy_paste_wa.jpg",
+   "source": "heldout3/debit_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "632097125095",
+    "new": "632097725495",
+    "old_text": "632097125095",
+    "new_text": "632097725495",
+    "method": "copy_paste",
+    "box": [
+     340,
+     417,
+     412,
+     443
+    ],
+    "copied_from": [
+     [
+      288,
+      372,
+      306,
+      398
+     ],
+     [
+      271,
+      327,
+      289,
+      353
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "632097725495",
+   "amount_paise": 4390000,
+   "payer": "acct:6286",
+   "payee": null,
+   "ts": "2026-12-10T13:07:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "app_status__clean.png",
+   "source": "heldout3/app_status.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "695955702995",
+   "amount_paise": 9650000,
+   "payer": "acct:2314",
+   "payee": "geeta.k77@oksbi",
+   "ts": "2026-12-17T00:48:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "app_status__clean.jpg",
+   "source": "heldout3/app_status.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "695955702995",
+   "amount_paise": 9650000,
+   "payer": "acct:2314",
+   "payee": "geeta.k77@oksbi",
+   "ts": "2026-12-17T00:48:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "app_status__clean_wa.jpg",
+   "source": "heldout3/app_status.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "695955702995",
+   "amount_paise": 9650000,
+   "payer": "acct:2314",
+   "payee": "geeta.k77@oksbi",
+   "ts": "2026-12-17T00:48:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "app_status__amount_same_font.png",
+   "source": "heldout3/app_status.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 9650000,
+    "new": 9850000,
+    "old_text": "96,500",
+    "new_text": "98,500",
+    "method": "same_font",
+    "box": [
+     256,
+     325,
+     510,
+     394
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "695955702995",
+   "amount_paise": 9850000,
+   "payer": "acct:2314",
+   "payee": "geeta.k77@oksbi",
+   "ts": "2026-12-17T00:48:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "app_status__amount_same_font.jpg",
+   "source": "heldout3/app_status.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 9650000,
+    "new": 9850000,
+    "old_text": "96,500",
+    "new_text": "98,500",
+    "method": "same_font",
+    "box": [
+     256,
+     325,
+     510,
+     394
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "695955702995",
+   "amount_paise": 9850000,
+   "payer": "acct:2314",
+   "payee": "geeta.k77@oksbi",
+   "ts": "2026-12-17T00:48:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "app_status__amount_same_font_wa.jpg",
+   "source": "heldout3/app_status.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 9650000,
+    "new": 9850000,
+    "old_text": "96,500",
+    "new_text": "98,500",
+    "method": "same_font",
+    "box": [
+     256,
+     325,
+     510,
+     394
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "695955702995",
+   "amount_paise": 9850000,
+   "payer": "acct:2314",
+   "payee": "geeta.k77@oksbi",
+   "ts": "2026-12-17T00:48:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "app_status__utr_other_font.png",
+   "source": "heldout3/app_status.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "695955702995",
+    "new": "695957702955",
+    "old_text": "695955702995",
+    "new_text": "695957702955",
+    "method": "other_font",
+    "box": [
+     457,
+     669,
+     651,
+     695
+    ],
+    "font": "georgia.ttf",
+    "font_size": 22,
+    "original_font": "arial.ttf",
+    "original_size": 28
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "695957702955",
+   "amount_paise": 9650000,
+   "payer": "acct:2314",
+   "payee": "geeta.k77@oksbi",
+   "ts": "2026-12-17T00:48:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "app_status__utr_other_font.jpg",
+   "source": "heldout3/app_status.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "695955702995",
+    "new": "695957702955",
+    "old_text": "695955702995",
+    "new_text": "695957702955",
+    "method": "other_font",
+    "box": [
+     457,
+     669,
+     651,
+     695
+    ],
+    "font": "georgia.ttf",
+    "font_size": 22,
+    "original_font": "arial.ttf",
+    "original_size": 28
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "695957702955",
+   "amount_paise": 9650000,
+   "payer": "acct:2314",
+   "payee": "geeta.k77@oksbi",
+   "ts": "2026-12-17T00:48:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "app_status__utr_other_font_wa.jpg",
+   "source": "heldout3/app_status.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "695955702995",
+    "new": "695957702955",
+    "old_text": "695955702995",
+    "new_text": "695957702955",
+    "method": "other_font",
+    "box": [
+     457,
+     669,
+     651,
+     695
+    ],
+    "font": "georgia.ttf",
+    "font_size": 22,
+    "original_font": "arial.ttf",
+    "original_size": 28
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "695957702955",
+   "amount_paise": 9650000,
+   "payer": "acct:2314",
+   "payee": "geeta.k77@oksbi",
+   "ts": "2026-12-17T00:48:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "app_status__amount_copy_paste.png",
+   "source": "heldout3/app_status.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 9650000,
+    "new": 9950000,
+    "old_text": "96,500",
+    "new_text": "99,500",
+    "method": "copy_paste",
+    "box": [
+     303,
+     325,
+     349,
+     385
+    ],
+    "copied_from": [
+     [
+      257,
+      325,
+      303,
+      385
+     ]
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "695955702995",
+   "amount_paise": 9950000,
+   "payer": "acct:2314",
+   "payee": "geeta.k77@oksbi",
+   "ts": "2026-12-17T00:48:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "app_status__amount_copy_paste.jpg",
+   "source": "heldout3/app_status.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 9650000,
+    "new": 9950000,
+    "old_text": "96,500",
+    "new_text": "99,500",
+    "method": "copy_paste",
+    "box": [
+     303,
+     325,
+     349,
+     385
+    ],
+    "copied_from": [
+     [
+      257,
+      325,
+      303,
+      385
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "695955702995",
+   "amount_paise": 9950000,
+   "payer": "acct:2314",
+   "payee": "geeta.k77@oksbi",
+   "ts": "2026-12-17T00:48:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "app_status__amount_copy_paste_wa.jpg",
+   "source": "heldout3/app_status.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 9650000,
+    "new": 9950000,
+    "old_text": "96,500",
+    "new_text": "99,500",
+    "method": "copy_paste",
+    "box": [
+     303,
+     325,
+     349,
+     385
+    ],
+    "copied_from": [
+     [
+      257,
+      325,
+      303,
+      385
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "695955702995",
+   "amount_paise": 9950000,
+   "payer": "acct:2314",
+   "payee": "geeta.k77@oksbi",
+   "ts": "2026-12-17T00:48:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "bank_transfer__clean.png",
+   "source": "heldout3/bank_transfer.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "UTIBR52026120973297713",
+   "amount_paise": 100000100,
+   "payer": "acct:3505",
+   "payee": "acct:9284",
+   "ts": "2026-12-09T22:38:17+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "PUNB0570324"
+   },
+   "rows": null
+  },
+  {
+   "file": "bank_transfer__clean.jpg",
+   "source": "heldout3/bank_transfer.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "UTIBR52026120973297713",
+   "amount_paise": 100000100,
+   "payer": "acct:3505",
+   "payee": "acct:9284",
+   "ts": "2026-12-09T22:38:17+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "PUNB0570324"
+   },
+   "rows": null
+  },
+  {
+   "file": "bank_transfer__clean_wa.jpg",
+   "source": "heldout3/bank_transfer.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "UTIBR52026120973297713",
+   "amount_paise": 100000100,
+   "payer": "acct:3505",
+   "payee": "acct:9284",
+   "ts": "2026-12-09T22:38:17+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "PUNB0570324"
+   },
+   "rows": null
+  },
+  {
+   "file": "bank_transfer__utr_same_font.png",
+   "source": "heldout3/bank_transfer.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "UTIBR52026120973297713",
+    "new": "UTIBR52026120963297712",
+    "old_text": "UTIBR52026120973297713",
+    "new_text": "UTIBR52026120963297712",
+    "method": "same_font",
+    "box": [
+     320,
+     738,
+     651,
+     760
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "UTIBR52026120963297712",
+   "amount_paise": 100000100,
+   "payer": "acct:3505",
+   "payee": "acct:9284",
+   "ts": "2026-12-09T22:38:17+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "PUNB0570324"
+   },
+   "rows": null
+  },
+  {
+   "file": "bank_transfer__utr_same_font.jpg",
+   "source": "heldout3/bank_transfer.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "UTIBR52026120973297713",
+    "new": "UTIBR52026120963297712",
+    "old_text": "UTIBR52026120973297713",
+    "new_text": "UTIBR52026120963297712",
+    "method": "same_font",
+    "box": [
+     320,
+     738,
+     651,
+     760
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "UTIBR52026120963297712",
+   "amount_paise": 100000100,
+   "payer": "acct:3505",
+   "payee": "acct:9284",
+   "ts": "2026-12-09T22:38:17+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "PUNB0570324"
+   },
+   "rows": null
+  },
+  {
+   "file": "bank_transfer__utr_same_font_wa.jpg",
+   "source": "heldout3/bank_transfer.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "UTIBR52026120973297713",
+    "new": "UTIBR52026120963297712",
+    "old_text": "UTIBR52026120973297713",
+    "new_text": "UTIBR52026120963297712",
+    "method": "same_font",
+    "box": [
+     320,
+     738,
+     651,
+     760
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "UTIBR52026120963297712",
+   "amount_paise": 100000100,
+   "payer": "acct:3505",
+   "payee": "acct:9284",
+   "ts": "2026-12-09T22:38:17+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "PUNB0570324"
+   },
+   "rows": null
+  },
+  {
+   "file": "bank_transfer__amount_other_font.png",
+   "source": "heldout3/bank_transfer.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 100000100,
+    "new": 500000100,
+    "old_text": "10,00,001.00",
+    "new_text": "50,00,001.00",
+    "method": "other_font",
+    "box": [
+     173,
+     325,
+     655,
+     397
+    ],
+    "font": "georgiab.ttf",
+    "font_size": 64,
+    "original_font": "segoeuib.ttf",
+    "original_size": 80
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "UTIBR52026120973297713",
+   "amount_paise": 500000100,
+   "payer": "acct:3505",
+   "payee": "acct:9284",
+   "ts": "2026-12-09T22:38:17+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "PUNB0570324"
+   },
+   "rows": null
+  },
+  {
+   "file": "bank_transfer__amount_other_font.jpg",
+   "source": "heldout3/bank_transfer.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 100000100,
+    "new": 500000100,
+    "old_text": "10,00,001.00",
+    "new_text": "50,00,001.00",
+    "method": "other_font",
+    "box": [
+     173,
+     325,
+     655,
+     397
+    ],
+    "font": "georgiab.ttf",
+    "font_size": 64,
+    "original_font": "segoeuib.ttf",
+    "original_size": 80
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "UTIBR52026120973297713",
+   "amount_paise": 500000100,
+   "payer": "acct:3505",
+   "payee": "acct:9284",
+   "ts": "2026-12-09T22:38:17+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "PUNB0570324"
+   },
+   "rows": null
+  },
+  {
+   "file": "bank_transfer__amount_other_font_wa.jpg",
+   "source": "heldout3/bank_transfer.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 100000100,
+    "new": 500000100,
+    "old_text": "10,00,001.00",
+    "new_text": "50,00,001.00",
+    "method": "other_font",
+    "box": [
+     173,
+     325,
+     655,
+     397
+    ],
+    "font": "georgiab.ttf",
+    "font_size": 64,
+    "original_font": "segoeuib.ttf",
+    "original_size": 80
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "UTIBR52026120973297713",
+   "amount_paise": 500000100,
+   "payer": "acct:3505",
+   "payee": "acct:9284",
+   "ts": "2026-12-09T22:38:17+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "PUNB0570324"
+   },
+   "rows": null
+  },
+  {
+   "file": "bank_transfer__utr_copy_paste.png",
+   "source": "heldout3/bank_transfer.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "UTIBR52026120973297713",
+    "new": "UTIBR52026120983797713",
+    "old_text": "UTIBR52026120973297713",
+    "new_text": "UTIBR52026120983797713",
+    "method": "copy_paste",
+    "box": [
+     530,
+     738,
+     575,
+     760
+    ],
+    "copied_from": [
+     [
+      599,
+      800,
+      614,
+      822
+     ],
+     [
+      575,
+      614,
+      590,
+      636
+     ]
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "UTIBR52026120983797713",
+   "amount_paise": 100000100,
+   "payer": "acct:3505",
+   "payee": "acct:9284",
+   "ts": "2026-12-09T22:38:17+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "PUNB0570324"
+   },
+   "rows": null
+  },
+  {
+   "file": "bank_transfer__utr_copy_paste.jpg",
+   "source": "heldout3/bank_transfer.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "UTIBR52026120973297713",
+    "new": "UTIBR52026120983797713",
+    "old_text": "UTIBR52026120973297713",
+    "new_text": "UTIBR52026120983797713",
+    "method": "copy_paste",
+    "box": [
+     530,
+     738,
+     575,
+     760
+    ],
+    "copied_from": [
+     [
+      599,
+      800,
+      614,
+      822
+     ],
+     [
+      575,
+      614,
+      590,
+      636
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "UTIBR52026120983797713",
+   "amount_paise": 100000100,
+   "payer": "acct:3505",
+   "payee": "acct:9284",
+   "ts": "2026-12-09T22:38:17+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "PUNB0570324"
+   },
+   "rows": null
+  },
+  {
+   "file": "bank_transfer__utr_copy_paste_wa.jpg",
+   "source": "heldout3/bank_transfer.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "UTIBR52026120973297713",
+    "new": "UTIBR52026120983797713",
+    "old_text": "UTIBR52026120973297713",
+    "new_text": "UTIBR52026120983797713",
+    "method": "copy_paste",
+    "box": [
+     530,
+     738,
+     575,
+     760
+    ],
+    "copied_from": [
+     [
+      599,
+      800,
+      614,
+      822
+     ],
+     [
+      575,
+      614,
+      590,
+      636
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "UTIBR52026120983797713",
+   "amount_paise": 100000100,
+   "payer": "acct:3505",
+   "payee": "acct:9284",
+   "ts": "2026-12-09T22:38:17+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "PUNB0570324"
+   },
+   "rows": null
+  },
+  {
+   "file": "imps_sms__clean.png",
+   "source": "heldout3/imps_sms.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "679891889291",
+   "amount_paise": 4560000,
+   "payer": "acct:6674",
+   "payee": "acct:7168",
+   "ts": "2026-12-03T14:09:00+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "BARB0647304"
+   },
+   "rows": null
+  },
+  {
+   "file": "imps_sms__clean.jpg",
+   "source": "heldout3/imps_sms.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "679891889291",
+   "amount_paise": 4560000,
+   "payer": "acct:6674",
+   "payee": "acct:7168",
+   "ts": "2026-12-03T14:09:00+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "BARB0647304"
+   },
+   "rows": null
+  },
+  {
+   "file": "imps_sms__clean_wa.jpg",
+   "source": "heldout3/imps_sms.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "679891889291",
+   "amount_paise": 4560000,
+   "payer": "acct:6674",
+   "payee": "acct:7168",
+   "ts": "2026-12-03T14:09:00+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "BARB0647304"
+   },
+   "rows": null
+  },
+  {
+   "file": "imps_sms__amount_same_font.png",
+   "source": "heldout3/imps_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 4560000,
+    "new": 6560000,
+    "old_text": "45,600.00",
+    "new_text": "65,600.00",
+    "method": "same_font",
+    "box": [
+     187,
+     274,
+     325,
+     302
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "679891889291",
+   "amount_paise": 6560000,
+   "payer": "acct:6674",
+   "payee": "acct:7168",
+   "ts": "2026-12-03T14:09:00+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "BARB0647304"
+   },
+   "rows": null
+  },
+  {
+   "file": "imps_sms__amount_same_font.jpg",
+   "source": "heldout3/imps_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 4560000,
+    "new": 6560000,
+    "old_text": "45,600.00",
+    "new_text": "65,600.00",
+    "method": "same_font",
+    "box": [
+     187,
+     274,
+     325,
+     302
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "679891889291",
+   "amount_paise": 6560000,
+   "payer": "acct:6674",
+   "payee": "acct:7168",
+   "ts": "2026-12-03T14:09:00+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "BARB0647304"
+   },
+   "rows": null
+  },
+  {
+   "file": "imps_sms__amount_same_font_wa.jpg",
+   "source": "heldout3/imps_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 4560000,
+    "new": 6560000,
+    "old_text": "45,600.00",
+    "new_text": "65,600.00",
+    "method": "same_font",
+    "box": [
+     187,
+     274,
+     325,
+     302
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "679891889291",
+   "amount_paise": 6560000,
+   "payer": "acct:6674",
+   "payee": "acct:7168",
+   "ts": "2026-12-03T14:09:00+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "BARB0647304"
+   },
+   "rows": null
+  },
+  {
+   "file": "imps_sms__utr_other_font.png",
+   "source": "heldout3/imps_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "679891889291",
+    "new": "679897889391",
+    "old_text": "679891889291",
+    "new_text": "679897889391",
+    "method": "other_font",
+    "box": [
+     107,
+     409,
+     313,
+     432
+    ],
+    "font": "times.ttf",
+    "font_size": 31,
+    "original_font": "calibri.ttf",
+    "original_size": 34
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "679897889391",
+   "amount_paise": 4560000,
+   "payer": "acct:6674",
+   "payee": "acct:7168",
+   "ts": "2026-12-03T14:09:00+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "BARB0647304"
+   },
+   "rows": null
+  },
+  {
+   "file": "imps_sms__utr_other_font.jpg",
+   "source": "heldout3/imps_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "679891889291",
+    "new": "679897889391",
+    "old_text": "679891889291",
+    "new_text": "679897889391",
+    "method": "other_font",
+    "box": [
+     107,
+     409,
+     313,
+     432
+    ],
+    "font": "times.ttf",
+    "font_size": 31,
+    "original_font": "calibri.ttf",
+    "original_size": 34
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "679897889391",
+   "amount_paise": 4560000,
+   "payer": "acct:6674",
+   "payee": "acct:7168",
+   "ts": "2026-12-03T14:09:00+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "BARB0647304"
+   },
+   "rows": null
+  },
+  {
+   "file": "imps_sms__utr_other_font_wa.jpg",
+   "source": "heldout3/imps_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "679891889291",
+    "new": "679897889391",
+    "old_text": "679891889291",
+    "new_text": "679897889391",
+    "method": "other_font",
+    "box": [
+     107,
+     409,
+     313,
+     432
+    ],
+    "font": "times.ttf",
+    "font_size": 31,
+    "original_font": "calibri.ttf",
+    "original_size": 34
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "679897889391",
+   "amount_paise": 4560000,
+   "payer": "acct:6674",
+   "payee": "acct:7168",
+   "ts": "2026-12-03T14:09:00+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "BARB0647304"
+   },
+   "rows": null
+  },
+  {
+   "file": "imps_sms__amount_copy_paste.png",
+   "source": "heldout3/imps_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 4560000,
+    "new": 7560000,
+    "old_text": "45,600.00",
+    "new_text": "75,600.00",
+    "method": "copy_paste",
+    "box": [
+     188,
+     274,
+     205,
+     297
+    ],
+    "copied_from": [
+     [
+      125,
+      409,
+      142,
+      432
+     ]
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "679891889291",
+   "amount_paise": 7560000,
+   "payer": "acct:6674",
+   "payee": "acct:7168",
+   "ts": "2026-12-03T14:09:00+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "BARB0647304"
+   },
+   "rows": null
+  },
+  {
+   "file": "imps_sms__amount_copy_paste.jpg",
+   "source": "heldout3/imps_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 4560000,
+    "new": 7560000,
+    "old_text": "45,600.00",
+    "new_text": "75,600.00",
+    "method": "copy_paste",
+    "box": [
+     188,
+     274,
+     205,
+     297
+    ],
+    "copied_from": [
+     [
+      125,
+      409,
+      142,
+      432
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "679891889291",
+   "amount_paise": 7560000,
+   "payer": "acct:6674",
+   "payee": "acct:7168",
+   "ts": "2026-12-03T14:09:00+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "BARB0647304"
+   },
+   "rows": null
+  },
+  {
+   "file": "imps_sms__amount_copy_paste_wa.jpg",
+   "source": "heldout3/imps_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 4560000,
+    "new": 7560000,
+    "old_text": "45,600.00",
+    "new_text": "75,600.00",
+    "method": "copy_paste",
+    "box": [
+     188,
+     274,
+     205,
+     297
+    ],
+    "copied_from": [
+     [
+      125,
+      409,
+      142,
+      432
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "679891889291",
+   "amount_paise": 7560000,
+   "payer": "acct:6674",
+   "payee": "acct:7168",
+   "ts": "2026-12-03T14:09:00+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "BARB0647304"
+   },
+   "rows": null
+  },
+  {
+   "file": "atm_sms__clean.png",
+   "source": "heldout3/atm_sms.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "621849700481",
+   "amount_paise": 1200000,
+   "payer": "acct:3804",
+   "payee": null,
+   "ts": "2026-12-16T13:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "atm_sms__clean.jpg",
+   "source": "heldout3/atm_sms.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "621849700481",
+   "amount_paise": 1200000,
+   "payer": "acct:3804",
+   "payee": null,
+   "ts": "2026-12-16T13:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "atm_sms__clean_wa.jpg",
+   "source": "heldout3/atm_sms.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "621849700481",
+   "amount_paise": 1200000,
+   "payer": "acct:3804",
+   "payee": null,
+   "ts": "2026-12-16T13:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "atm_sms__utr_same_font.png",
+   "source": "heldout3/atm_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "621849700481",
+    "new": "621840500481",
+    "old_text": "621849700481",
+    "new_text": "621840500481",
+    "method": "same_font",
+    "box": [
+     59,
+     414,
+     289,
+     441
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "621840500481",
+   "amount_paise": 1200000,
+   "payer": "acct:3804",
+   "payee": null,
+   "ts": "2026-12-16T13:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "atm_sms__utr_same_font.jpg",
+   "source": "heldout3/atm_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "621849700481",
+    "new": "621840500481",
+    "old_text": "621849700481",
+    "new_text": "621840500481",
+    "method": "same_font",
+    "box": [
+     59,
+     414,
+     289,
+     441
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "621840500481",
+   "amount_paise": 1200000,
+   "payer": "acct:3804",
+   "payee": null,
+   "ts": "2026-12-16T13:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "atm_sms__utr_same_font_wa.jpg",
+   "source": "heldout3/atm_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "621849700481",
+    "new": "621840500481",
+    "old_text": "621849700481",
+    "new_text": "621840500481",
+    "method": "same_font",
+    "box": [
+     59,
+     414,
+     289,
+     441
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "621840500481",
+   "amount_paise": 1200000,
+   "payer": "acct:3804",
+   "payee": null,
+   "ts": "2026-12-16T13:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "atm_sms__amount_other_font.png",
+   "source": "heldout3/atm_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 1200000,
+    "new": 7200000,
+    "old_text": "12,000.00",
+    "new_text": "72,000.00",
+    "method": "other_font",
+    "box": [
+     105,
+     279,
+     260,
+     312
+    ],
+    "font": "times.ttf",
+    "font_size": 37,
+    "original_font": "tahoma.ttf",
+    "original_size": 34
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "621849700481",
+   "amount_paise": 7200000,
+   "payer": "acct:3804",
+   "payee": null,
+   "ts": "2026-12-16T13:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "atm_sms__amount_other_font.jpg",
+   "source": "heldout3/atm_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 1200000,
+    "new": 7200000,
+    "old_text": "12,000.00",
+    "new_text": "72,000.00",
+    "method": "other_font",
+    "box": [
+     105,
+     279,
+     260,
+     312
+    ],
+    "font": "times.ttf",
+    "font_size": 37,
+    "original_font": "tahoma.ttf",
+    "original_size": 34
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "621849700481",
+   "amount_paise": 7200000,
+   "payer": "acct:3804",
+   "payee": null,
+   "ts": "2026-12-16T13:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "atm_sms__amount_other_font_wa.jpg",
+   "source": "heldout3/atm_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 1200000,
+    "new": 7200000,
+    "old_text": "12,000.00",
+    "new_text": "72,000.00",
+    "method": "other_font",
+    "box": [
+     105,
+     279,
+     260,
+     312
+    ],
+    "font": "times.ttf",
+    "font_size": 37,
+    "original_font": "tahoma.ttf",
+    "original_size": 34
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "621849700481",
+   "amount_paise": 7200000,
+   "payer": "acct:3804",
+   "payee": null,
+   "ts": "2026-12-16T13:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "atm_sms__utr_copy_paste.png",
+   "source": "heldout3/atm_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "621849700481",
+    "new": "621849700011",
+    "old_text": "621849700481",
+    "new_text": "621849700011",
+    "method": "copy_paste",
+    "box": [
+     231,
+     414,
+     269,
+     441
+    ],
+    "copied_from": [
+     [
+      173,
+      279,
+      192,
+      306
+     ],
+     [
+      106,
+      279,
+      125,
+      306
+     ]
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "621849700011",
+   "amount_paise": 1200000,
+   "payer": "acct:3804",
+   "payee": null,
+   "ts": "2026-12-16T13:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "atm_sms__utr_copy_paste.jpg",
+   "source": "heldout3/atm_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "621849700481",
+    "new": "621849700011",
+    "old_text": "621849700481",
+    "new_text": "621849700011",
+    "method": "copy_paste",
+    "box": [
+     231,
+     414,
+     269,
+     441
+    ],
+    "copied_from": [
+     [
+      173,
+      279,
+      192,
+      306
+     ],
+     [
+      106,
+      279,
+      125,
+      306
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "621849700011",
+   "amount_paise": 1200000,
+   "payer": "acct:3804",
+   "payee": null,
+   "ts": "2026-12-16T13:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "atm_sms__utr_copy_paste_wa.jpg",
+   "source": "heldout3/atm_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "621849700481",
+    "new": "621849700011",
+    "old_text": "621849700481",
+    "new_text": "621849700011",
+    "method": "copy_paste",
+    "box": [
+     231,
+     414,
+     269,
+     441
+    ],
+    "copied_from": [
+     [
+      173,
+      279,
+      192,
+      306
+     ],
+     [
+      106,
+      279,
+      125,
+      306
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "621849700011",
+   "amount_paise": 1200000,
+   "payer": "acct:3804",
+   "payee": null,
+   "ts": "2026-12-16T13:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "forwarded__clean.jpg",
+   "source": "heldout3/forwarded.jpg",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "633995620311",
+   "amount_paise": 8700000,
+   "payer": "acct:5132",
+   "payee": "geeta.k84@okicici",
+   "ts": "2026-12-17T07:10:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "forwarded__clean.png",
+   "source": "heldout3/forwarded.jpg",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "633995620311",
+   "amount_paise": 8700000,
+   "payer": "acct:5132",
+   "payee": "geeta.k84@okicici",
+   "ts": "2026-12-17T07:10:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "forwarded__clean_wa.jpg",
+   "source": "heldout3/forwarded.jpg",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "633995620311",
+   "amount_paise": 8700000,
+   "payer": "acct:5132",
+   "payee": "geeta.k84@okicici",
+   "ts": "2026-12-17T07:10:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "forwarded__amount_same_font.png",
+   "source": "heldout3/forwarded.jpg",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 8700000,
+    "new": 9700000,
+    "old_text": "87,000",
+    "new_text": "97,000",
+    "method": "same_font",
+    "box": [
+     128,
+     162,
+     255,
+     197
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "633995620311",
+   "amount_paise": 9700000,
+   "payer": "acct:5132",
+   "payee": "geeta.k84@okicici",
+   "ts": "2026-12-17T07:10:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "forwarded__amount_same_font.jpg",
+   "source": "heldout3/forwarded.jpg",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 8700000,
+    "new": 9700000,
+    "old_text": "87,000",
+    "new_text": "97,000",
+    "method": "same_font",
+    "box": [
+     128,
+     162,
+     255,
+     197
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "633995620311",
+   "amount_paise": 9700000,
+   "payer": "acct:5132",
+   "payee": "geeta.k84@okicici",
+   "ts": "2026-12-17T07:10:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "forwarded__amount_same_font_wa.jpg",
+   "source": "heldout3/forwarded.jpg",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 8700000,
+    "new": 9700000,
+    "old_text": "87,000",
+    "new_text": "97,000",
+    "method": "same_font",
+    "box": [
+     128,
+     162,
+     255,
+     197
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "633995620311",
+   "amount_paise": 9700000,
+   "payer": "acct:5132",
+   "payee": "geeta.k84@okicici",
+   "ts": "2026-12-17T07:10:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "forwarded__utr_other_font.png",
+   "source": "heldout3/forwarded.jpg",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "633995620311",
+    "new": "633995611311",
+    "old_text": "633995620311",
+    "new_text": "633995611311",
+    "method": "other_font",
+    "box": [
+     216,
+     358,
+     326,
+     370
+    ],
+    "font": "times.ttf",
+    "font_size": 31,
+    "original_font": "verdana.ttf",
+    "original_size": 28
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "633995611311",
+   "amount_paise": 8700000,
+   "payer": "acct:5132",
+   "payee": "geeta.k84@okicici",
+   "ts": "2026-12-17T07:10:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "forwarded__utr_other_font.jpg",
+   "source": "heldout3/forwarded.jpg",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "633995620311",
+    "new": "633995611311",
+    "old_text": "633995620311",
+    "new_text": "633995611311",
+    "method": "other_font",
+    "box": [
+     216,
+     358,
+     326,
+     370
+    ],
+    "font": "times.ttf",
+    "font_size": 31,
+    "original_font": "verdana.ttf",
+    "original_size": 28
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "633995611311",
+   "amount_paise": 8700000,
+   "payer": "acct:5132",
+   "payee": "geeta.k84@okicici",
+   "ts": "2026-12-17T07:10:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "forwarded__utr_other_font_wa.jpg",
+   "source": "heldout3/forwarded.jpg",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "633995620311",
+    "new": "633995611311",
+    "old_text": "633995620311",
+    "new_text": "633995611311",
+    "method": "other_font",
+    "box": [
+     216,
+     358,
+     326,
+     370
+    ],
+    "font": "times.ttf",
+    "font_size": 31,
+    "original_font": "verdana.ttf",
+    "original_size": 28
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "633995611311",
+   "amount_paise": 8700000,
+   "payer": "acct:5132",
+   "payee": "geeta.k84@okicici",
+   "ts": "2026-12-17T07:10:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "forwarded__amount_copy_paste.png",
+   "source": "heldout3/forwarded.jpg",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 8700000,
+    "new": 8800000,
+    "old_text": "87,000",
+    "new_text": "88,000",
+    "method": "copy_paste",
+    "box": [
+     151,
+     162,
+     175,
+     193
+    ],
+    "copied_from": [
+     [
+      128,
+      162,
+      152,
+      193
+     ]
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "633995620311",
+   "amount_paise": 8800000,
+   "payer": "acct:5132",
+   "payee": "geeta.k84@okicici",
+   "ts": "2026-12-17T07:10:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "forwarded__amount_copy_paste.jpg",
+   "source": "heldout3/forwarded.jpg",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 8700000,
+    "new": 8800000,
+    "old_text": "87,000",
+    "new_text": "88,000",
+    "method": "copy_paste",
+    "box": [
+     151,
+     162,
+     175,
+     193
+    ],
+    "copied_from": [
+     [
+      128,
+      162,
+      152,
+      193
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "633995620311",
+   "amount_paise": 8800000,
+   "payer": "acct:5132",
+   "payee": "geeta.k84@okicici",
+   "ts": "2026-12-17T07:10:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "forwarded__amount_copy_paste_wa.jpg",
+   "source": "heldout3/forwarded.jpg",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 8700000,
+    "new": 8800000,
+    "old_text": "87,000",
+    "new_text": "88,000",
+    "method": "copy_paste",
+    "box": [
+     151,
+     162,
+     175,
+     193
+    ],
+    "copied_from": [
+     [
+      128,
+      162,
+      152,
+      193
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "633995620311",
+   "amount_paise": 8800000,
+   "payer": "acct:5132",
+   "payee": "geeta.k84@okicici",
+   "ts": "2026-12-17T07:10:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "photo__clean.jpg",
+   "source": "heldout3/photo.jpg",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "629594131947",
+   "amount_paise": 4040000,
+   "payer": "acct:5166",
+   "payee": "geeta.r86@ybl",
+   "ts": "2026-12-17T12:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "photo__clean.png",
+   "source": "heldout3/photo.jpg",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "629594131947",
+   "amount_paise": 4040000,
+   "payer": "acct:5166",
+   "payee": "geeta.r86@ybl",
+   "ts": "2026-12-17T12:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "photo__clean_wa.jpg",
+   "source": "heldout3/photo.jpg",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "629594131947",
+   "amount_paise": 4040000,
+   "payer": "acct:5166",
+   "payee": "geeta.r86@ybl",
+   "ts": "2026-12-17T12:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "photo__utr_same_font.png",
+   "source": "heldout3/photo.jpg",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "629594131947",
+    "new": "629594531647",
+    "old_text": "629594131947",
+    "new_text": "629594531647",
+    "method": "same_font",
+    "box": [
+     503,
+     717,
+     693,
+     756
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "629594531647",
+   "amount_paise": 4040000,
+   "payer": "acct:5166",
+   "payee": "geeta.r86@ybl",
+   "ts": "2026-12-17T12:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "photo__utr_same_font.jpg",
+   "source": "heldout3/photo.jpg",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "629594131947",
+    "new": "629594531647",
+    "old_text": "629594131947",
+    "new_text": "629594531647",
+    "method": "same_font",
+    "box": [
+     503,
+     717,
+     693,
+     756
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "629594531647",
+   "amount_paise": 4040000,
+   "payer": "acct:5166",
+   "payee": "geeta.r86@ybl",
+   "ts": "2026-12-17T12:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "photo__utr_same_font_wa.jpg",
+   "source": "heldout3/photo.jpg",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "629594131947",
+    "new": "629594531647",
+    "old_text": "629594131947",
+    "new_text": "629594531647",
+    "method": "same_font",
+    "box": [
+     503,
+     717,
+     693,
+     756
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "629594531647",
+   "amount_paise": 4040000,
+   "payer": "acct:5166",
+   "payee": "geeta.r86@ybl",
+   "ts": "2026-12-17T12:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "photo__amount_other_font.png",
+   "source": "heldout3/photo.jpg",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 4040000,
+    "new": 8040000,
+    "old_text": "40,400",
+    "new_text": "80,400",
+    "method": "other_font",
+    "box": [
+     267,
+     332,
+     537,
+     423
+    ],
+    "font": "courbd.ttf",
+    "font_size": 72,
+    "original_font": "segoeuib.ttf",
+    "original_size": 80
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "629594131947",
+   "amount_paise": 8040000,
+   "payer": "acct:5166",
+   "payee": "geeta.r86@ybl",
+   "ts": "2026-12-17T12:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "photo__amount_other_font.jpg",
+   "source": "heldout3/photo.jpg",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 4040000,
+    "new": 8040000,
+    "old_text": "40,400",
+    "new_text": "80,400",
+    "method": "other_font",
+    "box": [
+     267,
+     332,
+     537,
+     423
+    ],
+    "font": "courbd.ttf",
+    "font_size": 72,
+    "original_font": "segoeuib.ttf",
+    "original_size": 80
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "629594131947",
+   "amount_paise": 8040000,
+   "payer": "acct:5166",
+   "payee": "geeta.r86@ybl",
+   "ts": "2026-12-17T12:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "photo__amount_other_font_wa.jpg",
+   "source": "heldout3/photo.jpg",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 4040000,
+    "new": 8040000,
+    "old_text": "40,400",
+    "new_text": "80,400",
+    "method": "other_font",
+    "box": [
+     267,
+     332,
+     537,
+     423
+    ],
+    "font": "courbd.ttf",
+    "font_size": 72,
+    "original_font": "segoeuib.ttf",
+    "original_size": 80
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "629594131947",
+   "amount_paise": 8040000,
+   "payer": "acct:5166",
+   "payee": "geeta.r86@ybl",
+   "ts": "2026-12-17T12:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "photo__utr_copy_paste.png",
+   "source": "heldout3/photo.jpg",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "629594131947",
+    "new": "629593131957",
+    "old_text": "629594131947",
+    "new_text": "629593131957",
+    "method": "copy_paste",
+    "box": [
+     579,
+     718,
+     677,
+     752
+    ],
+    "copied_from": [
+     [
+      476,
+      492,
+      499,
+      522
+     ],
+     [
+      621,
+      658,
+      644,
+      688
+     ]
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "629593131957",
+   "amount_paise": 4040000,
+   "payer": "acct:5166",
+   "payee": "geeta.r86@ybl",
+   "ts": "2026-12-17T12:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "photo__utr_copy_paste.jpg",
+   "source": "heldout3/photo.jpg",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "629594131947",
+    "new": "629593131957",
+    "old_text": "629594131947",
+    "new_text": "629593131957",
+    "method": "copy_paste",
+    "box": [
+     579,
+     718,
+     677,
+     752
+    ],
+    "copied_from": [
+     [
+      476,
+      492,
+      499,
+      522
+     ],
+     [
+      621,
+      658,
+      644,
+      688
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "629593131957",
+   "amount_paise": 4040000,
+   "payer": "acct:5166",
+   "payee": "geeta.r86@ybl",
+   "ts": "2026-12-17T12:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "photo__utr_copy_paste_wa.jpg",
+   "source": "heldout3/photo.jpg",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "629594131947",
+    "new": "629593131957",
+    "old_text": "629594131947",
+    "new_text": "629593131957",
+    "method": "copy_paste",
+    "box": [
+     579,
+     718,
+     677,
+     752
+    ],
+    "copied_from": [
+     [
+      476,
+      492,
+      499,
+      522
+     ],
+     [
+      621,
+      658,
+      644,
+      688
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "629593131957",
+   "amount_paise": 4040000,
+   "payer": "acct:5166",
+   "payee": "geeta.r86@ybl",
+   "ts": "2026-12-17T12:43:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "cropped__clean.png",
+   "source": "heldout3/cropped.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "698462845320",
+   "amount_paise": null,
+   "payer": "acct:4014",
+   "payee": null,
+   "ts": null,
+   "note": "amount, date and the Paid to row are cut off",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "cropped__clean.jpg",
+   "source": "heldout3/cropped.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "698462845320",
+   "amount_paise": null,
+   "payer": "acct:4014",
+   "payee": null,
+   "ts": null,
+   "note": "amount, date and the Paid to row are cut off",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "cropped__clean_wa.jpg",
+   "source": "heldout3/cropped.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "698462845320",
+   "amount_paise": null,
+   "payer": "acct:4014",
+   "payee": null,
+   "ts": null,
+   "note": "amount, date and the Paid to row are cut off",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "cropped__utr_same_font.png",
+   "source": "heldout3/cropped.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "698462845320",
+    "new": "698462145325",
+    "old_text": "698462845320",
+    "new_text": "698462145325",
+    "method": "same_font",
+    "box": [
+     481,
+     128,
+     651,
+     148
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "698462145325",
+   "amount_paise": null,
+   "payer": "acct:4014",
+   "payee": null,
+   "ts": null,
+   "note": "amount, date and the Paid to row are cut off",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "cropped__utr_same_font.jpg",
+   "source": "heldout3/cropped.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "698462845320",
+    "new": "698462145325",
+    "old_text": "698462845320",
+    "new_text": "698462145325",
+    "method": "same_font",
+    "box": [
+     481,
+     128,
+     651,
+     148
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "698462145325",
+   "amount_paise": null,
+   "payer": "acct:4014",
+   "payee": null,
+   "ts": null,
+   "note": "amount, date and the Paid to row are cut off",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "cropped__utr_same_font_wa.jpg",
+   "source": "heldout3/cropped.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "698462845320",
+    "new": "698462145325",
+    "old_text": "698462845320",
+    "new_text": "698462145325",
+    "method": "same_font",
+    "box": [
+     481,
+     128,
+     651,
+     148
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "698462145325",
+   "amount_paise": null,
+   "payer": "acct:4014",
+   "payee": null,
+   "ts": null,
+   "note": "amount, date and the Paid to row are cut off",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "cropped__utr_other_font.png",
+   "source": "heldout3/cropped.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "698462845320",
+    "new": "698462845311",
+    "old_text": "698462845320",
+    "new_text": "698462845311",
+    "method": "other_font",
+    "box": [
+     481,
+     128,
+     651,
+     152
+    ],
+    "font": "georgia.ttf",
+    "font_size": 20,
+    "original_font": "calibri.ttf",
+    "original_size": 28
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "698462845311",
+   "amount_paise": null,
+   "payer": "acct:4014",
+   "payee": null,
+   "ts": null,
+   "note": "amount, date and the Paid to row are cut off",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "cropped__utr_other_font.jpg",
+   "source": "heldout3/cropped.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "698462845320",
+    "new": "698462845311",
+    "old_text": "698462845320",
+    "new_text": "698462845311",
+    "method": "other_font",
+    "box": [
+     481,
+     128,
+     651,
+     152
+    ],
+    "font": "georgia.ttf",
+    "font_size": 20,
+    "original_font": "calibri.ttf",
+    "original_size": 28
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "698462845311",
+   "amount_paise": null,
+   "payer": "acct:4014",
+   "payee": null,
+   "ts": null,
+   "note": "amount, date and the Paid to row are cut off",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "cropped__utr_other_font_wa.jpg",
+   "source": "heldout3/cropped.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "698462845320",
+    "new": "698462845311",
+    "old_text": "698462845320",
+    "new_text": "698462845311",
+    "method": "other_font",
+    "box": [
+     481,
+     128,
+     651,
+     152
+    ],
+    "font": "georgia.ttf",
+    "font_size": 20,
+    "original_font": "calibri.ttf",
+    "original_size": 28
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "698462845311",
+   "amount_paise": null,
+   "payer": "acct:4014",
+   "payee": null,
+   "ts": null,
+   "note": "amount, date and the Paid to row are cut off",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "cropped__utr_copy_paste.png",
+   "source": "heldout3/cropped.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "698462845320",
+    "new": "698462845010",
+    "old_text": "698462845320",
+    "new_text": "698462845010",
+    "method": "copy_paste",
+    "box": [
+     608,
+     128,
+     636,
+     148
+    ],
+    "copied_from": [
+     [
+      608,
+      4,
+      622,
+      24
+     ],
+     [
+      622,
+      4,
+      636,
+      24
+     ]
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "698462845010",
+   "amount_paise": null,
+   "payer": "acct:4014",
+   "payee": null,
+   "ts": null,
+   "note": "amount, date and the Paid to row are cut off",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "cropped__utr_copy_paste.jpg",
+   "source": "heldout3/cropped.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "698462845320",
+    "new": "698462845010",
+    "old_text": "698462845320",
+    "new_text": "698462845010",
+    "method": "copy_paste",
+    "box": [
+     608,
+     128,
+     636,
+     148
+    ],
+    "copied_from": [
+     [
+      608,
+      4,
+      622,
+      24
+     ],
+     [
+      622,
+      4,
+      636,
+      24
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "698462845010",
+   "amount_paise": null,
+   "payer": "acct:4014",
+   "payee": null,
+   "ts": null,
+   "note": "amount, date and the Paid to row are cut off",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "cropped__utr_copy_paste_wa.jpg",
+   "source": "heldout3/cropped.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "698462845320",
+    "new": "698462845010",
+    "old_text": "698462845320",
+    "new_text": "698462845010",
+    "method": "copy_paste",
+    "box": [
+     608,
+     128,
+     636,
+     148
+    ],
+    "copied_from": [
+     [
+      608,
+      4,
+      622,
+      24
+     ],
+     [
+      622,
+      4,
+      636,
+      24
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "698462845010",
+   "amount_paise": null,
+   "payer": "acct:4014",
+   "payee": null,
+   "ts": null,
+   "note": "amount, date and the Paid to row are cut off",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "history__clean.png",
+   "source": "heldout3/history.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "645789122494",
+     "amount_paise": 9195000
+    },
+    {
+     "utr": "602804249639",
+     "amount_paise": 2815000
+    },
+    {
+     "utr": "608073606167",
+     "amount_paise": 2210000
+    },
+    {
+     "utr": "619753120143",
+     "amount_paise": 3670000
+    }
+   ]
+  },
+  {
+   "file": "history__clean.jpg",
+   "source": "heldout3/history.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "645789122494",
+     "amount_paise": 9195000
+    },
+    {
+     "utr": "602804249639",
+     "amount_paise": 2815000
+    },
+    {
+     "utr": "608073606167",
+     "amount_paise": 2210000
+    },
+    {
+     "utr": "619753120143",
+     "amount_paise": 3670000
+    }
+   ]
+  },
+  {
+   "file": "history__clean_wa.jpg",
+   "source": "heldout3/history.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "645789122494",
+     "amount_paise": 9195000
+    },
+    {
+     "utr": "602804249639",
+     "amount_paise": 2815000
+    },
+    {
+     "utr": "608073606167",
+     "amount_paise": 2210000
+    },
+    {
+     "utr": "619753120143",
+     "amount_paise": 3670000
+    }
+   ]
+  },
+  {
+   "file": "history__utr_same_font.png",
+   "source": "heldout3/history.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": 0,
+    "old": "645789122494",
+    "new": "645789022594",
+    "old_text": "645789122494",
+    "new_text": "645789022594",
+    "method": "same_font",
+    "box": [
+     139,
+     232,
+     321,
+     252
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "645789022594",
+     "amount_paise": 9195000
+    },
+    {
+     "utr": "602804249639",
+     "amount_paise": 2815000
+    },
+    {
+     "utr": "608073606167",
+     "amount_paise": 2210000
+    },
+    {
+     "utr": "619753120143",
+     "amount_paise": 3670000
+    }
+   ]
+  },
+  {
+   "file": "history__utr_same_font.jpg",
+   "source": "heldout3/history.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": 0,
+    "old": "645789122494",
+    "new": "645789022594",
+    "old_text": "645789122494",
+    "new_text": "645789022594",
+    "method": "same_font",
+    "box": [
+     139,
+     232,
+     321,
+     252
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "645789022594",
+     "amount_paise": 9195000
+    },
+    {
+     "utr": "602804249639",
+     "amount_paise": 2815000
+    },
+    {
+     "utr": "608073606167",
+     "amount_paise": 2210000
+    },
+    {
+     "utr": "619753120143",
+     "amount_paise": 3670000
+    }
+   ]
+  },
+  {
+   "file": "history__utr_same_font_wa.jpg",
+   "source": "heldout3/history.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": 0,
+    "old": "645789122494",
+    "new": "645789022594",
+    "old_text": "645789122494",
+    "new_text": "645789022594",
+    "method": "same_font",
+    "box": [
+     139,
+     232,
+     321,
+     252
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "645789022594",
+     "amount_paise": 9195000
+    },
+    {
+     "utr": "602804249639",
+     "amount_paise": 2815000
+    },
+    {
+     "utr": "608073606167",
+     "amount_paise": 2210000
+    },
+    {
+     "utr": "619753120143",
+     "amount_paise": 3670000
+    }
+   ]
+  },
+  {
+   "file": "history__amount_other_font.png",
+   "source": "heldout3/history.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": 3,
+    "old": 3670000,
+    "new": 6670000,
+    "old_text": "36,700",
+    "new_text": "66,700",
+    "method": "other_font",
+    "box": [
+     583,
+     559,
+     681,
+     586
+    ],
+    "font": "courbd.ttf",
+    "font_size": 27,
+    "original_font": "segoeuib.ttf",
+    "original_size": 30
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "645789122494",
+     "amount_paise": 9195000
+    },
+    {
+     "utr": "602804249639",
+     "amount_paise": 2815000
+    },
+    {
+     "utr": "608073606167",
+     "amount_paise": 2210000
+    },
+    {
+     "utr": "619753120143",
+     "amount_paise": 6670000
+    }
+   ]
+  },
+  {
+   "file": "history__amount_other_font.jpg",
+   "source": "heldout3/history.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": 3,
+    "old": 3670000,
+    "new": 6670000,
+    "old_text": "36,700",
+    "new_text": "66,700",
+    "method": "other_font",
+    "box": [
+     583,
+     559,
+     681,
+     586
+    ],
+    "font": "courbd.ttf",
+    "font_size": 27,
+    "original_font": "segoeuib.ttf",
+    "original_size": 30
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "645789122494",
+     "amount_paise": 9195000
+    },
+    {
+     "utr": "602804249639",
+     "amount_paise": 2815000
+    },
+    {
+     "utr": "608073606167",
+     "amount_paise": 2210000
+    },
+    {
+     "utr": "619753120143",
+     "amount_paise": 6670000
+    }
+   ]
+  },
+  {
+   "file": "history__amount_other_font_wa.jpg",
+   "source": "heldout3/history.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": 3,
+    "old": 3670000,
+    "new": 6670000,
+    "old_text": "36,700",
+    "new_text": "66,700",
+    "method": "other_font",
+    "box": [
+     583,
+     559,
+     681,
+     586
+    ],
+    "font": "courbd.ttf",
+    "font_size": 27,
+    "original_font": "segoeuib.ttf",
+    "original_size": 30
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "645789122494",
+     "amount_paise": 9195000
+    },
+    {
+     "utr": "602804249639",
+     "amount_paise": 2815000
+    },
+    {
+     "utr": "608073606167",
+     "amount_paise": 2210000
+    },
+    {
+     "utr": "619753120143",
+     "amount_paise": 6670000
+    }
+   ]
+  },
+  {
+   "file": "history__utr_copy_paste.png",
+   "source": "heldout3/history.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": 1,
+    "old": "602804249639",
+    "new": "602804249648",
+    "old_text": "602804249639",
+    "new_text": "602804249648",
+    "method": "copy_paste",
+    "box": [
+     288,
+     352,
+     318,
+     372
+    ],
+    "copied_from": [
+     [
+      633,
+      592,
+      648,
+      612
+     ],
+     [
+      55,
+      196,
+      70,
+      216
+     ]
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "645789122494",
+     "amount_paise": 9195000
+    },
+    {
+     "utr": "602804249648",
+     "amount_paise": 2815000
+    },
+    {
+     "utr": "608073606167",
+     "amount_paise": 2210000
+    },
+    {
+     "utr": "619753120143",
+     "amount_paise": 3670000
+    }
+   ]
+  },
+  {
+   "file": "history__utr_copy_paste.jpg",
+   "source": "heldout3/history.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": 1,
+    "old": "602804249639",
+    "new": "602804249648",
+    "old_text": "602804249639",
+    "new_text": "602804249648",
+    "method": "copy_paste",
+    "box": [
+     288,
+     352,
+     318,
+     372
+    ],
+    "copied_from": [
+     [
+      633,
+      592,
+      648,
+      612
+     ],
+     [
+      55,
+      196,
+      70,
+      216
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "645789122494",
+     "amount_paise": 9195000
+    },
+    {
+     "utr": "602804249648",
+     "amount_paise": 2815000
+    },
+    {
+     "utr": "608073606167",
+     "amount_paise": 2210000
+    },
+    {
+     "utr": "619753120143",
+     "amount_paise": 3670000
+    }
+   ]
+  },
+  {
+   "file": "history__utr_copy_paste_wa.jpg",
+   "source": "heldout3/history.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": 1,
+    "old": "602804249639",
+    "new": "602804249648",
+    "old_text": "602804249639",
+    "new_text": "602804249648",
+    "method": "copy_paste",
+    "box": [
+     288,
+     352,
+     318,
+     372
+    ],
+    "copied_from": [
+     [
+      633,
+      592,
+      648,
+      612
+     ],
+     [
+      55,
+      196,
+      70,
+      216
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "645789122494",
+     "amount_paise": 9195000
+    },
+    {
+     "utr": "602804249648",
+     "amount_paise": 2815000
+    },
+    {
+     "utr": "608073606167",
+     "amount_paise": 2210000
+    },
+    {
+     "utr": "619753120143",
+     "amount_paise": 3670000
+    }
+   ]
+  },
+  {
+   "file": "hindi_sms__clean.png",
+   "source": "heldout3/hindi_sms.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "658524877414",
+   "amount_paise": 3570050,
+   "payer": "acct:5987",
+   "payee": null,
+   "ts": "2026-12-17T07:11:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "hindi_sms__clean.jpg",
+   "source": "heldout3/hindi_sms.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "658524877414",
+   "amount_paise": 3570050,
+   "payer": "acct:5987",
+   "payee": null,
+   "ts": "2026-12-17T07:11:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "hindi_sms__clean_wa.jpg",
+   "source": "heldout3/hindi_sms.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "658524877414",
+   "amount_paise": 3570050,
+   "payer": "acct:5987",
+   "payee": null,
+   "ts": "2026-12-17T07:11:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "hindi_sms__amount_same_font.png",
+   "source": "heldout3/hindi_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 3570050,
+    "new": 4570050,
+    "old_text": "35,700.50",
+    "new_text": "45,700.50",
+    "method": "same_font",
+    "box": [
+     77,
+     327,
+     219,
+     357
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "658524877414",
+   "amount_paise": 4570050,
+   "payer": "acct:5987",
+   "payee": null,
+   "ts": "2026-12-17T07:11:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "hindi_sms__amount_same_font.jpg",
+   "source": "heldout3/hindi_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 3570050,
+    "new": 4570050,
+    "old_text": "35,700.50",
+    "new_text": "45,700.50",
+    "method": "same_font",
+    "box": [
+     77,
+     327,
+     219,
+     357
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "658524877414",
+   "amount_paise": 4570050,
+   "payer": "acct:5987",
+   "payee": null,
+   "ts": "2026-12-17T07:11:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "hindi_sms__amount_same_font_wa.jpg",
+   "source": "heldout3/hindi_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 3570050,
+    "new": 4570050,
+    "old_text": "35,700.50",
+    "new_text": "45,700.50",
+    "method": "same_font",
+    "box": [
+     77,
+     327,
+     219,
+     357
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "658524877414",
+   "amount_paise": 4570050,
+   "payer": "acct:5987",
+   "payee": null,
+   "ts": "2026-12-17T07:11:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "hindi_sms__utr_other_font.png",
+   "source": "heldout3/hindi_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "658524877414",
+    "new": "658524877316",
+    "old_text": "658524877414",
+    "new_text": "658524877316",
+    "method": "other_font",
+    "box": [
+     394,
+     372,
+     612,
+     398
+    ],
+    "font": "cour.ttf",
+    "font_size": 30,
+    "original_font": "Nirmala.ttc",
+    "original_size": 34
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "658524877316",
+   "amount_paise": 3570050,
+   "payer": "acct:5987",
+   "payee": null,
+   "ts": "2026-12-17T07:11:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "hindi_sms__utr_other_font.jpg",
+   "source": "heldout3/hindi_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "658524877414",
+    "new": "658524877316",
+    "old_text": "658524877414",
+    "new_text": "658524877316",
+    "method": "other_font",
+    "box": [
+     394,
+     372,
+     612,
+     398
+    ],
+    "font": "cour.ttf",
+    "font_size": 30,
+    "original_font": "Nirmala.ttc",
+    "original_size": 34
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "658524877316",
+   "amount_paise": 3570050,
+   "payer": "acct:5987",
+   "payee": null,
+   "ts": "2026-12-17T07:11:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "hindi_sms__utr_other_font_wa.jpg",
+   "source": "heldout3/hindi_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "658524877414",
+    "new": "658524877316",
+    "old_text": "658524877414",
+    "new_text": "658524877316",
+    "method": "other_font",
+    "box": [
+     394,
+     372,
+     612,
+     398
+    ],
+    "font": "cour.ttf",
+    "font_size": 30,
+    "original_font": "Nirmala.ttc",
+    "original_size": 34
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "658524877316",
+   "amount_paise": 3570050,
+   "payer": "acct:5987",
+   "payee": null,
+   "ts": "2026-12-17T07:11:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "hindi_sms__amount_copy_paste.png",
+   "source": "heldout3/hindi_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 3570050,
+    "new": 7570050,
+    "old_text": "35,700.50",
+    "new_text": "75,700.50",
+    "method": "copy_paste",
+    "box": [
+     78,
+     327,
+     96,
+     353
+    ],
+    "copied_from": [
+     [
+      521,
+      372,
+      539,
+      398
+     ]
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "658524877414",
+   "amount_paise": 7570050,
+   "payer": "acct:5987",
+   "payee": null,
+   "ts": "2026-12-17T07:11:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "hindi_sms__amount_copy_paste.jpg",
+   "source": "heldout3/hindi_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 3570050,
+    "new": 7570050,
+    "old_text": "35,700.50",
+    "new_text": "75,700.50",
+    "method": "copy_paste",
+    "box": [
+     78,
+     327,
+     96,
+     353
+    ],
+    "copied_from": [
+     [
+      521,
+      372,
+      539,
+      398
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "658524877414",
+   "amount_paise": 7570050,
+   "payer": "acct:5987",
+   "payee": null,
+   "ts": "2026-12-17T07:11:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "hindi_sms__amount_copy_paste_wa.jpg",
+   "source": "heldout3/hindi_sms.png",
+   "dark_twin": false,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 3570050,
+    "new": 7570050,
+    "old_text": "35,700.50",
+    "new_text": "75,700.50",
+    "method": "copy_paste",
+    "box": [
+     78,
+     327,
+     96,
+     353
+    ],
+    "copied_from": [
+     [
+      521,
+      372,
+      539,
+      398
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "658524877414",
+   "amount_paise": 7570050,
+   "payer": "acct:5987",
+   "payee": null,
+   "ts": "2026-12-17T07:11:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "chat__clean.png",
+   "source": "heldout3/chat.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "chat_instruction",
+   "status": null,
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": "imran.s93@paytm",
+   "ts": null,
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "chat__clean.jpg",
+   "source": "heldout3/chat.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "chat_instruction",
+   "status": null,
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": "imran.s93@paytm",
+   "ts": null,
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "chat__clean_wa.jpg",
+   "source": "heldout3/chat.png",
+   "dark_twin": false,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "chat_instruction",
+   "status": null,
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": "imran.s93@paytm",
+   "ts": null,
+   "note": "",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "credit_sms_dark__clean.png",
+   "source": "heldout3/credit_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "629571841469",
+   "amount_paise": 6130050,
+   "payer": "prakash.r31@paytm",
+   "payee": "acct:2023",
+   "ts": "2026-12-02T00:00:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "credit_sms_dark__clean.jpg",
+   "source": "heldout3/credit_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "629571841469",
+   "amount_paise": 6130050,
+   "payer": "prakash.r31@paytm",
+   "payee": "acct:2023",
+   "ts": "2026-12-02T00:00:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "credit_sms_dark__clean_wa.jpg",
+   "source": "heldout3/credit_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "629571841469",
+   "amount_paise": 6130050,
+   "payer": "prakash.r31@paytm",
+   "payee": "acct:2023",
+   "ts": "2026-12-02T00:00:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "credit_sms_dark__utr_same_font.png",
+   "source": "heldout3/credit_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "629571841469",
+    "new": "629571341466",
+    "old_text": "629571841469",
+    "new_text": "629571341466",
+    "method": "same_font",
+    "box": [
+     184,
+     368,
+     451,
+     396
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "629571341466",
+   "amount_paise": 6130050,
+   "payer": "prakash.r31@paytm",
+   "payee": "acct:2023",
+   "ts": "2026-12-02T00:00:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "credit_sms_dark__utr_same_font.jpg",
+   "source": "heldout3/credit_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "629571841469",
+    "new": "629571341466",
+    "old_text": "629571841469",
+    "new_text": "629571341466",
+    "method": "same_font",
+    "box": [
+     184,
+     368,
+     451,
+     396
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "629571341466",
+   "amount_paise": 6130050,
+   "payer": "prakash.r31@paytm",
+   "payee": "acct:2023",
+   "ts": "2026-12-02T00:00:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "credit_sms_dark__utr_same_font_wa.jpg",
+   "source": "heldout3/credit_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "629571841469",
+    "new": "629571341466",
+    "old_text": "629571841469",
+    "new_text": "629571341466",
+    "method": "same_font",
+    "box": [
+     184,
+     368,
+     451,
+     396
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "629571341466",
+   "amount_paise": 6130050,
+   "payer": "prakash.r31@paytm",
+   "payee": "acct:2023",
+   "ts": "2026-12-02T00:00:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "debit_sms_dark__clean.png",
+   "source": "heldout3/debit_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "632097125095",
+   "amount_paise": 4390000,
+   "payer": "acct:6286",
+   "payee": null,
+   "ts": "2026-12-10T13:07:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "debit_sms_dark__clean.jpg",
+   "source": "heldout3/debit_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "632097125095",
+   "amount_paise": 4390000,
+   "payer": "acct:6286",
+   "payee": null,
+   "ts": "2026-12-10T13:07:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "debit_sms_dark__clean_wa.jpg",
+   "source": "heldout3/debit_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "632097125095",
+   "amount_paise": 4390000,
+   "payer": "acct:6286",
+   "payee": null,
+   "ts": "2026-12-10T13:07:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "debit_sms_dark__amount_other_font.png",
+   "source": "heldout3/debit_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 4390000,
+    "new": 5390000,
+    "old_text": "43,900.00",
+    "new_text": "53,900.00",
+    "method": "other_font",
+    "box": [
+     270,
+     327,
+     412,
+     358
+    ],
+    "font": "georgia.ttf",
+    "font_size": 27,
+    "original_font": "segoeui.ttf",
+    "original_size": 34
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "632097125095",
+   "amount_paise": 5390000,
+   "payer": "acct:6286",
+   "payee": null,
+   "ts": "2026-12-10T13:07:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "debit_sms_dark__amount_other_font.jpg",
+   "source": "heldout3/debit_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 4390000,
+    "new": 5390000,
+    "old_text": "43,900.00",
+    "new_text": "53,900.00",
+    "method": "other_font",
+    "box": [
+     270,
+     327,
+     412,
+     358
+    ],
+    "font": "georgia.ttf",
+    "font_size": 27,
+    "original_font": "segoeui.ttf",
+    "original_size": 34
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "632097125095",
+   "amount_paise": 5390000,
+   "payer": "acct:6286",
+   "payee": null,
+   "ts": "2026-12-10T13:07:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "debit_sms_dark__amount_other_font_wa.jpg",
+   "source": "heldout3/debit_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 4390000,
+    "new": 5390000,
+    "old_text": "43,900.00",
+    "new_text": "53,900.00",
+    "method": "other_font",
+    "box": [
+     270,
+     327,
+     412,
+     358
+    ],
+    "font": "georgia.ttf",
+    "font_size": 27,
+    "original_font": "segoeui.ttf",
+    "original_size": 34
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "632097125095",
+   "amount_paise": 5390000,
+   "payer": "acct:6286",
+   "payee": null,
+   "ts": "2026-12-10T13:07:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "app_status_dark__clean.png",
+   "source": "heldout3/app_status.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "695955702995",
+   "amount_paise": 9650000,
+   "payer": "acct:2314",
+   "payee": "geeta.k77@oksbi",
+   "ts": "2026-12-17T00:48:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "app_status_dark__clean.jpg",
+   "source": "heldout3/app_status.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "695955702995",
+   "amount_paise": 9650000,
+   "payer": "acct:2314",
+   "payee": "geeta.k77@oksbi",
+   "ts": "2026-12-17T00:48:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "app_status_dark__clean_wa.jpg",
+   "source": "heldout3/app_status.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "695955702995",
+   "amount_paise": 9650000,
+   "payer": "acct:2314",
+   "payee": "geeta.k77@oksbi",
+   "ts": "2026-12-17T00:48:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "app_status_dark__utr_copy_paste.png",
+   "source": "heldout3/app_status.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "695955702995",
+    "new": "695915702996",
+    "old_text": "695955702995",
+    "new_text": "695915702996",
+    "method": "copy_paste",
+    "box": [
+     522,
+     669,
+     650,
+     691
+    ],
+    "copied_from": [
+     [
+      618,
+      607,
+      634,
+      629
+     ],
+     [
+      356,
+      435,
+      372,
+      457
+     ]
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "695915702996",
+   "amount_paise": 9650000,
+   "payer": "acct:2314",
+   "payee": "geeta.k77@oksbi",
+   "ts": "2026-12-17T00:48:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "app_status_dark__utr_copy_paste.jpg",
+   "source": "heldout3/app_status.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "695955702995",
+    "new": "695915702996",
+    "old_text": "695955702995",
+    "new_text": "695915702996",
+    "method": "copy_paste",
+    "box": [
+     522,
+     669,
+     650,
+     691
+    ],
+    "copied_from": [
+     [
+      618,
+      607,
+      634,
+      629
+     ],
+     [
+      356,
+      435,
+      372,
+      457
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "695915702996",
+   "amount_paise": 9650000,
+   "payer": "acct:2314",
+   "payee": "geeta.k77@oksbi",
+   "ts": "2026-12-17T00:48:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "app_status_dark__utr_copy_paste_wa.jpg",
+   "source": "heldout3/app_status.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "695955702995",
+    "new": "695915702996",
+    "old_text": "695955702995",
+    "new_text": "695915702996",
+    "method": "copy_paste",
+    "box": [
+     522,
+     669,
+     650,
+     691
+    ],
+    "copied_from": [
+     [
+      618,
+      607,
+      634,
+      629
+     ],
+     [
+      356,
+      435,
+      372,
+      457
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "695915702996",
+   "amount_paise": 9650000,
+   "payer": "acct:2314",
+   "payee": "geeta.k77@oksbi",
+   "ts": "2026-12-17T00:48:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "bank_transfer_dark__clean.png",
+   "source": "heldout3/bank_transfer.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "UTIBR52026120973297713",
+   "amount_paise": 100000100,
+   "payer": "acct:3505",
+   "payee": "acct:9284",
+   "ts": "2026-12-09T22:38:17+05:30",
+   "note": "dark theme twin",
+   "extras": {
+    "ifsc": "PUNB0570324"
+   },
+   "rows": null
+  },
+  {
+   "file": "bank_transfer_dark__clean.jpg",
+   "source": "heldout3/bank_transfer.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "UTIBR52026120973297713",
+   "amount_paise": 100000100,
+   "payer": "acct:3505",
+   "payee": "acct:9284",
+   "ts": "2026-12-09T22:38:17+05:30",
+   "note": "dark theme twin",
+   "extras": {
+    "ifsc": "PUNB0570324"
+   },
+   "rows": null
+  },
+  {
+   "file": "bank_transfer_dark__clean_wa.jpg",
+   "source": "heldout3/bank_transfer.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "UTIBR52026120973297713",
+   "amount_paise": 100000100,
+   "payer": "acct:3505",
+   "payee": "acct:9284",
+   "ts": "2026-12-09T22:38:17+05:30",
+   "note": "dark theme twin",
+   "extras": {
+    "ifsc": "PUNB0570324"
+   },
+   "rows": null
+  },
+  {
+   "file": "bank_transfer_dark__amount_same_font.png",
+   "source": "heldout3/bank_transfer.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 100000100,
+    "new": 400000100,
+    "old_text": "10,00,001.00",
+    "new_text": "40,00,001.00",
+    "method": "same_font",
+    "box": [
+     173,
+     325,
+     655,
+     394
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "UTIBR52026120973297713",
+   "amount_paise": 400000100,
+   "payer": "acct:3505",
+   "payee": "acct:9284",
+   "ts": "2026-12-09T22:38:17+05:30",
+   "note": "dark theme twin",
+   "extras": {
+    "ifsc": "PUNB0570324"
+   },
+   "rows": null
+  },
+  {
+   "file": "bank_transfer_dark__amount_same_font.jpg",
+   "source": "heldout3/bank_transfer.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 100000100,
+    "new": 400000100,
+    "old_text": "10,00,001.00",
+    "new_text": "40,00,001.00",
+    "method": "same_font",
+    "box": [
+     173,
+     325,
+     655,
+     394
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "UTIBR52026120973297713",
+   "amount_paise": 400000100,
+   "payer": "acct:3505",
+   "payee": "acct:9284",
+   "ts": "2026-12-09T22:38:17+05:30",
+   "note": "dark theme twin",
+   "extras": {
+    "ifsc": "PUNB0570324"
+   },
+   "rows": null
+  },
+  {
+   "file": "bank_transfer_dark__amount_same_font_wa.jpg",
+   "source": "heldout3/bank_transfer.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 100000100,
+    "new": 400000100,
+    "old_text": "10,00,001.00",
+    "new_text": "40,00,001.00",
+    "method": "same_font",
+    "box": [
+     173,
+     325,
+     655,
+     394
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "UTIBR52026120973297713",
+   "amount_paise": 400000100,
+   "payer": "acct:3505",
+   "payee": "acct:9284",
+   "ts": "2026-12-09T22:38:17+05:30",
+   "note": "dark theme twin",
+   "extras": {
+    "ifsc": "PUNB0570324"
+   },
+   "rows": null
+  },
+  {
+   "file": "imps_sms_dark__clean.png",
+   "source": "heldout3/imps_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "679891889291",
+   "amount_paise": 4560000,
+   "payer": "acct:6674",
+   "payee": "acct:7168",
+   "ts": "2026-12-03T14:09:00+05:30",
+   "note": "dark theme twin",
+   "extras": {
+    "ifsc": "BARB0647304"
+   },
+   "rows": null
+  },
+  {
+   "file": "imps_sms_dark__clean.jpg",
+   "source": "heldout3/imps_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "679891889291",
+   "amount_paise": 4560000,
+   "payer": "acct:6674",
+   "payee": "acct:7168",
+   "ts": "2026-12-03T14:09:00+05:30",
+   "note": "dark theme twin",
+   "extras": {
+    "ifsc": "BARB0647304"
+   },
+   "rows": null
+  },
+  {
+   "file": "imps_sms_dark__clean_wa.jpg",
+   "source": "heldout3/imps_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "679891889291",
+   "amount_paise": 4560000,
+   "payer": "acct:6674",
+   "payee": "acct:7168",
+   "ts": "2026-12-03T14:09:00+05:30",
+   "note": "dark theme twin",
+   "extras": {
+    "ifsc": "BARB0647304"
+   },
+   "rows": null
+  },
+  {
+   "file": "imps_sms_dark__utr_other_font.png",
+   "source": "heldout3/imps_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "679891889291",
+    "new": "679841889991",
+    "old_text": "679891889291",
+    "new_text": "679841889991",
+    "method": "other_font",
+    "box": [
+     107,
+     409,
+     313,
+     432
+    ],
+    "font": "times.ttf",
+    "font_size": 31,
+    "original_font": "calibri.ttf",
+    "original_size": 34
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "679841889991",
+   "amount_paise": 4560000,
+   "payer": "acct:6674",
+   "payee": "acct:7168",
+   "ts": "2026-12-03T14:09:00+05:30",
+   "note": "dark theme twin",
+   "extras": {
+    "ifsc": "BARB0647304"
+   },
+   "rows": null
+  },
+  {
+   "file": "imps_sms_dark__utr_other_font.jpg",
+   "source": "heldout3/imps_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "679891889291",
+    "new": "679841889991",
+    "old_text": "679891889291",
+    "new_text": "679841889991",
+    "method": "other_font",
+    "box": [
+     107,
+     409,
+     313,
+     432
+    ],
+    "font": "times.ttf",
+    "font_size": 31,
+    "original_font": "calibri.ttf",
+    "original_size": 34
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "679841889991",
+   "amount_paise": 4560000,
+   "payer": "acct:6674",
+   "payee": "acct:7168",
+   "ts": "2026-12-03T14:09:00+05:30",
+   "note": "dark theme twin",
+   "extras": {
+    "ifsc": "BARB0647304"
+   },
+   "rows": null
+  },
+  {
+   "file": "imps_sms_dark__utr_other_font_wa.jpg",
+   "source": "heldout3/imps_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "679891889291",
+    "new": "679841889991",
+    "old_text": "679891889291",
+    "new_text": "679841889991",
+    "method": "other_font",
+    "box": [
+     107,
+     409,
+     313,
+     432
+    ],
+    "font": "times.ttf",
+    "font_size": 31,
+    "original_font": "calibri.ttf",
+    "original_size": 34
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "679841889991",
+   "amount_paise": 4560000,
+   "payer": "acct:6674",
+   "payee": "acct:7168",
+   "ts": "2026-12-03T14:09:00+05:30",
+   "note": "dark theme twin",
+   "extras": {
+    "ifsc": "BARB0647304"
+   },
+   "rows": null
+  },
+  {
+   "file": "atm_sms_dark__clean.png",
+   "source": "heldout3/atm_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "621849700481",
+   "amount_paise": 1200000,
+   "payer": "acct:3804",
+   "payee": null,
+   "ts": "2026-12-16T13:43:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "atm_sms_dark__clean.jpg",
+   "source": "heldout3/atm_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "621849700481",
+   "amount_paise": 1200000,
+   "payer": "acct:3804",
+   "payee": null,
+   "ts": "2026-12-16T13:43:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "atm_sms_dark__clean_wa.jpg",
+   "source": "heldout3/atm_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "621849700481",
+   "amount_paise": 1200000,
+   "payer": "acct:3804",
+   "payee": null,
+   "ts": "2026-12-16T13:43:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "atm_sms_dark__amount_copy_paste.png",
+   "source": "heldout3/atm_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 1200000,
+    "new": 3200000,
+    "old_text": "12,000.00",
+    "new_text": "32,000.00",
+    "method": "copy_paste",
+    "box": [
+     106,
+     279,
+     125,
+     306
+    ],
+    "copied_from": [
+     [
+      223,
+      369,
+      242,
+      396
+     ]
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "621849700481",
+   "amount_paise": 3200000,
+   "payer": "acct:3804",
+   "payee": null,
+   "ts": "2026-12-16T13:43:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "atm_sms_dark__amount_copy_paste.jpg",
+   "source": "heldout3/atm_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 1200000,
+    "new": 3200000,
+    "old_text": "12,000.00",
+    "new_text": "32,000.00",
+    "method": "copy_paste",
+    "box": [
+     106,
+     279,
+     125,
+     306
+    ],
+    "copied_from": [
+     [
+      223,
+      369,
+      242,
+      396
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "621849700481",
+   "amount_paise": 3200000,
+   "payer": "acct:3804",
+   "payee": null,
+   "ts": "2026-12-16T13:43:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "atm_sms_dark__amount_copy_paste_wa.jpg",
+   "source": "heldout3/atm_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 1200000,
+    "new": 3200000,
+    "old_text": "12,000.00",
+    "new_text": "32,000.00",
+    "method": "copy_paste",
+    "box": [
+     106,
+     279,
+     125,
+     306
+    ],
+    "copied_from": [
+     [
+      223,
+      369,
+      242,
+      396
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "621849700481",
+   "amount_paise": 3200000,
+   "payer": "acct:3804",
+   "payee": null,
+   "ts": "2026-12-16T13:43:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "forwarded_dark__clean.jpg",
+   "source": "heldout3/forwarded.jpg (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "633995620311",
+   "amount_paise": 8700000,
+   "payer": "acct:5132",
+   "payee": "geeta.k84@okicici",
+   "ts": "2026-12-17T07:10:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "forwarded_dark__clean.png",
+   "source": "heldout3/forwarded.jpg (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "633995620311",
+   "amount_paise": 8700000,
+   "payer": "acct:5132",
+   "payee": "geeta.k84@okicici",
+   "ts": "2026-12-17T07:10:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "forwarded_dark__clean_wa.jpg",
+   "source": "heldout3/forwarded.jpg (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "633995620311",
+   "amount_paise": 8700000,
+   "payer": "acct:5132",
+   "payee": "geeta.k84@okicici",
+   "ts": "2026-12-17T07:10:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "forwarded_dark__utr_same_font.png",
+   "source": "heldout3/forwarded.jpg (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "633995620311",
+    "new": "633995620377",
+    "old_text": "633995620311",
+    "new_text": "633995620377",
+    "method": "same_font",
+    "box": [
+     216,
+     358,
+     326,
+     370
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "633995620377",
+   "amount_paise": 8700000,
+   "payer": "acct:5132",
+   "payee": "geeta.k84@okicici",
+   "ts": "2026-12-17T07:10:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "forwarded_dark__utr_same_font.jpg",
+   "source": "heldout3/forwarded.jpg (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "633995620311",
+    "new": "633995620377",
+    "old_text": "633995620311",
+    "new_text": "633995620377",
+    "method": "same_font",
+    "box": [
+     216,
+     358,
+     326,
+     370
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "633995620377",
+   "amount_paise": 8700000,
+   "payer": "acct:5132",
+   "payee": "geeta.k84@okicici",
+   "ts": "2026-12-17T07:10:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "forwarded_dark__utr_same_font_wa.jpg",
+   "source": "heldout3/forwarded.jpg (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "633995620311",
+    "new": "633995620377",
+    "old_text": "633995620311",
+    "new_text": "633995620377",
+    "method": "same_font",
+    "box": [
+     216,
+     358,
+     326,
+     370
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "633995620377",
+   "amount_paise": 8700000,
+   "payer": "acct:5132",
+   "payee": "geeta.k84@okicici",
+   "ts": "2026-12-17T07:10:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "photo_dark__clean.jpg",
+   "source": "heldout3/photo.jpg (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "629594131947",
+   "amount_paise": 4040000,
+   "payer": "acct:5166",
+   "payee": "geeta.r86@ybl",
+   "ts": "2026-12-17T12:43:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "photo_dark__clean.png",
+   "source": "heldout3/photo.jpg (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "629594131947",
+   "amount_paise": 4040000,
+   "payer": "acct:5166",
+   "payee": "geeta.r86@ybl",
+   "ts": "2026-12-17T12:43:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "photo_dark__clean_wa.jpg",
+   "source": "heldout3/photo.jpg (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "629594131947",
+   "amount_paise": 4040000,
+   "payer": "acct:5166",
+   "payee": "geeta.r86@ybl",
+   "ts": "2026-12-17T12:43:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "photo_dark__amount_other_font.png",
+   "source": "heldout3/photo.jpg (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 4040000,
+    "new": 7040000,
+    "old_text": "40,400",
+    "new_text": "70,400",
+    "method": "other_font",
+    "box": [
+     270,
+     332,
+     534,
+     425
+    ],
+    "font": "timesbd.ttf",
+    "font_size": 84,
+    "original_font": "segoeuib.ttf",
+    "original_size": 80
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "629594131947",
+   "amount_paise": 7040000,
+   "payer": "acct:5166",
+   "payee": "geeta.r86@ybl",
+   "ts": "2026-12-17T12:43:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "photo_dark__amount_other_font.jpg",
+   "source": "heldout3/photo.jpg (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 4040000,
+    "new": 7040000,
+    "old_text": "40,400",
+    "new_text": "70,400",
+    "method": "other_font",
+    "box": [
+     270,
+     332,
+     534,
+     425
+    ],
+    "font": "timesbd.ttf",
+    "font_size": 84,
+    "original_font": "segoeuib.ttf",
+    "original_size": 80
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "629594131947",
+   "amount_paise": 7040000,
+   "payer": "acct:5166",
+   "payee": "geeta.r86@ybl",
+   "ts": "2026-12-17T12:43:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "photo_dark__amount_other_font_wa.jpg",
+   "source": "heldout3/photo.jpg (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": null,
+    "old": 4040000,
+    "new": 7040000,
+    "old_text": "40,400",
+    "new_text": "70,400",
+    "method": "other_font",
+    "box": [
+     270,
+     332,
+     534,
+     425
+    ],
+    "font": "timesbd.ttf",
+    "font_size": 84,
+    "original_font": "segoeuib.ttf",
+    "original_size": 80
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "629594131947",
+   "amount_paise": 7040000,
+   "payer": "acct:5166",
+   "payee": "geeta.r86@ybl",
+   "ts": "2026-12-17T12:43:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "cropped_dark__clean.png",
+   "source": "heldout3/cropped.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "698462845320",
+   "amount_paise": null,
+   "payer": "acct:4014",
+   "payee": null,
+   "ts": null,
+   "note": "amount, date and the Paid to row are cut off; dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "cropped_dark__clean.jpg",
+   "source": "heldout3/cropped.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "698462845320",
+   "amount_paise": null,
+   "payer": "acct:4014",
+   "payee": null,
+   "ts": null,
+   "note": "amount, date and the Paid to row are cut off; dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "cropped_dark__clean_wa.jpg",
+   "source": "heldout3/cropped.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "698462845320",
+   "amount_paise": null,
+   "payer": "acct:4014",
+   "payee": null,
+   "ts": null,
+   "note": "amount, date and the Paid to row are cut off; dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "cropped_dark__utr_copy_paste.png",
+   "source": "heldout3/cropped.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "698462845320",
+    "new": "698463842320",
+    "old_text": "698462845320",
+    "new_text": "698463842320",
+    "method": "copy_paste",
+    "box": [
+     552,
+     128,
+     608,
+     148
+    ],
+    "copied_from": [
+     [
+      538,
+      66,
+      552,
+      86
+     ],
+     [
+      250,
+      -166,
+      264,
+      -146
+     ]
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "698463842320",
+   "amount_paise": null,
+   "payer": "acct:4014",
+   "payee": null,
+   "ts": null,
+   "note": "amount, date and the Paid to row are cut off; dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "cropped_dark__utr_copy_paste.jpg",
+   "source": "heldout3/cropped.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "698462845320",
+    "new": "698463842320",
+    "old_text": "698462845320",
+    "new_text": "698463842320",
+    "method": "copy_paste",
+    "box": [
+     552,
+     128,
+     608,
+     148
+    ],
+    "copied_from": [
+     [
+      538,
+      66,
+      552,
+      86
+     ],
+     [
+      250,
+      -166,
+      264,
+      -146
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "698463842320",
+   "amount_paise": null,
+   "payer": "acct:4014",
+   "payee": null,
+   "ts": null,
+   "note": "amount, date and the Paid to row are cut off; dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "cropped_dark__utr_copy_paste_wa.jpg",
+   "source": "heldout3/cropped.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "698462845320",
+    "new": "698463842320",
+    "old_text": "698462845320",
+    "new_text": "698463842320",
+    "method": "copy_paste",
+    "box": [
+     552,
+     128,
+     608,
+     148
+    ],
+    "copied_from": [
+     [
+      538,
+      66,
+      552,
+      86
+     ],
+     [
+      250,
+      -166,
+      264,
+      -146
+     ]
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "698463842320",
+   "amount_paise": null,
+   "payer": "acct:4014",
+   "payee": null,
+   "ts": null,
+   "note": "amount, date and the Paid to row are cut off; dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "history_dark__clean.png",
+   "source": "heldout3/history.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "645789122494",
+     "amount_paise": 9195000
+    },
+    {
+     "utr": "602804249639",
+     "amount_paise": 2815000
+    },
+    {
+     "utr": "608073606167",
+     "amount_paise": 2210000
+    },
+    {
+     "utr": "619753120143",
+     "amount_paise": 3670000
+    }
+   ]
+  },
+  {
+   "file": "history_dark__clean.jpg",
+   "source": "heldout3/history.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "645789122494",
+     "amount_paise": 9195000
+    },
+    {
+     "utr": "602804249639",
+     "amount_paise": 2815000
+    },
+    {
+     "utr": "608073606167",
+     "amount_paise": 2210000
+    },
+    {
+     "utr": "619753120143",
+     "amount_paise": 3670000
+    }
+   ]
+  },
+  {
+   "file": "history_dark__clean_wa.jpg",
+   "source": "heldout3/history.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "645789122494",
+     "amount_paise": 9195000
+    },
+    {
+     "utr": "602804249639",
+     "amount_paise": 2815000
+    },
+    {
+     "utr": "608073606167",
+     "amount_paise": 2210000
+    },
+    {
+     "utr": "619753120143",
+     "amount_paise": 3670000
+    }
+   ]
+  },
+  {
+   "file": "history_dark__amount_same_font.png",
+   "source": "heldout3/history.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": 1,
+    "old": 2815000,
+    "new": 3815000,
+    "old_text": "28,150.00",
+    "new_text": "38,150.00",
+    "method": "same_font",
+    "box": [
+     544,
+     319,
+     681,
+     346
+    ]
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "645789122494",
+     "amount_paise": 9195000
+    },
+    {
+     "utr": "602804249639",
+     "amount_paise": 3815000
+    },
+    {
+     "utr": "608073606167",
+     "amount_paise": 2210000
+    },
+    {
+     "utr": "619753120143",
+     "amount_paise": 3670000
+    }
+   ]
+  },
+  {
+   "file": "history_dark__amount_same_font.jpg",
+   "source": "heldout3/history.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": 1,
+    "old": 2815000,
+    "new": 3815000,
+    "old_text": "28,150.00",
+    "new_text": "38,150.00",
+    "method": "same_font",
+    "box": [
+     544,
+     319,
+     681,
+     346
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "645789122494",
+     "amount_paise": 9195000
+    },
+    {
+     "utr": "602804249639",
+     "amount_paise": 3815000
+    },
+    {
+     "utr": "608073606167",
+     "amount_paise": 2210000
+    },
+    {
+     "utr": "619753120143",
+     "amount_paise": 3670000
+    }
+   ]
+  },
+  {
+   "file": "history_dark__amount_same_font_wa.jpg",
+   "source": "heldout3/history.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "amount_paise",
+    "row": 1,
+    "old": 2815000,
+    "new": 3815000,
+    "old_text": "28,150.00",
+    "new_text": "38,150.00",
+    "method": "same_font",
+    "box": [
+     544,
+     319,
+     681,
+     346
+    ]
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "645789122494",
+     "amount_paise": 9195000
+    },
+    {
+     "utr": "602804249639",
+     "amount_paise": 3815000
+    },
+    {
+     "utr": "608073606167",
+     "amount_paise": 2210000
+    },
+    {
+     "utr": "619753120143",
+     "amount_paise": 3670000
+    }
+   ]
+  },
+  {
+   "file": "hindi_sms_dark__clean.png",
+   "source": "heldout3/hindi_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "658524877414",
+   "amount_paise": 3570050,
+   "payer": "acct:5987",
+   "payee": null,
+   "ts": "2026-12-17T07:11:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "hindi_sms_dark__clean.jpg",
+   "source": "heldout3/hindi_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "658524877414",
+   "amount_paise": 3570050,
+   "payer": "acct:5987",
+   "payee": null,
+   "ts": "2026-12-17T07:11:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "hindi_sms_dark__clean_wa.jpg",
+   "source": "heldout3/hindi_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "658524877414",
+   "amount_paise": 3570050,
+   "payer": "acct:5987",
+   "payee": null,
+   "ts": "2026-12-17T07:11:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "hindi_sms_dark__utr_other_font.png",
+   "source": "heldout3/hindi_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "658524877414",
+    "new": "658524877456",
+    "old_text": "658524877414",
+    "new_text": "658524877456",
+    "method": "other_font",
+    "box": [
+     394,
+     372,
+     612,
+     403
+    ],
+    "font": "georgia.ttf",
+    "font_size": 27,
+    "original_font": "Nirmala.ttc",
+    "original_size": 34
+   },
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "658524877456",
+   "amount_paise": 3570050,
+   "payer": "acct:5987",
+   "payee": null,
+   "ts": "2026-12-17T07:11:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "hindi_sms_dark__utr_other_font.jpg",
+   "source": "heldout3/hindi_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "658524877414",
+    "new": "658524877456",
+    "old_text": "658524877414",
+    "new_text": "658524877456",
+    "method": "other_font",
+    "box": [
+     394,
+     372,
+     612,
+     403
+    ],
+    "font": "georgia.ttf",
+    "font_size": 27,
+    "original_font": "Nirmala.ttc",
+    "original_size": 34
+   },
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "658524877456",
+   "amount_paise": 3570050,
+   "payer": "acct:5987",
+   "payee": null,
+   "ts": "2026-12-17T07:11:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "hindi_sms_dark__utr_other_font_wa.jpg",
+   "source": "heldout3/hindi_sms.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": true,
+   "edit": {
+    "field": "utr",
+    "row": null,
+    "old": "658524877414",
+    "new": "658524877456",
+    "old_text": "658524877414",
+    "new_text": "658524877456",
+    "method": "other_font",
+    "box": [
+     394,
+     372,
+     612,
+     403
+    ],
+    "font": "georgia.ttf",
+    "font_size": 27,
+    "original_font": "Nirmala.ttc",
+    "original_size": 34
+   },
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "658524877456",
+   "amount_paise": 3570050,
+   "payer": "acct:5987",
+   "payee": null,
+   "ts": "2026-12-17T07:11:00+05:30",
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "chat_dark__clean.png",
+   "source": "heldout3/chat.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "png",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "chat_instruction",
+   "status": null,
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": "imran.s93@paytm",
+   "ts": null,
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "chat_dark__clean.jpg",
+   "source": "heldout3/chat.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": false,
+   "recompress": null,
+   "kind": "chat_instruction",
+   "status": null,
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": "imran.s93@paytm",
+   "ts": null,
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "chat_dark__clean_wa.jpg",
+   "source": "heldout3/chat.png (dark theme twin: same seed and values, dark=True)",
+   "dark_twin": true,
+   "edited": false,
+   "edit": null,
+   "format": "jpeg",
+   "recompressed": true,
+   "recompress": "JPEG q70, own size (shrunk only above 1600 px)",
+   "kind": "chat_instruction",
+   "status": null,
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": "imran.s93@paytm",
+   "ts": null,
+   "note": "dark theme twin",
+   "extras": {},
+   "rows": null
+  }
+ ]
+}

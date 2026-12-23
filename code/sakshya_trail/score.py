@@ -4,6 +4,8 @@
     json_text, md_text = score.report(results)      counts with their denominators, per case and in total
     python -m sakshya_trail.score [--write]         every case in data/cases that has data/truth/<case_id>.json;
                                                     --write saves data/eval/results.json and results.md
+    python -m sakshya_trail.score --reference       also the older datasets kept in data/extra_reference
+    python -m sakshya_trail.score --case C01        one case, from data/cases or data/extra_reference
 
 How a case is run: intake, sort, read, trail and split from the case folder, in a temporary runs folder. The scorer
 then stands in for the officer in one way only, and says so: it confirms the victim payments the tool proposed
@@ -14,10 +16,11 @@ file kinds; transfers found that are in the truth (precision) and truth transfer
 payee and amount (a transfer is a payment between two named accounts or UPI IDs: a row with no named other party,
 such as interest, is counted with the statement rows and noted); statement rows' classes; parties' classes and
 layers; victim payments proposed; holds and shares under each SOP rule, exact to Rs 1 (holds also by kind: exact or
-up to); next-bank notices; where to act first; problems planted in the case that a check catches, and checks raised
-on decoys; values read from screenshots; and every source of a payment or a check that resolves to a file of the
-case with the same sha256. A case built from an SOP Annexure V illustration counts as reproduced when every hold and
-share under both rules is right.
+up to); next-bank notices; the bank's own holds against the victim money (REPORT_HOLD_DIFFERS, where the case has an
+expected checks file with report_holds); where to act first; problems planted in the case that a check catches,
+and checks raised on decoys; values read from screenshots; and every source of a payment or a check that resolves
+to a file of the case with the same sha256. A case built from an SOP Annexure V illustration counts as reproduced
+when every hold and share under both rules is right.
 
 Measured results only: no target is written in these files. Truth files are read here and nowhere else.
 """
@@ -42,6 +45,7 @@ from sakshya_trail.contracts import Rule, TruthFile
 CODE = Path(__file__).resolve().parents[1]
 CASES, TRUTH, EVAL = CODE / "data" / "cases", CODE / "data" / "truth", CODE / "data" / "eval"
 HELDOUT = CODE / "data" / "heldout"
+REFERENCE = CODE / "data" / "extra_reference"   # older datasets kept for the tests and reference; the app lists none
 RUPEE = 100                       # holds and shares count as right within Rs 1
 STAND_IN = "scorer (confirms the proposed victim payments, as the officer would)"
 
@@ -211,6 +215,11 @@ def case(case_id: str, truth_path, db, seconds: float = 0.0) -> CaseResult:
         out.append(Measure(f"SOP Annexure V {truth.sop_illustration.replace('annex5_', '').replace('ill', 'Ill. ')} "
                            "reproduced (both rules)", int(ok), 1, [] if ok else ["a hold or share differs"]))
 
+    # the bank's own holds against the victim money (WP1): from <case>.expected_checks.json, when the case has one
+    hold_truth = _expected_checks(truth_path).get("report_holds")
+    if hold_truth:
+        out.append(_bank_holds(hold_truth, checks))
+
     # planted problems
     codes_by_file: dict[str, set[str]] = {}
     for k in checks:
@@ -268,6 +277,33 @@ def case(case_id: str, truth_path, db, seconds: float = 0.0) -> CaseResult:
     return CaseResult(case_id, round(seconds, 1), out, notes)
 
 
+def _expected_checks(truth_path) -> dict:
+    """The case's expected checks file (data/truth/<case_id>.expected_checks.json), or {} when it has none."""
+    path = Path(truth_path).with_name(Path(truth_path).stem + ".expected_checks.json")
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+
+def _bank_holds(hold_truth: list[dict], checks) -> Measure:
+    """Each account the truth says the bank holds money in: REPORT_HOLD_DIFFERS with the truth's situation and
+    difference (to Rs 1), or no such check where the truth says the holds are equal; a check on an account the truth
+    does not name is a false alarm and counts as a miss."""
+    got = {str((k.observed or {}).get("account")): k for k in checks if k.code.value == "REPORT_HOLD_DIFFERS"}
+    pairs = []
+    for h in hold_truth:
+        k = got.pop(h["account"], None)
+        if h["situation"] == "equal":
+            pairs.append((k is None, f"{h['account']}: REPORT_HOLD_DIFFERS raised, truth equal"))
+            continue
+        seen = (k.observed or {}) if k is not None else {}
+        diff = seen.get("difference_paise")
+        ok = (k is not None and seen.get("situation") == h["situation"] and diff is not None
+              and abs(diff - h["difference_paise"]) <= RUPEE)
+        pairs.append((ok, f"{h['account']}: " + (f"{seen.get('situation')} {diff}" if k is not None else "no check")
+                      + f", truth {h['situation']} {h['difference_paise']}"))
+    pairs += [(False, f"{acct}: REPORT_HOLD_DIFFERS raised on an account the truth does not name") for acct in got]
+    return _measure("bank holds against the victim money (hold check)", pairs)
+
+
 def run_case(case_dir: Path, truth_path: Path) -> CaseResult:
     """Run one case folder offline in a temporary runs folder, confirm the proposed victim payments, score it."""
     started = time.perf_counter()
@@ -301,9 +337,8 @@ def report(results: list[CaseResult], heldout: list[CaseResult] = (), when: date
              "--write`. Each case is read from its folder; the only stand-in for the officer confirms the victim "
              "payments the tool proposed. Counts are right / out of; holds and shares count as right within Rs 1. "
              "Seconds are for files to split on this PC, with pictures already read once served from the OCR cache. "
-             "Measured results only: targets are in the plan, not here. Screenshot reading is also scored on its own "
-             "sets of pictures, development and held-out apart, in "
-             "`context/research/2026-12-19_ocr-stability-and-scores.md`.")
+             "Measured results only. Screenshot reading is also scored on its own sets of pictures in code/data/ocr "
+             "(ocr_eval.py).")
     lines = ["# Scoreboard (measured)", "", intro, ""]
     lines += _table("Development cases (built and seen while the code was written: not blind)",
                     "Development cases (not blind)", results)
@@ -311,8 +346,8 @@ def report(results: list[CaseResult], heldout: list[CaseResult] = (), when: date
         lines += _table("Held-out cases (blind)", "Held-out cases (blind)", heldout)
     else:
         lines += ["## Held-out cases (blind)", "",
-                  ("Not run here: no held-out case is in `code/data/heldout/` in this clone. Role D keeps those cases "
-                   "apart and runs them once; their counts are reported in their own table, never added to these."),
+                  ("Not run here: no held-out case is in `code/data/heldout/`. Held-out cases are kept apart and run "
+                   "once; their counts are reported in their own table, never added to these."),
                   ""]
     notes = [(r.case_id, n) for r in [*results, *heldout] for n in r.notes]
     if notes:
@@ -329,7 +364,7 @@ def report(results: list[CaseResult], heldout: list[CaseResult] = (), when: date
 ORDER = ("file kinds", "transfers found", "truth transfers", "statement rows", "parties", "victim payments",
          "holds, sequence", "shares, sequence", "next-bank notices, sequence", "where to act first, sequence",
          "holds, pro-rata", "shares, pro-rata", "next-bank notices, pro-rata", "where to act first, pro-rata",
-         "SOP Annexure", "planted", "decoys", "screenshot values", "sources")
+         "SOP Annexure", "bank holds", "planted", "decoys", "screenshot values", "sources")
 
 
 def _place(name: str) -> int:
@@ -362,9 +397,13 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Score every case that has a truth file (offline).")
     ap.add_argument("--write", action="store_true", help="save data/eval/results.json and results.md")
     ap.add_argument("--case", action="append", help="only these case ids")
+    ap.add_argument("--reference", action="store_true", help="also the datasets in data/extra_reference")
     args = ap.parse_args(argv)
     results = []
-    for case_dir, truth_path in cases_with_truth():
+    pairs = cases_with_truth()
+    if args.reference or args.case:
+        pairs += cases_with_truth(REFERENCE / "cases", REFERENCE / "truth")
+    for case_dir, truth_path in pairs:
         if args.case and case_dir.name not in args.case:
             continue
         r = run_case(case_dir, truth_path)

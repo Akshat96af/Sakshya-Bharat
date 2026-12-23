@@ -886,7 +886,7 @@ def test_one_holders_own_money_sent_on_is_not_called_the_next_holders_own_money(
     from sakshya_trail import pipeline
 
     code = Path(__file__).resolve().parents[1]
-    shutil.copytree(code / "data" / "cases" / "C01", tmp_path / "C01")
+    shutil.copytree(code / "data" / "extra_reference" / "cases" / "C01", tmp_path / "C01")
     store, _ = pipeline.run_folder(tmp_path / "C01", runs_dir=tmp_path / "runs")
     with store:
         pipeline.confirm_proposed_seeds(store, "SI Test")
@@ -901,6 +901,36 @@ def test_one_holders_own_money_sent_on_is_not_called_the_next_holders_own_money(
             assert "the holder's own money" in icici.working[-1]           # ICICI's own opening money stays its own
 
 
+@pytest.mark.parametrize("case", ["extra_reference/cases/D1_CLEAN", "cases/4_messy_files"])
+def test_money_from_a_party_with_no_statement_stays_the_holders_own_and_no_id_is_printed(tmp_path, case):
+    """App check, 22 Dec: Yes Bank ...0601's working (quoted in the Magistrate report) said "Rs 23 came in ... from
+    unknown:E06:r9: the holder's own money Rs 23", then "money of the holder of unknown:E06:r9, sent on from there,
+    Rs 23"; Canara ...0602 named Rs 1,500 from payer.0888@okicici the same way. A party with no statement cannot pass
+    on its holder's money: it is this holder's own, and a row with no other party is named in words."""
+    import shutil
+    from pathlib import Path
+
+    from sakshya_trail import pipeline
+
+    code = Path(__file__).resolve().parents[1]
+    name = case.rsplit("/", 1)[1]
+    shutil.copytree(code / "data" / case, tmp_path / name)
+    store, _ = pipeline.run_folder(tmp_path / name, runs_dir=tmp_path / "runs")
+    with store:
+        pipeline.confirm_proposed_seeds(store, "SI Test")
+        pipeline.recompute(store)
+        for rule in ("sequence", "pro_rata"):
+            by = {a.entity_id: a for a in store.all("account_splits", group=rule)}
+            texts = [w for a in by.values() for w in a.working]
+            assert not [w for w in texts if "unknown:" in w], rule
+            yes = by["999200000601"]
+            assert {c.source: c.amount_paise for c in yes.composition}.get("genuine") == 125000   # tags unchanged
+            assert "sent on from there" not in yes.working[-1] and "the holder's own money Rs 1,250" in yes.working[-1]
+            assert any("from a row that names no other party: the holder's own money Rs 23" in w for w in yes.working)
+            if name == "D1_CLEAN":
+                assert "payer.0888@okicici, sent on" not in by["999200000602"].working[-1]
+
+
 def test_officer_facing_words_never_show_internal_ids(tmp_path):
     """Review B3 (21 Dec): '(D-14)', 'T435100000001', 'X-999200000201-atm-…' and 'confirmed as V1's payment' were
     on the officer's screens. A payment is named by its UTR (or its cash-out place), a victim by name."""
@@ -911,7 +941,7 @@ def test_officer_facing_words_never_show_internal_ids(tmp_path):
     from sakshya_trail import pipeline
 
     code = Path(__file__).resolve().parents[1]
-    shutil.copytree(code / "data" / "cases" / "C01", tmp_path / "C01")
+    shutil.copytree(code / "data" / "extra_reference" / "cases" / "C01", tmp_path / "C01")
     store, _ = pipeline.run_folder(tmp_path / "C01", runs_dir=tmp_path / "runs")
     ids = re.compile(r"\bT\d{6,}\b|\bX-\d|\(D-\d+\)|\bV\d+'s\b|\bS-E\d+")
     with store:

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sakshya-Trail</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/i18n.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+
+  <div class="signin-page" id="signin" hidden>
+    <div class="lang-corner"><select class="lang-pick" data-lang-pick aria-label="Language"></select></div>
+    <section class="signin-side" aria-label="About this tool">
+      <div>
+        <div class="brand"><img class="mark" src="/logo.svg" alt=""><span class="brand-name">Sakshya-Trail</span></div>
+        <h1>Trace the money in a cyber fraud case</h1>
+        <p class="lead">From the victims' complaints and the banks' statements to a hold you can defend in court.
+          Every figure links back to the file, page and row it came from.</p>
+        <ol class="signin-steps">
+          <li><span class="n">1</span><span><b>Bring in the case files</b>NCRP complaints, bank statements, trail reports and payment screenshots.</span></li>
+          <li><span class="n">2</span><span><b>Check what was read</b>Anything the tool is unsure of waits for you.</span></li>
+          <li><span class="n">3</span><span><b>Approve the holds</b>Each decision is recorded under your name.</span></li>
+          <li><span class="n">4</span><span><b>Take the report to court</b>Every file hashed, the split shown under both SOP rules.</span></li>
+        </ol>
+      </div>
+      <p class="signin-foot">Runs on this computer only. Case files do not leave it. All case data here is synthetic.</p>
+    </section>
+
+    <section class="signin-form" aria-labelledby="signin-h">
+      <h2 id="signin-h">Sign in</h2>
+      <p class="hint">Use the account your station's administrator set up for you.</p>
+      <form id="signin-form" autocomplete="on">
+        <label class="field"><span class="lab">Demo account</span>
+          <select id="signin-pick" aria-describedby="signin-pick-hint">
+            <option value="UK-DDN-CC-0417" data-name="Inspector Synthetic IO" data-password="trail-demo-2026">Inspector Synthetic IO (UK-DDN-CC-0417)</option>
+            <option value="UK-DDN-CC-0418" data-name="Sub-Inspector Synthetic Two" data-password="trail-demo-2026">Sub-Inspector Synthetic Two (UK-DDN-CC-0418)</option>
+          </select>
+          <span class="hint" id="signin-pick-hint">Synthetic accounts for the demo: picking one fills its ID and password. Sign out to switch.</span></label>
+        <label class="field"><span class="lab">Officer ID</span>
+          <input type="text" name="id" value="UK-DDN-CC-0417" autocomplete="username" spellcheck="false" required></label>
+        <label class="field"><span class="lab">Password</span>
+          <input type="password" name="password" value="trail-demo-2026" autocomplete="current-password" required></label>
+        <label class="field"><span class="lab">Station</span>
+          <select name="station"><option>Cyber Crime Police Station (synthetic), Dehradun</option></select></label>
+        <p class="form-err" id="signin-err" role="alert" hidden></p>
+        <button class="btn main" type="submit">Sign in</button>
+      </form>
+      <div class="signin-record">You will be signed in as <b id="signin-as">Inspector Synthetic IO</b>. Every decision you make
+        is written to the case's process log under that name, with the time.</div>
+    </section>
+  </div>
+
+  <div id="site" hidden>
+    <header class="top signed" id="top">
+      <a class="brand" href="#/" aria-label="Your cases"><img class="mark" src="/logo.svg" alt=""><span
+        class="brand-name">Sakshya-Trail</span></a>
+      <nav class="crumb" id="crumb" aria-label="Where you are" hidden>
+        <a href="#/">Your cases</a><span class="sep" aria-hidden="true">/</span><span class="here" id="crumb-case" translate="no"></span>
+      </nav>
+      <div class="who">
+        <span class="top-tools" id="case-tools" hidden>
+          <button type="button" class="btn small" id="open-log">Process log</button>
+        </span>
+        <span class="stack"><span class="name" id="who-name"></span><span class="place" id="who-place"></span></span>
+        <button type="button" class="btn small" id="signout">Sign out</button>
+        <select class="lang-pick" data-lang-pick aria-label="Language"></select>
+      </div>
+    </header>
+
+    <main class="desk" id="cases-view" tabindex="-1" hidden>
+      <div class="desk-head">
+        <div>
+          <h1>Your cases</h1>
+          <p class="sub" id="desk-sub"></p>
+        </div>
+        <div class="btns">
+          <input type="search" id="case-find" aria-label="Search by FIR or case" placeholder="Search by FIR or case">
+          <button class="btn main" type="button" id="new-case">Open a new case</button>
+          <button class="btn" type="button" id="new-case-files" title="Pick one or more files; the case gets an automatic name">Open from files</button>
+        </div>
+      </div>
+      <div class="now" id="desk-now"></div>
+      <div class="totals" id="desk-totals" aria-label="Across your open cases"></div>
+      <div class="filters" role="tablist" aria-label="Show" id="desk-filters"></div>
+      <ul class="cases" id="case-list"></ul>
+      <div class="desk-low">
+        <section class="panel" aria-labelledby="dec-h">
+          <div class="sec"><h2 id="dec-h">Your latest decisions</h2><span class="info" tabindex="0" role="img"
+            aria-label="About this list: taken from each case's process log, newest first."><span class="tip"
+            aria-hidden="true">Taken from each case's process log, newest first. Each line is also in that case's
+            log.</span></span></div>
+          <ul class="feed" id="desk-feed"></ul>
+        </section>
+        <section class="panel" aria-labelledby="ask-h">
+          <div class="sec"><h2 id="ask-h">Statements still to get</h2><span class="info" tabindex="0" role="img"
+            aria-label="About this list: accounts the money reached for which no statement has been read yet."><span
+            class="tip" aria-hidden="true">Accounts the money reached for which no statement has been read yet.</span>
+            </span></div>
+          <ul class="dl-list" id="desk-get"></ul>
+        </section>
+      </div>
+    </main>
+
+    <div class="frame" id="case-view" hidden>
+      <nav class="rail" aria-label="Steps">
+        <p class="rail-head">Steps</p>
+        <ol class="steps" id="steps"></ol>
+        <div class="rail-foot">
+          <button type="button" class="link-btn" id="open-words">Words used</button>
+          <button type="button" class="link-btn" id="open-dev">Developer</button>
+        </div>
+      </nav>
+
+      <main id="main" tabindex="-1">
+        <section class="slim-head" id="case-head" aria-label="The case"></section>
+        <section class="now" id="now" aria-live="polite"></section>
+        <section id="step" class="step"></section>
+        <nav class="foot" id="foot" aria-label="Back and next"></nav>
+      </main>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <dialog id="dlg" class="dlg" aria-labelledby="dlg-title">
+    <div class="dlg-bar">
+      <h2 id="dlg-title"></h2>
+      <button type="button" class="x" data-close aria-label="Close">Close</button>
+    </div>
+    <div class="dlg-body" id="dlg-body"></div>
+  </dialog>
+  <dialog id="form" class="dlg dlg-form" aria-labelledby="form-title">
+    <form method="dialog" id="form-el">
+      <div class="dlg-bar">
+        <h2 id="form-title"></h2>
+        <button type="button" class="x" data-close aria-label="Close">Close</button>
+      </div>
+      <div class="dlg-body" id="form-body"></div>
+    </form>
+  </dialog>
+  <noscript><p class="lead" style="padding:24px">This site needs JavaScript, which runs only on this PC.</p></noscript>
+</body>
+</html>

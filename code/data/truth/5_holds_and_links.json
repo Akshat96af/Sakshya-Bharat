@@ -1,0 +1,309 @@
+{
+  "case_id": "5_holds_and_links",
+  "victims": [
+    {
+      "victim_id": "V1",
+      "loss_gross_paise": 4000000,
+      "loss_net_paise": 4000000,
+      "seed_utrs": [
+        "634910050503"
+      ]
+    },
+    {
+      "victim_id": "V2",
+      "loss_gross_paise": 2400000,
+      "loss_net_paise": 2400000,
+      "seed_utrs": [
+        "634910400504"
+      ]
+    }
+  ],
+  "file_kinds": [
+    {
+      "file": "statements/A_pnb.pdf",
+      "kind": "statement"
+    },
+    {
+      "file": "statements/B_kotak.xlsx",
+      "kind": "statement"
+    },
+    {
+      "file": "statements/S_yes.csv",
+      "kind": "statement"
+    },
+    {
+      "file": "trail_report/31511260000503.xlsx",
+      "kind": "trail_report"
+    },
+    {
+      "file": "trail_report/31511260000504.xlsx",
+      "kind": "trail_report"
+    },
+    {
+      "file": "complaints/31511260000503.pdf",
+      "kind": "ncrp_complaint"
+    },
+    {
+      "file": "complaints/31511260000504.pdf",
+      "kind": "ncrp_complaint"
+    },
+    {
+      "file": "screenshots/V1_receipt.png",
+      "kind": "screenshot"
+    },
+    {
+      "file": "screenshots/V1_receipt_resent.jpg",
+      "kind": "screenshot"
+    },
+    {
+      "file": "screenshots/V2_receipt_edited.png",
+      "kind": "screenshot"
+    },
+    {
+      "file": "screenshots/V2_sms.png",
+      "kind": "screenshot"
+    }
+  ],
+  "transfers": [
+    {
+      "utr": "634910050503",
+      "from": "999100000503",
+      "to": "999200000701",
+      "amount_paise": 4000000
+    },
+    {
+      "utr": "634910400504",
+      "from": "999100000504",
+      "to": "999200000701",
+      "amount_paise": 2400000
+    },
+    {
+      "utr": "434911020701",
+      "from": "999200000701",
+      "to": "999200000702",
+      "amount_paise": 3000000
+    },
+    {
+      "utr": "434911200702",
+      "from": "999200000701",
+      "to": "999200000603",
+      "amount_paise": 2000000
+    },
+    {
+      "utr": "634911350703",
+      "from": "999200000702",
+      "to": "999200000703",
+      "amount_paise": 1200000
+    }
+  ],
+  "row_classes": [
+    {
+      "file": "statements/A_pnb.pdf",
+      "row": 9,
+      "class": "trail"
+    },
+    {
+      "file": "statements/A_pnb.pdf",
+      "row": 11,
+      "class": "trail"
+    },
+    {
+      "file": "statements/A_pnb.pdf",
+      "row": 13,
+      "class": "trail"
+    },
+    {
+      "file": "statements/A_pnb.pdf",
+      "row": 15,
+      "class": "trail"
+    },
+    {
+      "file": "statements/A_pnb.pdf",
+      "row": 17,
+      "class": "trail"
+    },
+    {
+      "file": "statements/B_kotak.xlsx",
+      "row": 9,
+      "class": "trail"
+    },
+    {
+      "file": "statements/B_kotak.xlsx",
+      "row": 10,
+      "class": "trail"
+    },
+    {
+      "file": "statements/B_kotak.xlsx",
+      "row": 11,
+      "class": "trail"
+    },
+    {
+      "file": "statements/S_yes.csv",
+      "row": 9,
+      "class": "trail"
+    },
+    {
+      "file": "statements/S_yes.csv",
+      "row": 10,
+      "class": "trail"
+    }
+  ],
+  "party_classes": [
+    {
+      "account_or_upi": "999100000503",
+      "class": "victim",
+      "layer": null
+    },
+    {
+      "account_or_upi": "999100000504",
+      "class": "victim",
+      "layer": null
+    },
+    {
+      "account_or_upi": "999200000701",
+      "class": "mule",
+      "layer": 1
+    },
+    {
+      "account_or_upi": "999200000702",
+      "class": "mule",
+      "layer": 2
+    },
+    {
+      "account_or_upi": "999200000603",
+      "class": "mule",
+      "layer": 2
+    },
+    {
+      "account_or_upi": "999200000703",
+      "class": "mule",
+      "layer": 3
+    }
+  ],
+  "splits": {
+    "sequence": {
+      "holds": [
+        {
+          "account_or_upi": "999200000701",
+          "hold_paise": 800000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000702",
+          "hold_paise": 1200000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000603",
+          "hold_paise": 1450000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000703",
+          "hold_paise": 900000,
+          "hold_kind": "ceiling"
+        }
+      ],
+      "shares": [
+        {
+          "victim_id": "V1",
+          "total_paise": 2850000
+        },
+        {
+          "victim_id": "V2",
+          "total_paise": 600000
+        }
+      ]
+    },
+    "pro_rata": {
+      "holds": [
+        {
+          "account_or_upi": "999200000701",
+          "hold_paise": 800000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000702",
+          "hold_paise": 1200000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000603",
+          "hold_paise": 1450000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000703",
+          "hold_paise": 900000,
+          "hold_kind": "ceiling"
+        }
+      ],
+      "shares": [
+        {
+          "victim_id": "V1",
+          "total_paise": 2156250
+        },
+        {
+          "victim_id": "V2",
+          "total_paise": 1293750
+        }
+      ]
+    }
+  },
+  "next_notices": [
+    {
+      "account_or_upi": "999200000703",
+      "ceiling_paise": 1200000
+    }
+  ],
+  "action_order": [
+    "999200000603",
+    "999200000702",
+    "999200000703",
+    "999200000701"
+  ],
+  "planted": [
+    {
+      "id": "P1",
+      "kind": "statement_not_received",
+      "file": "trail_report/31511260000504.xlsx",
+      "expect_check": "REPORT_ROW_NO_STATEMENT",
+      "is_decoy": false
+    }
+  ],
+  "fields": [
+    {
+      "file": "screenshots/V1_receipt.png",
+      "utr": "634910050503",
+      "amount_paise": 4000000,
+      "payer": "acct:0503",
+      "payee": "sixteen.73@axl",
+      "ts": "2026-12-15T10:05:00+05:30"
+    },
+    {
+      "file": "screenshots/V1_receipt_resent.jpg",
+      "utr": "634910050503",
+      "amount_paise": 4000000,
+      "payer": "acct:0503",
+      "payee": "sixteen.73@axl",
+      "ts": "2026-12-15T10:05:00+05:30"
+    },
+    {
+      "file": "screenshots/V2_receipt_edited.png",
+      "utr": "634910050503",
+      "amount_paise": 4800000,
+      "payer": "acct:0503",
+      "payee": "sixteen.73@axl",
+      "ts": "2026-12-15T10:05:00+05:30"
+    },
+    {
+      "file": "screenshots/V2_sms.png",
+      "utr": "634910050503",
+      "amount_paise": 4000000,
+      "payer": "acct:0504",
+      "payee": null,
+      "ts": "2026-12-15T10:05:00+05:30"
+    }
+  ],
+  "sop_illustration": null
+}

@@ -1,19 +1,22 @@
-.env
+# Python
 .venv/
-# old separate OCR environment: keep ignored until the local .venv-ocr folder is deleted
-.venv-ocr/
-models/
 __pycache__/
-*.sqlite
-*.db
-context/STATE.md
-explain/index.html
-
-# Tool caches and per-case working data (regenerated on every run; CONTRACTS: one SQLite + evidence copies per case)
+*.pyc
 .pytest_cache/
 .ruff_cache/
-code/data/runs/
 
-# Personal, never pushed
+# Secrets and local settings
+.env
+
+# OCR models: downloaded once by setup.ps1 into models/ocr
+models/
+
+# Per-case working data, regenerated on every run (case database, evidence copies, OCR cache)
+code/data/runs/
+*.sqlite
+*.db
+
+# Local-only material, never published
 local/
+reference/
 *.local.md

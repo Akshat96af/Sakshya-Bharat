@@ -16,7 +16,7 @@ import pytest
 from sakshya_trail import approve, drafts, log, pipeline, review
 from sakshya_trail.contracts import DraftStatus, HoldCandidateStatus, PaperType, Rule, TxnStatus
 
-CASES = Path(__file__).resolve().parents[1] / "data" / "cases"
+CASES = Path(__file__).resolve().parents[1] / "data" / "extra_reference" / "cases"
 BY = "SI Synthetic"
 M1, M2, M3 = "999200000201", "999200000202", "999200000203"
 
@@ -155,9 +155,9 @@ def test_every_paper_is_provisional_while_a_serious_check_is_open(c01):
     assert any("serious check" in r for r in papers[0].provisional)
 
 
-def test_papers_are_provisional_while_a_reading_is_unchecked(c01):
-    papers = drafts.compose(c01)
-    assert any("not yet checked" in r for r in papers[0].provisional)
+def test_an_unconfirmed_statement_does_not_make_papers_provisional(c01):
+    papers = drafts.compose(c01)       # only screenshot readings must be confirmed; statements are looked over
+    assert not any("not yet checked" in r for r in papers[0].provisional)
     worked(c01)
     assert not any(p.provisional for p in drafts.compose(c01))
 
@@ -300,3 +300,19 @@ def test_papers_are_never_written_through_a_redirected_folder(c01, tmp_path):
     with pytest.raises(ValueError, match="papers"):
         drafts.save(c01, BY)
     assert not list(elsewhere.iterdir())
+
+
+def test_no_paper_names_a_party_by_an_internal_id(tmp_path):
+    """App check, 22 Dec: D1's notice to Bank of Baroda and the report to the Magistrate gave "From unknown:E06:r9"
+    for Rs 23 interest (a statement row that names no other party) and "money of the holder of unknown:E06:r9, sent on
+    from there"; Rs 1,500 from payer.0888@okicici (no statement) was called its holder's money sent on, though the
+    working had just called it this holder's own."""
+    ids = re.compile(r"unknown:|\bX-\d|\bT\d{6,}\b|sent on from there")
+    store, _ = pipeline.run_folder(CASES / "D1_CLEAN", runs_dir=tmp_path)
+    with store:
+        papers = drafts.compose(worked(store))
+        assert len(papers) == 6
+        bad = [(p.title, m.group(0)) for p in papers for m in ids.finditer(text(p))]
+        assert not bad, bad[:3]
+        report = text(by_type(papers, PaperType.seizure_report_magistrate)[0])
+        assert "No other party named" in report

@@ -10,6 +10,7 @@ worked out again.
 from __future__ import annotations
 
 import io
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -34,10 +35,48 @@ FIELD_NAMES = {"utr": "UTR", "amount_paise": "Amount", "ts": "Date and time", "c
 
 def file_state(v, e) -> str:
     items = [i for i in v.review.items if i.evidence_id == e.evidence_id]
-    if not items:
-        return v.file_word(e)
+    if not items or not any(i.picture for i in items) and all(i.state in ("to_check", "changed") for i in items):
+        return v.file_word(e)        # a statement or report only looked over: shown as read, not "To check"
     order = ["changed", "to_check", "rejected", "corrected", "confirmed"]
     return STATE_WORD[min((i.state for i in items), key=order.index)]
+
+
+def checked_words(items) -> str:
+    """How far the officer is with the screenshot readings, each decision counted apart (app check 2, bug 6: "5 of
+    5 confirmed" counted rejected and corrected readings as confirmed): "5 screenshot readings: 3 confirmed,
+    1 corrected, 1 rejected." A reading read anew since the decision is still to check."""
+    pics = [i for i in items if i.picture]
+    if not pics:
+        return ""
+    count = {s: sum((i.state if not i.is_open else "to_check") == s for i in pics)
+             for s in ("confirmed", "corrected", "rejected", "to_check")}
+    words = {"to_check": "still to check"}
+    return (f"{plural(len(pics), 'screenshot reading')}: "
+            + ", ".join(f"{n} {words.get(s, s)}" for s, n in count.items() if n) + ".")
+
+
+def how_read(screen) -> str:
+    """How a picture was read, for the officer: the OCR engine and its own time, then the second reader (the local AI
+    model) and its own time, or that it gave no answer (app check 2, bug 12: "read by paddleocr, 81.3 s" included
+    the second reader's failed try)."""
+    if screen.engine is None:
+        return "no OCR engine could read it"
+    how = f"read by {screen.engine}" + (f", {screen.seconds:.1f} s" if screen.seconds and not screen.from_cache else "")
+    helped = next((n for n in screen.notes if n.startswith("second reader ") and ": agrees on" in n), None)
+    failed = next((n for n in screen.notes if n.startswith("second reader: ")), None)
+    if helped:                                           # vlm.py: the local model checked or filled values
+        model = helped.removeprefix("second reader ").split(" (")[0]
+        took = re.search(r"; took ([\d.]+) s$", helped)
+        how += f", then by a second reader, the local AI model {model}" + (f", {took.group(1)} s" if took else "")
+    elif failed:                                         # vlm._failed: "second reader: <why>; the picture was ..."
+        why = failed.removeprefix("second reader: ").split("; the picture")[0]
+        after = re.search(r"after (\d+) s", why)
+        timed_out = after is not None and ("timeout" in why.lower() or "timed out" in why.lower())
+        how += ("; the second reader (the local AI model) "
+                + (f"timed out after {after.group(1)} s" if timed_out
+                   else "gave no usable answer" + (f" after {after.group(1)} s" if after else ""))
+                + ", so OCR's reading is used")
+    return how + (" (read before; the stored reading was used)" if screen.from_cache else "")
 
 
 def _do(ctx, e, fn, message: str, recompute: bool = True) -> None:
@@ -48,7 +87,7 @@ def _do(ctx, e, fn, message: str, recompute: bool = True) -> None:
 def next_to_check(v, ids: list[str], current: str | None) -> str | None:
     """The file to open after a decision on `current`: itself while it still has a reading to check, else the next
     file in list order with one (from the top again after the last), else None."""
-    open_ids = {i.evidence_id for i in v.review.items if i.state in ("to_check", "changed")}
+    open_ids = {i.evidence_id for i in v.review.items if i.is_open}
     if current in open_ids:
         return current
     start = ids.index(current) + 1 if current in ids else 0
@@ -57,18 +96,21 @@ def next_to_check(v, ids: list[str], current: str | None) -> str | None:
 
 def show(ctx: frame.Ctx, state, states) -> None:
     v = ctx.v
-    frame.step_head("Readings", "What the app read from each file. Check each statement and each payment read "
-                                "from a picture; the money trail opens once you have checked them all.")
+    frame.step_head("Readings", "What the app read from each file. Look over the statements and reports; confirm "
+                                "each payment read from a screenshot. The money trail opens once those are confirmed.")
     frame.flash()
     files = [e for e in v.evidence if e.evidence_id not in v.removed]
     if not files:
         st.html('<p class="lead">No files in the case yet.</p>')
         frame.foot(states, "readings")
         return
-    total, left = len(v.review.items), v.review.open
+    total, left = sum(i.picture for i in v.review.items), v.review.open
     if total:
-        st.html(f'<div class="strip">{total - left} of {total} readings checked.'
+        st.html(f'<div class="strip">{esc(checked_words(v.review.items))}'
                 + (" The trail uses the rows as read, with your corrections." if not left else "") + "</div>")
+    else:
+        st.html('<div class="strip">No screenshots to confirm. Look over each file below, then go on to the '
+                "money trail.</div>")
     ids = [e.evidence_id for e in files]
     decided = st.session_state.pop("reading_advance", None)
     if decided is not None:
@@ -96,9 +138,9 @@ def _panel(case_id: str, runs: str, v, by: str, ids: list[str]) -> None:
             files = [e for e in v.evidence if e.evidence_id in ids]
             sel = st.session_state.get("reading_pick")
             if sel not in ids:
-                sel = next((i.evidence_id for i in v.review.items if i.state in ("to_check", "changed")), ids[0])
+                sel = next((i.evidence_id for i in v.review.items if i.is_open), ids[0])
             col_list, col_panel = st.columns([1, 2.7], gap="large")
-            with col_list:
+            with col_list, st.container(key="readlist", gap=None):   # grey list beside a white reading (look.css)
                 for e in files:
                     key = f"picked-{e.evidence_id}" if e.evidence_id == sel else f"pick-{e.evidence_id}"
                     with st.container(key=key, gap=None):
@@ -109,7 +151,7 @@ def _panel(case_id: str, runs: str, v, by: str, ids: list[str]) -> None:
                         kind = esc(cs.KIND_NAMES.get(e.kind, "File"))
                         st.html(f'<div class="small" style="padding:0 0 6px 10px">{kind}'
                                 f"&ensp;{word(file_state(v, e))}</div>")
-            with col_panel:
+            with col_panel, st.container(key="readpanel"):
                 e = v.ev(sel)
                 if e.kind == EvidenceKind.statement:
                     _statement(ctx, e)
@@ -394,12 +436,10 @@ def _screenshot(ctx, e) -> None:
     obs = [o for o in v.observations if o.kind == ObservationKind.claim and o.source.evidence_id == e.evidence_id]
     _title(e, file_state(v, e))
     if screen:
-        how = f"read by {screen.engine}" if screen.engine else "no OCR engine could read it"
-        st.html(f'<p class="small">A {esc(claims.KIND_WORDS.get(screen.layout.value, "picture"))}, {esc(how)}'
-                + (f", {screen.seconds:.1f} s" if screen.seconds and not screen.from_cache else "")
-                + (" (read before; the stored reading was used)" if screen.from_cache else "")
-                + ". A picture is a claim: the app checks it against the statements and never uses it as proof "
-                  "by itself.</p>")
+        st.html(f'<p class="small">A {esc(claims.KIND_WORDS.get(screen.layout.value, "picture"))}, '
+                f"{esc(how_read(screen))}"
+                ". A picture is a claim: the app checks it against the statements and never uses it as proof "
+                "by itself.</p>")
     pic, fields = st.columns([1, 1.3], gap="medium")
     with pic:
         _picture(e, obs)
@@ -460,12 +500,21 @@ def _claim(ctx, e, read_as: object, noun: str = "picture", chat: bool = False) -
         shown = [x for x in shown if x[0].startswith("counterparty")]
     d = item.decision if item else None
     fixed = set(d.new_value_json or {}) if d is not None and d.action.value == "correct" else set()
+    agreed, filled = ({k for k in (o.raw.get(f"second_reader_{x}") or "").split(", ") if k}
+                      for x in ("agreed", "filled"))
     for name, value in shown:
         conf = o.fields_conf.get(name)
         if FORM_KEY[name] in fixed:
             mark = word("Corrected")
         elif conf is None:
             mark = ""
+        # the second reader's tags are no wider than "Warning", so a narrow column keeps them whole (22 Dec check)
+        elif FORM_KEY[name] in filled:                   # the second reader's value, found in this line of OCR's text
+            mark = word("AI", "Read by the local AI model (second reader) and found in this line of the OCR "
+                        "text: compare with the picture", tone="warn")
+        elif FORM_KEY[name] in agreed:
+            mark = word("OCR+AI", "OCR and the local AI model (second reader) read the same value "
+                        f"(OCR confidence {conf:.2f})")
         elif conf < 0.80:
             mark = word("Warning", f"OCR confidence {conf:.2f}: compare with the picture")
         else:
@@ -544,6 +593,16 @@ def _claim(ctx, e, read_as: object, noun: str = "picture", chat: bool = False) -
                        f"{e.file}: the {'account named' if chat else 'payment shown'} is confirmed as read.")
             with st.popover("Correct what was read", disabled=not ctx.can_decide):
                 _claim_form(ctx, e, read_as, o, noun, chat)
+            # found wrong after deciding: reject it here too (uv, 22 Dec); it leaves the case, the reading stays
+            if item.state != "rejected":
+                with st.popover("Reject", disabled=not ctx.can_decide, key=f"danger-cr2-{o.obs_id}"):
+                    st.html(f'<p class="small">Takes this {noun}\'s reading out of the case. The picture and the '
+                            "reading stay on record.</p>")
+                    why = st.text_input("Reason", key=f"cr2-why-{o.obs_id}")
+                    if st.button("Reject this reading", key=f"cr2-{o.obs_id}", disabled=not why.strip()):
+                        _do(ctx, e, lambda: review.decide_claim(ctx.store, o.obs_id, "reject", ctx.by,
+                                                                note=why.strip()),
+                            f"{e.file}: the reading is rejected.")
         frame.need_name(ctx)
 
 

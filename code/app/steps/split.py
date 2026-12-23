@@ -1,5 +1,7 @@
-"""Step 4, Split: the victims' payments are confirmed first (U2-20); then both SOP rules side by side, where to
-act first, and the working in words. The officer picks the rule used for holds and papers."""
+"""Step 6, Recommendation (was Split): how the money held could be shared among the victims under both SOP rules
+(Annexure V), side by side, with the working in words. The IO cannot decide the sharing: the court does (BNSS s.497,
+s.503, s.107), or the SP/DCP approves an interim custody under s.106(3) (MHA SOP). So the officer only recommends a
+rule; holds and papers do not depend on it (uv, 22 Dec, from the IO's feedback)."""
 
 from __future__ import annotations
 
@@ -9,7 +11,6 @@ from app import case as cs
 from app import frame
 from app.look import esc, mono, prose, rs, tip, when, word
 from sakshya_trail import approve
-from sakshya_trail.common import plural
 
 RULES = {
     "sequence": ("Sequence rule", ("SOP Annexure V, Illustration 1. Money that leaves an account is taken from the "
@@ -46,35 +47,21 @@ def _victim(v, victim_id: str) -> str:
 
 def show(ctx: frame.Ctx, state, states) -> None:
     v = ctx.v
-    frame.step_head("Split", "The victims' money left in each account, divided among them under both SOP rules "
-                             "(Annexure V). Choose the rule for the holds and papers.")
+    frame.step_head("Recommendation", "How the money held could be shared among the victims under both SOP rules "
+                                      "(Annexure V). This is only a recommendation: the court decides, or the SP/DCP "
+                                      "approves an interim release under s.106(3) BNSS.")
     frame.flash()
     if frame.waiting(state, states):
         frame.foot(states, "split")
         return
     unconfirmed = [p for p in v.payments if p.state in ("proposed", "changed")]
-    if unconfirmed:
-        st.html(frame.sec_head("First, confirm the victims' payments", "The app finds each victim's payment from "
-                               "the UTR in the victim's complaint, in the trail report.")
-                + '<p class="say">Confirm the victims\' payments first; the split counts only confirmed ones.</p>'
-                + payments_table(v, unconfirmed))
-        with st.container(horizontal=True, gap="small"):
-            for p in unconfirmed:
-                if p.sources:
-                    with st.popover(f"Source: {_victim(v, p.victim_id)}, {rs(p.amount_paise)}", type="tertiary"):
-                        frame.source_buttons(p.sources, f"seed-src-{p.transfer_id}")
-        if st.button("Confirm and split", type="primary", key="confirm-split", disabled=not ctx.can_decide):
-            def go():
-                for p in unconfirmed:
-                    approve.confirm_payment(ctx.store, p.transfer_id, p.victim_id, ctx.by, ack=p.ack)
-            ctx.do(go, f"{plural(len(unconfirmed), 'victim payment')} confirmed; the split is worked out again.")
-        frame.need_name(ctx)
-        st.html('<p class="small">A payment that is not a victim\'s can be excluded in step 5, Approve.</p>')
+    if unconfirmed:                                      # waiting() covers this; kept for a direct open
+        st.html('<p class="lead">Confirm the victims\' payments first, in step 4, Approve.</p>')
         frame.foot(states, "split")
         return
     if not any(p.state == "confirmed" for p in v.payments):
         st.html('<p class="lead">' + ("Every victim payment is excluded, so no money is traced to a victim. "
-                                      "Confirm one again in step 5, Approve." if v.payments else
+                                      "Confirm one again in step 4, Approve." if v.payments else
                                       "No payment from a victim was found in the trail, so no money is traced to a "
                                       "victim yet. The victims' payments come from the complaints' UTRs in the "
                                       "trail report.") + "</p>")
@@ -85,7 +72,6 @@ def show(ctx: frame.Ctx, state, states) -> None:
                 _rule(ctx, rule)
     if v.rule is None:
         frame.need_name(ctx)                             # beside the rule buttons it disables (B4)
-    _where_first(ctx)
     _working(ctx)
     frame.foot(states, "split", ready=v.rule is not None)
 
@@ -97,9 +83,10 @@ def _rule(ctx, rule: str) -> None:
     splits = [a for a in v.splits.get(rule, []) if a.hold_paise or a.composition]
     exact = sum(a.hold_paise for a in splits if a.hold_kind.value == "exact")
     ceiling = sum(a.hold_paise for a in splits if a.hold_kind.value == "ceiling")
-    st.html(frame.sec_head(name, help_, word("In use") if in_use else "")
-            + f'<div class="fig">{esc(rs(exact))}</div><div class="fig-l">to hold exactly'
-            + (f", and up to {esc(rs(ceiling))} where no statement is in yet" if ceiling else "") + "</div>")
+    st.html(frame.sec_head(name, help_, word("Recommended") if in_use else "")
+            + f'<div class="fig">{esc(rs(exact))}</div><div class="fig-l">held exactly'
+            + (f", and up to {esc(rs(ceiling))} where no statement is in yet" if ceiling else "")
+            + " (the same under both rules)</div>")
     rows = []
     for a in sorted(splits, key=lambda x: -x.hold_paise):
         if not a.hold_paise:
@@ -123,7 +110,8 @@ def _rule(ctx, rule: str) -> None:
     if holding:
         with st.container(horizontal=True, gap="small"):
             for a in holding:
-                with st.popover(f"Sources: {v.entity_name(a.entity_id)}", type="tertiary"):
+                with frame.popover(f"Sources: {v.entity_name(a.entity_id)}", f"split-pop-{rule}-{a.entity_id}",
+                                   type="tertiary"):
                     st.html(f'<p class="small">The rows the hold of {esc(rs(a.hold_paise))} is worked out from.</p>')
                     frame.source_buttons(a.sources, f"split-src-{rule}-{a.entity_id}", limit=12)
     shares = v.shares.get(rule, [])
@@ -131,36 +119,31 @@ def _rule(ctx, rule: str) -> None:
         srows = "".join(f"<tr><td>{esc(_victim(v, s.victim_id))}</td><td class='num'>{esc(rs(s.total_paise))}</td>"
                         f"<td class='num'>{esc(rs(s.cashed_out_paise))}</td>"
                         f"<td class='num'>{esc(rs(s.ceiling_paise))}</td></tr>" for s in shares)
-        st.html('<div class="tblwrap"><table class="tbl"><tr><th>Victim</th><th class="num">Share held</th>'
+        st.html('<div class="tblwrap"><table class="tbl"><tr><th>Victim</th><th class="num">Proposed share</th>'
                 '<th class="num">Cashed out</th><th class="num">Up to, no statement</th></tr>' + srows
                 + "</table></div>")
-    # While no rule is chosen, choosing one is the step's one decision, offered as two answers: both green (B4)
-    if not in_use and st.button("Use this rule" if v.rule is None else "Use this rule instead", key=f"use-{rule}",
+    # While none is recommended, recommending one is the step's one decision, offered as two answers (B4)
+    if not in_use and st.button("Recommend this rule" if v.rule is None else "Recommend this one instead",
+                                key=f"use-{rule}",
                                 type="primary" if v.rule is None else "secondary", disabled=not ctx.can_decide,
                                 help=None if ctx.can_decide else frame.NEED_NAME):
         ctx.do(lambda: approve.choose_rule(ctx.store, rule, ctx.by),
-               f"The {cs.rule_name(rule)} rule is in use for holds and papers.", recompute=False)
+               f"The {cs.rule_name(rule)} rule is recommended to the court.", recompute=False)
 
 
-def _where_first(ctx) -> None:
-    v = ctx.v
-    rule = v.rule.value if v.rule else None
-    st.html(frame.sec_head("Where to act first", "Largest amount first; for equal amounts, the account the money "
-                                                 "reached last."))
-    if rule is None:
-        st.html('<p class="say">Shown once a rule is chosen.</p>')
-        return
-    items = v.actions.get(rule, [])
+def where_first(v) -> str:
+    """Where to act first (the Report shows it): largest amount, then the account the money reached last. The same
+    under both rules, as the hold amounts are."""
+    items = v.actions.get(approve.HOLD_BASIS.value, [])
     if not items:
-        st.html('<p class="say">No account has money to hold under this rule.</p>')
-        return
+        return '<p class="say">No account has victims\' money to hold.</p>'
     rows = "".join(
         f"<tr><td class='num'>{i.rank}</td><td>{tip(v.entity_name(i.entity_id), i.entity_id)}</td>"
         f"<td class='num'>{esc(rs(i.amount_paise))}</td>"
         f"<td>{word('Exact') if i.kind.value == 'exact' else word('Up to')}</td>"
         f"<td class='small'>{esc(when(i.last_arrival_ts))}</td><td>{esc(PAPER[i.paper_needed.value])}</td></tr>"
         for i in items)
-    st.html('<div class="tblwrap"><table class="tbl"><tr><th class="num">#</th><th>Account</th>'
+    return ('<div class="tblwrap"><table class="tbl"><tr><th class="num">#</th><th>Account</th>'
             '<th class="num">Amount</th><th></th><th>Money last arrived</th><th>Paper</th></tr>' + rows
             + "</table></div>")
 

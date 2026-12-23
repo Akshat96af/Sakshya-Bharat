@@ -15,7 +15,21 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from time import perf_counter
 
-from sakshya_trail import approve, claims, intake, log, read, review, sort, split, trail
+from sakshya_trail import (
+    approve,
+    archives,
+    behaviour,
+    claims,
+    crosscase,
+    holdcheck,
+    intake,
+    log,
+    read,
+    review,
+    sort,
+    split,
+    trail,
+)
 from sakshya_trail.common import now_ist
 from sakshya_trail.contracts import (
     AccountSplit,
@@ -51,6 +65,7 @@ class Result:
     shares: dict[str, list[VictimShare]] = field(default_factory=dict)
     notices: dict[str, list[NextNotice]] = field(default_factory=dict)
     checks: list[Check] = field(default_factory=list)
+    behaviour: list = field(default_factory=list)    # behaviour.AccountBehaviour: facts, never money
 
     @property
     def provisional(self) -> bool:
@@ -59,9 +74,12 @@ class Result:
 
 
 def case_files(case_dir: Path) -> list[Path]:
-    """Every file of the case folder except case_meta.json, hidden files and Office lock files, in path order."""
-    return sorted(p for p in Path(case_dir).rglob("*")
-                  if p.is_file() and p.name not in SKIP_NAMES and not p.name.startswith((".", "~$")))
+    """Every file of the case folder except case_meta.json, hidden files, Office lock files and the other files a
+    computer makes by itself (Thumbs.db, desktop.ini, __MACOSX/: archives.is_junk), in path order."""
+    case_dir = Path(case_dir)
+    return sorted(p for p in case_dir.rglob("*")
+                  if p.is_file() and p.name not in SKIP_NAMES and not p.name.startswith((".", "~$"))
+                  and not archives.is_junk(p.relative_to(case_dir).as_posix()))
 
 
 def run_folder(case_dir, runs_dir=None) -> tuple[Store, Result]:
@@ -71,7 +89,7 @@ def run_folder(case_dir, runs_dir=None) -> tuple[Store, Result]:
     try:
         store.put("case_meta", meta.case_id, meta)
         evidence = intake.add(meta.case_id, case_files(case_dir), store)
-        sort.classify(evidence, store)
+        sort.classify([e for e in evidence if not intake.is_container(e)], store)   # a ZIP or email: told at intake
         read.run(meta.case_id, store)
         return store, recompute(store)
     except BaseException:
@@ -137,17 +155,37 @@ def recompute(store: Store) -> Result:
                      + (f" and up to {fmt_rs(ceiling)} where no statement is in yet" if ceiling else "")
                      + "; shares " + ", ".join(f"{s.victim_id} {fmt_rs(s.total_paise)}" for s in shares))
     store.replace("checks", [(k.check_id, k) for k in split_checks], group="split")
+    bank_holds = holdcheck.run(store, rows, entities, res.splits[approve.HOLD_BASIS.value])  # checks only (WP1)
+    links = crosscase.run(store)                          # this case into the shared index; links to other cases
     approve.record_candidates(store)                      # holds as the officer left them (stale when changed)
     res.checks = store.all("checks")
     seeds = sum(len(v.seed_transfer_ids) for v in victims)
     serious = sum(k.severity == Severity.serious for k in res.checks)
     text = (f"Split the money under both SOP rules ({seeds} confirmed victim payment(s)). " + ". ".join(lines) + ". "
             + (f"{serious} serious check(s) open: results are provisional." if serious
-               else "No serious check is open."))
+               else "No serious check is open.")
+            + (" " + holdcheck.summary(bank_holds) if bank_holds else "") + crosscase_words(links))
+    res.behaviour = behaviour.run(transfers, entities, victims, statements, store.all("observations"))  # never money
+    if res.behaviour:                                     # account behaviour: facts by fixed rules, after the split
+        text += (f" Account behaviour by fixed rules for {len(res.behaviour)} account(s) that received victim money ("
+                 + ", ".join(f"{b.account}: {b.pattern_words.lower()}" for b in res.behaviour)
+                 + "); facts only, the officer decides.")
     log.record(store.case_id, revision, "split", "split_both_rules", text,
                counts=(len(transfers), len(transfers), 0, 0), duration_ms=int((perf_counter() - started) * 1000),
                warnings=[k.message for k in split_checks if k.severity == Severity.serious], runs_dir=store.runs_dir)
     return res
+
+
+def crosscase_words(links: list[Check]) -> str:
+    """The process log's words for the cross-case links ("" when there are none)."""
+    found = [k for k in links if k.code == CheckCode.ACCOUNT_IN_OTHER_CASE]
+    full = sum(k.observed.get("match") == "full" for k in found)
+    same = sum(k.observed.get("match") == "same_complaints" for k in found)
+    masked = sum(k.observed.get("match") == "masked" for k in found)
+    parts = ([f"{full} account(s), UPI ID(s) or UTR(s) also in another case"] if full else []) + (
+        [f"{same} other case(s) with the same complaints"] if same else []) + (
+        [f"{masked} possible masked-number match(es)"] if masked else [])
+    return f" Other cases: {'; '.join(parts)}." if parts else ""
 
 
 def confirm_proposed_seeds(store: Store, decided_by: str) -> int:
@@ -157,6 +195,7 @@ def confirm_proposed_seeds(store: Store, decided_by: str) -> int:
     revision = store.revision()
     seq = len(store.decisions())
     confirmed = []
+    names = {x.victim_id: x.name_label for x in store.all("victims")}
     for k in store.all("checks"):
         if k.code != CheckCode.SEED_PROPOSED or not k.transfer_ids:
             continue
@@ -174,7 +213,8 @@ def confirm_proposed_seeds(store: Store, decided_by: str) -> int:
                             decided_at=now_ist(), decided_by=decided_by)
         store.add_decision(decision)
         latest[(DecisionTargetType.seed.value, tid)] = decision
-        confirmed.append(f"{tid} as {k.expected['victim_id']}")
+        confirmed.append(f"UTR {t.utr or 'none'} ({fmt_rs(t.amount_paise)}) as "      # no internal id (bug 11)
+                         f"{names.get(k.expected['victim_id'], 'the victim')}'s")
     if confirmed:
         store.bump()
         log.record(store.case_id, store.revision(), "decision", "confirm_seed",
@@ -184,7 +224,7 @@ def confirm_proposed_seeds(store: Store, decided_by: str) -> int:
 
 
 def main(argv=None) -> int:
-    """python -m sakshya_trail.pipeline data/cases/C01 [--confirm-seeds] [--runs DIR]
+    """python -m sakshya_trail.pipeline data/extra_reference/cases/C01 [--confirm-seeds] [--runs DIR]
 
     Runs a case folder from files to split, offline, and prints what the officer would see first. The run's
     store and process log go to a fresh temporary folder unless --runs is given."""

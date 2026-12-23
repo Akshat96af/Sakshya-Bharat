@@ -1,0 +1,198 @@
+{
+ "_how": "Each ../gptimg picture with one kind of damage (make_degraded.py, Pillow + numpy seed 2212, no AI). Values are what a careful person reads off the damaged picture: all stayed readable, so they equal the clean truth. Scored once.",
+ "samples": [
+  {
+   "file": "app_success_lowres.jpg",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "634812095527",
+   "amount_paise": 1245000,
+   "payer": "acct:3916",
+   "payee": "meena.j47@okhdfc",
+   "ts": "2026-12-12T14:05:00+05:30",
+   "note": "status bar 14:07 is the phone clock, not the payment time; degraded: lowres [('width', 400), ('jpeg', 35)]",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "app_failed_blur.jpg",
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "735190246618",
+   "amount_paise": 899900,
+   "payer": "acct:7720",
+   "payee": "arjun.mehta09@ybl",
+   "ts": "2026-12-09T23:42:00+05:30",
+   "note": "degraded: blur [('blur', 1.8), ('jpeg', 85)]",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "app_pending_dark_jpeg12.jpg",
+   "kind": "payment_app",
+   "status": "pending",
+   "utr": "635410287793",
+   "amount_paise": 3200000,
+   "payer": "acct:6075",
+   "payee": "harishtraders@okaxis",
+   "ts": "2026-12-17T09:14:00+05:30",
+   "note": "dark theme; degraded: jpeg12 [('jpeg', 12)]",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "phone_photo_lowres_noise.jpg",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "512907364481",
+   "amount_paise": 4500000,
+   "payer": "acct:0458",
+   "payee": "rohit.s21@paytm",
+   "ts": "2026-12-15T19:48:00+05:30",
+   "note": "camera photo of a phone lying on a table, tilted, faint glare; degraded: lowres_noise [('width', 420), ('noise', 14), ('jpeg', 60)]",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "debit_sms_sideways.jpg",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "436190827715",
+   "amount_paise": 2500000,
+   "payer": "acct:5512",
+   "payee": "lokesh.p88@okicici",
+   "ts": "2026-12-14T10:31:00+05:30",
+   "note": "1800-000-1111 is a helpline; degraded: sideways [('rotate90', 1), ('jpeg', 80)]",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "credit_sms_tilt.jpg",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "357204198830",
+   "amount_paise": 780000,
+   "payer": "priya.n55@okaxis",
+   "payee": "acct:2290",
+   "ts": "2026-12-11T00:00:00+05:30",
+   "note": "credit: the money came from the UPI ID into the account; only a date in the SMS; degraded: tilt [('tilt', 6), ('jpeg', 50)]",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "hindi_sms_blur.jpg",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "418036529170",
+   "amount_paise": 1550000,
+   "payer": "acct:6631",
+   "payee": null,
+   "ts": "2026-12-13T18:02:00+05:30",
+   "note": "Hindi (Devanagari) SMS; degraded: blur [('blur', 1.5), ('jpeg', 85)]",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "imps_sms_lowres.jpg",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "635221470938",
+   "amount_paise": 6000000,
+   "payer": "acct:8843",
+   "payee": "acct:2207",
+   "ts": "2026-12-16T13:22:00+05:30",
+   "note": "degraded: lowres [('width', 380), ('jpeg', 30)]",
+   "extras": {
+    "ifsc": "KOSI0004512"
+   },
+   "rows": null
+  },
+  {
+   "file": "bank_transfer_faded_noise.jpg",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "KOSIN26350718244",
+   "amount_paise": 19500000,
+   "payer": "acct:4407",
+   "payee": "acct:9183",
+   "ts": "2026-12-16T18:40:12+05:30",
+   "note": "NEFT on a net banking web page; amount in Indian grouping (1,95,000.00); degraded: faded_noise [('contrast', 0.45), ('noise', 18), ('jpeg', 70)]",
+   "extras": {
+    "ifsc": "VEGA0321456"
+   },
+   "rows": null
+  },
+  {
+   "file": "chat_upi_tilt.jpg",
+   "kind": "chat_instruction",
+   "status": null,
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": "fastloan.desk@ybl",
+   "ts": null,
+   "note": "scam chat: no payment happened; Rs 4,999 is the fee asked for, not a payment; degraded: tilt [('tilt', -5), ('jpeg', 70)]",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "chat_account_jpeg15.jpg",
+   "kind": "chat_instruction",
+   "status": null,
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": "acct:50210037746612",
+   "ts": null,
+   "note": "scam chat with bank transfer details; degraded: jpeg15 [('jpeg', 15)]",
+   "extras": {
+    "payee_account": "50210037746612",
+    "ifsc": "VEGA0118802"
+   },
+   "rows": null
+  },
+  {
+   "file": "cropped_blur.jpg",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "721458390662",
+   "amount_paise": null,
+   "payer": "acct:1184",
+   "payee": null,
+   "ts": null,
+   "note": "amount, date and the To row are cut off; degraded: blur [('blur', 2.2), ('jpeg', 85)]",
+   "extras": {},
+   "rows": null
+  },
+  {
+   "file": "history_lowres.jpg",
+   "kind": "transaction_list",
+   "status": "success",
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": null,
+   "ts": null,
+   "note": "degraded: lowres [('width', 420), ('jpeg', 40)]",
+   "extras": {},
+   "rows": [
+    {
+     "utr": "637518204466",
+     "amount_paise": 235000
+    },
+    {
+     "utr": "637509931870",
+     "amount_paise": 1200000
+    },
+    {
+     "utr": "637422185093",
+     "amount_paise": 560000
+    },
+    {
+     "utr": "637306647212",
+     "amount_paise": 39900
+    }
+   ]
+  }
+ ]
+}

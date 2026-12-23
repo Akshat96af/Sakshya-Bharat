@@ -1,0 +1,7854 @@
+{
+ "_how": "data/build_case7_printout.py (seed 7): M1's statement in the judges' Bank of India sweep-account layout, rows and pages drawn by data/build_onspot_statement.py; every name, account, UTR and amount is invented. page: the PDF page a row starts on; line: its printed line on that page, counted from the top (the first line of the row: date, particulars, amounts). class: trail (this case's money), genuine (the holder's own or other senders' money), unrelated (interest).",
+ "file": "statements/M1_bankofindia.pdf",
+ "pages": 17,
+ "bank": "Bank of India",
+ "layout": "boi_sweep_statement",
+ "account": "999200000901",
+ "customer_id": "731900907",
+ "holder": "MR SYNTHETIC HOLDER THIRTY ONE",
+ "period": [
+  "2026-08-10",
+  "2026-12-21"
+ ],
+ "opening_balance_paise": 0,
+ "closing_balance_paise": 24865257,
+ "counts": {
+  "rows": 439,
+  "debits": 16,
+  "credits": 423,
+  "dr_balances": 18,
+  "wrapped": 423,
+  "trail": 5,
+  "before_first_victim": 295
+ },
+ "rows": [
+  {
+   "n": 1,
+   "date": "2026-08-12",
+   "particulars": "UPI/139099603082/CR/ANIL  /ICIC/916346942/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 1000,
+   "balance_paise": 1000,
+   "ref": "139099603082",
+   "party": {
+    "name": "ANIL",
+    "bank": "ICIC",
+    "handle": "916346942"
+   },
+   "page": 2,
+   "line": 13,
+   "class": "genuine"
+  },
+  {
+   "n": 2,
+   "date": "2026-08-15",
+   "particulars": "UPI/181909378657/CR/RAJESH/AUBL/721065522/Snz",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 1100,
+   "balance_paise": 2100,
+   "ref": "181909378657",
+   "party": {
+    "name": "RAJESH",
+    "bank": "AUBL",
+    "handle": "721065522"
+   },
+   "page": 2,
+   "line": 16,
+   "class": "genuine"
+  },
+  {
+   "n": 3,
+   "date": "2026-08-18",
+   "particulars": "UPI/574911862527/CR/POOJA /CNRB/poojakuma/KH8",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 1100,
+   "balance_paise": 3200,
+   "ref": "574911862527",
+   "party": {
+    "name": "POOJA",
+    "bank": "CNRB",
+    "handle": "poojakuma"
+   },
+   "page": 2,
+   "line": 19,
+   "class": "genuine"
+  },
+  {
+   "n": 4,
+   "date": "2026-08-21",
+   "particulars": "UPI/979711471049/CR/Mrs AN/PPIW/846520360/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 1100,
+   "balance_paise": 4300,
+   "ref": "979711471049",
+   "party": {
+    "name": "Mrs AN",
+    "bank": "PPIW",
+    "handle": "846520360"
+   },
+   "page": 2,
+   "line": 22,
+   "class": "genuine"
+  },
+  {
+   "n": 5,
+   "date": "2026-08-21",
+   "particulars": "IMPSUAIB/674650752917/UAIBTransfer to family",
+   "kind": "imps",
+   "direction": "debit",
+   "amount_paise": 1100,
+   "balance_paise": 3200,
+   "ref": "674650752917",
+   "party": {},
+   "page": 2,
+   "line": 25,
+   "class": "genuine"
+  },
+  {
+   "n": 6,
+   "date": "2026-08-21",
+   "particulars": "UNAWBNEFT/BKID603423667127/KSBK/A ONE MOBILES",
+   "kind": "neft",
+   "direction": "debit",
+   "amount_paise": 1000,
+   "balance_paise": 2200,
+   "ref": "BKID603423667127",
+   "party": {
+    "name": "A ONE MOBILES",
+    "bank": "KKBK"
+   },
+   "page": 2,
+   "line": 28,
+   "class": "genuine"
+  },
+  {
+   "n": 7,
+   "date": "2026-08-21",
+   "particulars": "IMPSUAIB/684268465632/UAIB1",
+   "kind": "imps",
+   "direction": "debit",
+   "amount_paise": 1800,
+   "balance_paise": 400,
+   "ref": "684268465632",
+   "party": {},
+   "page": 2,
+   "line": 31,
+   "class": "genuine"
+  },
+  {
+   "n": 8,
+   "date": "2026-10-27",
+   "particulars": "UPI/528907866661/CR/KAVITA/AUBL/810439547/zRN",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 20000,
+   "balance_paise": 20400,
+   "ref": "528907866661",
+   "party": {
+    "name": "KAVITA",
+    "bank": "AUBL",
+    "handle": "810439547"
+   },
+   "page": 2,
+   "line": 33,
+   "class": "genuine"
+  },
+  {
+   "n": 9,
+   "date": "2026-10-27",
+   "particulars": "UPI/901396245957/CR/ASHA  /UTIB/620992925/Lgz",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49925,
+   "balance_paise": 70325,
+   "ref": "901396245957",
+   "party": {
+    "name": "ASHA",
+    "bank": "UTIB",
+    "handle": "620992925"
+   },
+   "page": 2,
+   "line": 36,
+   "class": "genuine"
+  },
+  {
+   "n": 10,
+   "date": "2026-10-27",
+   "particulars": "UPI/728038528084/CR/ROHIT /BKID/889494607/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19960,
+   "balance_paise": 90285,
+   "ref": "728038528084",
+   "party": {
+    "name": "ROHIT",
+    "bank": "BKID",
+    "handle": "889494607"
+   },
+   "page": 2,
+   "line": 39,
+   "class": "genuine"
+  },
+  {
+   "n": 11,
+   "date": "2026-10-27",
+   "particulars": "UPI/853933633875/CR/Mr MAN/CNRB/767186672/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 999990,
+   "balance_paise": 1090275,
+   "ref": "853933633875",
+   "party": {
+    "name": "Mr MAN",
+    "bank": "CNRB",
+    "handle": "767186672"
+   },
+   "page": 2,
+   "line": 42,
+   "class": "genuine"
+  },
+  {
+   "n": 12,
+   "date": "2026-10-27",
+   "particulars": "UPI/513137353799/CR/ROHIT /CBIN/rohit_828/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199936,
+   "balance_paise": 1290211,
+   "ref": "513137353799",
+   "party": {
+    "name": "ROHIT",
+    "bank": "CBIN",
+    "handle": "rohit_828"
+   },
+   "page": 2,
+   "line": 45,
+   "class": "genuine"
+  },
+  {
+   "n": 13,
+   "date": "2026-10-27",
+   "particulars": "UPI/676122202972/CR/Ms PAN/UTIB/pankajkum/Sxf",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299984,
+   "balance_paise": 1590195,
+   "ref": "676122202972",
+   "party": {
+    "name": "Ms PAN",
+    "bank": "UTIB",
+    "handle": "pankajkum"
+   },
+   "page": 2,
+   "line": 48,
+   "class": "genuine"
+  },
+  {
+   "n": 14,
+   "date": "2026-10-27",
+   "particulars": "UPI/330434839548/CR/VINOD /PPIW/695830305/iD7",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99961,
+   "balance_paise": 1690156,
+   "ref": "330434839548",
+   "party": {
+    "name": "VINOD",
+    "bank": "PPIW",
+    "handle": "695830305"
+   },
+   "page": 2,
+   "line": 51,
+   "class": "genuine"
+  },
+  {
+   "n": 15,
+   "date": "2026-10-27",
+   "particulars": "UPI/290222791805/CR/PANKAJ/JIOP/767104270/b7E",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 50000,
+   "balance_paise": 1740156,
+   "ref": "290222791805",
+   "party": {
+    "name": "PANKAJ",
+    "bank": "JIOP",
+    "handle": "767104270"
+   },
+   "page": 2,
+   "line": 54,
+   "class": "genuine"
+  },
+  {
+   "n": 16,
+   "date": "2026-10-27",
+   "particulars": "UPI/801759898347/CR/Mr DEE/BARB/664515374/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99962,
+   "balance_paise": 1840118,
+   "ref": "801759898347",
+   "party": {
+    "name": "Mr DEE",
+    "bank": "BARB",
+    "handle": "664515374"
+   },
+   "page": 2,
+   "line": 57,
+   "class": "genuine"
+  },
+  {
+   "n": 17,
+   "date": "2026-10-27",
+   "particulars": "UPI/261675136134/CR/Mrs LA/UBIN/lalitkuma/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49965,
+   "balance_paise": 1890083,
+   "ref": "261675136134",
+   "party": {
+    "name": "Mrs LA",
+    "bank": "UBIN",
+    "handle": "lalitkuma"
+   },
+   "page": 2,
+   "line": 60,
+   "class": "genuine"
+  },
+  {
+   "n": 18,
+   "date": "2026-10-27",
+   "particulars": "UPI/167232686563/CR/Mrs ZA/BKID/760222752/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199920,
+   "balance_paise": 2090003,
+   "ref": "167232686563",
+   "party": {
+    "name": "Mrs ZA",
+    "bank": "BKID",
+    "handle": "760222752"
+   },
+   "page": 2,
+   "line": 63,
+   "class": "genuine"
+  },
+  {
+   "n": 19,
+   "date": "2026-10-27",
+   "particulars": "UPI/894811311440/CR/POOJA /IPOS/651268683/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 50000,
+   "balance_paise": 2140003,
+   "ref": "894811311440",
+   "party": {
+    "name": "POOJA",
+    "bank": "IPOS",
+    "handle": "651268683"
+   },
+   "page": 2,
+   "line": 66,
+   "class": "genuine"
+  },
+  {
+   "n": 20,
+   "date": "2026-10-27",
+   "particulars": "UPI/140261401419/CR/Ms GAU/UBIN/985206750/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 500000,
+   "balance_paise": 2640003,
+   "ref": "140261401419",
+   "party": {
+    "name": "Ms GAU",
+    "bank": "UBIN",
+    "handle": "985206750"
+   },
+   "page": 2,
+   "line": 69,
+   "class": "genuine"
+  },
+  {
+   "n": 21,
+   "date": "2026-10-27",
+   "particulars": "UPI/240234483478/CR/DINESH/PPIW/876754900/Xrh",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 300000,
+   "balance_paise": 2940003,
+   "ref": "240234483478",
+   "party": {
+    "name": "DINESH",
+    "bank": "PPIW",
+    "handle": "876754900"
+   },
+   "page": 2,
+   "line": 72,
+   "class": "genuine"
+  },
+  {
+   "n": 22,
+   "date": "2026-10-27",
+   "particulars": "UPI/371678684335/CR/MANOJ /JIOP/765215553/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99903,
+   "balance_paise": 3039906,
+   "ref": "371678684335",
+   "party": {
+    "name": "MANOJ",
+    "bank": "JIOP",
+    "handle": "765215553"
+   },
+   "page": 2,
+   "line": 75,
+   "class": "genuine"
+  },
+  {
+   "n": 23,
+   "date": "2026-10-27",
+   "particulars": "IMPSUAIB/602014620168/UAIB12",
+   "kind": "imps",
+   "direction": "debit",
+   "amount_paise": 2614300,
+   "balance_paise": 425606,
+   "ref": "602014620168",
+   "party": {},
+   "page": 2,
+   "line": 78,
+   "class": "genuine"
+  },
+  {
+   "n": 24,
+   "date": "2026-10-27",
+   "particulars": "UPI/530435205617/CR/REKHA /IPOS/845318178/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99906,
+   "balance_paise": 525512,
+   "ref": "530435205617",
+   "party": {
+    "name": "REKHA",
+    "bank": "IPOS",
+    "handle": "845318178"
+   },
+   "page": 2,
+   "line": 80,
+   "class": "genuine"
+  },
+  {
+   "n": 25,
+   "date": "2026-10-27",
+   "particulars": "UPI/060443198296/CR/Ms SAL/UBIN/salmankum/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29932,
+   "balance_paise": 555444,
+   "ref": "060443198296",
+   "party": {
+    "name": "Ms SAL",
+    "bank": "UBIN",
+    "handle": "salmankum"
+   },
+   "page": 2,
+   "line": 83,
+   "class": "genuine"
+  },
+  {
+   "n": 26,
+   "date": "2026-10-27",
+   "particulars": "UPI/288909310025/CR/Geeta /DBSS/988796771/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199964,
+   "balance_paise": 755408,
+   "ref": "288909310025",
+   "party": {
+    "name": "Geeta",
+    "bank": "DBSS",
+    "handle": "988796771"
+   },
+   "page": 2,
+   "line": 86,
+   "class": "genuine"
+  },
+  {
+   "n": 27,
+   "date": "2026-10-27",
+   "particulars": "UPI/071881817414/CR/SHIVAM/DBSS/762537577/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 999958,
+   "balance_paise": 1755366,
+   "ref": "071881817414",
+   "party": {
+    "name": "SHIVAM",
+    "bank": "DBSS",
+    "handle": "762537577"
+   },
+   "page": 3,
+   "line": 1,
+   "class": "genuine"
+  },
+  {
+   "n": 28,
+   "date": "2026-10-27",
+   "particulars": "UPI/319254499207/CR/VIKAS /INDB/892352788/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29930,
+   "balance_paise": 1785296,
+   "ref": "319254499207",
+   "party": {
+    "name": "VIKAS",
+    "bank": "INDB",
+    "handle": "892352788"
+   },
+   "page": 3,
+   "line": 4,
+   "class": "genuine"
+  },
+  {
+   "n": 29,
+   "date": "2026-10-27",
+   "particulars": "UPI/718341704718/CR/Mrs DE/FINO/859892794/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9987,
+   "balance_paise": 1795283,
+   "ref": "718341704718",
+   "party": {
+    "name": "Mrs DE",
+    "bank": "FINO",
+    "handle": "859892794"
+   },
+   "page": 3,
+   "line": 7,
+   "class": "genuine"
+  },
+  {
+   "n": 30,
+   "date": "2026-10-27",
+   "particulars": "UPI/452984153776/CR/Pramod/BARB/625219289/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 999935,
+   "balance_paise": 2795218,
+   "ref": "452984153776",
+   "party": {
+    "name": "Pramod",
+    "bank": "BARB",
+    "handle": "625219289"
+   },
+   "page": 3,
+   "line": 10,
+   "class": "genuine"
+  },
+  {
+   "n": 31,
+   "date": "2026-10-27",
+   "particulars": "UPI/515055613044/CR/Mrs SA/IDIB/sachin_35/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 10000,
+   "balance_paise": 2805218,
+   "ref": "515055613044",
+   "party": {
+    "name": "Mrs SA",
+    "bank": "IDIB",
+    "handle": "sachin_35"
+   },
+   "page": 3,
+   "line": 13,
+   "class": "genuine"
+  },
+  {
+   "n": 32,
+   "date": "2026-10-27",
+   "particulars": "UPI/423468535606/CR/Asha  /UBIN/asha.105/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49976,
+   "balance_paise": 2855194,
+   "ref": "423468535606",
+   "party": {
+    "name": "Asha",
+    "bank": "UBIN",
+    "handle": "asha.105"
+   },
+   "page": 3,
+   "line": 16,
+   "class": "genuine"
+  },
+  {
+   "n": 33,
+   "date": "2026-10-27",
+   "particulars": "UPI/708227654444/CR/Mrs KA/YESB/779201662/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 499971,
+   "balance_paise": 3355165,
+   "ref": "708227654444",
+   "party": {
+    "name": "Mrs KA",
+    "bank": "YESB",
+    "handle": "779201662"
+   },
+   "page": 3,
+   "line": 19,
+   "class": "genuine"
+  },
+  {
+   "n": 34,
+   "date": "2026-10-27",
+   "particulars": "UPI/878375762833/CR/Mr ROH/UTIB/718071381/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 50000,
+   "balance_paise": 3405165,
+   "ref": "878375762833",
+   "party": {
+    "name": "Mr ROH",
+    "bank": "UTIB",
+    "handle": "718071381"
+   },
+   "page": 3,
+   "line": 22,
+   "class": "genuine"
+  },
+  {
+   "n": 35,
+   "date": "2026-10-27",
+   "particulars": "UPI/668364507495/CR/NEHA  /AUBL/690493872/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9912,
+   "balance_paise": 3415077,
+   "ref": "668364507495",
+   "party": {
+    "name": "NEHA",
+    "bank": "AUBL",
+    "handle": "690493872"
+   },
+   "page": 3,
+   "line": 25,
+   "class": "genuine"
+  },
+  {
+   "n": 36,
+   "date": "2026-10-27",
+   "particulars": "UPI/020679701687/CR/KAMAL /PUNB/956368110/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19981,
+   "balance_paise": 3435058,
+   "ref": "020679701687",
+   "party": {
+    "name": "KAMAL",
+    "bank": "PUNB",
+    "handle": "956368110"
+   },
+   "page": 3,
+   "line": 28,
+   "class": "genuine"
+  },
+  {
+   "n": 37,
+   "date": "2026-10-27",
+   "particulars": "UPI/180023904248/CR/DEEPAK/JIOP/deepak965/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 1000000,
+   "balance_paise": 4435058,
+   "ref": "180023904248",
+   "party": {
+    "name": "DEEPAK",
+    "bank": "JIOP",
+    "handle": "deepak965"
+   },
+   "page": 3,
+   "line": 31,
+   "class": "genuine"
+  },
+  {
+   "n": 38,
+   "date": "2026-10-27",
+   "particulars": "IMPSUAIB/648936439008/UAIB3",
+   "kind": "imps",
+   "direction": "debit",
+   "amount_paise": 4124600,
+   "balance_paise": 310458,
+   "ref": "648936439008",
+   "party": {},
+   "page": 3,
+   "line": 34,
+   "class": "genuine"
+  },
+  {
+   "n": 39,
+   "date": "2026-10-27",
+   "particulars": "UPI/400376143653/CR/Ms Vik/FINO/713144007/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 999941,
+   "balance_paise": 1310399,
+   "ref": "400376143653",
+   "party": {
+    "name": "Ms Vik",
+    "bank": "FINO",
+    "handle": "713144007"
+   },
+   "page": 3,
+   "line": 36,
+   "class": "genuine"
+  },
+  {
+   "n": 40,
+   "date": "2026-10-27",
+   "particulars": "UPI/137343373441/CR/RAJESH/BARB/889363395/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49992,
+   "balance_paise": 1360391,
+   "ref": "137343373441",
+   "party": {
+    "name": "RAJESH",
+    "bank": "BARB",
+    "handle": "889363395"
+   },
+   "page": 3,
+   "line": 39,
+   "class": "genuine"
+  },
+  {
+   "n": 41,
+   "date": "2026-10-27",
+   "particulars": "UPI/030926002675/CR/KAVITA/HDFC/kavitakum/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 999924,
+   "balance_paise": 2360315,
+   "ref": "030926002675",
+   "party": {
+    "name": "KAVITA",
+    "bank": "HDFC",
+    "handle": "kavitakum"
+   },
+   "page": 3,
+   "line": 42,
+   "class": "genuine"
+  },
+  {
+   "n": 42,
+   "date": "2026-10-27",
+   "particulars": "UPI/557210141561/CR/NITIN /JIOP/nitin320/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199922,
+   "balance_paise": 2560237,
+   "ref": "557210141561",
+   "party": {
+    "name": "NITIN",
+    "bank": "JIOP",
+    "handle": "nitin320"
+   },
+   "page": 3,
+   "line": 45,
+   "class": "genuine"
+  },
+  {
+   "n": 43,
+   "date": "2026-10-27",
+   "particulars": "UPI/873557063606/CR/Ms Pan/YESB/931014827/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99949,
+   "balance_paise": 2660186,
+   "ref": "873557063606",
+   "party": {
+    "name": "Ms Pan",
+    "bank": "YESB",
+    "handle": "931014827"
+   },
+   "page": 3,
+   "line": 48,
+   "class": "genuine"
+  },
+  {
+   "n": 44,
+   "date": "2026-10-27",
+   "particulars": "UPI/590454409103/CR/ARJUN /ICIC/arjun.372/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 10000,
+   "balance_paise": 2670186,
+   "ref": "590454409103",
+   "party": {
+    "name": "ARJUN",
+    "bank": "ICIC",
+    "handle": "arjun.372"
+   },
+   "page": 3,
+   "line": 51,
+   "class": "genuine"
+  },
+  {
+   "n": 45,
+   "date": "2026-10-27",
+   "particulars": "UPI/204293557591/CR/Ms PRA/YESB/pramodkum/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19960,
+   "balance_paise": 2690146,
+   "ref": "204293557591",
+   "party": {
+    "name": "Ms PRA",
+    "bank": "YESB",
+    "handle": "pramodkum"
+   },
+   "page": 3,
+   "line": 54,
+   "class": "genuine"
+  },
+  {
+   "n": 46,
+   "date": "2026-10-27",
+   "particulars": "UPI/114913167723/CR/LALIT /HDFC/827254213/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49921,
+   "balance_paise": 2740067,
+   "ref": "114913167723",
+   "party": {
+    "name": "LALIT",
+    "bank": "HDFC",
+    "handle": "827254213"
+   },
+   "page": 3,
+   "line": 57,
+   "class": "genuine"
+  },
+  {
+   "n": 47,
+   "date": "2026-10-27",
+   "particulars": "UPI/945443732332/CR/Mrs LA/UTIB/lalit.301/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19987,
+   "balance_paise": 2760054,
+   "ref": "945443732332",
+   "party": {
+    "name": "Mrs LA",
+    "bank": "UTIB",
+    "handle": "lalit.301"
+   },
+   "page": 3,
+   "line": 60,
+   "class": "genuine"
+  },
+  {
+   "n": 48,
+   "date": "2026-10-27",
+   "particulars": "UPI/010737504310/CR/NEHA  /PUNB/779754634/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29925,
+   "balance_paise": 2789979,
+   "ref": "010737504310",
+   "party": {
+    "name": "NEHA",
+    "bank": "PUNB",
+    "handle": "779754634"
+   },
+   "page": 3,
+   "line": 63,
+   "class": "genuine"
+  },
+  {
+   "n": 49,
+   "date": "2026-10-27",
+   "particulars": "UPI/530552034093/CR/JAVED /CNRB/893214798/QXR",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19975,
+   "balance_paise": 2809954,
+   "ref": "530552034093",
+   "party": {
+    "name": "JAVED",
+    "bank": "CNRB",
+    "handle": "893214798"
+   },
+   "page": 3,
+   "line": 66,
+   "class": "genuine"
+  },
+  {
+   "n": 50,
+   "date": "2026-10-27",
+   "particulars": "UPI/871616828126/CR/VIVEK /IDIB/695392664/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199953,
+   "balance_paise": 3009907,
+   "ref": "871616828126",
+   "party": {
+    "name": "VIVEK",
+    "bank": "IDIB",
+    "handle": "695392664"
+   },
+   "page": 3,
+   "line": 69,
+   "class": "genuine"
+  },
+  {
+   "n": 51,
+   "date": "2026-10-27",
+   "particulars": "UPI/053663062611/CR/VINOD /HDFC/854461504/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99937,
+   "balance_paise": 3109844,
+   "ref": "053663062611",
+   "party": {
+    "name": "VINOD",
+    "bank": "HDFC",
+    "handle": "854461504"
+   },
+   "page": 3,
+   "line": 72,
+   "class": "genuine"
+  },
+  {
+   "n": 52,
+   "date": "2026-10-27",
+   "particulars": "UPI/958225428211/CR/HARISH/PPIW/919559642/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49959,
+   "balance_paise": 3159803,
+   "ref": "958225428211",
+   "party": {
+    "name": "HARISH",
+    "bank": "PPIW",
+    "handle": "919559642"
+   },
+   "page": 3,
+   "line": 75,
+   "class": "genuine"
+  },
+  {
+   "n": 53,
+   "date": "2026-10-27",
+   "particulars": "UPI/619239693729/CR/Naveen/HDFC/naveen_32/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49926,
+   "balance_paise": 3209729,
+   "ref": "619239693729",
+   "party": {
+    "name": "Naveen",
+    "bank": "HDFC",
+    "handle": "naveen_32"
+   },
+   "page": 3,
+   "line": 78,
+   "class": "genuine"
+  },
+  {
+   "n": 54,
+   "date": "2026-10-28",
+   "particulars": "UPI/051697846493/CR/HARISH/BKID/714412974/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29967,
+   "balance_paise": 3239696,
+   "ref": "051697846493",
+   "party": {
+    "name": "HARISH",
+    "bank": "BKID",
+    "handle": "714412974"
+   },
+   "page": 3,
+   "line": 81,
+   "class": "genuine"
+  },
+  {
+   "n": 55,
+   "date": "2026-10-28",
+   "particulars": "UPI/797276112565/CR/SALMAN/SBIN/salman_47/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49958,
+   "balance_paise": 3289654,
+   "ref": "797276112565",
+   "party": {
+    "name": "SALMAN",
+    "bank": "SBIN",
+    "handle": "salman_47"
+   },
+   "page": 3,
+   "line": 84,
+   "class": "genuine"
+  },
+  {
+   "n": 56,
+   "date": "2026-10-28",
+   "particulars": "UPI/108620191327/CR/VINOD /BKID/893498038/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9966,
+   "balance_paise": 3299620,
+   "ref": "108620191327",
+   "party": {
+    "name": "VINOD",
+    "bank": "BKID",
+    "handle": "893498038"
+   },
+   "page": 3,
+   "line": 87,
+   "class": "genuine"
+  },
+  {
+   "n": 57,
+   "date": "2026-10-28",
+   "particulars": "UPI/259472487394/CR/Ms Viv/PUNB/875545994/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29922,
+   "balance_paise": 3329542,
+   "ref": "259472487394",
+   "party": {
+    "name": "Ms Viv",
+    "bank": "PUNB",
+    "handle": "875545994"
+   },
+   "page": 4,
+   "line": 2,
+   "class": "genuine"
+  },
+  {
+   "n": 58,
+   "date": "2026-10-28",
+   "particulars": "UPI/624180578891/CR/POOJA /INDB/882980079/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100000,
+   "balance_paise": 3429542,
+   "ref": "624180578891",
+   "party": {
+    "name": "POOJA",
+    "bank": "INDB",
+    "handle": "882980079"
+   },
+   "page": 4,
+   "line": 5,
+   "class": "genuine"
+  },
+  {
+   "n": 59,
+   "date": "2026-10-28",
+   "particulars": "UPI/048449500324/CR/POOJA /KKBK/845522476/mRZ",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29951,
+   "balance_paise": 3459493,
+   "ref": "048449500324",
+   "party": {
+    "name": "POOJA",
+    "bank": "KKBK",
+    "handle": "845522476"
+   },
+   "page": 4,
+   "line": 8,
+   "class": "genuine"
+  },
+  {
+   "n": 60,
+   "date": "2026-10-28",
+   "particulars": "UPI/858369492359/CR/POOJA /PUNB/pooja23/yvg",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99966,
+   "balance_paise": 3559459,
+   "ref": "858369492359",
+   "party": {
+    "name": "POOJA",
+    "bank": "PUNB",
+    "handle": "pooja23"
+   },
+   "page": 4,
+   "line": 11,
+   "class": "genuine"
+  },
+  {
+   "n": 61,
+   "date": "2026-10-28",
+   "particulars": "UPI/464008599798/CR/Ms AMI/BKID/678527287/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 200000,
+   "balance_paise": 3759459,
+   "ref": "464008599798",
+   "party": {
+    "name": "Ms AMI",
+    "bank": "BKID",
+    "handle": "678527287"
+   },
+   "page": 4,
+   "line": 14,
+   "class": "genuine"
+  },
+  {
+   "n": 62,
+   "date": "2026-10-28",
+   "particulars": "UPI/109832638986/CR/AMIT  /SBIN/727095754/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 200000,
+   "balance_paise": 3959459,
+   "ref": "109832638986",
+   "party": {
+    "name": "AMIT",
+    "bank": "SBIN",
+    "handle": "727095754"
+   },
+   "page": 4,
+   "line": 17,
+   "class": "genuine"
+  },
+  {
+   "n": 63,
+   "date": "2026-10-28",
+   "particulars": "UPI/066717231430/CR/NAVEEN/HDFC/naveen_73/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 200000,
+   "balance_paise": 4159459,
+   "ref": "066717231430",
+   "party": {
+    "name": "NAVEEN",
+    "bank": "HDFC",
+    "handle": "naveen_73"
+   },
+   "page": 4,
+   "line": 20,
+   "class": "genuine"
+  },
+  {
+   "n": 64,
+   "date": "2026-10-28",
+   "particulars": "UPI/443180243325/CR/Mrs MA/DBSS/983630095/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19989,
+   "balance_paise": 4179448,
+   "ref": "443180243325",
+   "party": {
+    "name": "Mrs MA",
+    "bank": "DBSS",
+    "handle": "983630095"
+   },
+   "page": 4,
+   "line": 23,
+   "class": "genuine"
+  },
+  {
+   "n": 65,
+   "date": "2026-10-28",
+   "particulars": "UPI/006394369919/CR/Lalit /DBSS/lalit_484/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19977,
+   "balance_paise": 4199425,
+   "ref": "006394369919",
+   "party": {
+    "name": "Lalit",
+    "bank": "DBSS",
+    "handle": "lalit_484"
+   },
+   "page": 4,
+   "line": 26,
+   "class": "genuine"
+  },
+  {
+   "n": 66,
+   "date": "2026-10-28",
+   "particulars": "UPI/010195381613/CR/ANKIT /CNRB/785241364/iWT",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 500000,
+   "balance_paise": 4699425,
+   "ref": "010195381613",
+   "party": {
+    "name": "ANKIT",
+    "bank": "CNRB",
+    "handle": "785241364"
+   },
+   "page": 4,
+   "line": 29,
+   "class": "genuine"
+  },
+  {
+   "n": 67,
+   "date": "2026-10-28",
+   "particulars": "IMPSUAIB/601471213455/UAIB2",
+   "kind": "imps",
+   "direction": "debit",
+   "amount_paise": 4041500,
+   "balance_paise": 657925,
+   "ref": "601471213455",
+   "party": {},
+   "page": 4,
+   "line": 32,
+   "class": "genuine"
+  },
+  {
+   "n": 68,
+   "date": "2026-10-28",
+   "particulars": "UPI/906068157089/CR/Mrs Ar/IOBA/arjun_872/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29937,
+   "balance_paise": 687862,
+   "ref": "906068157089",
+   "party": {
+    "name": "Mrs Ar",
+    "bank": "IOBA",
+    "handle": "arjun_872"
+   },
+   "page": 4,
+   "line": 34,
+   "class": "genuine"
+  },
+  {
+   "n": 69,
+   "date": "2026-10-28",
+   "particulars": "UPI/279584924337/CR/Ms SON/YESB/740959698/HgH",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29912,
+   "balance_paise": 717774,
+   "ref": "279584924337",
+   "party": {
+    "name": "Ms SON",
+    "bank": "YESB",
+    "handle": "740959698"
+   },
+   "page": 4,
+   "line": 37,
+   "class": "genuine"
+  },
+  {
+   "n": 70,
+   "date": "2026-10-28",
+   "particulars": "UPI/160534468826/CR/Bablu /PPIW/bablu.365/B98",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19999,
+   "balance_paise": 737773,
+   "ref": "160534468826",
+   "party": {
+    "name": "Bablu",
+    "bank": "PPIW",
+    "handle": "bablu.365"
+   },
+   "page": 4,
+   "line": 40,
+   "class": "genuine"
+  },
+  {
+   "n": 71,
+   "date": "2026-10-28",
+   "particulars": "UPI/827852774932/CR/Mr GAU/CBIN/gaurav.59/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 999959,
+   "balance_paise": 1737732,
+   "ref": "827852774932",
+   "party": {
+    "name": "Mr GAU",
+    "bank": "CBIN",
+    "handle": "gaurav.59"
+   },
+   "page": 4,
+   "line": 43,
+   "class": "genuine"
+  },
+  {
+   "n": 72,
+   "date": "2026-10-28",
+   "particulars": "UPI/598523534121/CR/Mr LAL/IDIB/lalitkuma/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29990,
+   "balance_paise": 1767722,
+   "ref": "598523534121",
+   "party": {
+    "name": "Mr LAL",
+    "bank": "IDIB",
+    "handle": "lalitkuma"
+   },
+   "page": 4,
+   "line": 46,
+   "class": "genuine"
+  },
+  {
+   "n": 73,
+   "date": "2026-10-28",
+   "particulars": "UPI/006638470249/CR/Ms GEE/IDIB/721733750/8AF",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 20000,
+   "balance_paise": 1787722,
+   "ref": "006638470249",
+   "party": {
+    "name": "Ms GEE",
+    "bank": "IDIB",
+    "handle": "721733750"
+   },
+   "page": 4,
+   "line": 49,
+   "class": "genuine"
+  },
+  {
+   "n": 74,
+   "date": "2026-10-28",
+   "particulars": "UPI/321765416362/CR/Ms LAL/AUBL/934541939/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 200000,
+   "balance_paise": 1987722,
+   "ref": "321765416362",
+   "party": {
+    "name": "Ms LAL",
+    "bank": "AUBL",
+    "handle": "934541939"
+   },
+   "page": 4,
+   "line": 52,
+   "class": "genuine"
+  },
+  {
+   "n": 75,
+   "date": "2026-10-28",
+   "particulars": "UPI/067104832385/CR/Mr Ank/JIOP/ankitkuma/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29959,
+   "balance_paise": 2017681,
+   "ref": "067104832385",
+   "party": {
+    "name": "Mr Ank",
+    "bank": "JIOP",
+    "handle": "ankitkuma"
+   },
+   "page": 4,
+   "line": 55,
+   "class": "genuine"
+  },
+  {
+   "n": 76,
+   "date": "2026-10-28",
+   "particulars": "UPI/673268195044/CR/Mrs KA/SBIN/kamal.535/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19970,
+   "balance_paise": 2037651,
+   "ref": "673268195044",
+   "party": {
+    "name": "Mrs KA",
+    "bank": "SBIN",
+    "handle": "kamal.535"
+   },
+   "page": 4,
+   "line": 58,
+   "class": "genuine"
+  },
+  {
+   "n": 77,
+   "date": "2026-10-28",
+   "particulars": "UPI/134683673221/CR/Asha  /DBSS/asha.595/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 50000,
+   "balance_paise": 2087651,
+   "ref": "134683673221",
+   "party": {
+    "name": "Asha",
+    "bank": "DBSS",
+    "handle": "asha.595"
+   },
+   "page": 4,
+   "line": 61,
+   "class": "genuine"
+  },
+  {
+   "n": 78,
+   "date": "2026-10-28",
+   "particulars": "UPI/827534646270/CR/Mr Vik/BKID/960261949/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199961,
+   "balance_paise": 2287612,
+   "ref": "827534646270",
+   "party": {
+    "name": "Mr Vik",
+    "bank": "BKID",
+    "handle": "960261949"
+   },
+   "page": 4,
+   "line": 64,
+   "class": "genuine"
+  },
+  {
+   "n": 79,
+   "date": "2026-10-28",
+   "particulars": "UPI/246019528590/CR/Mrs LA/FINO/680787978/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199946,
+   "balance_paise": 2487558,
+   "ref": "246019528590",
+   "party": {
+    "name": "Mrs LA",
+    "bank": "FINO",
+    "handle": "680787978"
+   },
+   "page": 4,
+   "line": 67,
+   "class": "genuine"
+  },
+  {
+   "n": 80,
+   "date": "2026-10-28",
+   "particulars": "UPI/523682991843/CR/Mrs AS/CBIN/735087059/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100000,
+   "balance_paise": 2587558,
+   "ref": "523682991843",
+   "party": {
+    "name": "Mrs AS",
+    "bank": "CBIN",
+    "handle": "735087059"
+   },
+   "page": 4,
+   "line": 70,
+   "class": "genuine"
+  },
+  {
+   "n": 81,
+   "date": "2026-10-28",
+   "particulars": "UPI/277807727372/CR/Mrs Ba/UTIB/854993879/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 50000,
+   "balance_paise": 2637558,
+   "ref": "277807727372",
+   "party": {
+    "name": "Mrs Ba",
+    "bank": "UTIB",
+    "handle": "854993879"
+   },
+   "page": 4,
+   "line": 73,
+   "class": "genuine"
+  },
+  {
+   "n": 82,
+   "date": "2026-10-28",
+   "particulars": "UPI/661250090518/CR/Ms HAR/AUBL/860010797/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49901,
+   "balance_paise": 2687459,
+   "ref": "661250090518",
+   "party": {
+    "name": "Ms HAR",
+    "bank": "AUBL",
+    "handle": "860010797"
+   },
+   "page": 4,
+   "line": 76,
+   "class": "genuine"
+  },
+  {
+   "n": 83,
+   "date": "2026-10-28",
+   "particulars": "UPI/578834656480/CR/Anil  /DBSS/680762114/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49919,
+   "balance_paise": 2737378,
+   "ref": "578834656480",
+   "party": {
+    "name": "Anil",
+    "bank": "DBSS",
+    "handle": "680762114"
+   },
+   "page": 4,
+   "line": 79,
+   "class": "genuine"
+  },
+  {
+   "n": 84,
+   "date": "2026-10-28",
+   "particulars": "UPI/715354291068/CR/RAHUL /UBIN/rahul.999/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199964,
+   "balance_paise": 2937342,
+   "ref": "715354291068",
+   "party": {
+    "name": "RAHUL",
+    "bank": "UBIN",
+    "handle": "rahul.999"
+   },
+   "page": 4,
+   "line": 82,
+   "class": "genuine"
+  },
+  {
+   "n": 85,
+   "date": "2026-10-28",
+   "particulars": "UPI/896929130721/CR/RAHUL /HDFC/975357120/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299907,
+   "balance_paise": 3237249,
+   "ref": "896929130721",
+   "party": {
+    "name": "RAHUL",
+    "bank": "HDFC",
+    "handle": "975357120"
+   },
+   "page": 4,
+   "line": 85,
+   "class": "genuine"
+  },
+  {
+   "n": 86,
+   "date": "2026-10-28",
+   "particulars": "UPI/260506990798/CR/Mrs DE/BKID/deepak.88/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99954,
+   "balance_paise": 3337203,
+   "ref": "260506990798",
+   "party": {
+    "name": "Mrs DE",
+    "bank": "BKID",
+    "handle": "deepak.88"
+   },
+   "page": 4,
+   "line": 88,
+   "class": "genuine"
+  },
+  {
+   "n": 87,
+   "date": "2026-10-28",
+   "particulars": "UPI/992768117320/CR/Mr RAJ/INDB/683010446/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 10000,
+   "balance_paise": 3347203,
+   "ref": "992768117320",
+   "party": {
+    "name": "Mr RAJ",
+    "bank": "INDB",
+    "handle": "683010446"
+   },
+   "page": 5,
+   "line": 3,
+   "class": "genuine"
+  },
+  {
+   "n": 88,
+   "date": "2026-10-28",
+   "particulars": "UPI/049372052148/CR/Vinod /ICIC/623847885/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 50000,
+   "balance_paise": 3397203,
+   "ref": "049372052148",
+   "party": {
+    "name": "Vinod",
+    "bank": "ICIC",
+    "handle": "623847885"
+   },
+   "page": 5,
+   "line": 6,
+   "class": "genuine"
+  },
+  {
+   "n": 89,
+   "date": "2026-10-28",
+   "particulars": "UPI/492790559772/CR/Mrs AR/HDFC/651763047/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99933,
+   "balance_paise": 3497136,
+   "ref": "492790559772",
+   "party": {
+    "name": "Mrs AR",
+    "bank": "HDFC",
+    "handle": "651763047"
+   },
+   "page": 5,
+   "line": 9,
+   "class": "genuine"
+  },
+  {
+   "n": 90,
+   "date": "2026-10-28",
+   "particulars": "UPI/544099590294/CR/VIKAS /YESB/939203710/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19947,
+   "balance_paise": 3517083,
+   "ref": "544099590294",
+   "party": {
+    "name": "VIKAS",
+    "bank": "YESB",
+    "handle": "939203710"
+   },
+   "page": 5,
+   "line": 12,
+   "class": "genuine"
+  },
+  {
+   "n": 91,
+   "date": "2026-10-28",
+   "particulars": "UPI/405446290429/CR/PRAMOD/CBIN/pramodkum/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99932,
+   "balance_paise": 3617015,
+   "ref": "405446290429",
+   "party": {
+    "name": "PRAMOD",
+    "bank": "CBIN",
+    "handle": "pramodkum"
+   },
+   "page": 5,
+   "line": 15,
+   "class": "genuine"
+  },
+  {
+   "n": 92,
+   "date": "2026-10-28",
+   "particulars": "UPI/334906734906/CR/Ms Viv/KKBK/995618947/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19971,
+   "balance_paise": 3636986,
+   "ref": "334906734906",
+   "party": {
+    "name": "Ms Viv",
+    "bank": "KKBK",
+    "handle": "995618947"
+   },
+   "page": 5,
+   "line": 18,
+   "class": "genuine"
+  },
+  {
+   "n": 93,
+   "date": "2026-10-28",
+   "particulars": "UPI/578933331245/CR/Ms PAN/INDB/899477913/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 50000,
+   "balance_paise": 3686986,
+   "ref": "578933331245",
+   "party": {
+    "name": "Ms PAN",
+    "bank": "INDB",
+    "handle": "899477913"
+   },
+   "page": 5,
+   "line": 21,
+   "class": "genuine"
+  },
+  {
+   "n": 94,
+   "date": "2026-10-28",
+   "particulars": "UPI/125905489010/CR/GEETA /FINO/649907583/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99967,
+   "balance_paise": 3786953,
+   "ref": "125905489010",
+   "party": {
+    "name": "GEETA",
+    "bank": "FINO",
+    "handle": "649907583"
+   },
+   "page": 5,
+   "line": 24,
+   "class": "genuine"
+  },
+  {
+   "n": 95,
+   "date": "2026-10-28",
+   "particulars": "UPI/992405326100/CR/Mr SAC/UBIN/sachin.43/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29973,
+   "balance_paise": 3816926,
+   "ref": "992405326100",
+   "party": {
+    "name": "Mr SAC",
+    "bank": "UBIN",
+    "handle": "sachin.43"
+   },
+   "page": 5,
+   "line": 27,
+   "class": "genuine"
+  },
+  {
+   "n": 96,
+   "date": "2026-10-28",
+   "particulars": "UPI/145931862725/CR/Rekha /ICIC/rekha_945/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9991,
+   "balance_paise": 3826917,
+   "ref": "145931862725",
+   "party": {
+    "name": "Rekha",
+    "bank": "ICIC",
+    "handle": "rekha_945"
+   },
+   "page": 5,
+   "line": 30,
+   "class": "genuine"
+  },
+  {
+   "n": 97,
+   "date": "2026-10-28",
+   "particulars": "UPI/701250349971/CR/Irfan /KKBK/699895587/JXZ",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 999929,
+   "balance_paise": 4826846,
+   "ref": "701250349971",
+   "party": {
+    "name": "Irfan",
+    "bank": "KKBK",
+    "handle": "699895587"
+   },
+   "page": 5,
+   "line": 33,
+   "class": "genuine"
+  },
+  {
+   "n": 98,
+   "date": "2026-10-28",
+   "particulars": "UPI/231952716017/CR/DINESH/CNRB/782761330/n3c",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49950,
+   "balance_paise": 4876796,
+   "ref": "231952716017",
+   "party": {
+    "name": "DINESH",
+    "bank": "CNRB",
+    "handle": "782761330"
+   },
+   "page": 5,
+   "line": 36,
+   "class": "genuine"
+  },
+  {
+   "n": 99,
+   "date": "2026-10-28",
+   "particulars": "UPI/827246632049/CR/ROHIT /BKID/629353086/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 999930,
+   "balance_paise": 5876726,
+   "ref": "827246632049",
+   "party": {
+    "name": "ROHIT",
+    "bank": "BKID",
+    "handle": "629353086"
+   },
+   "page": 5,
+   "line": 39,
+   "class": "genuine"
+  },
+  {
+   "n": 100,
+   "date": "2026-10-29",
+   "particulars": "REV/IMPSUAIB/602014620168/27-10-2026 14:31:20",
+   "kind": "imps_reversal",
+   "direction": "credit",
+   "amount_paise": 2614300,
+   "balance_paise": 8491026,
+   "ref": "602014620168",
+   "party": {},
+   "page": 5,
+   "line": 42,
+   "class": "genuine"
+  },
+  {
+   "n": 101,
+   "date": "2026-10-29",
+   "particulars": "A01IMPSREV/647157712803/271026",
+   "kind": "imps_reversal",
+   "direction": "credit",
+   "amount_paise": 3834800,
+   "balance_paise": 12325826,
+   "ref": "647157712803",
+   "party": {},
+   "page": 5,
+   "line": 45,
+   "class": "genuine"
+  },
+  {
+   "n": 102,
+   "date": "2026-11-03",
+   "particulars": "999200000901:SBInt.Pd:10-08-2026 to 31-10-2026",
+   "kind": "interest",
+   "direction": "credit",
+   "amount_paise": 14100,
+   "balance_paise": 12339926,
+   "ref": "",
+   "party": {},
+   "page": 5,
+   "line": 47,
+   "class": "unrelated"
+  },
+  {
+   "n": 103,
+   "date": "2026-11-18",
+   "particulars": "IMPSUAIB/664331646204/UAIB12",
+   "kind": "imps",
+   "direction": "debit",
+   "amount_paise": 10242106,
+   "balance_paise": 2097820,
+   "ref": "664331646204",
+   "party": {},
+   "page": 5,
+   "line": 50,
+   "class": "genuine"
+  },
+  {
+   "n": 104,
+   "date": "2026-11-18",
+   "particulars": "UPI/606349222832/CR/SALMAN/IPOS/829952337/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 1000000,
+   "balance_paise": 3097820,
+   "ref": "606349222832",
+   "party": {
+    "name": "SALMAN",
+    "bank": "IPOS",
+    "handle": "829952337"
+   },
+   "page": 5,
+   "line": 52,
+   "class": "genuine"
+  },
+  {
+   "n": 105,
+   "date": "2026-11-18",
+   "particulars": "UPI/943018608554/CR/Mr Bab/UBIN/775759526/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 20000,
+   "balance_paise": 3117820,
+   "ref": "943018608554",
+   "party": {
+    "name": "Mr Bab",
+    "bank": "UBIN",
+    "handle": "775759526"
+   },
+   "page": 5,
+   "line": 55,
+   "class": "genuine"
+  },
+  {
+   "n": 106,
+   "date": "2026-11-18",
+   "particulars": "UPI/599058781153/CR/BABLU /FINO/836665302/zck",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299964,
+   "balance_paise": 3417784,
+   "ref": "599058781153",
+   "party": {
+    "name": "BABLU",
+    "bank": "FINO",
+    "handle": "836665302"
+   },
+   "page": 5,
+   "line": 58,
+   "class": "genuine"
+  },
+  {
+   "n": 107,
+   "date": "2026-11-18",
+   "particulars": "UNAWBNEFT/BKID604177808820/KSBK/S K FRUITS",
+   "kind": "neft",
+   "direction": "debit",
+   "amount_paise": 3076095,
+   "balance_paise": 341689,
+   "ref": "BKID604177808820",
+   "party": {
+    "name": "S K FRUITS",
+    "bank": "KKBK"
+   },
+   "page": 5,
+   "line": 61,
+   "class": "genuine"
+  },
+  {
+   "n": 108,
+   "date": "2026-11-18",
+   "particulars": "UPI/978371512041/CR/DEEPAK/SBIN/738069683/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 30000,
+   "balance_paise": 371689,
+   "ref": "978371512041",
+   "party": {
+    "name": "DEEPAK",
+    "bank": "SBIN",
+    "handle": "738069683"
+   },
+   "page": 5,
+   "line": 64,
+   "class": "genuine"
+  },
+  {
+   "n": 109,
+   "date": "2026-11-18",
+   "particulars": "UPI/297620669980/CR/MEENA /INDB/meenakuma/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49998,
+   "balance_paise": 421687,
+   "ref": "297620669980",
+   "party": {
+    "name": "MEENA",
+    "bank": "INDB",
+    "handle": "meenakuma"
+   },
+   "page": 5,
+   "line": 67,
+   "class": "genuine"
+  },
+  {
+   "n": 110,
+   "date": "2026-11-18",
+   "particulars": "UPI/805825360518/CR/NITIN /IOBA/nitin.835/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49947,
+   "balance_paise": 471634,
+   "ref": "805825360518",
+   "party": {
+    "name": "NITIN",
+    "bank": "IOBA",
+    "handle": "nitin.835"
+   },
+   "page": 5,
+   "line": 70,
+   "class": "genuine"
+  },
+  {
+   "n": 111,
+   "date": "2026-11-18",
+   "particulars": "UPI/000949480914/CR/Mrs SA/BKID/993384597/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19926,
+   "balance_paise": 491560,
+   "ref": "000949480914",
+   "party": {
+    "name": "Mrs SA",
+    "bank": "BKID",
+    "handle": "993384597"
+   },
+   "page": 5,
+   "line": 73,
+   "class": "genuine"
+  },
+  {
+   "n": 112,
+   "date": "2026-11-18",
+   "particulars": "UPI/179827182469/CR/LALIT /IDIB/722925839/J9t",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 20000,
+   "balance_paise": 511560,
+   "ref": "179827182469",
+   "party": {
+    "name": "LALIT",
+    "bank": "IDIB",
+    "handle": "722925839"
+   },
+   "page": 5,
+   "line": 76,
+   "class": "genuine"
+  },
+  {
+   "n": 113,
+   "date": "2026-11-18",
+   "particulars": "UPI/385784977403/CR/Mrs BA/IPOS/bablukuma/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 30000,
+   "balance_paise": 541560,
+   "ref": "385784977403",
+   "party": {
+    "name": "Mrs BA",
+    "bank": "IPOS",
+    "handle": "bablukuma"
+   },
+   "page": 5,
+   "line": 79,
+   "class": "genuine"
+  },
+  {
+   "n": 114,
+   "date": "2026-11-18",
+   "particulars": "UPI/585744340028/CR/Sapna /INDB/827426238/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 30000,
+   "balance_paise": 571560,
+   "ref": "585744340028",
+   "party": {
+    "name": "Sapna",
+    "bank": "INDB",
+    "handle": "827426238"
+   },
+   "page": 5,
+   "line": 82,
+   "class": "genuine"
+  },
+  {
+   "n": 115,
+   "date": "2026-11-18",
+   "particulars": "UPI/265523994817/CR/VINOD /IPOS/665934348/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9957,
+   "balance_paise": 581517,
+   "ref": "265523994817",
+   "party": {
+    "name": "VINOD",
+    "bank": "IPOS",
+    "handle": "665934348"
+   },
+   "page": 5,
+   "line": 85,
+   "class": "genuine"
+  },
+  {
+   "n": 116,
+   "date": "2026-11-18",
+   "particulars": "UPI/926499167745/CR/ZAHID /UTIB/663459800/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29981,
+   "balance_paise": 611498,
+   "ref": "926499167745",
+   "party": {
+    "name": "ZAHID",
+    "bank": "UTIB",
+    "handle": "663459800"
+   },
+   "page": 5,
+   "line": 88,
+   "class": "genuine"
+  },
+  {
+   "n": 117,
+   "date": "2026-11-18",
+   "particulars": "UPI/428426969315/CR/SURESH/SBIN/suresh_39/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29972,
+   "balance_paise": 641470,
+   "ref": "428426969315",
+   "party": {
+    "name": "SURESH",
+    "bank": "SBIN",
+    "handle": "suresh_39"
+   },
+   "page": 6,
+   "line": 3,
+   "class": "genuine"
+  },
+  {
+   "n": 118,
+   "date": "2026-11-18",
+   "particulars": "UPI/484896886675/CR/Neha  /SBIN/870659404/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29932,
+   "balance_paise": 671402,
+   "ref": "484896886675",
+   "party": {
+    "name": "Neha",
+    "bank": "SBIN",
+    "handle": "870659404"
+   },
+   "page": 6,
+   "line": 6,
+   "class": "genuine"
+  },
+  {
+   "n": 119,
+   "date": "2026-11-18",
+   "particulars": "UPI/892367679958/CR/Mrs AM/PUNB/863784673/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9958,
+   "balance_paise": 681360,
+   "ref": "892367679958",
+   "party": {
+    "name": "Mrs AM",
+    "bank": "PUNB",
+    "handle": "863784673"
+   },
+   "page": 6,
+   "line": 9,
+   "class": "genuine"
+  },
+  {
+   "n": 120,
+   "date": "2026-11-18",
+   "particulars": "UPI/586284838362/CR/POOJA /ICIC/poojakuma/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 200000,
+   "balance_paise": 881360,
+   "ref": "586284838362",
+   "party": {
+    "name": "POOJA",
+    "bank": "ICIC",
+    "handle": "poojakuma"
+   },
+   "page": 6,
+   "line": 12,
+   "class": "genuine"
+  },
+  {
+   "n": 121,
+   "date": "2026-11-18",
+   "particulars": "UPI/461900327894/CR/Mr Pan/DBSS/pankaj_11/WMa",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9914,
+   "balance_paise": 891274,
+   "ref": "461900327894",
+   "party": {
+    "name": "Mr Pan",
+    "bank": "DBSS",
+    "handle": "pankaj_11"
+   },
+   "page": 6,
+   "line": 15,
+   "class": "genuine"
+  },
+  {
+   "n": 122,
+   "date": "2026-11-18",
+   "particulars": "UPI/101128779600/CR/Mr GEE/CBIN/765665335/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299966,
+   "balance_paise": 1191240,
+   "ref": "101128779600",
+   "party": {
+    "name": "Mr GEE",
+    "bank": "CBIN",
+    "handle": "765665335"
+   },
+   "page": 6,
+   "line": 18,
+   "class": "genuine"
+  },
+  {
+   "n": 123,
+   "date": "2026-11-18",
+   "particulars": "UPI/003690709333/CR/ZAHID /CNRB/672519517/ERA",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99919,
+   "balance_paise": 1291159,
+   "ref": "003690709333",
+   "party": {
+    "name": "ZAHID",
+    "bank": "CNRB",
+    "handle": "672519517"
+   },
+   "page": 6,
+   "line": 21,
+   "class": "genuine"
+  },
+  {
+   "n": 124,
+   "date": "2026-11-18",
+   "particulars": "UPI/936467031225/CR/Neha  /IPOS/863209476/AVX",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9923,
+   "balance_paise": 1301082,
+   "ref": "936467031225",
+   "party": {
+    "name": "Neha",
+    "bank": "IPOS",
+    "handle": "863209476"
+   },
+   "page": 6,
+   "line": 24,
+   "class": "genuine"
+  },
+  {
+   "n": 125,
+   "date": "2026-11-18",
+   "particulars": "UPI/116583637453/CR/MOHAN /UTIB/946064877/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 50000,
+   "balance_paise": 1351082,
+   "ref": "116583637453",
+   "party": {
+    "name": "MOHAN",
+    "bank": "UTIB",
+    "handle": "946064877"
+   },
+   "page": 6,
+   "line": 27,
+   "class": "genuine"
+  },
+  {
+   "n": 126,
+   "date": "2026-11-18",
+   "particulars": "UPI/325536693478/CR/Ms NIT/BKID/868504564/F52",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49904,
+   "balance_paise": 1400986,
+   "ref": "325536693478",
+   "party": {
+    "name": "Ms NIT",
+    "bank": "BKID",
+    "handle": "868504564"
+   },
+   "page": 6,
+   "line": 30,
+   "class": "genuine"
+  },
+  {
+   "n": 127,
+   "date": "2026-11-18",
+   "particulars": "UPI/698321818460/CR/Mrs Ga/CBIN/gaurav.54/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29987,
+   "balance_paise": 1430973,
+   "ref": "698321818460",
+   "party": {
+    "name": "Mrs Ga",
+    "bank": "CBIN",
+    "handle": "gaurav.54"
+   },
+   "page": 6,
+   "line": 33,
+   "class": "genuine"
+  },
+  {
+   "n": 128,
+   "date": "2026-11-18",
+   "particulars": "UPI/118584314134/CR/Amit  /CNRB/amitkumar/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99940,
+   "balance_paise": 1530913,
+   "ref": "118584314134",
+   "party": {
+    "name": "Amit",
+    "bank": "CNRB",
+    "handle": "amitkumar"
+   },
+   "page": 6,
+   "line": 36,
+   "class": "genuine"
+  },
+  {
+   "n": 129,
+   "date": "2026-11-18",
+   "particulars": "UPI/205560736512/CR/Pankaj/IPOS/pankajkum/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19937,
+   "balance_paise": 1550850,
+   "ref": "205560736512",
+   "party": {
+    "name": "Pankaj",
+    "bank": "IPOS",
+    "handle": "pankajkum"
+   },
+   "page": 6,
+   "line": 39,
+   "class": "genuine"
+  },
+  {
+   "n": 130,
+   "date": "2026-11-18",
+   "particulars": "UPI/426084293978/CR/Mrs KA/INDB/756246383/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29978,
+   "balance_paise": 1580828,
+   "ref": "426084293978",
+   "party": {
+    "name": "Mrs KA",
+    "bank": "INDB",
+    "handle": "756246383"
+   },
+   "page": 6,
+   "line": 42,
+   "class": "genuine"
+  },
+  {
+   "n": 131,
+   "date": "2026-11-18",
+   "particulars": "UPI/990310535166/CR/Sonu  /UTIB/sonu.923/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29988,
+   "balance_paise": 1610816,
+   "ref": "990310535166",
+   "party": {
+    "name": "Sonu",
+    "bank": "UTIB",
+    "handle": "sonu.923"
+   },
+   "page": 6,
+   "line": 45,
+   "class": "genuine"
+  },
+  {
+   "n": 132,
+   "date": "2026-11-18",
+   "particulars": "UPI/780368273084/CR/Mr MEE/YESB/884262189/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 999929,
+   "balance_paise": 2610745,
+   "ref": "780368273084",
+   "party": {
+    "name": "Mr MEE",
+    "bank": "YESB",
+    "handle": "884262189"
+   },
+   "page": 6,
+   "line": 48,
+   "class": "genuine"
+  },
+  {
+   "n": 133,
+   "date": "2026-11-18",
+   "particulars": "UPI/613422773308/CR/USHA  /PUNB/ushakumar/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 20000,
+   "balance_paise": 2630745,
+   "ref": "613422773308",
+   "party": {
+    "name": "USHA",
+    "bank": "PUNB",
+    "handle": "ushakumar"
+   },
+   "page": 6,
+   "line": 51,
+   "class": "genuine"
+  },
+  {
+   "n": 134,
+   "date": "2026-11-18",
+   "particulars": "UPI/351862297631/CR/VIKAS /BKID/vikaskuma/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100000,
+   "balance_paise": 2730745,
+   "ref": "351862297631",
+   "party": {
+    "name": "VIKAS",
+    "bank": "BKID",
+    "handle": "vikaskuma"
+   },
+   "page": 6,
+   "line": 54,
+   "class": "genuine"
+  },
+  {
+   "n": 135,
+   "date": "2026-11-18",
+   "particulars": "UPI/712577954281/CR/SACHIN/UBIN/685336286/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100000,
+   "balance_paise": 2830745,
+   "ref": "712577954281",
+   "party": {
+    "name": "SACHIN",
+    "bank": "UBIN",
+    "handle": "685336286"
+   },
+   "page": 6,
+   "line": 57,
+   "class": "genuine"
+  },
+  {
+   "n": 136,
+   "date": "2026-11-18",
+   "particulars": "UPI/673850514943/CR/Sachin/IOBA/sachin.11/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9997,
+   "balance_paise": 2840742,
+   "ref": "673850514943",
+   "party": {
+    "name": "Sachin",
+    "bank": "IOBA",
+    "handle": "sachin.11"
+   },
+   "page": 6,
+   "line": 60,
+   "class": "genuine"
+  },
+  {
+   "n": 137,
+   "date": "2026-11-18",
+   "particulars": "UPI/956255352854/CR/Ms RAH/KKBK/720971180/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9904,
+   "balance_paise": 2850646,
+   "ref": "956255352854",
+   "party": {
+    "name": "Ms RAH",
+    "bank": "KKBK",
+    "handle": "720971180"
+   },
+   "page": 6,
+   "line": 63,
+   "class": "genuine"
+  },
+  {
+   "n": 138,
+   "date": "2026-11-18",
+   "particulars": "UPI/724991232276/CR/Ms SON/INDB/sonukumar/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 30000,
+   "balance_paise": 2880646,
+   "ref": "724991232276",
+   "party": {
+    "name": "Ms SON",
+    "bank": "INDB",
+    "handle": "sonukumar"
+   },
+   "page": 6,
+   "line": 66,
+   "class": "genuine"
+  },
+  {
+   "n": 139,
+   "date": "2026-11-18",
+   "particulars": "UPI/108651702264/CR/RAVI  /KKBK/925371917/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 10000,
+   "balance_paise": 2890646,
+   "ref": "108651702264",
+   "party": {
+    "name": "RAVI",
+    "bank": "KKBK",
+    "handle": "925371917"
+   },
+   "page": 6,
+   "line": 69,
+   "class": "genuine"
+  },
+  {
+   "n": 140,
+   "date": "2026-11-18",
+   "particulars": "UPI/269910594996/CR/Mr PAN/ICIC/955996419/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9987,
+   "balance_paise": 2900633,
+   "ref": "269910594996",
+   "party": {
+    "name": "Mr PAN",
+    "bank": "ICIC",
+    "handle": "955996419"
+   },
+   "page": 6,
+   "line": 72,
+   "class": "genuine"
+  },
+  {
+   "n": 141,
+   "date": "2026-11-18",
+   "particulars": "UPI/371295896583/CR/Gaurav/JIOP/gaurav869/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 999983,
+   "balance_paise": 3900616,
+   "ref": "371295896583",
+   "party": {
+    "name": "Gaurav",
+    "bank": "JIOP",
+    "handle": "gaurav869"
+   },
+   "page": 6,
+   "line": 75,
+   "class": "genuine"
+  },
+  {
+   "n": 142,
+   "date": "2026-11-18",
+   "particulars": "IMPSUAIB/632381341384/UAIB4",
+   "kind": "imps",
+   "direction": "debit",
+   "amount_paise": 3666595,
+   "balance_paise": 234021,
+   "ref": "632381341384",
+   "party": {},
+   "page": 6,
+   "line": 78,
+   "class": "genuine"
+  },
+  {
+   "n": 143,
+   "date": "2026-11-18",
+   "particulars": "UPI/172888181768/CR/Mrs SO/JIOP/sonu872/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29970,
+   "balance_paise": 263991,
+   "ref": "172888181768",
+   "party": {
+    "name": "Mrs SO",
+    "bank": "JIOP",
+    "handle": "sonu872"
+   },
+   "page": 6,
+   "line": 80,
+   "class": "genuine"
+  },
+  {
+   "n": 144,
+   "date": "2026-11-18",
+   "particulars": "UPI/050093741261/CR/Ms ROH/KKBK/rohit415/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19973,
+   "balance_paise": 283964,
+   "ref": "050093741261",
+   "party": {
+    "name": "Ms ROH",
+    "bank": "KKBK",
+    "handle": "rohit415"
+   },
+   "page": 6,
+   "line": 83,
+   "class": "genuine"
+  },
+  {
+   "n": 145,
+   "date": "2026-11-18",
+   "particulars": "UPI/135885709515/CR/Mrs Di/CNRB/896340634/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99973,
+   "balance_paise": 383937,
+   "ref": "135885709515",
+   "party": {
+    "name": "Mrs Di",
+    "bank": "CNRB",
+    "handle": "896340634"
+   },
+   "page": 6,
+   "line": 86,
+   "class": "genuine"
+  },
+  {
+   "n": 146,
+   "date": "2026-11-18",
+   "particulars": "UPI/710711422846/CR/Mrs AN/KKBK/912285263/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49915,
+   "balance_paise": 433852,
+   "ref": "710711422846",
+   "party": {
+    "name": "Mrs AN",
+    "bank": "KKBK",
+    "handle": "912285263"
+   },
+   "page": 7,
+   "line": 1,
+   "class": "genuine"
+  },
+  {
+   "n": 147,
+   "date": "2026-11-18",
+   "particulars": "UPI/278700129967/CR/Mrs Sa/UBIN/sapna26/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299933,
+   "balance_paise": 733785,
+   "ref": "278700129967",
+   "party": {
+    "name": "Mrs Sa",
+    "bank": "UBIN",
+    "handle": "sapna26"
+   },
+   "page": 7,
+   "line": 4,
+   "class": "genuine"
+  },
+  {
+   "n": 148,
+   "date": "2026-11-18",
+   "particulars": "UPI/342990325759/CR/Rahul /CBIN/845355349/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 999958,
+   "balance_paise": 1733743,
+   "ref": "342990325759",
+   "party": {
+    "name": "Rahul",
+    "bank": "CBIN",
+    "handle": "845355349"
+   },
+   "page": 7,
+   "line": 7,
+   "class": "genuine"
+  },
+  {
+   "n": 149,
+   "date": "2026-11-18",
+   "particulars": "UPI/022464184599/CR/AMIT  /IOBA/759328526/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49941,
+   "balance_paise": 1783684,
+   "ref": "022464184599",
+   "party": {
+    "name": "AMIT",
+    "bank": "IOBA",
+    "handle": "759328526"
+   },
+   "page": 7,
+   "line": 10,
+   "class": "genuine"
+  },
+  {
+   "n": 150,
+   "date": "2026-11-18",
+   "particulars": "UPI/154321455835/CR/Mr Ani/UTIB/anil_649/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49990,
+   "balance_paise": 1833674,
+   "ref": "154321455835",
+   "party": {
+    "name": "Mr Ani",
+    "bank": "UTIB",
+    "handle": "anil_649"
+   },
+   "page": 7,
+   "line": 13,
+   "class": "genuine"
+  },
+  {
+   "n": 151,
+   "date": "2026-11-19",
+   "particulars": "UPI/335223076769/CR/Mrs AR/IOBA/arjun_516/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299943,
+   "balance_paise": 2133617,
+   "ref": "335223076769",
+   "party": {
+    "name": "Mrs AR",
+    "bank": "IOBA",
+    "handle": "arjun_516"
+   },
+   "page": 7,
+   "line": 16,
+   "class": "genuine"
+  },
+  {
+   "n": 152,
+   "date": "2026-11-19",
+   "particulars": "UPI/919249575617/CR/ASHA  /IDIB/817892059/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199976,
+   "balance_paise": 2333593,
+   "ref": "919249575617",
+   "party": {
+    "name": "ASHA",
+    "bank": "IDIB",
+    "handle": "817892059"
+   },
+   "page": 7,
+   "line": 19,
+   "class": "genuine"
+  },
+  {
+   "n": 153,
+   "date": "2026-11-19",
+   "particulars": "UPI/948133029011/CR/Mr MAN/CNRB/manojkuma/BEn",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 30000,
+   "balance_paise": 2363593,
+   "ref": "948133029011",
+   "party": {
+    "name": "Mr MAN",
+    "bank": "CNRB",
+    "handle": "manojkuma"
+   },
+   "page": 7,
+   "line": 22,
+   "class": "genuine"
+  },
+  {
+   "n": 154,
+   "date": "2026-11-19",
+   "particulars": "UPI/035507695206/CR/GAURAV/PPIW/gaurav656/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199944,
+   "balance_paise": 2563537,
+   "ref": "035507695206",
+   "party": {
+    "name": "GAURAV",
+    "bank": "PPIW",
+    "handle": "gaurav656"
+   },
+   "page": 7,
+   "line": 25,
+   "class": "genuine"
+  },
+  {
+   "n": 155,
+   "date": "2026-11-19",
+   "particulars": "UNAWBNEFT/BKID601957964700/KSBK/M B ENTERPRISES",
+   "kind": "neft",
+   "direction": "debit",
+   "amount_paise": 5368037,
+   "balance_paise": -2804500,
+   "ref": "BKID601957964700",
+   "party": {
+    "name": "M B ENTERPRISES",
+    "bank": "KKBK"
+   },
+   "page": 7,
+   "line": 28,
+   "class": "genuine"
+  },
+  {
+   "n": 156,
+   "date": "2026-11-19",
+   "particulars": "UPI/281556589829/CR/Mr Raj/IOBA/626770934/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99908,
+   "balance_paise": -2704592,
+   "ref": "281556589829",
+   "party": {
+    "name": "Mr Raj",
+    "bank": "IOBA",
+    "handle": "626770934"
+   },
+   "page": 7,
+   "line": 31,
+   "class": "genuine"
+  },
+  {
+   "n": 157,
+   "date": "2026-11-19",
+   "particulars": "UPI/784588424087/CR/Tarun /FINO/tarun.668/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100000,
+   "balance_paise": -2604592,
+   "ref": "784588424087",
+   "party": {
+    "name": "Tarun",
+    "bank": "FINO",
+    "handle": "tarun.668"
+   },
+   "page": 7,
+   "line": 34,
+   "class": "genuine"
+  },
+  {
+   "n": 158,
+   "date": "2026-11-19",
+   "particulars": "UPI/249522280537/CR/Mrs GE/ICIC/geetakuma/pM1",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9947,
+   "balance_paise": -2594645,
+   "ref": "249522280537",
+   "party": {
+    "name": "Mrs GE",
+    "bank": "ICIC",
+    "handle": "geetakuma"
+   },
+   "page": 7,
+   "line": 37,
+   "class": "genuine"
+  },
+  {
+   "n": 159,
+   "date": "2026-11-19",
+   "particulars": "UPI/503966630404/CR/Ms PAN/BARB/621575394/TBV",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 999982,
+   "balance_paise": -1594663,
+   "ref": "503966630404",
+   "party": {
+    "name": "Ms PAN",
+    "bank": "BARB",
+    "handle": "621575394"
+   },
+   "page": 7,
+   "line": 40,
+   "class": "genuine"
+  },
+  {
+   "n": 160,
+   "date": "2026-11-19",
+   "particulars": "UPI/392742441507/CR/PANKAJ/YESB/pankaj.90/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100000,
+   "balance_paise": -1494663,
+   "ref": "392742441507",
+   "party": {
+    "name": "PANKAJ",
+    "bank": "YESB",
+    "handle": "pankaj.90"
+   },
+   "page": 7,
+   "line": 43,
+   "class": "genuine"
+  },
+  {
+   "n": 161,
+   "date": "2026-11-19",
+   "particulars": "UPI/507262401202/CR/Mrs NE/IPOS/693985246/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 300000,
+   "balance_paise": -1194663,
+   "ref": "507262401202",
+   "party": {
+    "name": "Mrs NE",
+    "bank": "IPOS",
+    "handle": "693985246"
+   },
+   "page": 7,
+   "line": 46,
+   "class": "genuine"
+  },
+  {
+   "n": 162,
+   "date": "2026-11-19",
+   "particulars": "UPI/650933002893/CR/Pankaj/IPOS/pankaj425/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 500000,
+   "balance_paise": -694663,
+   "ref": "650933002893",
+   "party": {
+    "name": "Pankaj",
+    "bank": "IPOS",
+    "handle": "pankaj425"
+   },
+   "page": 7,
+   "line": 49,
+   "class": "genuine"
+  },
+  {
+   "n": 163,
+   "date": "2026-11-19",
+   "particulars": "UPI/286023828818/CR/Ankit /IOBA/622934682/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99994,
+   "balance_paise": -594669,
+   "ref": "286023828818",
+   "party": {
+    "name": "Ankit",
+    "bank": "IOBA",
+    "handle": "622934682"
+   },
+   "page": 7,
+   "line": 52,
+   "class": "genuine"
+  },
+  {
+   "n": 164,
+   "date": "2026-11-19",
+   "particulars": "UPI/380685405078/CR/Pankaj/PUNB/pankaj.72/tec",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49910,
+   "balance_paise": -544759,
+   "ref": "380685405078",
+   "party": {
+    "name": "Pankaj",
+    "bank": "PUNB",
+    "handle": "pankaj.72"
+   },
+   "page": 7,
+   "line": 55,
+   "class": "genuine"
+  },
+  {
+   "n": 165,
+   "date": "2026-11-19",
+   "particulars": "UPI/662039849633/CR/ZAHID /IOBA/926238881/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29953,
+   "balance_paise": -514806,
+   "ref": "662039849633",
+   "party": {
+    "name": "ZAHID",
+    "bank": "IOBA",
+    "handle": "926238881"
+   },
+   "page": 7,
+   "line": 58,
+   "class": "genuine"
+  },
+  {
+   "n": 166,
+   "date": "2026-11-19",
+   "particulars": "UPI/857907785986/CR/Ms TAR/HDFC/883535313/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100000,
+   "balance_paise": -414806,
+   "ref": "857907785986",
+   "party": {
+    "name": "Ms TAR",
+    "bank": "HDFC",
+    "handle": "883535313"
+   },
+   "page": 7,
+   "line": 61,
+   "class": "genuine"
+  },
+  {
+   "n": 167,
+   "date": "2026-11-19",
+   "particulars": "UPI/183944758979/CR/Pramod/INDB/pramod.62/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29996,
+   "balance_paise": -384810,
+   "ref": "183944758979",
+   "party": {
+    "name": "Pramod",
+    "bank": "INDB",
+    "handle": "pramod.62"
+   },
+   "page": 7,
+   "line": 64,
+   "class": "genuine"
+  },
+  {
+   "n": 168,
+   "date": "2026-11-19",
+   "particulars": "UPI/056561624615/CR/SANJAY/JIOP/835624011/UFm",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 30000,
+   "balance_paise": -354810,
+   "ref": "056561624615",
+   "party": {
+    "name": "SANJAY",
+    "bank": "JIOP",
+    "handle": "835624011"
+   },
+   "page": 7,
+   "line": 67,
+   "class": "genuine"
+  },
+  {
+   "n": 169,
+   "date": "2026-11-19",
+   "particulars": "UPI/282025783958/CR/NAVEEN/UBIN/984626741/GY3",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49967,
+   "balance_paise": -304843,
+   "ref": "282025783958",
+   "party": {
+    "name": "NAVEEN",
+    "bank": "UBIN",
+    "handle": "984626741"
+   },
+   "page": 7,
+   "line": 70,
+   "class": "genuine"
+  },
+  {
+   "n": 170,
+   "date": "2026-11-19",
+   "particulars": "UPI/454347187132/CR/SHIVAM/UBIN/742914461/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49903,
+   "balance_paise": -254940,
+   "ref": "454347187132",
+   "party": {
+    "name": "SHIVAM",
+    "bank": "UBIN",
+    "handle": "742914461"
+   },
+   "page": 7,
+   "line": 73,
+   "class": "genuine"
+  },
+  {
+   "n": 171,
+   "date": "2026-11-19",
+   "particulars": "UPI/945369293951/CR/Pooja /INDB/853800537/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49980,
+   "balance_paise": -204960,
+   "ref": "945369293951",
+   "party": {
+    "name": "Pooja",
+    "bank": "INDB",
+    "handle": "853800537"
+   },
+   "page": 7,
+   "line": 76,
+   "class": "genuine"
+  },
+  {
+   "n": 172,
+   "date": "2026-11-19",
+   "particulars": "UPI/667217672803/CR/Ms BAB/INDB/979040894/NFF",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99910,
+   "balance_paise": -105050,
+   "ref": "667217672803",
+   "party": {
+    "name": "Ms BAB",
+    "bank": "INDB",
+    "handle": "979040894"
+   },
+   "page": 7,
+   "line": 79,
+   "class": "genuine"
+  },
+  {
+   "n": 173,
+   "date": "2026-11-19",
+   "particulars": "UPI/190171397035/CR/VIVEK /INDB/vivek93/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199906,
+   "balance_paise": 94856,
+   "ref": "190171397035",
+   "party": {
+    "name": "VIVEK",
+    "bank": "INDB",
+    "handle": "vivek93"
+   },
+   "page": 7,
+   "line": 82,
+   "class": "genuine"
+  },
+  {
+   "n": 174,
+   "date": "2026-11-19",
+   "particulars": "UPI/255380284841/CR/Mrs YO/AUBL/997708541/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 50000,
+   "balance_paise": 144856,
+   "ref": "255380284841",
+   "party": {
+    "name": "Mrs YO",
+    "bank": "AUBL",
+    "handle": "997708541"
+   },
+   "page": 7,
+   "line": 85,
+   "class": "genuine"
+  },
+  {
+   "n": 175,
+   "date": "2026-11-19",
+   "particulars": "UPI/668443203857/CR/SHIVAM/YESB/shivam.31/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29939,
+   "balance_paise": 174795,
+   "ref": "668443203857",
+   "party": {
+    "name": "SHIVAM",
+    "bank": "YESB",
+    "handle": "shivam.31"
+   },
+   "page": 7,
+   "line": 88,
+   "class": "genuine"
+  },
+  {
+   "n": 176,
+   "date": "2026-11-19",
+   "particulars": "UPI/081695043743/CR/Ms POO/IPOS/pooja747/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99919,
+   "balance_paise": 274714,
+   "ref": "081695043743",
+   "party": {
+    "name": "Ms POO",
+    "bank": "IPOS",
+    "handle": "pooja747"
+   },
+   "page": 8,
+   "line": 3,
+   "class": "genuine"
+  },
+  {
+   "n": 177,
+   "date": "2026-11-19",
+   "particulars": "UPI/219720827343/CR/TARUN /IPOS/716197249/Shd",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199976,
+   "balance_paise": 474690,
+   "ref": "219720827343",
+   "party": {
+    "name": "TARUN",
+    "bank": "IPOS",
+    "handle": "716197249"
+   },
+   "page": 8,
+   "line": 6,
+   "class": "genuine"
+  },
+  {
+   "n": 178,
+   "date": "2026-11-19",
+   "particulars": "UPI/347620202743/CR/ZAHID /IPOS/615402079/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 50000,
+   "balance_paise": 524690,
+   "ref": "347620202743",
+   "party": {
+    "name": "ZAHID",
+    "bank": "IPOS",
+    "handle": "615402079"
+   },
+   "page": 8,
+   "line": 9,
+   "class": "genuine"
+  },
+  {
+   "n": 179,
+   "date": "2026-11-19",
+   "particulars": "UPI/605624381372/CR/Mrs SH/UBIN/726309903/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299991,
+   "balance_paise": 824681,
+   "ref": "605624381372",
+   "party": {
+    "name": "Mrs SH",
+    "bank": "UBIN",
+    "handle": "726309903"
+   },
+   "page": 8,
+   "line": 12,
+   "class": "genuine"
+  },
+  {
+   "n": 180,
+   "date": "2026-11-19",
+   "particulars": "UPI/814750713744/CR/RAHUL /KKBK/780450937/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199987,
+   "balance_paise": 1024668,
+   "ref": "814750713744",
+   "party": {
+    "name": "RAHUL",
+    "bank": "KKBK",
+    "handle": "780450937"
+   },
+   "page": 8,
+   "line": 15,
+   "class": "genuine"
+  },
+  {
+   "n": 181,
+   "date": "2026-11-19",
+   "particulars": "UPI/910532402557/CR/JAVED /PUNB/813479343/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99912,
+   "balance_paise": 1124580,
+   "ref": "910532402557",
+   "party": {
+    "name": "JAVED",
+    "bank": "PUNB",
+    "handle": "813479343"
+   },
+   "page": 8,
+   "line": 18,
+   "class": "genuine"
+  },
+  {
+   "n": 182,
+   "date": "2026-11-19",
+   "particulars": "UPI/129670008916/CR/Irfan /IDIB/irfan_98/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49947,
+   "balance_paise": 1174527,
+   "ref": "129670008916",
+   "party": {
+    "name": "Irfan",
+    "bank": "IDIB",
+    "handle": "irfan_98"
+   },
+   "page": 8,
+   "line": 21,
+   "class": "genuine"
+  },
+  {
+   "n": 183,
+   "date": "2026-11-19",
+   "particulars": "UPI/150742411312/CR/Ms SON/KKBK/sonukumar/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100000,
+   "balance_paise": 1274527,
+   "ref": "150742411312",
+   "party": {
+    "name": "Ms SON",
+    "bank": "KKBK",
+    "handle": "sonukumar"
+   },
+   "page": 8,
+   "line": 24,
+   "class": "genuine"
+  },
+  {
+   "n": 184,
+   "date": "2026-11-19",
+   "particulars": "UPI/468323883101/CR/NEHA  /AUBL/849395501/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49916,
+   "balance_paise": 1324443,
+   "ref": "468323883101",
+   "party": {
+    "name": "NEHA",
+    "bank": "AUBL",
+    "handle": "849395501"
+   },
+   "page": 8,
+   "line": 27,
+   "class": "genuine"
+  },
+  {
+   "n": 185,
+   "date": "2026-11-19",
+   "particulars": "UPI/066981491193/CR/SONU  /PUNB/726498799/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 499990,
+   "balance_paise": 1824433,
+   "ref": "066981491193",
+   "party": {
+    "name": "SONU",
+    "bank": "PUNB",
+    "handle": "726498799"
+   },
+   "page": 8,
+   "line": 30,
+   "class": "genuine"
+  },
+  {
+   "n": 186,
+   "date": "2026-11-19",
+   "particulars": "UPI/451792056601/CR/Ms ZAH/PUNB/820530759/1Wm",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29966,
+   "balance_paise": 1854399,
+   "ref": "451792056601",
+   "party": {
+    "name": "Ms ZAH",
+    "bank": "PUNB",
+    "handle": "820530759"
+   },
+   "page": 8,
+   "line": 33,
+   "class": "genuine"
+  },
+  {
+   "n": 187,
+   "date": "2026-11-19",
+   "particulars": "UPI/510707851913/CR/Mrs SA/KKBK/salmankum/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 200000,
+   "balance_paise": 2054399,
+   "ref": "510707851913",
+   "party": {
+    "name": "Mrs SA",
+    "bank": "KKBK",
+    "handle": "salmankum"
+   },
+   "page": 8,
+   "line": 36,
+   "class": "genuine"
+  },
+  {
+   "n": 188,
+   "date": "2026-11-19",
+   "particulars": "UPI/772440792668/CR/Ms POO/DBSS/pooja.597/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 300000,
+   "balance_paise": 2354399,
+   "ref": "772440792668",
+   "party": {
+    "name": "Ms POO",
+    "bank": "DBSS",
+    "handle": "pooja.597"
+   },
+   "page": 8,
+   "line": 39,
+   "class": "genuine"
+  },
+  {
+   "n": 189,
+   "date": "2026-11-19",
+   "particulars": "UPI/978379066566/CR/Mrs VI/UBIN/vikaskuma/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29969,
+   "balance_paise": 2384368,
+   "ref": "978379066566",
+   "party": {
+    "name": "Mrs VI",
+    "bank": "UBIN",
+    "handle": "vikaskuma"
+   },
+   "page": 8,
+   "line": 42,
+   "class": "genuine"
+  },
+  {
+   "n": 190,
+   "date": "2026-11-19",
+   "particulars": "UPI/047901766947/CR/Ms Viv/CBIN/vivek_812/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 500000,
+   "balance_paise": 2884368,
+   "ref": "047901766947",
+   "party": {
+    "name": "Ms Viv",
+    "bank": "CBIN",
+    "handle": "vivek_812"
+   },
+   "page": 8,
+   "line": 45,
+   "class": "genuine"
+  },
+  {
+   "n": 191,
+   "date": "2026-11-19",
+   "particulars": "UPI/276831306264/CR/Pankaj/CBIN/819446377/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19911,
+   "balance_paise": 2904279,
+   "ref": "276831306264",
+   "party": {
+    "name": "Pankaj",
+    "bank": "CBIN",
+    "handle": "819446377"
+   },
+   "page": 8,
+   "line": 48,
+   "class": "genuine"
+  },
+  {
+   "n": 192,
+   "date": "2026-11-19",
+   "particulars": "UPI/589326800213/CR/HARISH/CBIN/harish_31/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 30000,
+   "balance_paise": 2934279,
+   "ref": "589326800213",
+   "party": {
+    "name": "HARISH",
+    "bank": "CBIN",
+    "handle": "harish_31"
+   },
+   "page": 8,
+   "line": 51,
+   "class": "genuine"
+  },
+  {
+   "n": 193,
+   "date": "2026-11-19",
+   "particulars": "UPI/618957445468/CR/Mrs PA/PPIW/pankaj_13/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49933,
+   "balance_paise": 2984212,
+   "ref": "618957445468",
+   "party": {
+    "name": "Mrs PA",
+    "bank": "PPIW",
+    "handle": "pankaj_13"
+   },
+   "page": 8,
+   "line": 54,
+   "class": "genuine"
+  },
+  {
+   "n": 194,
+   "date": "2026-11-19",
+   "particulars": "UPI/748297057204/CR/VIKAS /SBIN/669851772/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 200000,
+   "balance_paise": 3184212,
+   "ref": "748297057204",
+   "party": {
+    "name": "VIKAS",
+    "bank": "SBIN",
+    "handle": "669851772"
+   },
+   "page": 8,
+   "line": 57,
+   "class": "genuine"
+  },
+  {
+   "n": 195,
+   "date": "2026-11-19",
+   "particulars": "UPI/480686167545/CR/Salman/CNRB/salman.64/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19974,
+   "balance_paise": 3204186,
+   "ref": "480686167545",
+   "party": {
+    "name": "Salman",
+    "bank": "CNRB",
+    "handle": "salman.64"
+   },
+   "page": 8,
+   "line": 60,
+   "class": "genuine"
+  },
+  {
+   "n": 196,
+   "date": "2026-11-19",
+   "particulars": "UPI/824094652447/CR/Sapna /BARB/627410676/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19907,
+   "balance_paise": 3224093,
+   "ref": "824094652447",
+   "party": {
+    "name": "Sapna",
+    "bank": "BARB",
+    "handle": "627410676"
+   },
+   "page": 8,
+   "line": 63,
+   "class": "genuine"
+  },
+  {
+   "n": 197,
+   "date": "2026-11-19",
+   "particulars": "UPI/413978625024/CR/RAHUL /KKBK/995176836/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19957,
+   "balance_paise": 3244050,
+   "ref": "413978625024",
+   "party": {
+    "name": "RAHUL",
+    "bank": "KKBK",
+    "handle": "995176836"
+   },
+   "page": 8,
+   "line": 66,
+   "class": "genuine"
+  },
+  {
+   "n": 198,
+   "date": "2026-11-19",
+   "particulars": "UPI/147008945954/CR/Vinod /UBIN/966837807/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199972,
+   "balance_paise": 3444022,
+   "ref": "147008945954",
+   "party": {
+    "name": "Vinod",
+    "bank": "UBIN",
+    "handle": "966837807"
+   },
+   "page": 8,
+   "line": 69,
+   "class": "genuine"
+  },
+  {
+   "n": 199,
+   "date": "2026-11-20",
+   "particulars": "E01UPI/318196142216/191126/TC",
+   "kind": "upi_return",
+   "direction": "credit",
+   "amount_paise": 21926,
+   "balance_paise": 3465948,
+   "ref": "318196142216",
+   "party": {},
+   "page": 8,
+   "line": 72,
+   "class": "genuine"
+  },
+  {
+   "n": 200,
+   "date": "2026-11-20",
+   "particulars": "E01UPI/566755228864/191126/TC",
+   "kind": "upi_return",
+   "direction": "credit",
+   "amount_paise": 13376,
+   "balance_paise": 3479324,
+   "ref": "566755228864",
+   "party": {},
+   "page": 8,
+   "line": 74,
+   "class": "genuine"
+  },
+  {
+   "n": 201,
+   "date": "2026-12-09",
+   "particulars": "UPI/942233814064/CR/RAJESH/AUBL/rajesh_41/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 30000,
+   "balance_paise": 3509324,
+   "ref": "942233814064",
+   "party": {
+    "name": "RAJESH",
+    "bank": "AUBL",
+    "handle": "rajesh_41"
+   },
+   "page": 8,
+   "line": 76,
+   "class": "genuine"
+  },
+  {
+   "n": 202,
+   "date": "2026-12-09",
+   "particulars": "UPI/341591508115/CR/Mr Pra/ICIC/pramod.62/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19991,
+   "balance_paise": 3529315,
+   "ref": "341591508115",
+   "party": {
+    "name": "Mr Pra",
+    "bank": "ICIC",
+    "handle": "pramod.62"
+   },
+   "page": 8,
+   "line": 79,
+   "class": "genuine"
+  },
+  {
+   "n": 203,
+   "date": "2026-12-09",
+   "particulars": "UPI/717345589338/CR/GAURAV/HDFC/gaurav41/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29998,
+   "balance_paise": 3559313,
+   "ref": "717345589338",
+   "party": {
+    "name": "GAURAV",
+    "bank": "HDFC",
+    "handle": "gaurav41"
+   },
+   "page": 8,
+   "line": 82,
+   "class": "genuine"
+  },
+  {
+   "n": 204,
+   "date": "2026-12-09",
+   "particulars": "UPI/465141916689/CR/Mr Son/PUNB/sonu831/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 200000,
+   "balance_paise": 3759313,
+   "ref": "465141916689",
+   "party": {
+    "name": "Mr Son",
+    "bank": "PUNB",
+    "handle": "sonu831"
+   },
+   "page": 8,
+   "line": 85,
+   "class": "genuine"
+  },
+  {
+   "n": 205,
+   "date": "2026-12-09",
+   "particulars": "UPI/973593162431/CR/Mr POO/UBIN/971804939/V8X",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49908,
+   "balance_paise": 3809221,
+   "ref": "973593162431",
+   "party": {
+    "name": "Mr POO",
+    "bank": "UBIN",
+    "handle": "971804939"
+   },
+   "page": 8,
+   "line": 88,
+   "class": "genuine"
+  },
+  {
+   "n": 206,
+   "date": "2026-12-09",
+   "particulars": "IMPSUAIB/633438409015/UAIB25",
+   "kind": "imps",
+   "direction": "debit",
+   "amount_paise": 3656800,
+   "balance_paise": 152421,
+   "ref": "633438409015",
+   "party": {},
+   "page": 9,
+   "line": 3,
+   "class": "genuine"
+  },
+  {
+   "n": 207,
+   "date": "2026-12-09",
+   "particulars": "UPI/102560715125/CR/Mr USH/KKBK/usha.364/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49983,
+   "balance_paise": 202404,
+   "ref": "102560715125",
+   "party": {
+    "name": "Mr USH",
+    "bank": "KKBK",
+    "handle": "usha.364"
+   },
+   "page": 9,
+   "line": 5,
+   "class": "genuine"
+  },
+  {
+   "n": 208,
+   "date": "2026-12-09",
+   "particulars": "UPI/354034866262/CR/Ms NIT/BKID/nitin.521/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199911,
+   "balance_paise": 402315,
+   "ref": "354034866262",
+   "party": {
+    "name": "Ms NIT",
+    "bank": "BKID",
+    "handle": "nitin.521"
+   },
+   "page": 9,
+   "line": 8,
+   "class": "genuine"
+  },
+  {
+   "n": 209,
+   "date": "2026-12-09",
+   "particulars": "UPI/559877303356/CR/Mr SUN/SBIN/sunil475/NLe",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 20000,
+   "balance_paise": 422315,
+   "ref": "559877303356",
+   "party": {
+    "name": "Mr SUN",
+    "bank": "SBIN",
+    "handle": "sunil475"
+   },
+   "page": 9,
+   "line": 11,
+   "class": "genuine"
+  },
+  {
+   "n": 210,
+   "date": "2026-12-09",
+   "particulars": "UPI/726377921796/CR/GAURAV/AUBL/991785931/Yd7",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 300000,
+   "balance_paise": 722315,
+   "ref": "726377921796",
+   "party": {
+    "name": "GAURAV",
+    "bank": "AUBL",
+    "handle": "991785931"
+   },
+   "page": 9,
+   "line": 14,
+   "class": "genuine"
+  },
+  {
+   "n": 211,
+   "date": "2026-12-09",
+   "particulars": "UPI/300706330896/CR/KAVITA/PUNB/kavita249/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 10000,
+   "balance_paise": 732315,
+   "ref": "300706330896",
+   "party": {
+    "name": "KAVITA",
+    "bank": "PUNB",
+    "handle": "kavita249"
+   },
+   "page": 9,
+   "line": 17,
+   "class": "genuine"
+  },
+  {
+   "n": 212,
+   "date": "2026-12-09",
+   "particulars": "UPI/298518601081/CR/Ankit /UTIB/ankit192/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 30000,
+   "balance_paise": 762315,
+   "ref": "298518601081",
+   "party": {
+    "name": "Ankit",
+    "bank": "UTIB",
+    "handle": "ankit192"
+   },
+   "page": 9,
+   "line": 20,
+   "class": "genuine"
+  },
+  {
+   "n": 213,
+   "date": "2026-12-09",
+   "particulars": "UPI/873136191885/CR/Sapna /PPIW/sapna_407/pbm",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49977,
+   "balance_paise": 812292,
+   "ref": "873136191885",
+   "party": {
+    "name": "Sapna",
+    "bank": "PPIW",
+    "handle": "sapna_407"
+   },
+   "page": 9,
+   "line": 23,
+   "class": "genuine"
+  },
+  {
+   "n": 214,
+   "date": "2026-12-09",
+   "particulars": "UPI/427995301101/CR/Ms Lal/UTIB/842504640/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100000,
+   "balance_paise": 912292,
+   "ref": "427995301101",
+   "party": {
+    "name": "Ms Lal",
+    "bank": "UTIB",
+    "handle": "842504640"
+   },
+   "page": 9,
+   "line": 26,
+   "class": "genuine"
+  },
+  {
+   "n": 215,
+   "date": "2026-12-09",
+   "particulars": "UPI/002602947424/CR/SANJAY/YESB/sanjaykum/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99928,
+   "balance_paise": 1012220,
+   "ref": "002602947424",
+   "party": {
+    "name": "SANJAY",
+    "bank": "YESB",
+    "handle": "sanjaykum"
+   },
+   "page": 9,
+   "line": 29,
+   "class": "genuine"
+  },
+  {
+   "n": 216,
+   "date": "2026-12-09",
+   "particulars": "UPI/543068053855/CR/NEHA  /IPOS/991854728/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199904,
+   "balance_paise": 1212124,
+   "ref": "543068053855",
+   "party": {
+    "name": "NEHA",
+    "bank": "IPOS",
+    "handle": "991854728"
+   },
+   "page": 9,
+   "line": 32,
+   "class": "genuine"
+  },
+  {
+   "n": 217,
+   "date": "2026-12-09",
+   "particulars": "UPI/518172380836/CR/Ms NIT/CNRB/855634119/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9931,
+   "balance_paise": 1222055,
+   "ref": "518172380836",
+   "party": {
+    "name": "Ms NIT",
+    "bank": "CNRB",
+    "handle": "855634119"
+   },
+   "page": 9,
+   "line": 35,
+   "class": "genuine"
+  },
+  {
+   "n": 218,
+   "date": "2026-12-09",
+   "particulars": "UPI/612979246354/CR/Mrs BA/IDIB/bablu732/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 499981,
+   "balance_paise": 1722036,
+   "ref": "612979246354",
+   "party": {
+    "name": "Mrs BA",
+    "bank": "IDIB",
+    "handle": "bablu732"
+   },
+   "page": 9,
+   "line": 38,
+   "class": "genuine"
+  },
+  {
+   "n": 219,
+   "date": "2026-12-09",
+   "particulars": "UPI/111801512817/CR/Mrs KA/DBSS/kamalkuma/WBv",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 1000000,
+   "balance_paise": 2722036,
+   "ref": "111801512817",
+   "party": {
+    "name": "Mrs KA",
+    "bank": "DBSS",
+    "handle": "kamalkuma"
+   },
+   "page": 9,
+   "line": 41,
+   "class": "genuine"
+  },
+  {
+   "n": 220,
+   "date": "2026-12-09",
+   "particulars": "UPI/755306313554/CR/Ravi  /UBIN/984815250/Y8g",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99936,
+   "balance_paise": 2821972,
+   "ref": "755306313554",
+   "party": {
+    "name": "Ravi",
+    "bank": "UBIN",
+    "handle": "984815250"
+   },
+   "page": 9,
+   "line": 44,
+   "class": "genuine"
+  },
+  {
+   "n": 221,
+   "date": "2026-12-09",
+   "particulars": "UPI/641993014042/CR/Bablu /AUBL/829392600/g5d",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99910,
+   "balance_paise": 2921882,
+   "ref": "641993014042",
+   "party": {
+    "name": "Bablu",
+    "bank": "AUBL",
+    "handle": "829392600"
+   },
+   "page": 9,
+   "line": 47,
+   "class": "genuine"
+  },
+  {
+   "n": 222,
+   "date": "2026-12-09",
+   "particulars": "UPI/246033365374/CR/IRFAN /UBIN/766162020/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 499970,
+   "balance_paise": 3421852,
+   "ref": "246033365374",
+   "party": {
+    "name": "IRFAN",
+    "bank": "UBIN",
+    "handle": "766162020"
+   },
+   "page": 9,
+   "line": 50,
+   "class": "genuine"
+  },
+  {
+   "n": 223,
+   "date": "2026-12-09",
+   "particulars": "UPI/117871617723/CR/Vinod /PUNB/957066879/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 300000,
+   "balance_paise": 3721852,
+   "ref": "117871617723",
+   "party": {
+    "name": "Vinod",
+    "bank": "PUNB",
+    "handle": "957066879"
+   },
+   "page": 9,
+   "line": 53,
+   "class": "genuine"
+  },
+  {
+   "n": 224,
+   "date": "2026-12-09",
+   "particulars": "UPI/399610680382/CR/JAVED /IPOS/869569895/qGZ",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 50000,
+   "balance_paise": 3771852,
+   "ref": "399610680382",
+   "party": {
+    "name": "JAVED",
+    "bank": "IPOS",
+    "handle": "869569895"
+   },
+   "page": 9,
+   "line": 56,
+   "class": "genuine"
+  },
+  {
+   "n": 225,
+   "date": "2026-12-09",
+   "particulars": "UPI/513451177428/CR/BABLU /IPOS/bablukuma/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49913,
+   "balance_paise": 3821765,
+   "ref": "513451177428",
+   "party": {
+    "name": "BABLU",
+    "bank": "IPOS",
+    "handle": "bablukuma"
+   },
+   "page": 9,
+   "line": 59,
+   "class": "genuine"
+  },
+  {
+   "n": 226,
+   "date": "2026-12-09",
+   "particulars": "UNAWBNEFT/BKID670837925265/KSBK/R J AGRO",
+   "kind": "neft",
+   "direction": "debit",
+   "amount_paise": 3057400,
+   "balance_paise": 764365,
+   "ref": "BKID670837925265",
+   "party": {
+    "name": "R J AGRO",
+    "bank": "KKBK"
+   },
+   "page": 9,
+   "line": 62,
+   "class": "genuine"
+  },
+  {
+   "n": 227,
+   "date": "2026-12-09",
+   "particulars": "UPI/047234593160/CR/Mrs IR/CBIN/658251873/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299984,
+   "balance_paise": 1064349,
+   "ref": "047234593160",
+   "party": {
+    "name": "Mrs IR",
+    "bank": "CBIN",
+    "handle": "658251873"
+   },
+   "page": 9,
+   "line": 65,
+   "class": "genuine"
+  },
+  {
+   "n": 228,
+   "date": "2026-12-09",
+   "particulars": "UPI/933734743506/CR/ROHIT /KKBK/982218998/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100000,
+   "balance_paise": 1164349,
+   "ref": "933734743506",
+   "party": {
+    "name": "ROHIT",
+    "bank": "KKBK",
+    "handle": "982218998"
+   },
+   "page": 9,
+   "line": 68,
+   "class": "genuine"
+  },
+  {
+   "n": 229,
+   "date": "2026-12-09",
+   "particulars": "UPI/497788624381/CR/Mr ANK/CNRB/626622695/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19991,
+   "balance_paise": 1184340,
+   "ref": "497788624381",
+   "party": {
+    "name": "Mr ANK",
+    "bank": "CNRB",
+    "handle": "626622695"
+   },
+   "page": 9,
+   "line": 71,
+   "class": "genuine"
+  },
+  {
+   "n": 230,
+   "date": "2026-12-09",
+   "particulars": "UPI/493246106104/CR/SANJAY/HDFC/927985342/E2C",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29918,
+   "balance_paise": 1214258,
+   "ref": "493246106104",
+   "party": {
+    "name": "SANJAY",
+    "bank": "HDFC",
+    "handle": "927985342"
+   },
+   "page": 9,
+   "line": 74,
+   "class": "genuine"
+  },
+  {
+   "n": 231,
+   "date": "2026-12-09",
+   "particulars": "UPI/789588361949/CR/GAURAV/INDB/gaurav457/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9923,
+   "balance_paise": 1224181,
+   "ref": "789588361949",
+   "party": {
+    "name": "GAURAV",
+    "bank": "INDB",
+    "handle": "gaurav457"
+   },
+   "page": 9,
+   "line": 77,
+   "class": "genuine"
+  },
+  {
+   "n": 232,
+   "date": "2026-12-09",
+   "particulars": "UPI/735077527536/CR/VIKAS /JIOP/685273608/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49933,
+   "balance_paise": 1274114,
+   "ref": "735077527536",
+   "party": {
+    "name": "VIKAS",
+    "bank": "JIOP",
+    "handle": "685273608"
+   },
+   "page": 9,
+   "line": 80,
+   "class": "genuine"
+  },
+  {
+   "n": 233,
+   "date": "2026-12-09",
+   "particulars": "UPI/523341082696/CR/Rajesh/PUNB/850811652/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9970,
+   "balance_paise": 1284084,
+   "ref": "523341082696",
+   "party": {
+    "name": "Rajesh",
+    "bank": "PUNB",
+    "handle": "850811652"
+   },
+   "page": 9,
+   "line": 83,
+   "class": "genuine"
+  },
+  {
+   "n": 234,
+   "date": "2026-12-09",
+   "particulars": "UPI/026514833935/CR/Mr NIT/KKBK/nitin_323/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99959,
+   "balance_paise": 1384043,
+   "ref": "026514833935",
+   "party": {
+    "name": "Mr NIT",
+    "bank": "KKBK",
+    "handle": "nitin_323"
+   },
+   "page": 9,
+   "line": 86,
+   "class": "genuine"
+  },
+  {
+   "n": 235,
+   "date": "2026-12-09",
+   "particulars": "UPI/401021302324/CR/Ms HAR/IPOS/harish204/CYM",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199933,
+   "balance_paise": 1583976,
+   "ref": "401021302324",
+   "party": {
+    "name": "Ms HAR",
+    "bank": "IPOS",
+    "handle": "harish204"
+   },
+   "page": 10,
+   "line": 1,
+   "class": "genuine"
+  },
+  {
+   "n": 236,
+   "date": "2026-12-09",
+   "particulars": "UPI/185546745014/CR/ANKIT /ICIC/ankitkuma/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 499931,
+   "balance_paise": 2083907,
+   "ref": "185546745014",
+   "party": {
+    "name": "ANKIT",
+    "bank": "ICIC",
+    "handle": "ankitkuma"
+   },
+   "page": 10,
+   "line": 4,
+   "class": "genuine"
+  },
+  {
+   "n": 237,
+   "date": "2026-12-09",
+   "particulars": "UPI/723980266403/CR/TARUN /UBIN/846689604/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 20000,
+   "balance_paise": 2103907,
+   "ref": "723980266403",
+   "party": {
+    "name": "TARUN",
+    "bank": "UBIN",
+    "handle": "846689604"
+   },
+   "page": 10,
+   "line": 7,
+   "class": "genuine"
+  },
+  {
+   "n": 238,
+   "date": "2026-12-09",
+   "particulars": "UPI/391796203931/CR/ROHIT /BKID/996330115/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 30000,
+   "balance_paise": 2133907,
+   "ref": "391796203931",
+   "party": {
+    "name": "ROHIT",
+    "bank": "BKID",
+    "handle": "996330115"
+   },
+   "page": 10,
+   "line": 10,
+   "class": "genuine"
+  },
+  {
+   "n": 239,
+   "date": "2026-12-09",
+   "particulars": "UPI/038437932344/CR/Mr MAN/PPIW/613318370/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299997,
+   "balance_paise": 2433904,
+   "ref": "038437932344",
+   "party": {
+    "name": "Mr MAN",
+    "bank": "PPIW",
+    "handle": "613318370"
+   },
+   "page": 10,
+   "line": 13,
+   "class": "genuine"
+  },
+  {
+   "n": 240,
+   "date": "2026-12-09",
+   "particulars": "UPI/514058322370/CR/Ms REK/IDIB/815976074/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 20000,
+   "balance_paise": 2453904,
+   "ref": "514058322370",
+   "party": {
+    "name": "Ms REK",
+    "bank": "IDIB",
+    "handle": "815976074"
+   },
+   "page": 10,
+   "line": 16,
+   "class": "genuine"
+  },
+  {
+   "n": 241,
+   "date": "2026-12-09",
+   "particulars": "UPI/111966714837/CR/Mrs SA/KKBK/salman_54/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 20000,
+   "balance_paise": 2473904,
+   "ref": "111966714837",
+   "party": {
+    "name": "Mrs SA",
+    "bank": "KKBK",
+    "handle": "salman_54"
+   },
+   "page": 10,
+   "line": 19,
+   "class": "genuine"
+  },
+  {
+   "n": 242,
+   "date": "2026-12-09",
+   "particulars": "UPI/420821790415/CR/Ms Raj/PPIW/876437210/FfS",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29992,
+   "balance_paise": 2503896,
+   "ref": "420821790415",
+   "party": {
+    "name": "Ms Raj",
+    "bank": "PPIW",
+    "handle": "876437210"
+   },
+   "page": 10,
+   "line": 22,
+   "class": "genuine"
+  },
+  {
+   "n": 243,
+   "date": "2026-12-09",
+   "particulars": "UPI/528962326655/CR/Mrs RA/HDFC/766911203/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 50000,
+   "balance_paise": 2553896,
+   "ref": "528962326655",
+   "party": {
+    "name": "Mrs RA",
+    "bank": "HDFC",
+    "handle": "766911203"
+   },
+   "page": 10,
+   "line": 25,
+   "class": "genuine"
+  },
+  {
+   "n": 244,
+   "date": "2026-12-09",
+   "particulars": "UPI/763237185304/CR/SHIVAM/INDB/774859537/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 20000,
+   "balance_paise": 2573896,
+   "ref": "763237185304",
+   "party": {
+    "name": "SHIVAM",
+    "bank": "INDB",
+    "handle": "774859537"
+   },
+   "page": 10,
+   "line": 28,
+   "class": "genuine"
+  },
+  {
+   "n": 245,
+   "date": "2026-12-10",
+   "particulars": "UPI/600395049005/CR/Ms GEE/IOBA/883295484/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49990,
+   "balance_paise": 2623886,
+   "ref": "600395049005",
+   "party": {
+    "name": "Ms GEE",
+    "bank": "IOBA",
+    "handle": "883295484"
+   },
+   "page": 10,
+   "line": 31,
+   "class": "genuine"
+  },
+  {
+   "n": 246,
+   "date": "2026-12-10",
+   "particulars": "UPI/069302244856/CR/POOJA /KKBK/821837141/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29935,
+   "balance_paise": 2653821,
+   "ref": "069302244856",
+   "party": {
+    "name": "POOJA",
+    "bank": "KKBK",
+    "handle": "821837141"
+   },
+   "page": 10,
+   "line": 34,
+   "class": "genuine"
+  },
+  {
+   "n": 247,
+   "date": "2026-12-10",
+   "particulars": "UPI/808757735531/CR/Mrs SA/HDFC/744328547/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49931,
+   "balance_paise": 2703752,
+   "ref": "808757735531",
+   "party": {
+    "name": "Mrs SA",
+    "bank": "HDFC",
+    "handle": "744328547"
+   },
+   "page": 10,
+   "line": 37,
+   "class": "genuine"
+  },
+  {
+   "n": 248,
+   "date": "2026-12-10",
+   "particulars": "IMPSUAIB/600351917037/UAIB29",
+   "kind": "imps",
+   "direction": "debit",
+   "amount_paise": 2244100,
+   "balance_paise": 459652,
+   "ref": "600351917037",
+   "party": {},
+   "page": 10,
+   "line": 40,
+   "class": "genuine"
+  },
+  {
+   "n": 249,
+   "date": "2026-12-10",
+   "particulars": "UPI/591998177603/CR/Mrs NA/AUBL/888784290/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29949,
+   "balance_paise": 489601,
+   "ref": "591998177603",
+   "party": {
+    "name": "Mrs NA",
+    "bank": "AUBL",
+    "handle": "888784290"
+   },
+   "page": 10,
+   "line": 42,
+   "class": "genuine"
+  },
+  {
+   "n": 250,
+   "date": "2026-12-10",
+   "particulars": "UPI/960261284851/CR/Mrs Vi/DBSS/vinod473/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29947,
+   "balance_paise": 519548,
+   "ref": "960261284851",
+   "party": {
+    "name": "Mrs Vi",
+    "bank": "DBSS",
+    "handle": "vinod473"
+   },
+   "page": 10,
+   "line": 45,
+   "class": "genuine"
+  },
+  {
+   "n": 251,
+   "date": "2026-12-10",
+   "particulars": "UPI/545827880296/CR/Kavita/YESB/654755134/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29908,
+   "balance_paise": 549456,
+   "ref": "545827880296",
+   "party": {
+    "name": "Kavita",
+    "bank": "YESB",
+    "handle": "654755134"
+   },
+   "page": 10,
+   "line": 48,
+   "class": "genuine"
+  },
+  {
+   "n": 252,
+   "date": "2026-12-10",
+   "particulars": "UPI/500380838728/CR/Irfan /PPIW/irfan890/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 999922,
+   "balance_paise": 1549378,
+   "ref": "500380838728",
+   "party": {
+    "name": "Irfan",
+    "bank": "PPIW",
+    "handle": "irfan890"
+   },
+   "page": 10,
+   "line": 51,
+   "class": "genuine"
+  },
+  {
+   "n": 253,
+   "date": "2026-12-10",
+   "particulars": "UPI/363870105238/CR/Ms RAV/BKID/ravi.619/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 30000,
+   "balance_paise": 1579378,
+   "ref": "363870105238",
+   "party": {
+    "name": "Ms RAV",
+    "bank": "BKID",
+    "handle": "ravi.619"
+   },
+   "page": 10,
+   "line": 54,
+   "class": "genuine"
+  },
+  {
+   "n": 254,
+   "date": "2026-12-10",
+   "particulars": "UPI/934680707118/CR/Mr KAV/BARB/kavita768/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29923,
+   "balance_paise": 1609301,
+   "ref": "934680707118",
+   "party": {
+    "name": "Mr KAV",
+    "bank": "BARB",
+    "handle": "kavita768"
+   },
+   "page": 10,
+   "line": 57,
+   "class": "genuine"
+  },
+  {
+   "n": 255,
+   "date": "2026-12-10",
+   "particulars": "UPI/265964423712/CR/REKHA /PPIW/731353726/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100000,
+   "balance_paise": 1709301,
+   "ref": "265964423712",
+   "party": {
+    "name": "REKHA",
+    "bank": "PPIW",
+    "handle": "731353726"
+   },
+   "page": 10,
+   "line": 60,
+   "class": "genuine"
+  },
+  {
+   "n": 256,
+   "date": "2026-12-10",
+   "particulars": "UPI/783798282315/CR/MOHAN /IPOS/mohan_485/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19965,
+   "balance_paise": 1729266,
+   "ref": "783798282315",
+   "party": {
+    "name": "MOHAN",
+    "bank": "IPOS",
+    "handle": "mohan_485"
+   },
+   "page": 10,
+   "line": 63,
+   "class": "genuine"
+  },
+  {
+   "n": 257,
+   "date": "2026-12-10",
+   "particulars": "UPI/007586694280/CR/Deepak/IOBA/979309739/5NM",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99952,
+   "balance_paise": 1829218,
+   "ref": "007586694280",
+   "party": {
+    "name": "Deepak",
+    "bank": "IOBA",
+    "handle": "979309739"
+   },
+   "page": 10,
+   "line": 66,
+   "class": "genuine"
+  },
+  {
+   "n": 258,
+   "date": "2026-12-10",
+   "particulars": "UPI/412095777458/CR/Mrs Po/IOBA/746513556/BTm",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 500000,
+   "balance_paise": 2329218,
+   "ref": "412095777458",
+   "party": {
+    "name": "Mrs Po",
+    "bank": "IOBA",
+    "handle": "746513556"
+   },
+   "page": 10,
+   "line": 69,
+   "class": "genuine"
+  },
+  {
+   "n": 259,
+   "date": "2026-12-10",
+   "particulars": "UPI/940561580454/CR/Mrs Ne/UTIB/975467851/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299969,
+   "balance_paise": 2629187,
+   "ref": "940561580454",
+   "party": {
+    "name": "Mrs Ne",
+    "bank": "UTIB",
+    "handle": "975467851"
+   },
+   "page": 10,
+   "line": 72,
+   "class": "genuine"
+  },
+  {
+   "n": 260,
+   "date": "2026-12-10",
+   "particulars": "UPI/330641128812/CR/YOGESH/BARB/725772220/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 200000,
+   "balance_paise": 2829187,
+   "ref": "330641128812",
+   "party": {
+    "name": "YOGESH",
+    "bank": "BARB",
+    "handle": "725772220"
+   },
+   "page": 10,
+   "line": 75,
+   "class": "genuine"
+  },
+  {
+   "n": 261,
+   "date": "2026-12-10",
+   "particulars": "UPI/010210052172/CR/Ms Sac/YESB/774101515/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 50000,
+   "balance_paise": 2879187,
+   "ref": "010210052172",
+   "party": {
+    "name": "Ms Sac",
+    "bank": "YESB",
+    "handle": "774101515"
+   },
+   "page": 10,
+   "line": 78,
+   "class": "genuine"
+  },
+  {
+   "n": 262,
+   "date": "2026-12-10",
+   "particulars": "UPI/647370222250/CR/Mrs Pa/BARB/944928109/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 20000,
+   "balance_paise": 2899187,
+   "ref": "647370222250",
+   "party": {
+    "name": "Mrs Pa",
+    "bank": "BARB",
+    "handle": "944928109"
+   },
+   "page": 10,
+   "line": 81,
+   "class": "genuine"
+  },
+  {
+   "n": 263,
+   "date": "2026-12-10",
+   "particulars": "UPI/568208827262/CR/Mr Rav/AUBL/912471047/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49905,
+   "balance_paise": 2949092,
+   "ref": "568208827262",
+   "party": {
+    "name": "Mr Rav",
+    "bank": "AUBL",
+    "handle": "912471047"
+   },
+   "page": 10,
+   "line": 84,
+   "class": "genuine"
+  },
+  {
+   "n": 264,
+   "date": "2026-12-10",
+   "particulars": "UPI/657992563439/CR/Mr Yog/KKBK/771190489/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100000,
+   "balance_paise": 3049092,
+   "ref": "657992563439",
+   "party": {
+    "name": "Mr Yog",
+    "bank": "KKBK",
+    "handle": "771190489"
+   },
+   "page": 10,
+   "line": 87,
+   "class": "genuine"
+  },
+  {
+   "n": 265,
+   "date": "2026-12-10",
+   "particulars": "UPI/874170261964/CR/NEHA  /PPIW/827013940/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199989,
+   "balance_paise": 3249081,
+   "ref": "874170261964",
+   "party": {
+    "name": "NEHA",
+    "bank": "PPIW",
+    "handle": "827013940"
+   },
+   "page": 11,
+   "line": 2,
+   "class": "genuine"
+  },
+  {
+   "n": 266,
+   "date": "2026-12-10",
+   "particulars": "UPI/741751074314/CR/Mr Bab/UTIB/675084554/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99901,
+   "balance_paise": 3348982,
+   "ref": "741751074314",
+   "party": {
+    "name": "Mr Bab",
+    "bank": "UTIB",
+    "handle": "675084554"
+   },
+   "page": 11,
+   "line": 5,
+   "class": "genuine"
+  },
+  {
+   "n": 267,
+   "date": "2026-12-10",
+   "particulars": "UPI/671024098256/CR/Mr SAL/AUBL/salman.46/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29966,
+   "balance_paise": 3378948,
+   "ref": "671024098256",
+   "party": {
+    "name": "Mr SAL",
+    "bank": "AUBL",
+    "handle": "salman.46"
+   },
+   "page": 11,
+   "line": 8,
+   "class": "genuine"
+  },
+  {
+   "n": 268,
+   "date": "2026-12-10",
+   "particulars": "UPI/971459221284/CR/ANIL  /ICIC/633129586/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299965,
+   "balance_paise": 3678913,
+   "ref": "971459221284",
+   "party": {
+    "name": "ANIL",
+    "bank": "ICIC",
+    "handle": "633129586"
+   },
+   "page": 11,
+   "line": 11,
+   "class": "genuine"
+  },
+  {
+   "n": 269,
+   "date": "2026-12-10",
+   "particulars": "UPI/941689731675/CR/Kavita/PUNB/633746432/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 30000,
+   "balance_paise": 3708913,
+   "ref": "941689731675",
+   "party": {
+    "name": "Kavita",
+    "bank": "PUNB",
+    "handle": "633746432"
+   },
+   "page": 11,
+   "line": 14,
+   "class": "genuine"
+  },
+  {
+   "n": 270,
+   "date": "2026-12-10",
+   "particulars": "UPI/185622777495/CR/VIKAS /JIOP/vikas.165/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99930,
+   "balance_paise": 3808843,
+   "ref": "185622777495",
+   "party": {
+    "name": "VIKAS",
+    "bank": "JIOP",
+    "handle": "vikas.165"
+   },
+   "page": 11,
+   "line": 17,
+   "class": "genuine"
+  },
+  {
+   "n": 271,
+   "date": "2026-12-10",
+   "particulars": "UPI/945698250537/CR/NITIN /UTIB/625068733/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9976,
+   "balance_paise": 3818819,
+   "ref": "945698250537",
+   "party": {
+    "name": "NITIN",
+    "bank": "UTIB",
+    "handle": "625068733"
+   },
+   "page": 11,
+   "line": 20,
+   "class": "genuine"
+  },
+  {
+   "n": 272,
+   "date": "2026-12-10",
+   "particulars": "UPI/439160381388/CR/Mr Poo/KKBK/768329471/Qnv",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19981,
+   "balance_paise": 3838800,
+   "ref": "439160381388",
+   "party": {
+    "name": "Mr Poo",
+    "bank": "KKBK",
+    "handle": "768329471"
+   },
+   "page": 11,
+   "line": 23,
+   "class": "genuine"
+  },
+  {
+   "n": 273,
+   "date": "2026-12-10",
+   "particulars": "UPI/145908659820/CR/VINOD /UTIB/vinod273/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99931,
+   "balance_paise": 3938731,
+   "ref": "145908659820",
+   "party": {
+    "name": "VINOD",
+    "bank": "UTIB",
+    "handle": "vinod273"
+   },
+   "page": 11,
+   "line": 26,
+   "class": "genuine"
+  },
+  {
+   "n": 274,
+   "date": "2026-12-10",
+   "particulars": "UPI/601961482650/CR/Deepak/UBIN/882458461/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99929,
+   "balance_paise": 4038660,
+   "ref": "601961482650",
+   "party": {
+    "name": "Deepak",
+    "bank": "UBIN",
+    "handle": "882458461"
+   },
+   "page": 11,
+   "line": 29,
+   "class": "genuine"
+  },
+  {
+   "n": 275,
+   "date": "2026-12-10",
+   "particulars": "UPI/822222191248/CR/Mr TAR/CNRB/869191560/9zs",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 999955,
+   "balance_paise": 5038615,
+   "ref": "822222191248",
+   "party": {
+    "name": "Mr TAR",
+    "bank": "CNRB",
+    "handle": "869191560"
+   },
+   "page": 11,
+   "line": 32,
+   "class": "genuine"
+  },
+  {
+   "n": 276,
+   "date": "2026-12-10",
+   "particulars": "IMPSUAIB/680036230353/UAIB15",
+   "kind": "imps",
+   "direction": "debit",
+   "amount_paise": 4182095,
+   "balance_paise": 856520,
+   "ref": "680036230353",
+   "party": {},
+   "page": 11,
+   "line": 35,
+   "class": "genuine"
+  },
+  {
+   "n": 277,
+   "date": "2026-12-10",
+   "particulars": "UPI/309231415151/CR/Nitin /PUNB/nitin464/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299955,
+   "balance_paise": 1156475,
+   "ref": "309231415151",
+   "party": {
+    "name": "Nitin",
+    "bank": "PUNB",
+    "handle": "nitin464"
+   },
+   "page": 11,
+   "line": 37,
+   "class": "genuine"
+  },
+  {
+   "n": 278,
+   "date": "2026-12-10",
+   "particulars": "UPI/629071204805/CR/RAVI  /CNRB/821399224/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49966,
+   "balance_paise": 1206441,
+   "ref": "629071204805",
+   "party": {
+    "name": "RAVI",
+    "bank": "CNRB",
+    "handle": "821399224"
+   },
+   "page": 11,
+   "line": 40,
+   "class": "genuine"
+  },
+  {
+   "n": 279,
+   "date": "2026-12-10",
+   "particulars": "UPI/713703613618/CR/ZAHID /CNRB/756525347/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9996,
+   "balance_paise": 1216437,
+   "ref": "713703613618",
+   "party": {
+    "name": "ZAHID",
+    "bank": "CNRB",
+    "handle": "756525347"
+   },
+   "page": 11,
+   "line": 43,
+   "class": "genuine"
+  },
+  {
+   "n": 280,
+   "date": "2026-12-10",
+   "particulars": "UPI/121108341687/CR/LALIT /IOBA/954729706/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99943,
+   "balance_paise": 1316380,
+   "ref": "121108341687",
+   "party": {
+    "name": "LALIT",
+    "bank": "IOBA",
+    "handle": "954729706"
+   },
+   "page": 11,
+   "line": 46,
+   "class": "genuine"
+  },
+  {
+   "n": 281,
+   "date": "2026-12-10",
+   "particulars": "UPI/029011530394/CR/Mr Sac/IDIB/923627734/DiU",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 30000,
+   "balance_paise": 1346380,
+   "ref": "029011530394",
+   "party": {
+    "name": "Mr Sac",
+    "bank": "IDIB",
+    "handle": "923627734"
+   },
+   "page": 11,
+   "line": 49,
+   "class": "genuine"
+  },
+  {
+   "n": 282,
+   "date": "2026-12-10",
+   "particulars": "UPI/324116130205/CR/Mrs Ra/CNRB/rajesh_18/LYD",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49947,
+   "balance_paise": 1396327,
+   "ref": "324116130205",
+   "party": {
+    "name": "Mrs Ra",
+    "bank": "CNRB",
+    "handle": "rajesh_18"
+   },
+   "page": 11,
+   "line": 52,
+   "class": "genuine"
+  },
+  {
+   "n": 283,
+   "date": "2026-12-10",
+   "particulars": "UPI/834837525588/CR/Ms Neh/PPIW/neha_993/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9976,
+   "balance_paise": 1406303,
+   "ref": "834837525588",
+   "party": {
+    "name": "Ms Neh",
+    "bank": "PPIW",
+    "handle": "neha_993"
+   },
+   "page": 11,
+   "line": 55,
+   "class": "genuine"
+  },
+  {
+   "n": 284,
+   "date": "2026-12-10",
+   "particulars": "UPI/208441758738/CR/Mrs ME/JIOP/981313344/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100000,
+   "balance_paise": 1506303,
+   "ref": "208441758738",
+   "party": {
+    "name": "Mrs ME",
+    "bank": "JIOP",
+    "handle": "981313344"
+   },
+   "page": 11,
+   "line": 58,
+   "class": "genuine"
+  },
+  {
+   "n": 285,
+   "date": "2026-12-10",
+   "particulars": "UPI/547515336450/CR/Ms Rah/UBIN/788305585/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49938,
+   "balance_paise": 1556241,
+   "ref": "547515336450",
+   "party": {
+    "name": "Ms Rah",
+    "bank": "UBIN",
+    "handle": "788305585"
+   },
+   "page": 11,
+   "line": 61,
+   "class": "genuine"
+  },
+  {
+   "n": 286,
+   "date": "2026-12-10",
+   "particulars": "UPI/557127153470/CR/POOJA /CBIN/896372950/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 30000,
+   "balance_paise": 1586241,
+   "ref": "557127153470",
+   "party": {
+    "name": "POOJA",
+    "bank": "CBIN",
+    "handle": "896372950"
+   },
+   "page": 11,
+   "line": 64,
+   "class": "genuine"
+  },
+  {
+   "n": 287,
+   "date": "2026-12-10",
+   "particulars": "UPI/350206632581/CR/RAVI  /IOBA/786535116/dV6",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199954,
+   "balance_paise": 1786195,
+   "ref": "350206632581",
+   "party": {
+    "name": "RAVI",
+    "bank": "IOBA",
+    "handle": "786535116"
+   },
+   "page": 11,
+   "line": 67,
+   "class": "genuine"
+  },
+  {
+   "n": 288,
+   "date": "2026-12-10",
+   "particulars": "UPI/155209330999/CR/Mr Rah/SBIN/750725183/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19966,
+   "balance_paise": 1806161,
+   "ref": "155209330999",
+   "party": {
+    "name": "Mr Rah",
+    "bank": "SBIN",
+    "handle": "750725183"
+   },
+   "page": 11,
+   "line": 70,
+   "class": "genuine"
+  },
+  {
+   "n": 289,
+   "date": "2026-12-15",
+   "particulars": "UPI/918713374650/CR/Ms Zah/PUNB/823022649/KT6",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 30000,
+   "balance_paise": 1836161,
+   "ref": "918713374650",
+   "party": {
+    "name": "Ms Zah",
+    "bank": "PUNB",
+    "handle": "823022649"
+   },
+   "page": 11,
+   "line": 73,
+   "class": "genuine"
+  },
+  {
+   "n": 290,
+   "date": "2026-12-15",
+   "particulars": "UPI/477700673992/CR/RAHUL /YESB/750502299/M3v",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 500000,
+   "balance_paise": 2336161,
+   "ref": "477700673992",
+   "party": {
+    "name": "RAHUL",
+    "bank": "YESB",
+    "handle": "750502299"
+   },
+   "page": 11,
+   "line": 76,
+   "class": "genuine"
+  },
+  {
+   "n": 291,
+   "date": "2026-12-15",
+   "particulars": "UPI/011125066874/CR/Pramod/UTIB/pramod_96/7pW",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199971,
+   "balance_paise": 2536132,
+   "ref": "011125066874",
+   "party": {
+    "name": "Pramod",
+    "bank": "UTIB",
+    "handle": "pramod_96"
+   },
+   "page": 11,
+   "line": 79,
+   "class": "genuine"
+  },
+  {
+   "n": 292,
+   "date": "2026-12-15",
+   "particulars": "UPI/336559989441/CR/ZAHID /JIOP/841164921/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 499948,
+   "balance_paise": 3036080,
+   "ref": "336559989441",
+   "party": {
+    "name": "ZAHID",
+    "bank": "JIOP",
+    "handle": "841164921"
+   },
+   "page": 11,
+   "line": 82,
+   "class": "genuine"
+  },
+  {
+   "n": 293,
+   "date": "2026-12-15",
+   "particulars": "UPI/536023875643/CR/Mrs Po/DBSS/882369682/Cb9",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99915,
+   "balance_paise": 3135995,
+   "ref": "536023875643",
+   "party": {
+    "name": "Mrs Po",
+    "bank": "DBSS",
+    "handle": "882369682"
+   },
+   "page": 11,
+   "line": 85,
+   "class": "genuine"
+  },
+  {
+   "n": 294,
+   "date": "2026-12-15",
+   "particulars": "UPI/078738212248/CR/Ms Poo/SBIN/883263307/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19922,
+   "balance_paise": 3155917,
+   "ref": "078738212248",
+   "party": {
+    "name": "Ms Poo",
+    "bank": "SBIN",
+    "handle": "883263307"
+   },
+   "page": 11,
+   "line": 88,
+   "class": "genuine"
+  },
+  {
+   "n": 295,
+   "date": "2026-12-15",
+   "particulars": "UPI/912444389937/CR/Mr Vin/IDIB/786937098/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19922,
+   "balance_paise": 3175839,
+   "ref": "912444389937",
+   "party": {
+    "name": "Mr Vin",
+    "bank": "IDIB",
+    "handle": "786937098"
+   },
+   "page": 12,
+   "line": 3,
+   "class": "genuine"
+  },
+  {
+   "n": 296,
+   "date": "2026-12-15",
+   "particulars": "UPI/635015100508/CR/VICTIM/SBIN/victim1sy/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 6000000,
+   "balance_paise": 9175839,
+   "ref": "635015100508",
+   "party": {
+    "name": "VICTIM",
+    "bank": "SBIN",
+    "handle": "victim1sy"
+   },
+   "page": 12,
+   "line": 6,
+   "class": "trail",
+   "trail": "V1 pays M1"
+  },
+  {
+   "n": 297,
+   "date": "2026-12-15",
+   "particulars": "UPI/909824128009/CR/POOJA /CNRB/pooja83/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199917,
+   "balance_paise": 9375756,
+   "ref": "909824128009",
+   "party": {
+    "name": "POOJA",
+    "bank": "CNRB",
+    "handle": "pooja83"
+   },
+   "page": 12,
+   "line": 9,
+   "class": "genuine"
+  },
+  {
+   "n": 298,
+   "date": "2026-12-15",
+   "particulars": "UPI/091024441379/CR/Mr REK/CNRB/874776401/zee",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299989,
+   "balance_paise": 9675745,
+   "ref": "091024441379",
+   "party": {
+    "name": "Mr REK",
+    "bank": "CNRB",
+    "handle": "874776401"
+   },
+   "page": 12,
+   "line": 12,
+   "class": "genuine"
+  },
+  {
+   "n": 299,
+   "date": "2026-12-15",
+   "particulars": "UPI/268767334483/CR/Mrs AR/IDIB/975749299/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199901,
+   "balance_paise": 9875646,
+   "ref": "268767334483",
+   "party": {
+    "name": "Mrs AR",
+    "bank": "IDIB",
+    "handle": "975749299"
+   },
+   "page": 12,
+   "line": 15,
+   "class": "genuine"
+  },
+  {
+   "n": 300,
+   "date": "2026-12-15",
+   "particulars": "UPI/095632576282/CR/KAVITA/KKBK/863823561/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19906,
+   "balance_paise": 9895552,
+   "ref": "095632576282",
+   "party": {
+    "name": "KAVITA",
+    "bank": "KKBK",
+    "handle": "863823561"
+   },
+   "page": 12,
+   "line": 18,
+   "class": "genuine"
+  },
+  {
+   "n": 301,
+   "date": "2026-12-15",
+   "particulars": "UPI/144517469935/CR/Salman/BARB/salmankum/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 50000,
+   "balance_paise": 9945552,
+   "ref": "144517469935",
+   "party": {
+    "name": "Salman",
+    "bank": "BARB",
+    "handle": "salmankum"
+   },
+   "page": 12,
+   "line": 21,
+   "class": "genuine"
+  },
+  {
+   "n": 302,
+   "date": "2026-12-15",
+   "particulars": "UPI/676631262825/CR/Naveen/BKID/785235666/7g2",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 50000,
+   "balance_paise": 9995552,
+   "ref": "676631262825",
+   "party": {
+    "name": "Naveen",
+    "bank": "BKID",
+    "handle": "785235666"
+   },
+   "page": 12,
+   "line": 24,
+   "class": "genuine"
+  },
+  {
+   "n": 303,
+   "date": "2026-12-15",
+   "particulars": "UPI/837871037091/CR/MEENA /AUBL/meenakuma/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29950,
+   "balance_paise": 10025502,
+   "ref": "837871037091",
+   "party": {
+    "name": "MEENA",
+    "bank": "AUBL",
+    "handle": "meenakuma"
+   },
+   "page": 12,
+   "line": 27,
+   "class": "genuine"
+  },
+  {
+   "n": 304,
+   "date": "2026-12-15",
+   "particulars": "UPI/517124248109/CR/Mrs Na/PUNB/naveenkum/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 50000,
+   "balance_paise": 10075502,
+   "ref": "517124248109",
+   "party": {
+    "name": "Mrs Na",
+    "bank": "PUNB",
+    "handle": "naveenkum"
+   },
+   "page": 12,
+   "line": 30,
+   "class": "genuine"
+  },
+  {
+   "n": 305,
+   "date": "2026-12-15",
+   "particulars": "UPI/536130151770/CR/LALIT /UBIN/lalit.502/vFq",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 300000,
+   "balance_paise": 10375502,
+   "ref": "536130151770",
+   "party": {
+    "name": "LALIT",
+    "bank": "UBIN",
+    "handle": "lalit.502"
+   },
+   "page": 12,
+   "line": 33,
+   "class": "genuine"
+  },
+  {
+   "n": 306,
+   "date": "2026-12-15",
+   "particulars": "UPI/619876987426/CR/Anil  /YESB/anil_230/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 1000000,
+   "balance_paise": 11375502,
+   "ref": "619876987426",
+   "party": {
+    "name": "Anil",
+    "bank": "YESB",
+    "handle": "anil_230"
+   },
+   "page": 12,
+   "line": 36,
+   "class": "genuine"
+  },
+  {
+   "n": 307,
+   "date": "2026-12-15",
+   "particulars": "UPI/115600472372/CR/VINOD /IPOS/vinodkuma/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 499928,
+   "balance_paise": 11875430,
+   "ref": "115600472372",
+   "party": {
+    "name": "VINOD",
+    "bank": "IPOS",
+    "handle": "vinodkuma"
+   },
+   "page": 12,
+   "line": 39,
+   "class": "genuine"
+  },
+  {
+   "n": 308,
+   "date": "2026-12-15",
+   "particulars": "UPI/589351201404/CR/KAMAL /SBIN/kamal392/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299982,
+   "balance_paise": 12175412,
+   "ref": "589351201404",
+   "party": {
+    "name": "KAMAL",
+    "bank": "SBIN",
+    "handle": "kamal392"
+   },
+   "page": 12,
+   "line": 42,
+   "class": "genuine"
+  },
+  {
+   "n": 309,
+   "date": "2026-12-15",
+   "particulars": "UPI/296861187477/CR/Dinesh/ICIC/dinesh.26/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29921,
+   "balance_paise": 12205333,
+   "ref": "296861187477",
+   "party": {
+    "name": "Dinesh",
+    "bank": "ICIC",
+    "handle": "dinesh.26"
+   },
+   "page": 12,
+   "line": 45,
+   "class": "genuine"
+  },
+  {
+   "n": 310,
+   "date": "2026-12-15",
+   "particulars": "UPI/841907432769/CR/PRAMOD/DBSS/pramod_40/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49930,
+   "balance_paise": 12255263,
+   "ref": "841907432769",
+   "party": {
+    "name": "PRAMOD",
+    "bank": "DBSS",
+    "handle": "pramod_40"
+   },
+   "page": 12,
+   "line": 48,
+   "class": "genuine"
+  },
+  {
+   "n": 311,
+   "date": "2026-12-15",
+   "particulars": "UPI/061097497111/CR/SANJAY/UBIN/sanjaykum/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 30000,
+   "balance_paise": 12285263,
+   "ref": "061097497111",
+   "party": {
+    "name": "SANJAY",
+    "bank": "UBIN",
+    "handle": "sanjaykum"
+   },
+   "page": 12,
+   "line": 51,
+   "class": "genuine"
+  },
+  {
+   "n": 312,
+   "date": "2026-12-15",
+   "particulars": "UPI/311839812467/CR/PRAMOD/FINO/626225767/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49903,
+   "balance_paise": 12335166,
+   "ref": "311839812467",
+   "party": {
+    "name": "PRAMOD",
+    "bank": "FINO",
+    "handle": "626225767"
+   },
+   "page": 12,
+   "line": 54,
+   "class": "genuine"
+  },
+  {
+   "n": 313,
+   "date": "2026-12-15",
+   "particulars": "UPI/635015130509/CR/VICTIM/HDFC/victim2sy/prepay",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 4000000,
+   "balance_paise": 16335166,
+   "ref": "635015130509",
+   "party": {
+    "name": "VICTIM",
+    "bank": "HDFC",
+    "handle": "victim2sy"
+   },
+   "page": 12,
+   "line": 57,
+   "class": "trail",
+   "trail": "V2 pays M1"
+  },
+  {
+   "n": 314,
+   "date": "2026-12-15",
+   "particulars": "UPI/011619394742/CR/Mr Arj/UTIB/942782722/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 30000,
+   "balance_paise": 16365166,
+   "ref": "011619394742",
+   "party": {
+    "name": "Mr Arj",
+    "bank": "UTIB",
+    "handle": "942782722"
+   },
+   "page": 12,
+   "line": 60,
+   "class": "genuine"
+  },
+  {
+   "n": 315,
+   "date": "2026-12-15",
+   "particulars": "UPI/753515884453/CR/Mr REK/PPIW/620106380/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100000,
+   "balance_paise": 16465166,
+   "ref": "753515884453",
+   "party": {
+    "name": "Mr REK",
+    "bank": "PPIW",
+    "handle": "620106380"
+   },
+   "page": 12,
+   "line": 63,
+   "class": "genuine"
+  },
+  {
+   "n": 316,
+   "date": "2026-12-15",
+   "particulars": "UPI/328280142549/CR/Mr Sur/YESB/suresh.96/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49936,
+   "balance_paise": 16515102,
+   "ref": "328280142549",
+   "party": {
+    "name": "Mr Sur",
+    "bank": "YESB",
+    "handle": "suresh.96"
+   },
+   "page": 12,
+   "line": 66,
+   "class": "genuine"
+  },
+  {
+   "n": 317,
+   "date": "2026-12-15",
+   "particulars": "UPI/666358469686/CR/Mrs ZA/UTIB/914630565/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 499923,
+   "balance_paise": 17015025,
+   "ref": "666358469686",
+   "party": {
+    "name": "Mrs ZA",
+    "bank": "UTIB",
+    "handle": "914630565"
+   },
+   "page": 12,
+   "line": 69,
+   "class": "genuine"
+  },
+  {
+   "n": 318,
+   "date": "2026-12-15",
+   "particulars": "UPI/254775495282/CR/Mr NIT/ICIC/686769534/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19966,
+   "balance_paise": 17034991,
+   "ref": "254775495282",
+   "party": {
+    "name": "Mr NIT",
+    "bank": "ICIC",
+    "handle": "686769534"
+   },
+   "page": 12,
+   "line": 72,
+   "class": "genuine"
+  },
+  {
+   "n": 319,
+   "date": "2026-12-15",
+   "particulars": "UPI/354414360636/CR/Mr SON/IOBA/sonukumar/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 20000,
+   "balance_paise": 17054991,
+   "ref": "354414360636",
+   "party": {
+    "name": "Mr SON",
+    "bank": "IOBA",
+    "handle": "sonukumar"
+   },
+   "page": 12,
+   "line": 75,
+   "class": "genuine"
+  },
+  {
+   "n": 320,
+   "date": "2026-12-15",
+   "particulars": "UPI/176981374305/CR/Ms PRA/PUNB/712608317/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49981,
+   "balance_paise": 17104972,
+   "ref": "176981374305",
+   "party": {
+    "name": "Ms PRA",
+    "bank": "PUNB",
+    "handle": "712608317"
+   },
+   "page": 12,
+   "line": 78,
+   "class": "genuine"
+  },
+  {
+   "n": 321,
+   "date": "2026-12-15",
+   "particulars": "UPI/287456231959/CR/Ms Din/SBIN/dinesh_56/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100000,
+   "balance_paise": 17204972,
+   "ref": "287456231959",
+   "party": {
+    "name": "Ms Din",
+    "bank": "SBIN",
+    "handle": "dinesh_56"
+   },
+   "page": 12,
+   "line": 81,
+   "class": "genuine"
+  },
+  {
+   "n": 322,
+   "date": "2026-12-15",
+   "particulars": "IMPSUAIB/635015150912/UAIBpayment",
+   "kind": "imps",
+   "direction": "debit",
+   "amount_paise": 5000000,
+   "balance_paise": 12204972,
+   "ref": "635015150912",
+   "party": {},
+   "page": 12,
+   "line": 84,
+   "class": "trail",
+   "trail": "M1 to M2"
+  },
+  {
+   "n": 323,
+   "date": "2026-12-15",
+   "particulars": "UPI/446877779519/CR/Mr MOH/HDFC/mohan.520/sXZ",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 50000,
+   "balance_paise": 12254972,
+   "ref": "446877779519",
+   "party": {
+    "name": "Mr MOH",
+    "bank": "HDFC",
+    "handle": "mohan.520"
+   },
+   "page": 12,
+   "line": 86,
+   "class": "genuine"
+  },
+  {
+   "n": 324,
+   "date": "2026-12-15",
+   "particulars": "UPI/357702027117/CR/Mrs Vi/BKID/762935878/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 20000,
+   "balance_paise": 12274972,
+   "ref": "357702027117",
+   "party": {
+    "name": "Mrs Vi",
+    "bank": "BKID",
+    "handle": "762935878"
+   },
+   "page": 13,
+   "line": 1,
+   "class": "genuine"
+  },
+  {
+   "n": 325,
+   "date": "2026-12-15",
+   "particulars": "UPI/766080509633/CR/Mr Raj/YESB/793727198/rxv",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9996,
+   "balance_paise": 12284968,
+   "ref": "766080509633",
+   "party": {
+    "name": "Mr Raj",
+    "bank": "YESB",
+    "handle": "793727198"
+   },
+   "page": 13,
+   "line": 4,
+   "class": "genuine"
+  },
+  {
+   "n": 326,
+   "date": "2026-12-15",
+   "particulars": "UPI/519695064691/CR/Ms DEE/YESB/deepak_71/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 30000,
+   "balance_paise": 12314968,
+   "ref": "519695064691",
+   "party": {
+    "name": "Ms DEE",
+    "bank": "YESB",
+    "handle": "deepak_71"
+   },
+   "page": 13,
+   "line": 7,
+   "class": "genuine"
+  },
+  {
+   "n": 327,
+   "date": "2026-12-15",
+   "particulars": "UPI/901974096940/CR/SACHIN/UTIB/995937527/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49914,
+   "balance_paise": 12364882,
+   "ref": "901974096940",
+   "party": {
+    "name": "SACHIN",
+    "bank": "UTIB",
+    "handle": "995937527"
+   },
+   "page": 13,
+   "line": 10,
+   "class": "genuine"
+  },
+  {
+   "n": 328,
+   "date": "2026-12-15",
+   "particulars": "UPI/839690678929/CR/Mr PAN/UTIB/645628411/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199932,
+   "balance_paise": 12564814,
+   "ref": "839690678929",
+   "party": {
+    "name": "Mr PAN",
+    "bank": "UTIB",
+    "handle": "645628411"
+   },
+   "page": 13,
+   "line": 13,
+   "class": "genuine"
+  },
+  {
+   "n": 329,
+   "date": "2026-12-15",
+   "particulars": "UPI/024363895992/CR/Mrs AN/SBIN/692160160/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199969,
+   "balance_paise": 12764783,
+   "ref": "024363895992",
+   "party": {
+    "name": "Mrs AN",
+    "bank": "SBIN",
+    "handle": "692160160"
+   },
+   "page": 13,
+   "line": 16,
+   "class": "genuine"
+  },
+  {
+   "n": 330,
+   "date": "2026-12-15",
+   "particulars": "UPI/284508470120/CR/LALIT /INDB/lalitkuma/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 999913,
+   "balance_paise": 13764696,
+   "ref": "284508470120",
+   "party": {
+    "name": "LALIT",
+    "bank": "INDB",
+    "handle": "lalitkuma"
+   },
+   "page": 13,
+   "line": 19,
+   "class": "genuine"
+  },
+  {
+   "n": 331,
+   "date": "2026-12-15",
+   "particulars": "UPI/782713243004/CR/ASHA  /BKID/868173895/h63",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49996,
+   "balance_paise": 13814692,
+   "ref": "782713243004",
+   "party": {
+    "name": "ASHA",
+    "bank": "BKID",
+    "handle": "868173895"
+   },
+   "page": 13,
+   "line": 22,
+   "class": "genuine"
+  },
+  {
+   "n": 332,
+   "date": "2026-12-15",
+   "particulars": "UPI/297449822952/CR/Mrs RA/IOBA/ravikumar/VBV",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9999,
+   "balance_paise": 13824691,
+   "ref": "297449822952",
+   "party": {
+    "name": "Mrs RA",
+    "bank": "IOBA",
+    "handle": "ravikumar"
+   },
+   "page": 13,
+   "line": 25,
+   "class": "genuine"
+  },
+  {
+   "n": 333,
+   "date": "2026-12-16",
+   "particulars": "UPI/782711562231/CR/Dinesh/SBIN/689536813/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29987,
+   "balance_paise": 13854678,
+   "ref": "782711562231",
+   "party": {
+    "name": "Dinesh",
+    "bank": "SBIN",
+    "handle": "689536813"
+   },
+   "page": 13,
+   "line": 28,
+   "class": "genuine"
+  },
+  {
+   "n": 334,
+   "date": "2026-12-16",
+   "particulars": "UPI/106533965785/CR/VINOD /PUNB/653936828/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 500000,
+   "balance_paise": 14354678,
+   "ref": "106533965785",
+   "party": {
+    "name": "VINOD",
+    "bank": "PUNB",
+    "handle": "653936828"
+   },
+   "page": 13,
+   "line": 31,
+   "class": "genuine"
+  },
+  {
+   "n": 335,
+   "date": "2026-12-16",
+   "particulars": "UPI/574374691171/CR/PRAMOD/IDIB/632994189/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100000,
+   "balance_paise": 14454678,
+   "ref": "574374691171",
+   "party": {
+    "name": "PRAMOD",
+    "bank": "IDIB",
+    "handle": "632994189"
+   },
+   "page": 13,
+   "line": 34,
+   "class": "genuine"
+  },
+  {
+   "n": 336,
+   "date": "2026-12-16",
+   "particulars": "UPI/307656181624/CR/SACHIN/PUNB/764884681/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99933,
+   "balance_paise": 14554611,
+   "ref": "307656181624",
+   "party": {
+    "name": "SACHIN",
+    "bank": "PUNB",
+    "handle": "764884681"
+   },
+   "page": 13,
+   "line": 37,
+   "class": "genuine"
+  },
+  {
+   "n": 337,
+   "date": "2026-12-16",
+   "particulars": "UPI/224806048753/CR/Neha  /IDIB/neha_627/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 50000,
+   "balance_paise": 14604611,
+   "ref": "224806048753",
+   "party": {
+    "name": "Neha",
+    "bank": "IDIB",
+    "handle": "neha_627"
+   },
+   "page": 13,
+   "line": 40,
+   "class": "genuine"
+  },
+  {
+   "n": 338,
+   "date": "2026-12-16",
+   "particulars": "UPI/365976561314/CR/Mrs RA/ICIC/743304082/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 50000,
+   "balance_paise": 14654611,
+   "ref": "365976561314",
+   "party": {
+    "name": "Mrs RA",
+    "bank": "ICIC",
+    "handle": "743304082"
+   },
+   "page": 13,
+   "line": 43,
+   "class": "genuine"
+  },
+  {
+   "n": 339,
+   "date": "2026-12-16",
+   "particulars": "UPI/886546577079/CR/Mrs RA/YESB/rajeshkum/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49958,
+   "balance_paise": 14704569,
+   "ref": "886546577079",
+   "party": {
+    "name": "Mrs RA",
+    "bank": "YESB",
+    "handle": "rajeshkum"
+   },
+   "page": 13,
+   "line": 46,
+   "class": "genuine"
+  },
+  {
+   "n": 340,
+   "date": "2026-12-16",
+   "particulars": "UPI/786810123162/CR/ARJUN /ICIC/arjunkuma/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49921,
+   "balance_paise": 14754490,
+   "ref": "786810123162",
+   "party": {
+    "name": "ARJUN",
+    "bank": "ICIC",
+    "handle": "arjunkuma"
+   },
+   "page": 13,
+   "line": 49,
+   "class": "genuine"
+  },
+  {
+   "n": 341,
+   "date": "2026-12-16",
+   "particulars": "UPI/645734272275/CR/POOJA /IOBA/poojakuma/wc7",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 499939,
+   "balance_paise": 15254429,
+   "ref": "645734272275",
+   "party": {
+    "name": "POOJA",
+    "bank": "IOBA",
+    "handle": "poojakuma"
+   },
+   "page": 13,
+   "line": 52,
+   "class": "genuine"
+  },
+  {
+   "n": 342,
+   "date": "2026-12-16",
+   "particulars": "UPI/635016110510/CR/VICTIM/ICIC/victim3sy/VIP",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 5000000,
+   "balance_paise": 20254429,
+   "ref": "635016110510",
+   "party": {
+    "name": "VICTIM",
+    "bank": "ICIC",
+    "handle": "victim3sy"
+   },
+   "page": 13,
+   "line": 55,
+   "class": "trail",
+   "trail": "V3 pays M1"
+  },
+  {
+   "n": 343,
+   "date": "2026-12-16",
+   "particulars": "UPI/831856395007/CR/Mrs Za/PPIW/848934032/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 200000,
+   "balance_paise": 20454429,
+   "ref": "831856395007",
+   "party": {
+    "name": "Mrs Za",
+    "bank": "PPIW",
+    "handle": "848934032"
+   },
+   "page": 13,
+   "line": 58,
+   "class": "genuine"
+  },
+  {
+   "n": 344,
+   "date": "2026-12-16",
+   "particulars": "UPI/879561090986/CR/POOJA /AUBL/pooja.214/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99981,
+   "balance_paise": 20554410,
+   "ref": "879561090986",
+   "party": {
+    "name": "POOJA",
+    "bank": "AUBL",
+    "handle": "pooja.214"
+   },
+   "page": 13,
+   "line": 61,
+   "class": "genuine"
+  },
+  {
+   "n": 345,
+   "date": "2026-12-16",
+   "particulars": "UPI/704427934879/CR/Kamal /PPIW/762541662/8pw",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99964,
+   "balance_paise": 20654374,
+   "ref": "704427934879",
+   "party": {
+    "name": "Kamal",
+    "bank": "PPIW",
+    "handle": "762541662"
+   },
+   "page": 13,
+   "line": 64,
+   "class": "genuine"
+  },
+  {
+   "n": 346,
+   "date": "2026-12-16",
+   "particulars": "UPI/592144864748/CR/RAHUL /IDIB/772019121/Yuh",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19940,
+   "balance_paise": 20674314,
+   "ref": "592144864748",
+   "party": {
+    "name": "RAHUL",
+    "bank": "IDIB",
+    "handle": "772019121"
+   },
+   "page": 13,
+   "line": 67,
+   "class": "genuine"
+  },
+  {
+   "n": 347,
+   "date": "2026-12-16",
+   "particulars": "UPI/044084235155/CR/AMIT  /IOBA/amit_270/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49994,
+   "balance_paise": 20724308,
+   "ref": "044084235155",
+   "party": {
+    "name": "AMIT",
+    "bank": "IOBA",
+    "handle": "amit_270"
+   },
+   "page": 13,
+   "line": 70,
+   "class": "genuine"
+  },
+  {
+   "n": 348,
+   "date": "2026-12-16",
+   "particulars": "UPI/056948277523/CR/MANOJ /IPOS/866471886/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 20000,
+   "balance_paise": 20744308,
+   "ref": "056948277523",
+   "party": {
+    "name": "MANOJ",
+    "bank": "IPOS",
+    "handle": "866471886"
+   },
+   "page": 13,
+   "line": 73,
+   "class": "genuine"
+  },
+  {
+   "n": 349,
+   "date": "2026-12-16",
+   "particulars": "UPI/757503368730/CR/Lalit /HDFC/724038347/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299913,
+   "balance_paise": 21044221,
+   "ref": "757503368730",
+   "party": {
+    "name": "Lalit",
+    "bank": "HDFC",
+    "handle": "724038347"
+   },
+   "page": 13,
+   "line": 76,
+   "class": "genuine"
+  },
+  {
+   "n": 350,
+   "date": "2026-12-16",
+   "particulars": "UPI/243957175635/CR/MEENA /BKID/795338248/j7A",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 200000,
+   "balance_paise": 21244221,
+   "ref": "243957175635",
+   "party": {
+    "name": "MEENA",
+    "bank": "BKID",
+    "handle": "795338248"
+   },
+   "page": 13,
+   "line": 79,
+   "class": "genuine"
+  },
+  {
+   "n": 351,
+   "date": "2026-12-16",
+   "particulars": "UPI/915213855161/CR/JAVED /UTIB/javed_793/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9963,
+   "balance_paise": 21254184,
+   "ref": "915213855161",
+   "party": {
+    "name": "JAVED",
+    "bank": "UTIB",
+    "handle": "javed_793"
+   },
+   "page": 13,
+   "line": 82,
+   "class": "genuine"
+  },
+  {
+   "n": 352,
+   "date": "2026-12-16",
+   "particulars": "UPI/037213596311/CR/Usha  /IPOS/842336068/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 200000,
+   "balance_paise": 21454184,
+   "ref": "037213596311",
+   "party": {
+    "name": "Usha",
+    "bank": "IPOS",
+    "handle": "842336068"
+   },
+   "page": 13,
+   "line": 85,
+   "class": "genuine"
+  },
+  {
+   "n": 353,
+   "date": "2026-12-16",
+   "particulars": "UPI/042733320942/CR/SURESH/FINO/839550370/NtK",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49906,
+   "balance_paise": 21504090,
+   "ref": "042733320942",
+   "party": {
+    "name": "SURESH",
+    "bank": "FINO",
+    "handle": "839550370"
+   },
+   "page": 13,
+   "line": 88,
+   "class": "genuine"
+  },
+  {
+   "n": 354,
+   "date": "2026-12-16",
+   "particulars": "UPI/062772286286/CR/RAKESH/JIOP/rakesh511/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49901,
+   "balance_paise": 21553991,
+   "ref": "062772286286",
+   "party": {
+    "name": "RAKESH",
+    "bank": "JIOP",
+    "handle": "rakesh511"
+   },
+   "page": 14,
+   "line": 3,
+   "class": "genuine"
+  },
+  {
+   "n": 355,
+   "date": "2026-12-16",
+   "particulars": "UPI/201535310620/CR/Dinesh/KKBK/765594543/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 30000,
+   "balance_paise": 21583991,
+   "ref": "201535310620",
+   "party": {
+    "name": "Dinesh",
+    "bank": "KKBK",
+    "handle": "765594543"
+   },
+   "page": 14,
+   "line": 6,
+   "class": "genuine"
+  },
+  {
+   "n": 356,
+   "date": "2026-12-16",
+   "particulars": "UPI/977205835137/CR/Mrs YO/YESB/725380203/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9985,
+   "balance_paise": 21593976,
+   "ref": "977205835137",
+   "party": {
+    "name": "Mrs YO",
+    "bank": "YESB",
+    "handle": "725380203"
+   },
+   "page": 14,
+   "line": 9,
+   "class": "genuine"
+  },
+  {
+   "n": 357,
+   "date": "2026-12-16",
+   "particulars": "UPI/907969025661/CR/Mrs NI/JIOP/783449003/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19996,
+   "balance_paise": 21613972,
+   "ref": "907969025661",
+   "party": {
+    "name": "Mrs NI",
+    "bank": "JIOP",
+    "handle": "783449003"
+   },
+   "page": 14,
+   "line": 12,
+   "class": "genuine"
+  },
+  {
+   "n": 358,
+   "date": "2026-12-16",
+   "particulars": "UPI/729150390204/CR/SANJAY/UBIN/657308919/hBH",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49947,
+   "balance_paise": 21663919,
+   "ref": "729150390204",
+   "party": {
+    "name": "SANJAY",
+    "bank": "UBIN",
+    "handle": "657308919"
+   },
+   "page": 14,
+   "line": 15,
+   "class": "genuine"
+  },
+  {
+   "n": 359,
+   "date": "2026-12-16",
+   "particulars": "UPI/132515972063/CR/Ms LAL/IPOS/957709645/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299908,
+   "balance_paise": 21963827,
+   "ref": "132515972063",
+   "party": {
+    "name": "Ms LAL",
+    "bank": "IPOS",
+    "handle": "957709645"
+   },
+   "page": 14,
+   "line": 18,
+   "class": "genuine"
+  },
+  {
+   "n": 360,
+   "date": "2026-12-16",
+   "particulars": "UPI/381937539517/CR/Sunil /CBIN/655197988/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9986,
+   "balance_paise": 21973813,
+   "ref": "381937539517",
+   "party": {
+    "name": "Sunil",
+    "bank": "CBIN",
+    "handle": "655197988"
+   },
+   "page": 14,
+   "line": 21,
+   "class": "genuine"
+  },
+  {
+   "n": 361,
+   "date": "2026-12-16",
+   "particulars": "UPI/692850715832/CR/Sanjay/ICIC/621895579/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99994,
+   "balance_paise": 22073807,
+   "ref": "692850715832",
+   "party": {
+    "name": "Sanjay",
+    "bank": "ICIC",
+    "handle": "621895579"
+   },
+   "page": 14,
+   "line": 24,
+   "class": "genuine"
+  },
+  {
+   "n": 362,
+   "date": "2026-12-16",
+   "particulars": "UPI/929372352646/CR/SALMAN/AUBL/salman_80/WEp",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299920,
+   "balance_paise": 22373727,
+   "ref": "929372352646",
+   "party": {
+    "name": "SALMAN",
+    "bank": "AUBL",
+    "handle": "salman_80"
+   },
+   "page": 14,
+   "line": 27,
+   "class": "genuine"
+  },
+  {
+   "n": 363,
+   "date": "2026-12-16",
+   "particulars": "IMPSUAIB/635016130913/UAIBsettle",
+   "kind": "imps",
+   "direction": "debit",
+   "amount_paise": 6000000,
+   "balance_paise": 16373727,
+   "ref": "635016130913",
+   "party": {},
+   "page": 14,
+   "line": 30,
+   "class": "trail",
+   "trail": "M1 to M3"
+  },
+  {
+   "n": 364,
+   "date": "2026-12-16",
+   "particulars": "UPI/642257889322/CR/POOJA /DBSS/883224144/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299920,
+   "balance_paise": 16673647,
+   "ref": "642257889322",
+   "party": {
+    "name": "POOJA",
+    "bank": "DBSS",
+    "handle": "883224144"
+   },
+   "page": 14,
+   "line": 32,
+   "class": "genuine"
+  },
+  {
+   "n": 365,
+   "date": "2026-12-16",
+   "particulars": "UPI/148759344509/CR/SAPNA /YESB/819816500/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99999,
+   "balance_paise": 16773646,
+   "ref": "148759344509",
+   "party": {
+    "name": "SAPNA",
+    "bank": "YESB",
+    "handle": "819816500"
+   },
+   "page": 14,
+   "line": 35,
+   "class": "genuine"
+  },
+  {
+   "n": 366,
+   "date": "2026-12-16",
+   "particulars": "UPI/633785704416/CR/ANIL  /UBIN/anil842/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100000,
+   "balance_paise": 16873646,
+   "ref": "633785704416",
+   "party": {
+    "name": "ANIL",
+    "bank": "UBIN",
+    "handle": "anil842"
+   },
+   "page": 14,
+   "line": 38,
+   "class": "genuine"
+  },
+  {
+   "n": 367,
+   "date": "2026-12-16",
+   "particulars": "UPI/491301965926/CR/Mrs NA/BARB/naveen.28/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99971,
+   "balance_paise": 16973617,
+   "ref": "491301965926",
+   "party": {
+    "name": "Mrs NA",
+    "bank": "BARB",
+    "handle": "naveen.28"
+   },
+   "page": 14,
+   "line": 41,
+   "class": "genuine"
+  },
+  {
+   "n": 368,
+   "date": "2026-12-16",
+   "particulars": "UPI/887286972051/CR/Ms HAR/JIOP/771990284/brz",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29981,
+   "balance_paise": 17003598,
+   "ref": "887286972051",
+   "party": {
+    "name": "Ms HAR",
+    "bank": "JIOP",
+    "handle": "771990284"
+   },
+   "page": 14,
+   "line": 44,
+   "class": "genuine"
+  },
+  {
+   "n": 369,
+   "date": "2026-12-16",
+   "particulars": "UPI/628452272762/CR/Mr ANK/CNRB/898005505/k29",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9919,
+   "balance_paise": 17013517,
+   "ref": "628452272762",
+   "party": {
+    "name": "Mr ANK",
+    "bank": "CNRB",
+    "handle": "898005505"
+   },
+   "page": 14,
+   "line": 47,
+   "class": "genuine"
+  },
+  {
+   "n": 370,
+   "date": "2026-12-16",
+   "particulars": "UPI/971889194912/CR/Mr NEH/KKBK/neha542/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19971,
+   "balance_paise": 17033488,
+   "ref": "971889194912",
+   "party": {
+    "name": "Mr NEH",
+    "bank": "KKBK",
+    "handle": "neha542"
+   },
+   "page": 14,
+   "line": 50,
+   "class": "genuine"
+  },
+  {
+   "n": 371,
+   "date": "2026-12-16",
+   "particulars": "UPI/502415552770/CR/Mr ANK/CNRB/ankit_816/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299953,
+   "balance_paise": 17333441,
+   "ref": "502415552770",
+   "party": {
+    "name": "Mr ANK",
+    "bank": "CNRB",
+    "handle": "ankit_816"
+   },
+   "page": 14,
+   "line": 53,
+   "class": "genuine"
+  },
+  {
+   "n": 372,
+   "date": "2026-12-16",
+   "particulars": "UPI/889574214136/CR/Mrs DE/HDFC/983415211/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29966,
+   "balance_paise": 17363407,
+   "ref": "889574214136",
+   "party": {
+    "name": "Mrs DE",
+    "bank": "HDFC",
+    "handle": "983415211"
+   },
+   "page": 14,
+   "line": 56,
+   "class": "genuine"
+  },
+  {
+   "n": 373,
+   "date": "2026-12-16",
+   "particulars": "UPI/127903030326/CR/Mr Moh/CNRB/624316496/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9968,
+   "balance_paise": 17373375,
+   "ref": "127903030326",
+   "party": {
+    "name": "Mr Moh",
+    "bank": "CNRB",
+    "handle": "624316496"
+   },
+   "page": 14,
+   "line": 59,
+   "class": "genuine"
+  },
+  {
+   "n": 374,
+   "date": "2026-12-16",
+   "particulars": "UPI/035487056297/CR/Ms San/AUBL/996853646/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49921,
+   "balance_paise": 17423296,
+   "ref": "035487056297",
+   "party": {
+    "name": "Ms San",
+    "bank": "AUBL",
+    "handle": "996853646"
+   },
+   "page": 14,
+   "line": 62,
+   "class": "genuine"
+  },
+  {
+   "n": 375,
+   "date": "2026-12-16",
+   "particulars": "UPI/205765907017/CR/Sanjay/SBIN/sanjay_56/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19985,
+   "balance_paise": 17443281,
+   "ref": "205765907017",
+   "party": {
+    "name": "Sanjay",
+    "bank": "SBIN",
+    "handle": "sanjay_56"
+   },
+   "page": 14,
+   "line": 65,
+   "class": "genuine"
+  },
+  {
+   "n": 376,
+   "date": "2026-12-16",
+   "particulars": "UPI/898573616185/CR/KAVITA/DBSS/972282645/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9942,
+   "balance_paise": 17453223,
+   "ref": "898573616185",
+   "party": {
+    "name": "KAVITA",
+    "bank": "DBSS",
+    "handle": "972282645"
+   },
+   "page": 14,
+   "line": 68,
+   "class": "genuine"
+  },
+  {
+   "n": 377,
+   "date": "2026-12-17",
+   "particulars": "UPI/008648694927/CR/KAMAL /PUNB/939384869/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199986,
+   "balance_paise": 17653209,
+   "ref": "008648694927",
+   "party": {
+    "name": "KAMAL",
+    "bank": "PUNB",
+    "handle": "939384869"
+   },
+   "page": 14,
+   "line": 71,
+   "class": "genuine"
+  },
+  {
+   "n": 378,
+   "date": "2026-12-17",
+   "particulars": "UPI/234599150955/CR/ANIL  /CBIN/687563178/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49952,
+   "balance_paise": 17703161,
+   "ref": "234599150955",
+   "party": {
+    "name": "ANIL",
+    "bank": "CBIN",
+    "handle": "687563178"
+   },
+   "page": 14,
+   "line": 74,
+   "class": "genuine"
+  },
+  {
+   "n": 379,
+   "date": "2026-12-17",
+   "particulars": "UPI/810536845480/CR/Mrs NI/IDIB/673292949/Ywq",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49944,
+   "balance_paise": 17753105,
+   "ref": "810536845480",
+   "party": {
+    "name": "Mrs NI",
+    "bank": "IDIB",
+    "handle": "673292949"
+   },
+   "page": 14,
+   "line": 77,
+   "class": "genuine"
+  },
+  {
+   "n": 380,
+   "date": "2026-12-17",
+   "particulars": "UPI/056044050903/CR/Mrs SH/AUBL/971812563/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9990,
+   "balance_paise": 17763095,
+   "ref": "056044050903",
+   "party": {
+    "name": "Mrs SH",
+    "bank": "AUBL",
+    "handle": "971812563"
+   },
+   "page": 14,
+   "line": 80,
+   "class": "genuine"
+  },
+  {
+   "n": 381,
+   "date": "2026-12-17",
+   "particulars": "UPI/773284857469/CR/Mr Dee/ICIC/847407220/eZ2",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49959,
+   "balance_paise": 17813054,
+   "ref": "773284857469",
+   "party": {
+    "name": "Mr Dee",
+    "bank": "ICIC",
+    "handle": "847407220"
+   },
+   "page": 14,
+   "line": 83,
+   "class": "genuine"
+  },
+  {
+   "n": 382,
+   "date": "2026-12-17",
+   "particulars": "UPI/526694630182/CR/Ms Bab/PPIW/625710054/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49926,
+   "balance_paise": 17862980,
+   "ref": "526694630182",
+   "party": {
+    "name": "Ms Bab",
+    "bank": "PPIW",
+    "handle": "625710054"
+   },
+   "page": 14,
+   "line": 86,
+   "class": "genuine"
+  },
+  {
+   "n": 383,
+   "date": "2026-12-17",
+   "particulars": "UPI/500643391731/CR/Mrs VI/SBIN/vivek614/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19976,
+   "balance_paise": 17882956,
+   "ref": "500643391731",
+   "party": {
+    "name": "Mrs VI",
+    "bank": "SBIN",
+    "handle": "vivek614"
+   },
+   "page": 15,
+   "line": 1,
+   "class": "genuine"
+  },
+  {
+   "n": 384,
+   "date": "2026-12-17",
+   "particulars": "UPI/726725672811/CR/KAVITA/AUBL/kavita.44/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100000,
+   "balance_paise": 17982956,
+   "ref": "726725672811",
+   "party": {
+    "name": "KAVITA",
+    "bank": "AUBL",
+    "handle": "kavita.44"
+   },
+   "page": 15,
+   "line": 4,
+   "class": "genuine"
+  },
+  {
+   "n": 385,
+   "date": "2026-12-17",
+   "particulars": "UPI/776296727481/CR/Mrs AS/KKBK/asha627/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49914,
+   "balance_paise": 18032870,
+   "ref": "776296727481",
+   "party": {
+    "name": "Mrs AS",
+    "bank": "KKBK",
+    "handle": "asha627"
+   },
+   "page": 15,
+   "line": 7,
+   "class": "genuine"
+  },
+  {
+   "n": 386,
+   "date": "2026-12-17",
+   "particulars": "UPI/687682335511/CR/HARISH/CBIN/harishkum/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299972,
+   "balance_paise": 18332842,
+   "ref": "687682335511",
+   "party": {
+    "name": "HARISH",
+    "bank": "CBIN",
+    "handle": "harishkum"
+   },
+   "page": 15,
+   "line": 10,
+   "class": "genuine"
+  },
+  {
+   "n": 387,
+   "date": "2026-12-17",
+   "particulars": "UPI/235653593843/CR/Mrs Re/IPOS/672239347/nbK",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29996,
+   "balance_paise": 18362838,
+   "ref": "235653593843",
+   "party": {
+    "name": "Mrs Re",
+    "bank": "IPOS",
+    "handle": "672239347"
+   },
+   "page": 15,
+   "line": 13,
+   "class": "genuine"
+  },
+  {
+   "n": 388,
+   "date": "2026-12-17",
+   "particulars": "UPI/106867509729/CR/Lalit /JIOP/811475432/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 200000,
+   "balance_paise": 18562838,
+   "ref": "106867509729",
+   "party": {
+    "name": "Lalit",
+    "bank": "JIOP",
+    "handle": "811475432"
+   },
+   "page": 15,
+   "line": 16,
+   "class": "genuine"
+  },
+  {
+   "n": 389,
+   "date": "2026-12-17",
+   "particulars": "UPI/550117086171/CR/Mrs ZA/AUBL/912124688/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9987,
+   "balance_paise": 18572825,
+   "ref": "550117086171",
+   "party": {
+    "name": "Mrs ZA",
+    "bank": "AUBL",
+    "handle": "912124688"
+   },
+   "page": 15,
+   "line": 19,
+   "class": "genuine"
+  },
+  {
+   "n": 390,
+   "date": "2026-12-17",
+   "particulars": "UPI/159086992801/CR/AMIT  /PPIW/amitkumar/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 200000,
+   "balance_paise": 18772825,
+   "ref": "159086992801",
+   "party": {
+    "name": "AMIT",
+    "bank": "PPIW",
+    "handle": "amitkumar"
+   },
+   "page": 15,
+   "line": 22,
+   "class": "genuine"
+  },
+  {
+   "n": 391,
+   "date": "2026-12-17",
+   "particulars": "UPI/287348035637/CR/Irfan /INDB/irfan355/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 20000,
+   "balance_paise": 18792825,
+   "ref": "287348035637",
+   "party": {
+    "name": "Irfan",
+    "bank": "INDB",
+    "handle": "irfan355"
+   },
+   "page": 15,
+   "line": 25,
+   "class": "genuine"
+  },
+  {
+   "n": 392,
+   "date": "2026-12-17",
+   "particulars": "UPI/111148170190/CR/Ms ANI/INDB/970881718/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99940,
+   "balance_paise": 18892765,
+   "ref": "111148170190",
+   "party": {
+    "name": "Ms ANI",
+    "bank": "INDB",
+    "handle": "970881718"
+   },
+   "page": 15,
+   "line": 28,
+   "class": "genuine"
+  },
+  {
+   "n": 393,
+   "date": "2026-12-17",
+   "particulars": "UPI/572748704383/CR/SANJAY/YESB/847089629/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29980,
+   "balance_paise": 18922745,
+   "ref": "572748704383",
+   "party": {
+    "name": "SANJAY",
+    "bank": "YESB",
+    "handle": "847089629"
+   },
+   "page": 15,
+   "line": 31,
+   "class": "genuine"
+  },
+  {
+   "n": 394,
+   "date": "2026-12-17",
+   "particulars": "UPI/211320272084/CR/Mrs VI/PPIW/688791593/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49974,
+   "balance_paise": 18972719,
+   "ref": "211320272084",
+   "party": {
+    "name": "Mrs VI",
+    "bank": "PPIW",
+    "handle": "688791593"
+   },
+   "page": 15,
+   "line": 34,
+   "class": "genuine"
+  },
+  {
+   "n": 395,
+   "date": "2026-12-17",
+   "particulars": "UPI/555208497031/CR/Ms AMI/PUNB/amitkumar/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49962,
+   "balance_paise": 19022681,
+   "ref": "555208497031",
+   "party": {
+    "name": "Ms AMI",
+    "bank": "PUNB",
+    "handle": "amitkumar"
+   },
+   "page": 15,
+   "line": 37,
+   "class": "genuine"
+  },
+  {
+   "n": 396,
+   "date": "2026-12-17",
+   "particulars": "UPI/298399681039/CR/ROHIT /JIOP/610559061/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 499927,
+   "balance_paise": 19522608,
+   "ref": "298399681039",
+   "party": {
+    "name": "ROHIT",
+    "bank": "JIOP",
+    "handle": "610559061"
+   },
+   "page": 15,
+   "line": 40,
+   "class": "genuine"
+  },
+  {
+   "n": 397,
+   "date": "2026-12-17",
+   "particulars": "UPI/469163466168/CR/DINESH/UTIB/939878284/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299910,
+   "balance_paise": 19822518,
+   "ref": "469163466168",
+   "party": {
+    "name": "DINESH",
+    "bank": "UTIB",
+    "handle": "939878284"
+   },
+   "page": 15,
+   "line": 43,
+   "class": "genuine"
+  },
+  {
+   "n": 398,
+   "date": "2026-12-17",
+   "particulars": "UPI/233226175513/CR/MEENA /DBSS/763000989/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 20000,
+   "balance_paise": 19842518,
+   "ref": "233226175513",
+   "party": {
+    "name": "MEENA",
+    "bank": "DBSS",
+    "handle": "763000989"
+   },
+   "page": 15,
+   "line": 46,
+   "class": "genuine"
+  },
+  {
+   "n": 399,
+   "date": "2026-12-17",
+   "particulars": "UPI/396855696882/CR/Mrs AN/AUBL/ankit108/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9903,
+   "balance_paise": 19852421,
+   "ref": "396855696882",
+   "party": {
+    "name": "Mrs AN",
+    "bank": "AUBL",
+    "handle": "ankit108"
+   },
+   "page": 15,
+   "line": 49,
+   "class": "genuine"
+  },
+  {
+   "n": 400,
+   "date": "2026-12-17",
+   "particulars": "UPI/673176644647/CR/Usha  /BARB/957193489/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199992,
+   "balance_paise": 20052413,
+   "ref": "673176644647",
+   "party": {
+    "name": "Usha",
+    "bank": "BARB",
+    "handle": "957193489"
+   },
+   "page": 15,
+   "line": 52,
+   "class": "genuine"
+  },
+  {
+   "n": 401,
+   "date": "2026-12-17",
+   "particulars": "UPI/277578485692/CR/SACHIN/DBSS/842074544/ee8",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100000,
+   "balance_paise": 20152413,
+   "ref": "277578485692",
+   "party": {
+    "name": "SACHIN",
+    "bank": "DBSS",
+    "handle": "842074544"
+   },
+   "page": 15,
+   "line": 55,
+   "class": "genuine"
+  },
+  {
+   "n": 402,
+   "date": "2026-12-17",
+   "particulars": "UPI/022353656297/CR/POOJA /IOBA/962959072/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49912,
+   "balance_paise": 20202325,
+   "ref": "022353656297",
+   "party": {
+    "name": "POOJA",
+    "bank": "IOBA",
+    "handle": "962959072"
+   },
+   "page": 15,
+   "line": 58,
+   "class": "genuine"
+  },
+  {
+   "n": 403,
+   "date": "2026-12-17",
+   "particulars": "UPI/456746853483/CR/Mr VIK/PUNB/687347273/PNe",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99906,
+   "balance_paise": 20302231,
+   "ref": "456746853483",
+   "party": {
+    "name": "Mr VIK",
+    "bank": "PUNB",
+    "handle": "687347273"
+   },
+   "page": 15,
+   "line": 61,
+   "class": "genuine"
+  },
+  {
+   "n": 404,
+   "date": "2026-12-17",
+   "particulars": "UPI/411157371754/CR/Shivam/FINO/shivam425/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29963,
+   "balance_paise": 20332194,
+   "ref": "411157371754",
+   "party": {
+    "name": "Shivam",
+    "bank": "FINO",
+    "handle": "shivam425"
+   },
+   "page": 15,
+   "line": 64,
+   "class": "genuine"
+  },
+  {
+   "n": 405,
+   "date": "2026-12-17",
+   "particulars": "UPI/470164389414/CR/Ms ARJ/BARB/734105155/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299917,
+   "balance_paise": 20632111,
+   "ref": "470164389414",
+   "party": {
+    "name": "Ms ARJ",
+    "bank": "BARB",
+    "handle": "734105155"
+   },
+   "page": 15,
+   "line": 67,
+   "class": "genuine"
+  },
+  {
+   "n": 406,
+   "date": "2026-12-17",
+   "particulars": "UPI/023854405713/CR/Usha  /DBSS/924354666/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100000,
+   "balance_paise": 20732111,
+   "ref": "023854405713",
+   "party": {
+    "name": "Usha",
+    "bank": "DBSS",
+    "handle": "924354666"
+   },
+   "page": 15,
+   "line": 70,
+   "class": "genuine"
+  },
+  {
+   "n": 407,
+   "date": "2026-12-17",
+   "particulars": "UPI/222460971116/CR/DINESH/BARB/dinesh_17/wKA",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49933,
+   "balance_paise": 20782044,
+   "ref": "222460971116",
+   "party": {
+    "name": "DINESH",
+    "bank": "BARB",
+    "handle": "dinesh_17"
+   },
+   "page": 15,
+   "line": 73,
+   "class": "genuine"
+  },
+  {
+   "n": 408,
+   "date": "2026-12-17",
+   "particulars": "UPI/851082881797/CR/DEEPAK/IOBA/692936498/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 1000000,
+   "balance_paise": 21782044,
+   "ref": "851082881797",
+   "party": {
+    "name": "DEEPAK",
+    "bank": "IOBA",
+    "handle": "692936498"
+   },
+   "page": 15,
+   "line": 76,
+   "class": "genuine"
+  },
+  {
+   "n": 409,
+   "date": "2026-12-18",
+   "particulars": "UPI/980551739713/CR/Mrs NE/INDB/635271859/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 300000,
+   "balance_paise": 22082044,
+   "ref": "980551739713",
+   "party": {
+    "name": "Mrs NE",
+    "bank": "INDB",
+    "handle": "635271859"
+   },
+   "page": 15,
+   "line": 79,
+   "class": "genuine"
+  },
+  {
+   "n": 410,
+   "date": "2026-12-18",
+   "particulars": "UPI/115389029396/CR/TARUN /SBIN/tarun997/sp7",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 30000,
+   "balance_paise": 22112044,
+   "ref": "115389029396",
+   "party": {
+    "name": "TARUN",
+    "bank": "SBIN",
+    "handle": "tarun997"
+   },
+   "page": 15,
+   "line": 82,
+   "class": "genuine"
+  },
+  {
+   "n": 411,
+   "date": "2026-12-18",
+   "particulars": "UPI/686570931970/CR/DEEPAK/HDFC/641002662/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199915,
+   "balance_paise": 22311959,
+   "ref": "686570931970",
+   "party": {
+    "name": "DEEPAK",
+    "bank": "HDFC",
+    "handle": "641002662"
+   },
+   "page": 15,
+   "line": 85,
+   "class": "genuine"
+  },
+  {
+   "n": 412,
+   "date": "2026-12-18",
+   "particulars": "UPI/020845897714/CR/Mr PRA/CNRB/872566971/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49974,
+   "balance_paise": 22361933,
+   "ref": "020845897714",
+   "party": {
+    "name": "Mr PRA",
+    "bank": "CNRB",
+    "handle": "872566971"
+   },
+   "page": 15,
+   "line": 88,
+   "class": "genuine"
+  },
+  {
+   "n": 413,
+   "date": "2026-12-18",
+   "particulars": "UPI/542453419900/CR/Mr Ank/INDB/ankit_246/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 20000,
+   "balance_paise": 22381933,
+   "ref": "542453419900",
+   "party": {
+    "name": "Mr Ank",
+    "bank": "INDB",
+    "handle": "ankit_246"
+   },
+   "page": 16,
+   "line": 3,
+   "class": "genuine"
+  },
+  {
+   "n": 414,
+   "date": "2026-12-18",
+   "particulars": "UPI/911384049778/CR/TARUN /IDIB/834653172/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299944,
+   "balance_paise": 22681877,
+   "ref": "911384049778",
+   "party": {
+    "name": "TARUN",
+    "bank": "IDIB",
+    "handle": "834653172"
+   },
+   "page": 16,
+   "line": 6,
+   "class": "genuine"
+  },
+  {
+   "n": 415,
+   "date": "2026-12-18",
+   "particulars": "UPI/088753216056/CR/SANJAY/IPOS/952212223/nfR",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99903,
+   "balance_paise": 22781780,
+   "ref": "088753216056",
+   "party": {
+    "name": "SANJAY",
+    "bank": "IPOS",
+    "handle": "952212223"
+   },
+   "page": 16,
+   "line": 9,
+   "class": "genuine"
+  },
+  {
+   "n": 416,
+   "date": "2026-12-18",
+   "particulars": "UPI/118231476522/CR/ANIL  /JIOP/anilkumar/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 99965,
+   "balance_paise": 22881745,
+   "ref": "118231476522",
+   "party": {
+    "name": "ANIL",
+    "bank": "JIOP",
+    "handle": "anilkumar"
+   },
+   "page": 16,
+   "line": 12,
+   "class": "genuine"
+  },
+  {
+   "n": 417,
+   "date": "2026-12-18",
+   "particulars": "UPI/525270321198/CR/Dinesh/CBIN/675314058/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299901,
+   "balance_paise": 23181646,
+   "ref": "525270321198",
+   "party": {
+    "name": "Dinesh",
+    "bank": "CBIN",
+    "handle": "675314058"
+   },
+   "page": 16,
+   "line": 15,
+   "class": "genuine"
+  },
+  {
+   "n": 418,
+   "date": "2026-12-18",
+   "particulars": "UPI/544379464832/CR/Mrs Ne/PPIW/nehakumar/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49911,
+   "balance_paise": 23231557,
+   "ref": "544379464832",
+   "party": {
+    "name": "Mrs Ne",
+    "bank": "PPIW",
+    "handle": "nehakumar"
+   },
+   "page": 16,
+   "line": 18,
+   "class": "genuine"
+  },
+  {
+   "n": 419,
+   "date": "2026-12-18",
+   "particulars": "UPI/111725096738/CR/Pramod/FINO/pramod.89/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19985,
+   "balance_paise": 23251542,
+   "ref": "111725096738",
+   "party": {
+    "name": "Pramod",
+    "bank": "FINO",
+    "handle": "pramod.89"
+   },
+   "page": 16,
+   "line": 21,
+   "class": "genuine"
+  },
+  {
+   "n": 420,
+   "date": "2026-12-18",
+   "particulars": "UPI/560481527347/CR/ROHIT /IDIB/rohit_505/MTb",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100000,
+   "balance_paise": 23351542,
+   "ref": "560481527347",
+   "party": {
+    "name": "ROHIT",
+    "bank": "IDIB",
+    "handle": "rohit_505"
+   },
+   "page": 16,
+   "line": 24,
+   "class": "genuine"
+  },
+  {
+   "n": 421,
+   "date": "2026-12-18",
+   "particulars": "UPI/947688710512/CR/VIKAS /PPIW/vikaskuma/zMe",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199978,
+   "balance_paise": 23551520,
+   "ref": "947688710512",
+   "party": {
+    "name": "VIKAS",
+    "bank": "PPIW",
+    "handle": "vikaskuma"
+   },
+   "page": 16,
+   "line": 27,
+   "class": "genuine"
+  },
+  {
+   "n": 422,
+   "date": "2026-12-18",
+   "particulars": "UPI/831154188173/CR/Ms KAV/IOBA/839697441/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49934,
+   "balance_paise": 23601454,
+   "ref": "831154188173",
+   "party": {
+    "name": "Ms KAV",
+    "bank": "IOBA",
+    "handle": "839697441"
+   },
+   "page": 16,
+   "line": 30,
+   "class": "genuine"
+  },
+  {
+   "n": 423,
+   "date": "2026-12-18",
+   "particulars": "UPI/585853089171/CR/Ms SUR/DBSS/943325759/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49907,
+   "balance_paise": 23651361,
+   "ref": "585853089171",
+   "party": {
+    "name": "Ms SUR",
+    "bank": "DBSS",
+    "handle": "943325759"
+   },
+   "page": 16,
+   "line": 33,
+   "class": "genuine"
+  },
+  {
+   "n": 424,
+   "date": "2026-12-18",
+   "particulars": "UPI/822525387825/CR/ROHIT /DBSS/870254611/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19965,
+   "balance_paise": 23671326,
+   "ref": "822525387825",
+   "party": {
+    "name": "ROHIT",
+    "bank": "DBSS",
+    "handle": "870254611"
+   },
+   "page": 16,
+   "line": 36,
+   "class": "genuine"
+  },
+  {
+   "n": 425,
+   "date": "2026-12-18",
+   "particulars": "UPI/192565183787/CR/JAVED /PPIW/659710151/Paid via app",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 9996,
+   "balance_paise": 23681322,
+   "ref": "192565183787",
+   "party": {
+    "name": "JAVED",
+    "bank": "PPIW",
+    "handle": "659710151"
+   },
+   "page": 16,
+   "line": 39,
+   "class": "genuine"
+  },
+  {
+   "n": 426,
+   "date": "2026-12-18",
+   "particulars": "UPI/600620824861/CR/Mrs SA/BKID/695758144/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199984,
+   "balance_paise": 23881306,
+   "ref": "600620824861",
+   "party": {
+    "name": "Mrs SA",
+    "bank": "BKID",
+    "handle": "695758144"
+   },
+   "page": 16,
+   "line": 42,
+   "class": "genuine"
+  },
+  {
+   "n": 427,
+   "date": "2026-12-18",
+   "particulars": "UPI/535055246358/CR/Neha  /UBIN/785563328/UPI",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 199954,
+   "balance_paise": 24081260,
+   "ref": "535055246358",
+   "party": {
+    "name": "Neha",
+    "bank": "UBIN",
+    "handle": "785563328"
+   },
+   "page": 16,
+   "line": 45,
+   "class": "genuine"
+  },
+  {
+   "n": 428,
+   "date": "2026-12-18",
+   "particulars": "UPI/596614172529/CR/SACHIN/IOBA/972690619/fees",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49986,
+   "balance_paise": 24131246,
+   "ref": "596614172529",
+   "party": {
+    "name": "SACHIN",
+    "bank": "IOBA",
+    "handle": "972690619"
+   },
+   "page": 16,
+   "line": 48,
+   "class": "genuine"
+  },
+  {
+   "n": 429,
+   "date": "2026-12-18",
+   "particulars": "UPI/411769871575/CR/Ms KAV/PUNB/kavita_14/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 19944,
+   "balance_paise": 24151190,
+   "ref": "411769871575",
+   "party": {
+    "name": "Ms KAV",
+    "bank": "PUNB",
+    "handle": "kavita_14"
+   },
+   "page": 16,
+   "line": 51,
+   "class": "genuine"
+  },
+  {
+   "n": 430,
+   "date": "2026-12-18",
+   "particulars": "UPI/218357260235/CR/Ms RAH/KKBK/812237318/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 20000,
+   "balance_paise": 24171190,
+   "ref": "218357260235",
+   "party": {
+    "name": "Ms RAH",
+    "bank": "KKBK",
+    "handle": "812237318"
+   },
+   "page": 16,
+   "line": 54,
+   "class": "genuine"
+  },
+  {
+   "n": 431,
+   "date": "2026-12-18",
+   "particulars": "UPI/146994940132/CR/NEHA  /AUBL/939502914/Payment from Ph",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 299980,
+   "balance_paise": 24471170,
+   "ref": "146994940132",
+   "party": {
+    "name": "NEHA",
+    "bank": "AUBL",
+    "handle": "939502914"
+   },
+   "page": 16,
+   "line": 57,
+   "class": "genuine"
+  },
+  {
+   "n": 432,
+   "date": "2026-12-18",
+   "particulars": "UPI/303320818751/CR/Geeta /DBSS/765027527/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49911,
+   "balance_paise": 24521081,
+   "ref": "303320818751",
+   "party": {
+    "name": "Geeta",
+    "bank": "DBSS",
+    "handle": "765027527"
+   },
+   "page": 16,
+   "line": 60,
+   "class": "genuine"
+  },
+  {
+   "n": 433,
+   "date": "2026-12-18",
+   "particulars": "UPI/504269083802/CR/Mr ZAH/JIOP/986169432/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 49951,
+   "balance_paise": 24571032,
+   "ref": "504269083802",
+   "party": {
+    "name": "Mr ZAH",
+    "bank": "JIOP",
+    "handle": "986169432"
+   },
+   "page": 16,
+   "line": 63,
+   "class": "genuine"
+  },
+  {
+   "n": 434,
+   "date": "2026-12-18",
+   "particulars": "UPI/186820670371/CR/Mr SON/SBIN/sonukumar/task",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 200000,
+   "balance_paise": 24771032,
+   "ref": "186820670371",
+   "party": {
+    "name": "Mr SON",
+    "bank": "SBIN",
+    "handle": "sonukumar"
+   },
+   "page": 16,
+   "line": 66,
+   "class": "genuine"
+  },
+  {
+   "n": 435,
+   "date": "2026-12-18",
+   "particulars": "UPI/916947065898/CR/Mr SUN/HDFC/sunilkuma/ok",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 29910,
+   "balance_paise": 24800942,
+   "ref": "916947065898",
+   "party": {
+    "name": "Mr SUN",
+    "bank": "HDFC",
+    "handle": "sunilkuma"
+   },
+   "page": 16,
+   "line": 69,
+   "class": "genuine"
+  },
+  {
+   "n": 436,
+   "date": "2026-12-18",
+   "particulars": "E01UPI/934701258079/171226/TC",
+   "kind": "upi_return",
+   "direction": "credit",
+   "amount_paise": 35283,
+   "balance_paise": 24836225,
+   "ref": "934701258079",
+   "party": {},
+   "page": 16,
+   "line": 72,
+   "class": "genuine"
+  },
+  {
+   "n": 437,
+   "date": "2026-12-18",
+   "particulars": "E01UPI/976468930037/171226/TC",
+   "kind": "upi_return",
+   "direction": "credit",
+   "amount_paise": 28832,
+   "balance_paise": 24865057,
+   "ref": "976468930037",
+   "party": {},
+   "page": 16,
+   "line": 74,
+   "class": "genuine"
+  },
+  {
+   "n": 438,
+   "date": "2026-12-19",
+   "particulars": "UPI/256908581867/CR/Mr Dee/ICIC/719918394/Sent using Payt",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100,
+   "balance_paise": 24865157,
+   "ref": "256908581867",
+   "party": {
+    "name": "Mr Dee",
+    "bank": "ICIC",
+    "handle": "719918394"
+   },
+   "page": 16,
+   "line": 76,
+   "class": "genuine"
+  },
+  {
+   "n": 439,
+   "date": "2026-12-20",
+   "particulars": "UPI/187551918892/CR/IRFAN /UTIB/irfan_951/Hi",
+   "kind": "upi",
+   "direction": "credit",
+   "amount_paise": 100,
+   "balance_paise": 24865257,
+   "ref": "187551918892",
+   "party": {
+    "name": "IRFAN",
+    "bank": "UTIB",
+    "handle": "irfan_951"
+   },
+   "page": 16,
+   "line": 79,
+   "class": "genuine"
+  }
+ ]
+}

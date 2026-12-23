@@ -1,0 +1,217 @@
+{
+  "case_id": "5_holds_and_links",
+  "_how": "data/build_holds_case.py: the checks the features built on 23 Dec should raise on this case, per feature (brief: WP1 bank holds, WP2 editing signs, WP3 reused picture, WP4 one UTR claimed twice, WP5 cross-case). Money in paise. A target for the features, not a measured result: the checks of the current code are whatever the pipeline raises. The case truth file (TruthFile) has no field for these, so they are kept here.",
+  "report_holds": [
+    {
+      "account": "999200000701",
+      "bank": "Punjab National Bank",
+      "label": "A",
+      "statement": true,
+      "hold_rows": [
+        {
+          "file": "trail_report/31511260000503.xlsx",
+          "sheet": "Action Taken by Bank",
+          "row": 6,
+          "amount_paise": 2800000
+        },
+        {
+          "file": "trail_report/31511260000504.xlsx",
+          "sheet": "Action Taken by Bank",
+          "row": 5,
+          "amount_paise": 1700000
+        }
+      ],
+      "bank_holds_paise": 4500000,
+      "victim_money_paise": 800000,
+      "hold_kind": "exact",
+      "difference_paise": 3700000,
+      "situation": "over"
+    },
+    {
+      "account": "999200000702",
+      "bank": "Kotak Mahindra Bank",
+      "label": "B",
+      "statement": true,
+      "hold_rows": [
+        {
+          "file": "trail_report/31511260000504.xlsx",
+          "sheet": "Action Taken by Bank",
+          "row": 9,
+          "amount_paise": 800000
+        }
+      ],
+      "bank_holds_paise": 800000,
+      "victim_money_paise": 1200000,
+      "hold_kind": "exact",
+      "difference_paise": -400000,
+      "situation": "under"
+    },
+    {
+      "account": "999200000603",
+      "bank": "Yes Bank",
+      "label": "S",
+      "statement": true,
+      "hold_rows": [
+        {
+          "file": "trail_report/31511260000503.xlsx",
+          "sheet": "Action Taken by Bank",
+          "row": 10,
+          "amount_paise": 1450000
+        }
+      ],
+      "bank_holds_paise": 1450000,
+      "victim_money_paise": 1450000,
+      "hold_kind": "exact",
+      "difference_paise": 0,
+      "situation": "equal"
+    },
+    {
+      "account": "999200000703",
+      "bank": "Axis Bank",
+      "label": "C",
+      "statement": false,
+      "hold_rows": [
+        {
+          "file": "trail_report/31511260000504.xlsx",
+          "sheet": "Action Taken by Bank",
+          "row": 13,
+          "amount_paise": 1100000
+        }
+      ],
+      "bank_holds_paise": 1100000,
+      "victim_money_paise": 900000,
+      "hold_kind": "ceiling",
+      "difference_paise": 200000,
+      "situation": "above_ceiling"
+    }
+  ],
+  "expected_checks": {
+    "WP1_hold_check": [
+      {
+        "code": "REPORT_HOLD_DIFFERS",
+        "severity": "warn",
+        "account": "999200000701",
+        "situation": "over",
+        "amount_paise": 3700000,
+        "says": "Rs 37,000 above the victim money is frozen (bank holds Rs 45,000, victim money Rs 8,000)",
+        "files": [
+          "trail_report/31511260000503.xlsx",
+          "trail_report/31511260000504.xlsx"
+        ]
+      },
+      {
+        "code": "REPORT_HOLD_DIFFERS",
+        "severity": "warn",
+        "account": "999200000702",
+        "situation": "under",
+        "amount_paise": 400000,
+        "says": "Rs 4,000 of victim money is not held (bank holds Rs 8,000, victim money Rs 12,000); points to the s106 notice",
+        "files": [
+          "trail_report/31511260000504.xlsx"
+        ]
+      },
+      {
+        "code": "REPORT_HOLD_DIFFERS",
+        "severity": "warn",
+        "account": "999200000703",
+        "situation": "above_ceiling",
+        "amount_paise": 200000,
+        "says": "no statement: the bank holds Rs 11,000, above the ceiling of Rs 9,000 by Rs 2,000",
+        "files": [
+          "trail_report/31511260000504.xlsx"
+        ]
+      }
+    ],
+    "WP1_no_check_on": [
+      "999200000603"
+    ],
+    "WP2_editing_signs": [
+      {
+        "code": "PICTURE_EDIT_SIGNS",
+        "severity": "warn",
+        "file": "screenshots/V2_receipt_edited.png",
+        "expected": "possible",
+        "why": "the amount was painted over with a near-white patch and typed again in another font; authentic.signs gave one weak sign (box_background) on 23 Dec, but the detector flagged only 32 of 132 edited pictures on the unseen set, so a miss here is not a failure"
+      }
+    ],
+    "WP2_no_check_on": [
+      "screenshots/V1_receipt.png",
+      "screenshots/V1_receipt_resent.jpg",
+      "screenshots/V2_sms.png"
+    ],
+    "WP3_reused_picture": [
+      {
+        "code": "PICTURE_REUSED",
+        "severity": "warn",
+        "file": "screenshots/V1_receipt_resent.jpg",
+        "other_file": "screenshots/V1_receipt.png",
+        "values": "same",
+        "says": "the same receipt was sent twice"
+      },
+      {
+        "code": "PICTURE_REUSED",
+        "severity": "warn",
+        "file": "screenshots/V2_receipt_edited.png",
+        "other_file": "screenshots/V1_receipt.png",
+        "values": "differs",
+        "field": "amount",
+        "this_paise": 4800000,
+        "other_paise": 4000000,
+        "says": "a near copy of another picture with a different amount; compare both"
+      }
+    ],
+    "WP3_note": "V1_receipt_resent.jpg and V2_receipt_edited.png are both near copies of V1_receipt.png, so they are near copies of each other too; a check for that pair (values differ) is also right. V2_sms.png is no copy of anything.",
+    "WP4_utr_claimed_twice": [
+      {
+        "code": "UTR_CLAIMED_TWICE",
+        "severity": "warn",
+        "utr": "634910050503",
+        "file": "screenshots/V2_receipt_edited.png",
+        "other_file": "screenshots/V1_receipt.png",
+        "differs": "amount",
+        "this": 4800000,
+        "other": 4000000
+      },
+      {
+        "code": "UTR_CLAIMED_TWICE",
+        "severity": "warn",
+        "utr": "634910050503",
+        "file": "screenshots/V2_sms.png",
+        "other_file": "screenshots/V1_receipt.png",
+        "differs": "payer",
+        "this": "acct:0504",
+        "other": "acct:0503"
+      }
+    ],
+    "WP4_note": "V1_receipt.png and V1_receipt_resent.jpg claim the same UTR, payer and amount: they support each other, no check. The edited receipt and the SMS differ from each other as well (amount and payer), and from the resent copy as V1_receipt.png does: checks for those pairs name the same difference.",
+    "WP5_cross_case": [
+      {
+        "code": "ACCOUNT_IN_OTHER_CASE",
+        "severity": "warn",
+        "kind": "account",
+        "value": "999200000603",
+        "other_cases": [
+          "1_simple",
+          "2_mistakes_in_xl",
+          "3_distorted_image",
+          "4_messy_files"
+        ],
+        "why": "Yes Bank 999200000603 is 1_simple's M3 (also in cases 2 to 4, the same fraud read at other quality levels); no acknowledgement number is shared with any of them"
+      }
+    ],
+    "WP5_same_complaints": {
+      "between": [
+        "1_simple",
+        "2_mistakes_in_xl",
+        "3_distorted_image",
+        "4_messy_files"
+      ],
+      "ack_nos": [
+        "31511260000501",
+        "31511260000502"
+      ],
+      "expected": "one info line per pair ('case X holds the same complaints'), no ACCOUNT_IN_OTHER_CASE",
+      "this_case": "shares no acknowledgement number with them, so the account link is a warning"
+    }
+  }
+}

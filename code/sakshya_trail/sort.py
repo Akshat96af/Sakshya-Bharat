@@ -1,15 +1,24 @@
-"""Sorting: the kind of each file, told by its structure first (D-02: structure, then AI, then the officer).
+"""Sorting: the kind of each file, told by its folder or its structure first (D-02: structure, then AI, then the
+officer).
 
     sort.classify(evidence, db) -> list[Evidence]          (same order; stored as well)
+    sort.kind_of(path, rel) -> (kind, confidence, why)     rel: the file's path inside the case folder
 
-- A table (CSV/XLSX) whose header names a date, debit, credit and narration/reference column is a statement.
+- The case sub-folder decides first (uv, 23 Dec): a readable file (formats.READABLE) under statements/,
+  complaints/, trail_report/ or screenshots/ (formats.kind_of_folder, any folder level) is of that kind, whatever
+  its type (a photo in statements/ is a statement), confidence FOLDER_CONF. A file that cannot be read at all
+  keeps what its content says: empty, damaged (it cannot be opened) or locked with a password.
+- A table (CSV, TSV, XLSX, XLSM, XLS, ODS; or the lines and tables of a Word, web, RTF or text file) whose header
+  names a date, debit, credit and narration/reference column is a statement.
 - A table with the trail report's action columns (account, action taken, amount) is a trail report.
+- A table with a complaint's transaction columns and an NCRP acknowledgement number is an NCRP complaint.
 - A picture is a screenshot (payment screenshots are the usual pictures in a case; confidence 0.6 says the
   officer may change it).
 - A PDF is read as printed lines (pdfread: the text layer, or OCR for a scanned page): a 14-digit NCRP
   acknowledgement number with the portal's name or a complaint's transaction table is an NCRP complaint; statement
   columns are a statement. A PDF locked with a password gets PASSWORD_PENDING; a scanned PDF that no OCR engine
   could read stays "other" and says so.
+- A Word, web, RTF or text file without such a table is read as printed lines, as a PDF is.
 - Anything else is "other" with a FILE_KIND_UNSURE check for the officer. The AI step (design B4) is not run
   here: this module is offline and needs no model.
 A kind set by the officer (kind_by "officer") is never changed. Each file is sorted from its stored record
@@ -17,15 +26,19 @@ A kind set by the officer (kind_by "officer") is never changed. Each file is sor
 changed copy keeps its kind and gets the HASH_CHANGED check instead.
 """
 
+import zipfile
 from pathlib import Path
 from time import perf_counter
 
-from sakshya_trail import log, pdfread, read, tables
+from sakshya_trail import anyfile, formats, log, pdfread, printout, read, tables
 from sakshya_trail.common import make_check, norm, plural, source_of
 from sakshya_trail.contracts import CheckCode, CheckStage, Evidence, EvidenceKind, KindBy, Severity
-from sakshya_trail.intake import IMAGE_SUFFIXES, verify_copies
+from sakshya_trail.intake import verify_copies
 
 LOCKED = "a PDF locked with a password"
+EMPTY = "the file is empty (0 bytes), so there is nothing in it to read"
+FOLDER = "from its folder"
+FOLDER_CONF = 0.95
 _PORTAL = ("cyber crime reporting portal", "cybercrime reporting portal", "cybercrime gov in", "ncrp")
 
 
@@ -59,26 +72,103 @@ def record_kind(sheets) -> list[tuple[EvidenceKind, list[str]]]:
     return []
 
 
-def kind_of(path: Path) -> tuple[EvidenceKind, float, str]:
+def kind_of(path: Path, rel: str | None = None) -> tuple[EvidenceKind, float, str]:
+    """(kind, confidence, why): the case sub-folder of rel (the file's path inside the case folder) first, else the
+    file's structure. Raises for a file that cannot be opened (classify says it is damaged)."""
+    if path.stat().st_size == 0:                      # app check 2: not "a table without statement columns"
+        return EvidenceKind.other, 0.0, EMPTY
+    kind, conf, why = _by_content(path)
+    folder = formats.kind_of_folder(rel) if rel else None
+    if folder is not None and why != LOCKED and formats.family(path.name) in _READ_FAMILIES:
+        place = next(p for p in reversed(Path(rel.replace("\\", "/")).parts[:-1])
+                     if formats.FOLDER_KINDS.get(p.lower().strip()) == folder)
+        return folder, FOLDER_CONF, f"{FOLDER} ({place}/)"
+    return kind, conf, why
+
+
+_READ_FAMILIES = ("image", "pdf", "sheet", "text")
+
+
+def _by_content(path: Path) -> tuple[EvidenceKind, float, str]:
     """(kind, confidence, why) from the file's structure alone."""
-    suffix = path.suffix.lower()
-    if suffix in IMAGE_SUFFIXES:
+    data = path.read_bytes() if path.stat().st_size <= tables.MAX_BYTES else None
+    suffix = anyfile.real_suffix(data, path.suffix.lower()) if data is not None else path.suffix.lower()
+    fam = formats.family(f"x{suffix}")
+    if fam == "image":
         return EvidenceKind.screenshot, 0.6, "a picture"
-    if suffix == ".pdf":
-        return pdf_kind(path.read_bytes())
-    if suffix in tables.TABLE_SUFFIXES:
+    if fam == "pdf":
+        return pdf_kind(data) if data is not None else (
+            EvidenceKind.other, 0.0, f"a PDF over {tables.MAX_BYTES // 1024 // 1024} MB, too large to read")
+    if fam in ("sheet", "text"):
+        if data is None:
+            return EvidenceKind.other, 0.0, (f"the file is {path.stat().st_size / 1024 / 1024:,.0f} MB, too large to "
+                                             f"read (limit {tables.MAX_BYTES // 1024 // 1024} MB)")
         try:
-            sheets = tables.load(path)
+            sheets = anyfile.sheets(data, suffix)
         except tables.TooLarge as exc:
             return EvidenceKind.other, 0.0, str(exc)
-        if read.is_trail_report(sheets):
-            return EvidenceKind.trail_report, 0.95, "trail-report columns (account, action taken, amount)"
-        if read.is_statement(sheets):
-            return EvidenceKind.statement, 0.95, "statement columns (date, debit, credit, narration)"
-        for kind, words in record_kind(sheets):
-            return kind, 0.8, f"{_RECORD_WORDS[kind]} columns ({', '.join(words)})"
+        found = sheet_kind(sheets or [], text=fam == "text")
+        if found:
+            return found
+        if fam == "text":
+            found = doc_kind(anyfile.doc(data, suffix, pages=2, ocr=False))
+            if found:
+                return found
+            return EvidenceKind.other, 0.0, "a document without statement, complaint or trail-report columns"
         return EvidenceKind.other, 0.0, "a table without statement or trail-report columns"
-    return EvidenceKind.other, 0.0, "not a table, a PDF or a picture"
+    if fam in ("email", "archive"):
+        return EvidenceKind.other, 0.0, "an email or archive: the files in it are added to the case one by one"
+    return EvidenceKind.other, 0.0, "not a table, a PDF, a document or a picture"
+
+
+def sheet_kind(sheets, text: bool = False) -> tuple[EvidenceKind, float, str] | None:
+    """A table's kind by its columns (text: a document's lines and tables, whose headers may come further down)."""
+    has = (lambda finder: read.has_header(sheets, finder)) if text else \
+        (lambda finder: any(finder(rows) for _, rows in sheets))
+    if has(read.action_header):
+        return EvidenceKind.trail_report, 0.95, "trail-report columns (account, action taken, amount)"
+    if has(read.statement_header):
+        return EvidenceKind.statement, 0.95, "statement columns (date, debit, credit, narration)"
+    if has(read.victim_header) and read.sheet_ack(sheets):
+        return EvidenceKind.ncrp_complaint, 0.85, "an NCRP complaint: acknowledgement number and payment columns"
+    for kind, words in record_kind(sheets):
+        return kind, 0.8, f"{_RECORD_WORDS[kind]} columns ({', '.join(words)})"
+    return None
+
+
+def doc_kind(doc: pdfread.Doc) -> tuple[EvidenceKind, float, str] | None:
+    """A Word, web, RTF or text file by what its first pages print, as pdf_kind tells a PDF."""
+    rows = pdfread.line_rows(doc, read.REPORT_NAMES)
+    words = f" {norm(pdfread.text(doc))} "
+    if _report(doc):                                  # before the complaint: a trail report prints the victims too
+        return EvidenceKind.trail_report, 0.9, "trail-report columns (account, action taken, amount)"
+    if pdfread.ack_no(doc) and (read.victim_header(rows) or any(f" {w} " in words for w in _PORTAL)):
+        return EvidenceKind.ncrp_complaint, 0.9, "an NCRP complaint: acknowledgement number and layout"
+    if read.statement_header(rows):
+        return EvidenceKind.statement, 0.9, "statement columns (date, debit, credit, narration)"
+    if printout.table(doc, parse_date=read.parse_ts, paise=read.paise):
+        return EvidenceKind.statement, 0.9, "a printed bank statement: dated rows between | bars, with a balance"
+    return None
+
+
+def _report(doc: pdfread.Doc) -> bool:
+    """The banks' action table of a trail report (account, action taken, amount) printed in the document."""
+    return bool(read.anywhere(read.action_header)(pdfread.line_rows(doc, read.REPORT_NAMES)))
+
+
+def damaged(path: Path, exc: Exception) -> str:
+    """Why a file could not be opened, in the officer's words: never a Python error name (app check 2)."""
+    suffix = path.suffix.lower()
+    if suffix in (".xlsx", ".xlsm", ".xls") or (isinstance(exc, zipfile.BadZipFile) and suffix not in
+                                                (".ods", ".docx", ".odt")):
+        return "the file could not be opened; it is damaged or not really an Excel file"
+    if suffix == ".ods":
+        return "the file could not be opened; it is damaged or not really a spreadsheet (ODS)"
+    if suffix in (".docx", ".odt", ".rtf"):
+        return "the file could not be opened; it is damaged or not really a Word document"
+    if suffix == ".pdf":
+        return "the file could not be opened; it is damaged or not really a PDF"
+    return "the file could not be opened; it is damaged or not what its name says"
 
 
 def pdf_kind(data: bytes) -> tuple[EvidenceKind, float, str]:
@@ -92,10 +182,14 @@ def pdf_kind(data: bytes) -> tuple[EvidenceKind, float, str]:
     rows = pdfread.line_rows(doc, read.HEADER_NAMES)
     words = f" {norm(pdfread.text(doc))} "
     how = " (read by OCR from a scanned page)" if doc.ocr_pages else ""
+    if _report(doc):                                  # before the complaint: a trail report prints the victims too
+        return EvidenceKind.trail_report, 0.9, "trail-report columns (account, action taken, amount) in the PDF" + how
     if pdfread.ack_no(doc) and (read.victim_header(rows) or any(f" {w} " in words for w in _PORTAL)):
         return EvidenceKind.ncrp_complaint, 0.9, "an NCRP complaint: acknowledgement number and layout" + how
     if read.statement_header(rows):
         return EvidenceKind.statement, 0.9, "statement columns (date, debit, credit, narration) in the PDF" + how
+    if printout.table(doc, parse_date=read.parse_ts, paise=read.paise):
+        return EvidenceKind.statement, 0.9, "a printed bank statement: dated rows between | bars, with a balance"
     if doc.pages and not any(p.words for p in doc.pages):
         notes = "; ".join(sorted({p.note for p in doc.pages if p.note}))
         return EvidenceKind.other, 0.0, "a scanned PDF that no OCR engine could read" + (f": {notes}" if notes else "")
@@ -108,6 +202,7 @@ def classify(evidence: list[Evidence], db) -> list[Evidence]:
     tally: dict[str, int] = {}
     unsure: list[str] = []
     blocked: list[str] = []
+    by_folder = 0
     changed = verify_copies(db)
     for ev in evidence:
         ev = db.get("evidence", ev.evidence_id) or ev           # the stored record: the officer may have set it
@@ -121,9 +216,10 @@ def classify(evidence: list[Evidence], db) -> list[Evidence]:
             tally[kind] = tally.get(kind, 0) + 1
             continue
         try:
-            kind, conf, why = kind_of(Path(ev.stored_path))
+            kind, conf, why = kind_of(Path(ev.stored_path), ev.file)
         except Exception as exc:                      # a damaged file: unsure, never a stop
-            kind, conf, why = EvidenceKind.other, 0.0, f"could not be opened ({type(exc).__name__})"
+            kind, conf, why = EvidenceKind.other, 0.0, damaged(Path(ev.stored_path), exc)
+        by_folder += why.startswith(FOLDER)
         ev = ev.model_copy(update={"kind": kind, "kind_conf": conf, "kind_by": KindBy.structure})
         db.put("evidence", ev.evidence_id, ev)
         check_id = f"sort-unsure-{ev.evidence_id}"
@@ -139,7 +235,8 @@ def classify(evidence: list[Evidence], db) -> list[Evidence]:
             unsure.append(ev.file)
             db.put("checks", check_id, make_check(
                 check_id, ev.case_id, db.revision(), CheckStage.reading, CheckCode.FILE_KIND_UNSURE, Severity.warn,
-                f"{ev.file}: what kind of file this is could not be told from its structure ({why}).",
+                f"{ev.file}: {why}." if why == EMPTY or why.startswith("the file could not be opened")
+                else f"{ev.file}: what kind of file this is could not be told from its structure ({why}).",
                 "a note, letter or picture of a document, a scanned page no OCR engine could read, or a statement "
                 "layout the tool does not know",
                 "Open the file and set its kind (statement, trail report, complaint, screenshot, other).",
@@ -150,6 +247,8 @@ def classify(evidence: list[Evidence], db) -> list[Evidence]:
         out.append(ev)
     parts = ", ".join(plural(n, k.replace("_", " ")) for k, n in sorted(tally.items()))
     text = (f"Sorted {len(out) - len(blocked)} file(s) by their structure" + (f": {parts}." if parts else ".")
+            + (f" {by_folder} of them by the case sub-folder they are in (statements/, complaints/, trail_report/, "
+               "screenshots/)." if by_folder else "")
             + (f" Not told apart, for the officer: {', '.join(unsure)}." if unsure else "")
             + (f" Not sorted again because the case copy is missing or changed: {', '.join(blocked)}." if blocked
                else ""))

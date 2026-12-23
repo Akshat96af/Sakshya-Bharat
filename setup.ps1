@@ -8,11 +8,11 @@ Options:
     -SkipModel    do not download the local AI model
 
 What it does, step by step (each step explains itself as it runs):
-  1. checks Python 3.12            6. gets the screenshot OCR models (PaddleOCR), tests them offline
-  2. makes the .venv folder        7. checks Graphviz
-  3. installs the Python packages  8. checks Ollama, sets where models are kept, gets qwen2.5:3b
-  4. turns on the team git hook    9. runs the contract self-checks
-  5. checks Tesseract OCR with Hindi (the fallback when PaddleOCR cannot run)
+  1. checks Python 3.12            5. gets the screenshot OCR models (PaddleOCR), tests them offline
+  2. makes the .venv folder        6. checks Graphviz
+  3. installs the Python packages  7. checks Ollama, sets where models are kept, gets qwen3-vl:2b
+  4. checks Tesseract OCR with Hindi (the fallback when PaddleOCR cannot run)
+                                   8. runs the contract self-checks
 It ends with a PASS/FAIL table. It is safe to run again at any time, and after the first
 successful run it works with the internet off. It never installs a program by itself: for
 anything missing it prints the winget command for you to run.
@@ -53,7 +53,7 @@ Write-Host 'Sakshya-Trail setup. Folder:' $Root
 $PythonOk = $false
 
 # ---------------------------------------------------------------- 1. Python 3.12
-Show-Step 'Step 1 of 9: Python 3.12'
+Show-Step 'Step 1 of 8: Python 3.12'
 Show-Info 'The tool is written in Python. Everyone on the team uses the same version, 3.12.'
 $Py312 = $null
 # (no double quotes inside python -c: Windows PowerShell 5.1 would drop them)
@@ -80,7 +80,7 @@ if ($Py312) {
 }
 
 # ---------------------------------------------------------------- 2. .venv
-Show-Step 'Step 2 of 9: the .venv folder'
+Show-Step 'Step 2 of 8: the .venv folder'
 Show-Info 'A private folder for this project''s Python packages, so nothing else on the PC changes.'
 $VenvOk = $false
 if (-not $PythonOk) {
@@ -105,7 +105,7 @@ if (-not $PythonOk) {
 }
 
 # ---------------------------------------------------------------- 3. packages
-Show-Step 'Step 3 of 9: Python packages'
+Show-Step 'Step 3 of 8: Python packages'
 Show-Info 'Installs the exact versions in requirements.txt (and constraints.txt for their own needs).'
 $PackagesOk = $false
 if (-not $VenvOk) {
@@ -167,25 +167,9 @@ if (-not $VenvOk) {
     }
 }
 
-# ---------------------------------------------------------------- 4. git hook
-Show-Step 'Step 4 of 9: team git hook'
-Show-Info 'Turns on the shared commit check in .githooks (it keeps commit messages to the team rules).'
-if (Get-Command git -ErrorAction SilentlyContinue) {
-    $oldHp = (& git -C $Root config core.hooksPath)
-    if ($oldHp -and $oldHp -ne '.githooks') {
-        Show-Info "core.hooksPath was '$oldHp'; this project needs .githooks (team commit rules), so it is changed for this project only."
-    }
-    & git -C $Root config core.hooksPath .githooks
-    $hp = (& git -C $Root config core.hooksPath)
-    if ($hp -eq '.githooks') { Add-Result 'git hook' $true 'core.hooksPath = .githooks' }
-    else { Add-Result 'git hook' $false "core.hooksPath is '$hp'" }
-} else {
-    Add-Result 'git hook' $false 'git not found: winget install -e --id Git.Git'
-}
-
-# ---------------------------------------------------------------- 5. Tesseract
-Show-Step 'Step 5 of 9: Tesseract OCR with Hindi'
-Show-Info 'Reads scanned pages, and screenshots when PaddleOCR (step 6) cannot run. English and Hindi. Works offline.'
+# ---------------------------------------------------------------- 4. Tesseract
+Show-Step 'Step 4 of 8: Tesseract OCR with Hindi'
+Show-Info 'Reads scanned pages, and screenshots when PaddleOCR (step 5) cannot run. English and Hindi. Works offline.'
 $tess = Find-Tool 'tesseract' @("$env:ProgramFiles\Tesseract-OCR\tesseract.exe",
                                 "${env:ProgramFiles(x86)}\Tesseract-OCR\tesseract.exe",
                                 "$env:LOCALAPPDATA\Programs\Tesseract-OCR\tesseract.exe")
@@ -202,10 +186,10 @@ if ($tess) {
         "(in its installer tick 'Hindi' under Additional language data).")
 }
 
-# ---------------------------------------------------------------- 6. screenshot OCR (PaddleOCR)
-Show-Step 'Step 6 of 9: screenshot OCR (PaddleOCR models)'
-Show-Info 'Reads payment screenshots on this PC. Two small models (about 21 MB) go into models\ocr once;'
-Show-Info 'after that OCR never goes online. If PaddleOCR cannot run, the app uses Tesseract (step 5).'
+# ---------------------------------------------------------------- 5. screenshot OCR (PaddleOCR)
+Show-Step 'Step 5 of 8: screenshot OCR (PaddleOCR models)'
+Show-Info 'Reads payment screenshots on this PC. Three small models (about 29 MB, one for Hindi) go into models\ocr once;'
+Show-Info 'after that OCR never goes online. If PaddleOCR cannot run, the app uses Tesseract (step 4).'
 if (-not $PackagesOk) {
     Add-Result 'OCR models' $false 'Skipped: needs the Python packages (step 3).'
     Add-Result 'OCR self-test' $false 'Skipped: needs the Python packages (step 3).'
@@ -213,11 +197,12 @@ if (-not $PackagesOk) {
     $env:PYTHONUTF8 = '1'
     $ocrModels = Join-Path $Root 'models\ocr\official_models'
     $haveModels = (Test-Path (Join-Path $ocrModels 'PP-OCRv5_mobile_det\inference.yml')) -and
-                  (Test-Path (Join-Path $ocrModels 'PP-OCRv5_mobile_rec\inference.yml'))
+                  (Test-Path (Join-Path $ocrModels 'PP-OCRv5_mobile_rec\inference.yml')) -and
+                  (Test-Path (Join-Path $ocrModels 'devanagari_PP-OCRv5_mobile_rec\inference.yml'))
     if ($haveModels) {
         Add-Result 'OCR models' $true 'Already in models\ocr; nothing downloaded.'
     } else {
-        Show-Info 'Downloading PP-OCRv5_mobile_det and PP-OCRv5_mobile_rec (needs the internet once) ...'
+        Show-Info 'Downloading PP-OCRv5_mobile_det, PP-OCRv5_mobile_rec and the Hindi devanagari_PP-OCRv5_mobile_rec (needs the internet once) ...'
         Push-Location (Join-Path $Root 'code')
         $code = Invoke-Native $VenvPy @('-m', 'sakshya_trail.ocr', '--download')
         Pop-Location
@@ -235,8 +220,8 @@ if (-not $PackagesOk) {
     Add-Result 'OCR self-test' ($code -eq 0) "$line"
 }
 
-# ---------------------------------------------------------------- 7. Graphviz
-Show-Step 'Step 7 of 9: Graphviz'
+# ---------------------------------------------------------------- 6. Graphviz
+Show-Step 'Step 6 of 8: Graphviz'
 Show-Info 'Draws the money trail as a picture file for exports. (The on-screen graph draws in the browser without it.)'
 $dot = Find-Tool 'dot' @("$env:ProgramFiles\Graphviz\bin\dot.exe", "${env:ProgramFiles(x86)}\Graphviz\bin\dot.exe")
 if ($dot) {
@@ -247,8 +232,8 @@ if ($dot) {
     Add-Result 'Graphviz' $false 'Not found (needed only for picture exports). Install: winget install -e --id Graphviz.Graphviz'
 }
 
-# ---------------------------------------------------------------- 8. Ollama + model
-Show-Step 'Step 8 of 9: Ollama (local AI) and the qwen2.5:3b model'
+# ---------------------------------------------------------------- 7. Ollama + model
+Show-Step 'Step 7 of 8: Ollama (local AI) and the qwen3-vl:2b model'
 Show-Info 'Reads complaint text on this PC with no internet. Models are large, so they go on the E: drive when there is one.'
 $ModelsDir = $null
 $JustSet = $false
@@ -283,7 +268,7 @@ if (-not $ollama) {
 } else {
     Add-Result 'Ollama' $true $ollama
     if ($SkipModel) {
-        Add-Result 'Model qwen2.5:3b' $true 'Skipped (-SkipModel).'
+        Add-Result 'Model qwen3-vl:2b' $true 'Skipped (-SkipModel).'
     } else {
         $api = 'http://127.0.0.1:11434/api/tags'
         $tags = $null
@@ -298,42 +283,42 @@ if (-not $ollama) {
             }
         }
         if (-not $tags) {
-            Add-Result 'Model qwen2.5:3b' $false 'The Ollama server did not answer on localhost:11434. Start Ollama, then run setup again.'
+            Add-Result 'Model qwen3-vl:2b' $false 'The Ollama server did not answer on localhost:11434. Start Ollama, then run setup again.'
         } elseif ($JustSet -and $serverWasRunning) {
-            # that server still uses the old folder: a pull now would store 1.9 GB in the wrong place
-            Add-Result 'Model qwen2.5:3b' $false ('Ollama was already running before OLLAMA_MODELS was set, so it still uses the old folder. ' +
+            # that server still uses the old folder: a pull now would store the model in the wrong place
+            Add-Result 'Model qwen3-vl:2b' $false ('Ollama was already running before OLLAMA_MODELS was set, so it still uses the old folder. ' +
                 'Quit Ollama from the tray icon, then run setup again (nothing was downloaded).')
         } else {
             $names = @($tags.models | ForEach-Object { $_.name })
-            if ($names -contains 'qwen2.5:3b') {
+            if ($names -contains 'qwen3-vl:2b') {
                 $note = 'Already downloaded; nothing downloaded.'
             } else {
-                Show-Info 'Downloading qwen2.5:3b (about 1.9 GB, needs the internet once) ...'
-                $code = Invoke-Native $ollama @('pull', 'qwen2.5:3b')
+                Show-Info 'Downloading qwen3-vl:2b (needs the internet once) ...'
+                $code = Invoke-Native $ollama @('pull', 'qwen3-vl:2b')
                 $note = "ollama pull exit $code"
             }
             $tags = $null
             try { $tags = Invoke-RestMethod -Uri $api -TimeoutSec 5 } catch { $tags = $null }
             $names = @()
             if ($tags) { $names = @($tags.models | ForEach-Object { $_.name }) }
-            if ($names -contains 'qwen2.5:3b') {
+            if ($names -contains 'qwen3-vl:2b') {
                 $manifest = $null
                 if ($ModelsDir) { $manifest = Join-Path $ModelsDir 'manifests\registry.ollama.ai\library\qwen2.5\3b' }
                 if ($manifest -and -not (Test-Path $manifest)) {
-                    Add-Result 'Model qwen2.5:3b' $false ("Available, but not stored in $ModelsDir (Ollama was started before " +
+                    Add-Result 'Model qwen3-vl:2b' $false ("Available, but not stored in $ModelsDir (Ollama was started before " +
                         'OLLAMA_MODELS was set). Quit Ollama from the tray, run setup again.')
                 } else {
-                    Add-Result 'Model qwen2.5:3b' $true $note
+                    Add-Result 'Model qwen3-vl:2b' $true $note
                 }
             } else {
-                Add-Result 'Model qwen2.5:3b' $false "Not available after the pull ($note). Is the internet on?"
+                Add-Result 'Model qwen3-vl:2b' $false "Not available after the pull ($note). Is the internet on?"
             }
         }
     }
 }
 
-# ---------------------------------------------------------------- 9. self-checks
-Show-Step 'Step 9 of 9: contract self-checks'
+# ---------------------------------------------------------------- 8. self-checks
+Show-Step 'Step 8 of 8: contract self-checks'
 Show-Info 'Checks that the shared data shapes work on this PC (amounts in paise, Indian time, SOP split example).'
 if ($PackagesOk) {
     Push-Location (Join-Path $Root 'code')

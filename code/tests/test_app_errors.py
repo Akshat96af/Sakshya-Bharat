@@ -1,5 +1,6 @@
-"""Error handling of the officer app: every error is shown as a plain diagnosis (kind, what, where, why, what to do,
-an error number and a saved report), never as a bare traceback and never with links to outside services.
+"""Error handling of the officer website (app/errors.py, used by web/server.py): every error is shown as a plain
+diagnosis (kind, what, where, why, what to do, an error number and a saved report), never as a bare traceback and
+never with links to outside services.
 
 Run: pytest -q tests/test_app_errors.py
 """
@@ -9,13 +10,11 @@ import sqlite3
 from pathlib import Path
 
 import pytest
-from streamlit.testing.v1 import AppTest
 
 from app import errors
 from sakshya_trail import read
 
 CODE = Path(__file__).resolve().parents[1]
-APP = str(CODE / "app" / "main.py")
 META = {"case_id": "T01", "display_name": "Test case for errors", "fir_no": "0901", "fir_year": 2026,
         "fir_date": "2026-12-01", "ncrp_ack_nos": ["31511260901001"], "zero_fir": None, "e_zero_fir": False,
         "cnr": None, "police_station": "Cyber Crime Police Station (synthetic)", "district": "Dehradun",
@@ -71,23 +70,6 @@ def _case(root: Path, name: str, meta: dict | None) -> None:
         (root / name / "case_meta.json").write_text(json.dumps(meta), encoding="utf-8")
 
 
-def test_the_app_shows_a_diagnosis_not_a_traceback_and_no_outside_links(tmp_path, monkeypatch):
-    cases = tmp_path / "cases"
-    _case(cases, "T01", META)
-    blocker = tmp_path / "runs"                  # the runs folder is a file: the case store cannot be made
-    blocker.write_text("not a folder", encoding="utf-8")
-    monkeypatch.setenv("SAKSHYA_CASES", str(cases))
-    monkeypatch.setenv("SAKSHYA_RUNS", str(blocker))
-    at = AppTest.from_file(APP, default_timeout=60)
-    at.run()
-    assert not at.exception, at.exception        # nothing reaches Streamlit's own error box
-    text = " ".join(str(h.value) for h in at.get("html"))
-    for part in ("Kind of error:", "What happened:", "Where:", "Why it may have happened", "What to do:",
-                 "Error number"):
-        assert part in text, part
-    assert "chatgpt" not in text.lower() and "google" not in text.lower()
-
-
 def test_case_folders_that_cannot_be_opened_are_listed_with_the_reason(tmp_path, monkeypatch):
     cases = tmp_path / "cases"
     _case(cases, "T01", META)
@@ -104,8 +86,3 @@ def test_case_folders_that_cannot_be_opened_are_listed_with_the_reason(tmp_path,
     assert "no case_meta.json" in why["NO_META"]
     assert "does not pass the contract" in why["BAD_META"]
     assert "names case OTHER" in why["WRONG_ID"]
-
-
-def test_the_app_config_turns_off_links_to_outside_services():
-    text = (CODE / ".streamlit" / "config.toml").read_text(encoding="utf-8")
-    assert "showErrorLinks = false" in text

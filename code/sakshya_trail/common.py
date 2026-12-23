@@ -1,5 +1,7 @@
-"""Small helpers shared by intake, sort, read and trail: checks, sources, header words, the wall clock."""
+"""Small helpers shared by intake, sort, read and trail: checks, sources, header words, the wall clock, the picture
+fingerprint."""
 
+import io
 import re
 from datetime import datetime
 
@@ -83,3 +85,41 @@ def cut_handle(vpa: str) -> bool:
         return False
     handle = vpa.rsplit("@", 1)[1].lower()
     return handle not in UPI_HANDLES and any(h.startswith(handle) and h != handle for h in UPI_HANDLES)
+
+
+# ------------------------------------------------------------------ the picture fingerprint (CONTRACTS v2.4, WP3)
+
+PICTURE_FORMATS = ("PNG", "JPEG", "WEBP", "BMP", "GIF", "TIFF")   # the only openers tried (claims.FORMATS)
+MAX_PIXELS = 40_000_000                                          # larger pictures are refused before decoding
+
+
+def dhash(data: bytes) -> str:
+    """The picture's 64-bit difference hash as 16 lowercase hex characters (Evidence.dhash).
+
+    The picture is first turned upright by its EXIF orientation, then made grey and shrunk to 9 x 8 pixels; each bit
+    says whether a pixel is brighter than its right-hand neighbour (8 rows of 8). A re-saved, re-compressed or
+    lightly edited copy keeps nearly the same bits; another picture of the same app layout can too, so a near
+    fingerprint alone never says two pictures are one (claims.reused compares the values read as well).
+    Raises ValueError for bytes that are not a picture of an allowed format, or too large to decode safely."""
+    from PIL import Image, ImageOps
+
+    try:
+        with Image.open(io.BytesIO(data), formats=PICTURE_FORMATS) as im:
+            if im.size[0] * im.size[1] > MAX_PIXELS:
+                raise ValueError(f"{im.size[0]} x {im.size[1]} pixels is too large to fingerprint")
+            grey = ImageOps.exif_transpose(im).convert("L").resize((9, 8), Image.Resampling.LANCZOS)
+    except ValueError:
+        raise
+    except Exception as exc:                          # not a picture, truncated, a decompression bomb, ...
+        raise ValueError(f"not a picture that can be fingerprinted ({type(exc).__name__})") from exc
+    px = grey.tobytes()
+    bits = 0
+    for row in range(8):
+        for col in range(8):
+            bits = bits << 1 | (px[row * 9 + col] > px[row * 9 + col + 1])
+    return f"{bits:016x}"
+
+
+def hamming(a: str, b: str) -> int:
+    """How many of the 64 bits differ between two fingerprints (0: the same picture to the fingerprint)."""
+    return (int(a, 16) ^ int(b, 16)).bit_count()

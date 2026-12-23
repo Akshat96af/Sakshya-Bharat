@@ -1,0 +1,136 @@
+{
+  "case_id": "7_printout_mule",
+  "_how": "data/build_case7_printout.py: what this case should raise. A target, not a measured result: tests/test_case7_printout.py checks what the pipeline raises once the printout reader is on main.",
+  "boxes": {
+    "victims": 3,
+    "mule_accounts": 4,
+    "exits": 1,
+    "total": 8,
+    "why": "the website draws a trail whole only up to 12 boxes. The print's other rows name no account of the case (UPI senders by a 9-character handle, payees not named): the trail drawing leaves out rows that name no other party, and folds away parties with ordinary traffic only."
+  },
+  "m1_print": {
+    "file": "statements/M1_bankofindia.pdf",
+    "pages": 17,
+    "rows": 439,
+    "trail_rows": [
+      {
+        "n": 296,
+        "page": 12,
+        "line": 6,
+        "what": "V1 pays M1"
+      },
+      {
+        "n": 313,
+        "page": 12,
+        "line": 57,
+        "what": "V2 pays M1"
+      },
+      {
+        "n": 322,
+        "page": 12,
+        "line": 84,
+        "what": "M1 to M2"
+      },
+      {
+        "n": 342,
+        "page": 13,
+        "line": 55,
+        "what": "V3 pays M1"
+      },
+      {
+        "n": 363,
+        "page": 14,
+        "line": 30,
+        "what": "M1 to M3"
+      }
+    ],
+    "why": "the reader must find these 5 rows among the others, with their UTRs, amounts and dates"
+  },
+  "planted": [
+    {
+      "code": "OVERDRAFT",
+      "severity": "info",
+      "fires": true,
+      "file": "statements/M1_bankofindia.pdf",
+      "row": {
+        "n": 154,
+        "page": 7,
+        "line": 25
+      },
+      "why": "a payout on 2026-11-19 takes more than M1 holds; 18 balances print Dr until credits repay the bank. The split notes the overdraft once (info); it is repaid before any victim money arrives, so no victim money repays the bank."
+    },
+    {
+      "code": "OTHER_MONEY",
+      "severity": "warn",
+      "fires": true,
+      "file": "statements/M1_bankofindia.pdf",
+      "entity": "999200000901",
+      "credits": 139,
+      "paise": 17689418,
+      "why": "credits from senders outside the case after V1's payment: kept as other money (another complaint's or the holder's), never given to this case's victims."
+    },
+    {
+      "code": "NOT_IN_REPORT",
+      "severity": "warn",
+      "fires": true,
+      "file": "statements/M1_bankofindia.pdf",
+      "payouts": 14,
+      "checks": 13,
+      "why": "M1's own payouts before the fraud (IMPS, NEFT, RTGS) are in its statement but in no trail report; each is followed and carries no victim money (all are before 15 Dec). The reversed IMPS payout (UTR 602014620168) moved no money: paired with its REV row it raises no such check."
+    },
+    {
+      "code": "REVERSAL_UNPAIRED",
+      "severity": "warn",
+      "fires": true,
+      "file": "statements/M1_bankofindia.pdf",
+      "row": {
+        "n": 101,
+        "page": 5,
+        "line": 45
+      },
+      "why": "the A01IMPSREV credit of 2026-10-29 gives back no payout printed in the statement; it is counted as money coming in (the holder's own: it is before any victim money)."
+    }
+  ],
+  "info_expected": [
+    {
+      "code": "REVERSED_OR_FAILED",
+      "rows": [
+        {
+          "n": 23,
+          "page": 2,
+          "line": 78
+        },
+        {
+          "n": 100,
+          "page": 5,
+          "line": 42
+        }
+      ],
+      "why": "the REV/IMPSUAIB credit gives back the IMPS payout with the same UTR and amount"
+    },
+    {
+      "code": "LAYER_INFERRED",
+      "count": 13,
+      "why": "each payout's receiver is not named in the print, so it is placed one layer after M1"
+    },
+    {
+      "code": "TIE_ORDER_CHANGES_SHARE",
+      "why": "one line saying how many same-date pairs were not tried in the other order; none of those tried changes a share"
+    }
+  ],
+  "not_expected": [
+    {
+      "code": "BALANCE_GAP",
+      "why": "every row read gives M1's closing balance; a gap means rows were missed"
+    },
+    {
+      "code": "TIE_ORDER_CHANGES_SHARE",
+      "severity": "warn",
+      "why": "the print gives dates only, so one day's rows share a time; no trail row sits next to another, so taking them in the other order changes no share (an info line may say how many pairs were not tried)"
+    },
+    {
+      "code": "REPORT_ROW_NO_STATEMENT",
+      "why": "the payment into M4 is in M3's statement and M4 does nothing else in the reports"
+    }
+  ]
+}

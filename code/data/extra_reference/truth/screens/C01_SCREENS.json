@@ -1,0 +1,77 @@
+{
+ "_how": "data/build_case_screenshots.py (seed 7): pictures of case C01_SCREENS's own payments; images in data/extra_reference/cases/C01_SCREENS/screenshots/",
+ "samples": [
+  {
+   "file": "V1_photo.jpg",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "435100000001",
+   "amount_paise": 2000000,
+   "payer": "acct:0101",
+   "payee": "one.59@ibl",
+   "ts": "2026-11-14T10:00:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null,
+   "expected": "supports its payment"
+  },
+  {
+   "file": "V2_fund_transfer.png",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "435100000005",
+   "amount_paise": 1500000,
+   "payer": "acct:0102",
+   "payee": "acct:000202",
+   "ts": "2026-11-14T11:30:00+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "UTIB0566965"
+   },
+   "rows": null,
+   "expected": "supports its payment"
+  },
+  {
+   "file": "V1_failed_attempt.png",
+   "kind": "payment_app",
+   "status": "failed",
+   "utr": "435100000090",
+   "amount_paise": 500000,
+   "payer": "acct:0101",
+   "payee": "one.73@axl",
+   "ts": "2026-11-14T09:52:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null,
+   "expected": "REVERSED_OR_FAILED"
+  },
+  {
+   "file": "V2_payment_not_in_trail.png",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "435100000077",
+   "amount_paise": 750000,
+   "payer": "acct:0102",
+   "payee": "four.72@oksbi",
+   "ts": "2026-11-14T12:40:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null,
+   "expected": "CLAIM_NOT_FOUND"
+  },
+  {
+   "file": "chat_instruction.png",
+   "kind": "chat_instruction",
+   "status": null,
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": "geeta.1@okicici",
+   "ts": null,
+   "note": "",
+   "extras": {},
+   "rows": null,
+   "expected": "evidence only"
+  }
+ ]
+}

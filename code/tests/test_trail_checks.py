@@ -17,7 +17,7 @@ from sakshya_trail.store import Store
 
 IST = timezone(timedelta(hours=5, minutes=30))
 CODE = Path(__file__).resolve().parents[1]
-C01 = CODE / "data" / "cases" / "C01"
+C01 = CODE / "data" / "extra_reference" / "cases" / "C01"
 M1, M2, M3, V1A, V2A = "999200000201", "999200000202", "999200000203", "999100000101", "999100000102"
 
 

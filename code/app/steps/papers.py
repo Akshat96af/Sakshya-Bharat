@@ -1,5 +1,11 @@
-"""Step 6, Papers: the papers drafted from the approved holds only (drafts.compose), read on screen, downloaded
-for Word (to edit), and saved into the case folder with their hashes (drafts.save). While anything stands in the way of
+"""Step 5, Report (was Papers; uv, 22 Dec, from the IO's feedback), in two parts:
+  Report for the court: what was traced, the holds and who approved them, where to act first, what is still open, the
+    sharing among victims as a recommendation only (app/report.py), and the papers to send: drafted from the approved
+    holds only (drafts.compose), read on screen, downloaded for Word (to edit), and saved into the case folder with
+    their hashes (drafts.save).
+  Files, hashes and log: every file with its full SHA-256, when and by whom it was added, the officer's decisions with
+    reasons, the log's hash chain, and the process report.
+The whole report downloads as one HTML file. While anything stands in the way of
 issuing them (a serious check, an unchecked reading, an undecided payment, a stale approval, a file not read yet),
 every paper says PROVISIONAL and this step lists why."""
 
@@ -12,10 +18,11 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from app import frame
+from app import report as rp
 from app.look import esc, prose, when, word
-from sakshya_trail import drafts, log
+from sakshya_trail import drafts, intake, log
 from sakshya_trail.common import plural
-from sakshya_trail.contracts import PaperType
+from sakshya_trail.contracts import CheckCode, PaperType
 from sakshya_trail.drafts import word as wordfile
 
 # Papers are downloaded for Word, not printed from the app (uv, 21 Dec: the officer edits them, filling each
@@ -74,13 +81,78 @@ def screen_money(text: str) -> str:
 
 def show(ctx: frame.Ctx, state, states) -> None:
     v = ctx.v
-    frame.step_head("Papers", "The notice to each bank, the report to the Magistrate and the evidence register, "
-                              "drafted from the approved holds only. Read each paper, then save them: the saved "
-                              "papers go into the case folder with their hashes, and the process log records it.")
+    frame.step_head("Report", "Two parts: the report for the court (what was traced and held, and the papers to "
+                              "send), and the files with their hashes, who added them and every decision taken.")
     frame.flash()
     if frame.waiting(state, states):
-        _process_report(ctx)
         frame.foot(states, "papers")
+        return
+    _track_hashes(ctx)
+    st.download_button("Download the whole report", lambda: rp.document(ctx.v).encode("utf-8"),
+                       file_name=f"{v.meta.case_id}_case_report.html", mime="text/html", on_click="ignore",
+                       key=f"case-report-dl-{v.meta.case_id}", icon=":material/download:",
+                       help="Both parts as one HTML file: open it in a browser to read, print or save as PDF")
+    court, files = st.tabs(["Report for the court", "Files, hashes and log"], key="report-part")
+    with court:
+        st.html(rp.court(v))
+        _papers(ctx)
+    with files:
+        _hash_tools(ctx)
+        st.html(rp.integrity(v))
+        _process_report(ctx)
+    frame.foot(states, "papers", ready=bool(v.drafts) and not v.papers_outdated)
+
+
+def _track_hashes(ctx: frame.Ctx) -> None:
+    """Every case copy is hashed again when the Report opens. A copy that changed or went missing and is not yet
+    known gets the serious HASH_CHANGED check (the papers turn provisional) and a line in the process log."""
+    v = ctx.v
+    changed = rp.hash_changes(v)
+    known = {s.evidence_id for k in v.checks if k.code == CheckCode.HASH_CHANGED for s in k.sources}
+    new = {eid: now for eid, now in changed.items() if eid not in known}
+    if not new:
+        return
+    intake.verify_copies(ctx.store)
+    names = ", ".join(v.ev(eid).file for eid in new)
+    log.record(v.meta.case_id, ctx.store.revision(), "integrity", "hash_changed",
+               f"Hashed again when the report opened: {names} no longer hash(es) as when added; the papers are "
+               "provisional until the file is added again.", counts=(len(new), 0, len(new), 0),
+               runs_dir=ctx.store.runs_dir)
+    st.rerun()
+
+
+def _hash_tools(ctx: frame.Ctx) -> None:
+    """Check hashes now: the officer re-hashes every copy, and the log records who checked, when and the result."""
+    v = ctx.v
+    with st.container(horizontal=True, gap="small", vertical_alignment="center"):
+        if st.button("Check hashes now", key="hash-check", icon=":material/fingerprint:", disabled=not ctx.can_decide,
+                     help="Hash every case copy again and record the result, with your name, in the process log"):
+            rp._sha_at.cache_clear()
+            changed = rp.hash_changes(v)
+            text = (f"{ctx.by} hashed all {len(v.evidence)} case files again: "
+                    + ("every file is the same as when it was added." if not changed else
+                       f"{len(changed)} changed or missing: " + ", ".join(v.ev(e).file for e in changed) + "."))
+            log.record(v.meta.case_id, ctx.store.revision(), "integrity", "hash_check", text,
+                       counts=(len(v.evidence), len(v.evidence) - len(changed), len(changed), 0), actor="officer",
+                       runs_dir=ctx.store.runs_dir)
+            if changed:
+                intake.verify_copies(ctx.store)
+            st.session_state["flash"] = text
+            st.rerun()
+        last = next((e for e in reversed(v.log) if e.action == "hash_check"), None)
+        if last:
+            st.html(f'<span class="small">Last checked by hand: {esc(when(last.ts))}.</span>')
+    frame.need_name(ctx)
+
+
+def _papers(ctx: frame.Ctx) -> None:
+    """The papers to send: a hold notice to each bank, the report to the Magistrate, the evidence register."""
+    v = ctx.v
+    st.html(frame.sec_head("Papers to send", "Drafted from the approved holds only. Read each, download it for Word "
+                                              "to fill and sign, then save them: the saved copies go into the case "
+                                              "folder with their hashes."))
+    if not any(h.status.value == "approved" for h in v.holds):
+        st.html('<p class="say">The papers are drafted once a hold is approved in step 4, Approve.</p>')
         return
     papers = v.papers
     reasons = papers[0].provisional if papers else []
@@ -91,8 +163,6 @@ def show(ctx: frame.Ctx, state, states) -> None:
     _saved(ctx, bool(reasons))
     for n, p in enumerate(papers):
         _paper_row(ctx, n, p)
-    _process_report(ctx)
-    frame.foot(states, "papers")
 
 
 def _saved(ctx: frame.Ctx, provisional: bool) -> None:

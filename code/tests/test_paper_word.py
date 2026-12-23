@@ -1,6 +1,6 @@
 """drafts/word.py: each paper as a real Word document (.docx) the officer edits: A4, the paper's own words in the same
 order, every [fill: ...] and [verify] kept, each table a Word table with its header row repeated on a new page, and
-Word's current mode (no Compatibility Mode). Needs python-docx (requirements-extras.txt); skipped without it.
+Word's current mode (no Compatibility Mode). Needs python-docx (requirements.txt); skipped without it.
 
 Run: pytest -q tests/test_paper_word.py
 """

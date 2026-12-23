@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+
 import pandas as pd
 import streamlit as st
 
@@ -11,13 +13,22 @@ from app.look import esc, short, when, word
 from app.steps import readings
 from sakshya_trail import review
 from sakshya_trail.common import plural
-from sakshya_trail.contracts import EvidenceKind, Source
+from sakshya_trail.contracts import Source
 
 TYPES = ["csv", "xlsx", "xlsm", "pdf", "png", "jpg", "jpeg", "webp", "bmp", "gif", "tif", "tiff"]
 
 
 def _size(n: int) -> str:
     return f"{n / 1024:,.1f} KB" if n < 1024 * 1024 else f"{n / 1024 / 1024:,.1f} MB"
+
+
+def table_key(listed, pending) -> str:
+    """The files table's key names its rows in order. The table keeps a ticked row by its number, and a removal moves
+    the file to the end of the list (a new file adds a row), so the same number would tick another file and open it,
+    with "Remove from the case" now on a file the officer never picked (app check, 22 Dec). A new order gets a new
+    key, so nothing is ticked."""
+    names = [e.evidence_id for e in listed] + [f"new:{p.name}" for p in pending]
+    return "files-table-" + hashlib.sha256("|".join(names).encode()).hexdigest()[:12]
 
 
 def show(ctx: frame.Ctx, state, states) -> None:
@@ -39,11 +50,6 @@ def show(ctx: frame.Ctx, state, states) -> None:
             st.rerun()
 
     live = [e for e in v.evidence if e.evidence_id not in v.removed]
-    pics = [e for e in live if e.kind == EvidenceKind.screenshot]
-    if cs.ROUND1 and pics:                                # Round 1 demo: pictures are kept, not read (read.ROUND1)
-        st.html(f'<div class="strip">{plural(len(pics), "screenshot or chat picture")} kept in the case with '
-                f"{'its' if len(pics) == 1 else 'their'} sha256 but not read in this version: "
-                f"{esc(', '.join(e.file for e in pics))}. Nothing in a picture is used as a payment.</div>")
     gone = [e for e in v.evidence if e.evidence_id in v.removed]
     listed = live + gone
     rows = [{"File": e.file, "Kind": cs.KIND_NAMES.get(e.kind, "Not sorted"), "Status": v.file_word(e),
@@ -56,7 +62,8 @@ def show(ctx: frame.Ctx, state, states) -> None:
         # every file and every column in view at a laptop's width (feedback A2, A6; 1173 px: about 740 px of
         # columns, uv's test 21 Dec): all rows shown, set widths
         event = st.dataframe(
-            pd.DataFrame(rows), hide_index=True, on_select="rerun", selection_mode="single-row", key="files-table",
+            pd.DataFrame(rows), hide_index=True, on_select="rerun", selection_mode="single-row",
+            key=table_key(listed, v.pending),
             height="content" if len(rows) <= 30 else "auto",
             column_config={
                 "File": st.column_config.TextColumn("File", width=220),
@@ -112,7 +119,7 @@ def show(ctx: frame.Ctx, state, states) -> None:
         notes, saved = [], False
         for f in files:
             try:
-                _, what = cs.save_upload(ctx.store, f.name, f.getvalue())
+                _, what = cs.save_upload(ctx.store, f.name, f.getvalue(), ctx.by)
             except (ValueError, OSError) as exc:
                 notes.append(f"{f.name}: not added ({exc})")
                 continue

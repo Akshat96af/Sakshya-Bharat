@@ -1,0 +1,95 @@
+{
+  "case_id": "2_mistakes_in_xl",
+  "source_case": "D1_CLEAN",
+  "source_builder": "data/build_demo_cases.py (d1_clean) and data/extra_reference/truth/D1_CLEAN.json",
+  "built_by": "data/build_test_sets.py",
+  "files": {
+    "complaints/31511260000501.pdf": {
+      "from": "D1_CLEAN/complaints/31511260000501.pdf",
+      "how": "copied byte for byte",
+      "utrs": [
+        "634310120501"
+      ]
+    },
+    "complaints/31511260000502.pdf": {
+      "from": "D1_CLEAN/complaints/31511260000502.pdf",
+      "how": "copied byte for byte",
+      "utrs": [
+        "HDFCN26343000502"
+      ]
+    },
+    "screenshots/V1_receipt_blurred.jpg": {
+      "from": "D1_CLEAN/screenshots/V1_receipt.png",
+      "how": "degraded: blur 1.6, quality 60"
+    },
+    "screenshots/V2_fund_transfer_lowres.jpg": {
+      "from": "D1_CLEAN/screenshots/V2_fund_transfer.png",
+      "how": "degraded: scale 0.42, quality 60"
+    },
+    "screenshots/chat_instruction_forwarded.jpg": {
+      "from": "D1_CLEAN/screenshots/chat_instruction.png",
+      "how": "degraded: scale 0.6, quality 15"
+    },
+    "statements/M1_bob_part1.csv": {
+      "from": "D1_CLEAN: statement of M1 (Bank of Baroda, 999200000601)",
+      "how": "CSV part 1 of 2: title and address rows, 'Page 1 of 2' and blank rows; first 3 rows",
+      "utrs": [
+        "634310120501",
+        "HDFCN26343000502"
+      ],
+      "other_rows": "interest Rs 23"
+    },
+    "statements/M1_bob_part2.csv": {
+      "from": "D1_CLEAN: statement of M1 (Bank of Baroda, 999200000601)",
+      "how": "CSV part 2 of 2: 'BALANCE B/F' row, last 3 rows, totals footer",
+      "utrs": [
+        "434311000601",
+        "434311000602"
+      ],
+      "other_rows": "ATM Rs 5,000"
+    },
+    "statements/M2_canara.xlsx": {
+      "from": "D1_CLEAN: statement of M2 (Canara Bank, 999200000602)",
+      "how": "XLSX, two sheets: 'Account Summary' holds the account; 'Transactions' the rows ('8 Dec 2026', '₹35,000')",
+      "utrs": [
+        "634218000888",
+        "434311000601",
+        "634311000603"
+      ],
+      "other_rows": "ATM Rs 6,000"
+    },
+    "statements/M3_yes.pdf": {
+      "from": "D1_CLEAN: statement of M3 (Yes Bank, 999200000603)",
+      "how": "text PDF over two pages (header repeated), Dr/Cr columns, dates 09/12/26, totals footer",
+      "utrs": [
+        "434311000602"
+      ],
+      "other_rows": "ATM Rs 7,000"
+    },
+    "statements/M4_icici.csv": {
+      "from": "D1_CLEAN: statement of M4 (ICICI Bank, 999200000604)",
+      "how": "CSV with one Amount column and a Dr/Cr column, columns reordered, title rows, one-cell footer",
+      "utrs": [
+        "634311000603"
+      ],
+      "other_rows": "ATM Rs 4,500"
+    },
+    "trail_report/31511260000501.xlsx": {
+      "from": "D1_CLEAN/trail_report/31511260000501.xlsx",
+      "how": "copied byte for byte",
+      "utrs": [
+        "634310120501",
+        "434311000602"
+      ]
+    },
+    "trail_report/31511260000502.xlsx": {
+      "from": "D1_CLEAN/trail_report/31511260000502.xlsx",
+      "how": "copied byte for byte",
+      "utrs": [
+        "HDFCN26343000502",
+        "434311000601",
+        "634311000603"
+      ]
+    }
+  }
+}

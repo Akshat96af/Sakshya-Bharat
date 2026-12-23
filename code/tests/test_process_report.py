@@ -9,7 +9,7 @@ import pytest
 from sakshya_trail import log, pipeline
 
 CODE = Path(__file__).resolve().parents[1]
-C01 = CODE / "data" / "cases" / "C01"
+C01 = CODE / "data" / "extra_reference" / "cases" / "C01"
 
 
 @pytest.fixture

@@ -12,7 +12,7 @@ from sakshya_trail import pipeline, score
 from sakshya_trail.contracts import TruthFile
 
 CODE = Path(__file__).resolve().parents[1]
-CASES, TRUTHS = CODE / "data" / "cases", CODE / "data" / "truth"
+CASES, TRUTHS = CODE / "data" / "extra_reference" / "cases", CODE / "data" / "extra_reference" / "truth"
 C01_TRUTH = json.loads((TRUTHS / "C01.json").read_text(encoding="utf-8"))
 
 

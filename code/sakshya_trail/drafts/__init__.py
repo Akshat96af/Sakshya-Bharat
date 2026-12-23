@@ -14,8 +14,11 @@ Which papers, by the legal basis in case_meta.json:
                    a hold up to the ceiling); the report of the seizure to the Magistrate under s.106(3) BNSS.
   s107_attachment  the same next-bank notices, and an application to the Magistrate under s.107 BNSS (with the
                    SP/CP approval line) in place of the s.106 notices and report.
-  always           the evidence register: every file of the case with its full SHA-256, for Part A of the
-                   certificate in the BSA Schedule (s.63(4)).
+  both             a request to each bank that holds more than the victims' money in an approved account (the
+                   trail report's hold rows, holdcheck): release the rest, keep the victims' money on hold.
+  always           the evidence register: every file of the case with its full SHA-256 and whether it was read
+                   (locked, empty, damaged), a second copy with the same bytes listed under the first, for Part A of
+                   the certificate in the BSA Schedule (s.63(4)).
 
 Rules, from role D's drafts/templates/README.md: only approved holds that are not stale; the amount printed is the
 approved hold's amount; every amount and UTR names the file and row it was read from, and each file referred to is
@@ -35,7 +38,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from sakshya_trail import approve, log, read, review
+from sakshya_trail import approve, behaviour, holdcheck, log, read, review, tables
 from sakshya_trail.common import officer, plural, snake
 from sakshya_trail.contracts import (
     Actor,
@@ -50,6 +53,7 @@ from sakshya_trail.contracts import (
     HoldCandidate,
     HoldCandidateStatus,
     HoldKind,
+    KindBy,
     LegalBasis,
     PaperType,
     PartyClass,
@@ -71,6 +75,7 @@ KIND_WORDS = {EvidenceKind.statement: "Bank statement", EvidenceKind.trail_repor
 # says only what is true of both
 SOURCE_WORDS = {"genuine": "money that is not the victims' (the holder's own, or sent on by another account's holder)",
                 "other": "money from other senders"}
+LIFT = "A hold on money not traced to the offence may be lifted at the request of the investigating officer"
 SP_CP = "Superintendent of Police or Commissioner of Police: name, signature and date"
 
 
@@ -182,14 +187,15 @@ class _Case:
         self.store = store
         self.meta = meta
         self.revision = store.revision()
-        self.rule = approve.chosen_rule(store) or Rule.sequence
+        self.rule = approve.chosen_rule(store)                # the rule the officer recommends; may be None
+        self.basis = self.rule or approve.HOLD_BASIS          # hold amounts are the same under either rule
         self.latest = store.latest_decisions()
         self.gone = review.removed(store)
         self.evidence = {e.evidence_id: e for e in store.all("evidence")}
         self.entities = {e.entity_id: e for e in store.all("entities")}
         self.transfers = {t.transfer_id: t for t in store.all("transfers")}
         self.victims = {v.victim_id: v for v in store.all("victims")}
-        self.splits = {a.entity_id: a for a in store.all("account_splits", group=self.rule.value)}
+        self.splits = {a.entity_id: a for a in store.all("account_splits", group=self.basis.value)}
         self.victim_at = {}                                    # entity id -> the victim whose account it is
         for v in self.victims.values():
             for tid in v.seed_transfer_ids:
@@ -219,8 +225,15 @@ class _Case:
         return out
 
     def account(self, eid: str) -> str:
+        """The account number, else the UPI ID; a statement row that names no other party (interest, a charge, cash)
+        is said in words, never by its internal id (app check, 22 Dec: "From unknown:E06:r9" in the Magistrate
+        report)."""
         e = self.entities.get(eid)
-        return e.accounts[0] if e is not None and e.accounts else eid
+        if e is not None and e.accounts:
+            return e.accounts[0]
+        if e is not None and e.upi_ids:
+            return e.upi_ids[0]
+        return "No other party named" if eid.startswith("unknown:") else eid
 
     def bank(self, eid: str) -> str | None:
         e = self.entities.get(eid)
@@ -334,14 +347,13 @@ def _table(head: list[str], rows: list[list[str]], num: set[int] = frozenset(), 
 
 def _payments(doc: _Doc, c: _Case, holds: list[HoldCandidate]) -> str:
     """The payments into each account, each with the rows it was read from (one per line). A failed or reversed
-    payment moved no money: it is named apart, never in the table of money received."""
+    payment moved no money: it is named apart, never in the table of money received. Each account's payments are
+    in time order, the earliest first."""
     many = len(holds) > 1
     rows, apart = [], []
     for h in holds:
-        for tid in h.supporting_transfers:
-            t = c.transfers.get(tid)
-            if t is None:
-                continue
+        paid = [c.transfers[tid] for tid in h.supporting_transfers if tid in c.transfers]
+        for t in sorted(paid, key=lambda t: (t.ts is None, t.ts.isoformat() if t.ts else "", t.transfer_id)):
             read_from = "<br>".join(esc(x) for x in dict.fromkeys(doc.where(s) for s in t.sources))
             if t.status != TxnStatus.ok:
                 apart.append(f"UTR {esc(t.utr or 'none printed')}, {esc(money(t.amount_paise))} into "
@@ -374,12 +386,17 @@ def _approvals(c: _Case, holds: list[HoldCandidate]) -> str:
     lines = [esc(x) for x in lines if x]
     if not lines:
         return ""
-    return (f'<p class="small">Holds approved in the app under the {esc(RULE_WORDS[c.rule][0])}: '
+    return ('<p class="small">Holds approved in the app: '
             + "; ".join(lines) + ".</p>")
 
 
 def _shares(doc: _Doc, c: _Case, exact: list[HoldCandidate]) -> str:
-    """Each victim's money in the accounts held exactly, and the money there that is not held."""
+    """Each victim's proposed share of the accounts held exactly, and the money there that is not held. Sharing
+    the money out is the court's decision (or an SP/DCP-approved interim custody): the officer only proposes it."""
+    if c.rule is None:
+        return ("<h2>Each victim's share</h2><p>How the money held is to be shared among the victims is for the court "
+                f"to decide. Proposed shares: {doc.fill('each victim’s proposed share, from the app’s recommendation')}"
+                ".</p>")
     name, ill = RULE_WORDS[c.rule]
     rows = []
     for v in c.victims.values():
@@ -394,9 +411,10 @@ def _shares(doc: _Doc, c: _Case, exact: list[HoldCandidate]) -> str:
     own = [f"{SOURCE_WORDS[amt.source]}, {money(amt.amount_paise)} in {c.account(h.entity_id)}" for h in exact
            if h.entity_id in c.splits for amt in c.splits[h.entity_id].composition
            if amt.source in SOURCE_WORDS and amt.amount_paise]
-    out = (f"<h2>Whose money it is</h2><p>The money in the accounts is shared among the victims under the "
-           f"{doc.v(f'{name} of the {SOP}, {ill}')}. The amounts below are each victim's money in the accounts "
-           f"held; how they were worked out is set out at the end.</p>"
+    out = (f"<h2>Each victim's proposed share</h2><p>It is proposed that the money in the accounts be shared among "
+           f"the victims under the {doc.v(f'{name} of the {SOP}, {ill}')}, subject to the orders of the court. The "
+           f"amounts below are each victim's proposed share of the accounts held; how they were worked out is set "
+           f"out at the end.</p>"
            + _table(["Victim", "NCRP acknowledgement", "Loss reported", "In the accounts held", "Account"], rows,
                     num={2, 3}))
     if own:
@@ -426,9 +444,38 @@ def _working(c: _Case, holds: list[HoldCandidate]) -> str:
                          + "</ol>")
     if not parts:
         return ""
-    name, _ = RULE_WORDS[c.rule]
-    return (f'<h2>How the amounts were worked out ({esc(name)})</h2><div class="working">' + "".join(parts)
-            + "</div>")
+    name, _ = RULE_WORDS[c.basis]
+    return (f'<h2>How the amounts were worked out ({esc(name)})</h2><p class="small">The amount held in each '
+            "account is the same under both rules of the SOP; only each victim's share differs.</p>"
+            '<div class="working">' + "".join(parts) + "</div>")
+
+
+_SIDE = {"against": "Against the holder", "for": "In the holder's favour", "neutral": "Fact"}
+
+
+def _behaviour(doc: _Doc, c: _Case, holds: list[HoldCandidate]) -> str:
+    """How the money moved through each held account (behaviour.py): the facts with the rows they rest on, the
+    rules that fired and their summary. Facts in the holder's favour are printed as plainly as the others; no label
+    of guilt is used, and the summary is not a finding about the holder."""
+    views = {b.entity_id: b for b in behaviour.from_store(c.store)}
+    parts = []
+    for eid in dict.fromkeys(h.entity_id for h in holds):
+        b = views.get(eid)
+        if b is None:
+            continue
+        rows = [[esc(_SIDE[f.direction]), esc(f.text),
+                 "<br>".join(esc(x) for x in dict.fromkeys(doc.where(s) for s in f.sources)) or "-"]
+                for f in b.facts]
+        rules = ("<p class=\"small\">Rules met: " + esc("; ".join(f.words for f in b.flags)) + ".</p>"
+                 if b.flags else "")
+        parts.append(f"<h3>{esc(c.party(eid))}: {esc(b.pattern_words)}</h3>"
+                     + _table(["", "Fact", "Read from"], rows, cls="small") + rules
+                     + f"<p>{esc(b.paragraph)}</p>")
+    if not parts:
+        return ""
+    return ("<h2>How the money moved through each account</h2><p class=\"small\">Facts measured by fixed, written "
+            "rules from the payments and each account's own statement rows. The summary names the rules that "
+            "fired; it is not a finding about the holder. " + esc(behaviour.CAUTION) + "</p>" + "".join(parts))
 
 
 # ---------------------------------------------------------------- the page
@@ -478,13 +525,12 @@ footer { margin-top: 18pt; padding-top: 6pt; border-top: 0.6pt solid #9CA3AF; fo
 _RS = re.compile(r"Rs (?=\d)")           # an amount is never split across two lines
 
 
-def _page(c: _Case, title: str, body: str, reasons: list[str], doc: _Doc) -> str:
+def _page(c: _Case, title: str, body: str, counts: list[str], doc: _Doc) -> str:
     name = c.meta.display_name if c.meta is not None and c.meta.display_name else c.store.case_id
     banner = ""
-    if reasons:                       # the count only: a paper may reach a bank, the reasons stay in the app and log
-        n = len(reasons)
-        banner = (f'<div class="provisional"><b>PROVISIONAL</b> Not to be issued: {plural(n, "matter")} in the case '
-                  f"{'is' if n == 1 else 'are'} still open (listed in the app, on the Papers step).</div>")
+    if counts:                        # counts only: a paper may reach a bank, the reasons stay in the app and log
+        banner = (f'<div class="provisional"><b>PROVISIONAL</b> Not to be issued yet: {esc("; ".join(counts))} '
+                  "(listed in the app, on the Papers step).</div>")
     footer = (f"<footer>Draft prepared with Sakshya-Trail from the files of case {esc(c.store.case_id)} "
               f"(revision {c.revision}), for the investigating officer to check and sign. Each figure names the file "
               "and row it was read from; the files are listed with their SHA-256 hashes. [verify] marks legal "
@@ -497,9 +543,10 @@ def _page(c: _Case, title: str, body: str, reasons: list[str], doc: _Doc) -> str
 
 
 def _paper(c: _Case, doc: _Doc, key: str, paper_type: PaperType, title: str, body: str, holds, reasons) -> Paper:
-    return Paper(key=key, paper_type=paper_type, title=title, html=_page(c, title, body, reasons, doc),
+    """reasons: (in full, counted) as _open gives them."""
+    return Paper(key=key, paper_type=paper_type, title=title, html=_page(c, title, body, reasons[1], doc),
                  from_approved=[h.hc_id for h in holds], filled=dict(doc.filled), gaps=list(doc.gaps),
-                 verify_marks=list(doc.verify_marks), provisional=list(reasons))
+                 verify_marks=list(doc.verify_marks), provisional=list(reasons[0]))
 
 
 def _bank_lines(doc: _Doc, bank: str | None) -> list[str]:
@@ -596,6 +643,93 @@ def _next_bank_notice(c: _Case, bank: str | None, holds: list[HoldCandidate], re
                   holds, reasons)
 
 
+def _releasable(store, holds: list[HoldCandidate]) -> list[tuple[HoldCandidate, holdcheck.BankHold]]:
+    """Each approved hold whose account the bank holds more in than the victim money (or, with no statement, the
+    ceiling), with the bank's holds as the trail report gives them (holdcheck). The approved amount is what is kept."""
+    bank_holds = {h.entity_id: h for h in holdcheck.for_case(store) if h.entity_id}
+    out = []
+    for h in holds:
+        b = bank_holds.get(h.entity_id)
+        if b is not None and b.situation in holdcheck.RELEASE and b.bank_holds_paise - h.amount_paise > holdcheck.RUPEE:
+            out.append((h, b))
+    return out
+
+
+def _release_request(c: _Case, bank: str | None, pairs: list[tuple[HoldCandidate, holdcheck.BankHold]],
+                     reasons) -> Paper:
+    """To the bank that holds more than the victim money: release the excess, keep the victim money on hold, with
+    the working for both amounts (the bank's hold rows; the split's working)."""
+    doc = _Doc()
+    holds = [h for h, _ in pairs]
+    keep = sum(h.amount_paise for h in holds)
+    held = sum(b.bank_holds_paise for _, b in pairs)
+    release = held - keep
+    accounts = ", ".join(c.account(h.entity_id) for h in holds)
+    doc.put("bank", bank or "")
+    doc.put("accounts", accounts)
+    doc.put("bank_holds", money(held))
+    rel, keep_s = doc.put("release", money(release)), doc.put("keep", money(keep))
+    rel_words, keep_words = rupees_words(release), rupees_words(keep)
+    one = len(pairs) == 1
+    ceiling = [h for h in holds if h.hold_kind == HoldKind.ceiling]
+    at_most = ("" if not ceiling else "at most " if len(ceiling) == len(holds)
+               else "(at most, where no statement is in) ")
+    rows = []
+    for h, b in pairs:
+        up_to = h.hold_kind == HoldKind.ceiling
+        rows.append([esc(c.account(h.entity_id)), esc(money(b.bank_holds_paise)),
+                     esc(("at most " if up_to else "") + money(h.amount_paise)),
+                     esc(money(b.bank_holds_paise - h.amount_paise)), esc(money(h.amount_paise))])
+    foot = None if one else ["Total", esc(money(held)), "", rel, keep_s]
+    held_rows = []
+    for h, b in pairs:
+        for o in b.rows:
+            ack = (o.raw or {}).get("acknowledgement_no") or ""
+            held_rows.append(([esc(c.account(h.entity_id))] if not one else [])
+                             + [esc(money(o.amount_paise)), esc(ack or "not printed"), esc(doc.where(o.source))])
+    worked = []
+    for h, b in pairs:
+        lines = c.working(h.entity_id)
+        title = (f"{esc(c.party(h.entity_id))}: {esc(money(b.bank_holds_paise))} held by the bank − "
+                 f"{esc(money(h.amount_paise))} {'at most ' if h.hold_kind == HoldKind.ceiling else ''}victims' money"
+                 f" = {esc(money(b.bank_holds_paise - h.amount_paise))} to release")
+        worked.append(f"<h3>{title}</h3>" + ("<ol>" + "".join(f"<li>{esc(x)}</li>" for x in lines) + "</ol>"
+                                            if lines else "<p class=\"small\">No working: the statement is "
+                                                          "awaited; the amount is the most that was sent in.</p>"))
+    awaited = (f"<p>This office does not have the statement of account{'' if len(ceiling) == 1 else 's'} "
+               f"{esc(', '.join(c.account(h.entity_id) for h in ceiling))} yet (no statement): the victims' money "
+               "there is at most the amount sent into it from the accounts under investigation, as shown.</p>"
+               if ceiling else "")
+    body = (_letter_head(doc, c, _bank_lines(doc, bank),
+                         f"Release of {rel} held above the victims' money in account{'' if one else 's'} "
+                         f"{esc(accounts)}; {keep_s} to stay on hold",
+                         f"{_fir(doc, c)}; NCRP acknowledgement no. {_acks(c, _victims_in(c, holds))}")
+            + "<p>Sir/Madam,</p>"
+            + f"<p>This office is investigating the case referred to above. Your bank reported in the NCRP trail "
+              f"report that it holds {esc(money(held))} in the account{'' if one else 's'} below. The money traced "
+              f"as the victims' there is {at_most}{keep_s} ({keep_words}). The other {rel} ({rel_words}) is not "
+              "traced to "
+              "the victims: it is the holder's own money or money from other senders.</p>"
+            + awaited
+            + _table(["Account", "Held by the bank", "Victims' money", "To release", "To keep on hold"], rows,
+                     num={1, 2, 3, 4}, foot=foot)
+            + f"<p>Please release {rel} ({rel_words}) and keep {keep_s} ({keep_words}) on hold in the "
+              f"account{'' if one else 's'} as set out above, until this office or a court orders otherwise. "
+              f"{doc.v(LIFT)}.</p>"
+            + "<p>Please confirm in writing the amount released, the amount still held and the date.</p>"
+            + "<h2>The bank's holds, as the trail report gives them</h2>"
+            + _table((["Account"] if not one else []) + ["Amount held", "NCRP acknowledgement", "Read from"],
+                     held_rows, num={0 if one else 1}, cls="small")
+            + f"<h2>How the victims' money was worked out ({esc(RULE_WORDS[c.basis][0])})</h2>"
+              "<p class=\"small\">The amount held in each account is the same under both rules of the SOP.</p>"
+            + '<div class="working">' + "".join(worked) + "</div>"
+            + "<h2>Payments into the account" + ("" if one else "s") + "</h2>" + _payments(doc, c, holds)
+            + _approvals(c, holds) + _signature(doc, c))
+    title = f"Request to {bank or 'the bank'}: release {money(release)} held above the victims' money"
+    return _paper(c, doc, f"hold_release_request_{snake(bank or accounts)}", PaperType.hold_release_request, title,
+                  body, holds, reasons)
+
+
 def _seized_table(doc: _Doc, c: _Case, exact: list[HoldCandidate], with_notice: bool) -> str:
     rows = []
     for h in exact:
@@ -619,7 +753,7 @@ def _seizure_report(c: _Case, holds: list[HoldCandidate], reasons) -> Paper:
     amount, words = doc.put("amount", money(total)), doc.put("amount_words", rupees_words(total))
     if ceiling:
         doc.put("up_to_amount", money(up_to))
-    doc.put("rule", RULE_WORDS[c.rule][0])
+    doc.put("rule", RULE_WORDS[c.rule][0] if c.rule else "not recommended yet")
     doc.put("accounts", ", ".join(c.account(h.entity_id) for h in holds))
     district = esc(c.meta.district) if c.meta is not None else doc.fill("district")
     seized = (_seized_table(doc, c, exact, with_notice=True) + f"<p>Total: {amount} ({words}).</p>") if exact else ""
@@ -643,7 +777,7 @@ def _seizure_report(c: _Case, holds: list[HoldCandidate], reasons) -> Paper:
             + _signature(doc, c)
             + f"<p class=\"small\">Enclosures: copy of the FIR {doc.fill('attach')}; copies of the notices to the "
               f"banks {doc.fill('attach')}; the evidence register with the SHA-256 hash of each file.</p>"
-            + _payments_section(doc, c, holds) + _working(c, holds) + _approvals(c, holds))
+            + _payments_section(doc, c, holds) + _working(c, holds) + _behaviour(doc, c, holds) + _approvals(c, holds))
     title = ("Report to the Magistrate under s.106(3) BNSS: "
              + (f"seizure of {money(total)}" + (f", and holds up to {money(up_to)}" if ceiling else "") if exact
                 else f"holds up to {money(up_to)}"))
@@ -663,7 +797,7 @@ def _s107_application(c: _Case, holds: list[HoldCandidate], reasons) -> Paper:
     amount, words = doc.put("amount", money(total)), doc.put("amount_words", rupees_words(total))
     if ceiling:
         doc.put("up_to_amount", money(most))
-    doc.put("rule", RULE_WORDS[c.rule][0])
+    doc.put("rule", RULE_WORDS[c.rule][0] if c.rule else "not recommended yet")
     doc.put("accounts", ", ".join(c.account(h.entity_id) for h in holds))
     district = esc(c.meta.district) if c.meta is not None else doc.fill("district")
     sought = ((f"{amount}" + (f" and of up to {esc(money(most))} more" if ceiling else "")) if exact
@@ -687,34 +821,93 @@ def _s107_application(c: _Case, holds: list[HoldCandidate], reasons) -> Paper:
             + f"<p>Approval for this application: {doc.fill(SP_CP)} "
               f"({doc.v('section 107(1) BNSS: approval of the SP or CP')}).</p>"
             + _signature(doc, c)
-            + _payments_section(doc, c, holds) + _working(c, holds) + _approvals(c, holds))
+            + _payments_section(doc, c, holds) + _working(c, holds) + _behaviour(doc, c, holds) + _approvals(c, holds))
     title = ("Application to the Magistrate under s.107 BNSS: attachment of "
              + ((money(total) + (f" and up to {money(most)} more" if ceiling else "")) if exact
                 else f"up to {money(most)}"))
     return _paper(c, doc, "s107_application", PaperType.s107_application, title, body, holds, reasons)
 
 
+_DAMAGED: dict[str, bool] = {}            # sha256 -> the table in those bytes could not be opened
+
+
+def _damaged(e) -> bool:
+    """A table file whose bytes do not open (a damaged workbook): read again from the case copy, cached by hash."""
+    if Path(e.file).suffix.lower() not in tables.TABLE_SUFFIXES:
+        return False
+    if e.sha256 not in _DAMAGED:
+        try:
+            tables.load_bytes(Path(e.stored_path).read_bytes(), Path(e.file).suffix)
+            _DAMAGED[e.sha256] = False
+        except tables.TooLarge:
+            return False
+        except OSError:
+            return False                                       # a missing copy: HASH_CHANGED says so
+        except Exception:  # noqa: BLE001 - any failure to open the bytes is what "damaged" means here
+            _DAMAGED[e.sha256] = True
+    return _DAMAGED[e.sha256]
+
+
+def _file_state(c: _Case, e, checks: dict[str, set], changed: set[str]) -> tuple[str, str]:
+    """(kind, status) of one file in the register, from the officer's decisions and the checks on it."""
+    codes = checks.get(e.evidence_id, set())
+    unsure = e.kind == EvidenceKind.other and e.kind_by != KindBy.officer and bool(
+        codes & {CheckCode.FILE_KIND_UNSURE, CheckCode.PASSWORD_PENDING})
+    kind = "Not known" if unsure else KIND_WORDS.get(e.kind, "Not sorted yet")
+    d = c.latest.get((DecisionTargetType.evidence_kind.value, e.evidence_id))
+    if d is not None and d.action == DecisionAction.reject:
+        return kind, f"Taken out of the case by {d.decided_by} at {fmt_when(d.decided_at)}: {d.note}"
+    if e.evidence_id in changed:
+        return kind, "The case copy no longer matches this hash (see the checks)"
+    if e.status == EvidenceStatus.password_pending or CheckCode.PASSWORD_PENDING in codes:
+        return kind, "Locked (password), not read"
+    if e.status == EvidenceStatus.unreadable:
+        return kind, "Could not be read"
+    if e.size_bytes == 0:
+        return kind, "Empty, not read"
+    if CheckCode.FILE_KIND_UNSURE in codes and _damaged(e):
+        return kind, "Damaged, could not be opened"
+    if unsure:
+        return kind, "Kind not known, not read"
+    return kind, "In use"
+
+
+def _received_again(c: _Case) -> dict[str, list[str]]:
+    """evidence id -> the other names its bytes were received under (DUPLICATE_FILE: intake keeps one copy)."""
+    out: dict[str, list[str]] = {}
+    files = {e.file for e in c.evidence.values()}
+    for k in c.store.all("checks"):
+        if k.code != CheckCode.DUPLICATE_FILE:
+            continue
+        first = (k.expected or {}).get("evidence_id") or (k.sources[0].evidence_id if k.sources else None)
+        name = (k.observed or {}).get("file")
+        if first in c.evidence and name and name not in files and name not in out.get(first, []):
+            out.setdefault(first, []).append(name)             # the same file read again is not a second copy
+    return {eid: sorted(names) for eid, names in out.items()}
+
+
 def _register(c: _Case, reasons) -> Paper:
     doc = _Doc()
-    changed = {s.evidence_id for k in c.store.all("checks") if k.code == CheckCode.HASH_CHANGED for s in k.sources}
+    checks: dict[str, set] = {}
+    for k in c.store.all("checks"):
+        for s in k.sources:
+            checks.setdefault(s.evidence_id, set()).add(k.code)
+    changed = {eid for eid, codes in checks.items() if CheckCode.HASH_CHANGED in codes}
+    again = _received_again(c)
     rows = []
-    for n, e in enumerate(c.evidence.values(), 1):
-        d = c.latest.get((DecisionTargetType.evidence_kind.value, e.evidence_id))
-        if d is not None and d.action == DecisionAction.reject:
-            state = f"Taken out of the case by {d.decided_by} at {fmt_when(d.decided_at)}: {d.note}"
-        elif e.evidence_id in changed:
-            state = "The case copy no longer matches this hash (see the checks)"
-        elif e.status == EvidenceStatus.password_pending:
-            state = "Locked with a password; not read"
-        elif e.status == EvidenceStatus.unreadable:
-            state = "Could not be read"
-        else:
-            state = "In use"
-        added = f'<span class="nowrap">{esc(fmt_date(e.added_at))}</span> {esc(fmt_hm(e.added_at))}'
-        rows.append(f"<tbody class=file><tr><td>{n}</td><td>{esc(e.evidence_id)}</td><td>{esc(e.file)}</td>"
-                    f"<td>{esc(KIND_WORDS.get(e.kind, 'Not sorted yet'))}</td>"
-                    f"<td class=num>{esc(_grouped(e.size_bytes))}</td><td>{added}</td><td>{esc(state)}</td></tr>"
+
+    def row(ref: str, file: str, kind: str, e, added: str, state: str) -> None:
+        rows.append(f"<tbody class=file><tr><td>{len(rows) + 1}</td><td>{esc(ref)}</td><td>{esc(file)}</td>"
+                    f"<td>{esc(kind)}</td><td class=num>{esc(_grouped(e.size_bytes))}</td><td>{added}</td>"
+                    f"<td>{esc(state)}</td></tr>"
                     f'<tr><td></td><td colspan=6>SHA-256 <span class="hash">{esc(e.sha256)}</span></td></tr></tbody>')
+
+    for e in c.evidence.values():
+        kind, state = _file_state(c, e, checks, changed)
+        row(e.evidence_id, e.file, kind, e,
+            f'<span class="nowrap">{esc(fmt_date(e.added_at))}</span> {esc(fmt_hm(e.added_at))}', state)
+        for name in again.get(e.evidence_id, []):
+            row("", name, kind, e, "Not copied", f"Same bytes as {e.evidence_id}, not used twice")
     register = ('<table class="small"><thead><tr><th>#</th><th>Ref</th><th>File</th><th>Kind</th>'
                 '<th class=num>Size (bytes)</th><th>Added at</th><th>Status</th></tr></thead>'
                 + "".join(rows) + "</table>")
@@ -732,7 +925,9 @@ def _register(c: _Case, reasons) -> Paper:
             "<p>The files below were received in this case and copied into it at the times shown. The SHA-256 hash "
               "of each copy was taken when it was added; the app hashes every copy again before it works out the "
               "trail, and a copy that no longer matches is reported as a serious check. A file taken out of the "
-              "case stays listed with the reason.</p>"
+              "case stays listed with the reason."
+            + (" A file received twice with the same bytes is copied once; the second copy is listed under the "
+               "first, with the same hash." if again else "") + "</p>"
              f"<p>Received from: {doc.fill('who handed over each file, when and how')}</p>"
             + register
             + "<p>Hash algorithm: SHA-256.</p>"
@@ -753,37 +948,62 @@ def _register(c: _Case, reasons) -> Paper:
 
 # ---------------------------------------------------------------- what may be issued
 
-def provisional_reasons(store, extra=()) -> list[str]:
-    """Why the papers may not be issued yet, in words; [] when nothing stands in the way. extra: reasons the
-    caller knows of (the app adds files added but not read yet)."""
-    reasons = []
-    serious = [k for k in store.all("checks") if k.severity == Severity.serious]
+def _is(n: int) -> str:
+    return "is" if n == 1 else "are"
+
+
+def _open(store, extra=()) -> tuple[list[str], list[str]]:
+    """(reasons, counts): why the papers may not be issued yet in full, for the app and the log; and the same
+    matters counted in a few words, for the banner on a paper (which may reach a bank, so it names nothing)."""
+    reasons, counts = [], []
+    serious = list({(k.code, k.message): k for k in store.all("checks")       # one check kept under two rules is one
+                    if k.severity == Severity.serious}.values())
     if serious:
-        shown = "; ".join(k.message for k in serious[:3]) + ("; and more" if len(serious) > 3 else "")
-        reasons.append(f"{plural(len(serious), 'serious check')} {'is' if len(serious) == 1 else 'are'} open: {shown}")
+        said = f"{plural(len(serious), 'serious check')} {_is(len(serious))} open"
+        shown = "; ".join(k.message.rstrip(". ") for k in serious[:3]) + ("; and more" if len(serious) > 3 else "")
+        reasons.append(f"{said}: {shown}")
+        counts.append(said)
     left = review.status(store).open
     if left:
         reasons.append(f"{plural(left, 'reading')} not yet checked by the officer")
+        counts.append(f"{plural(left, 'reading')} {_is(left)} not yet checked by the officer")
     undecided = [p for p in approve.victim_payments(store) if p.state in ("proposed", "changed")]
     if undecided:
         reasons.append(f"{plural(len(undecided), 'victim payment')} not yet confirmed or withdrawn")
-    for h in approve.hold_candidates(store):
-        if h.status == HoldCandidateStatus.stale:
-            reasons.append(f"the approval of the hold on {h.entity_id} went stale ({h.stale_reason}); it is left out "
-                           "of these papers until it is approved again")
-    return reasons + [str(x) for x in extra]
+        counts.append(f"{plural(len(undecided), 'victim payment')} {_is(len(undecided))} not yet confirmed or "
+                      "withdrawn")
+    stale = [h for h in approve.hold_candidates(store) if h.status == HoldCandidateStatus.stale]
+    for h in stale:
+        why = (h.stale_reason or "").rstrip(". ")
+        reasons.append(f"the approval of the hold on {h.entity_id} went stale ({why}); it is left out of these "
+                       "papers until it is approved again")
+    if stale:
+        counts.append(f"{plural(len(stale), 'hold')} {_is(len(stale))} to be approved again")
+    more = [str(x).rstrip(". ") for x in extra]
+    return reasons + more, counts + more
+
+
+def provisional_reasons(store, extra=()) -> list[str]:
+    """Why the papers may not be issued yet, in words; [] when nothing stands in the way. extra: reasons the
+    caller knows of (the app adds files added but not read yet)."""
+    return _open(store, extra)[0]
 
 
 def compose(store, meta: CaseMeta | None = None, extra=()) -> list[Paper]:
-    """The papers for the case as it stands, from the chosen rule's approved holds that are not stale."""
+    """The papers for the case as it stands, from the approved holds that are not stale."""
     c = _Case(store, meta if meta is not None else store.get("case_meta", store.case_id))
-    reasons = provisional_reasons(store, extra)
+    reasons = _open(store, extra)
     holds = approve.approved_holds(store)
     exact = [h for h in holds if h.hold_kind == HoldKind.exact]
     ceiling = [h for h in holds if h.hold_kind == HoldKind.ceiling]
     s107 = c.meta is not None and c.meta.legal_basis == LegalBasis.s107_attachment
     papers = [] if s107 else [_s106_notice(c, bank, group, reasons) for bank, group in c.by_bank(exact)]
     papers += [_next_bank_notice(c, bank, group, reasons, s107) for bank, group in c.by_bank(ceiling)]
+    release = {h.hc_id: (h, b) for h, b in _releasable(store, holds)}    # the bank holds more: release it
+    to_release = [(bank, [release[h.hc_id] for h in group]) for bank, group in
+                  c.by_bank([h for h in holds if h.hc_id in release])]        # the most to release first
+    to_release.sort(key=lambda g: -sum(b.bank_holds_paise - h.amount_paise for h, b in g[1]))
+    papers += [_release_request(c, bank, pairs, reasons) for bank, pairs in to_release]
     if holds:
         papers.append(_s107_application(c, holds, reasons) if s107 else _seizure_report(c, holds, reasons))
     papers.append(_register(c, reasons))

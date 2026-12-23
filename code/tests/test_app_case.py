@@ -11,7 +11,7 @@ import pytest
 from app import case as cs
 from sakshya_trail import pipeline
 
-CASES = Path(__file__).resolve().parents[1] / "data" / "cases"
+CASES = Path(__file__).resolve().parents[1] / "data" / "extra_reference" / "cases"
 
 
 @pytest.fixture
@@ -63,6 +63,42 @@ def test_a_file_already_in_the_case_is_not_added_again(c01):
     assert cs.pending(c01) == []
 
 
+@pytest.mark.parametrize("name, why", [("call.mp4", "a video cannot be used"), ("voice.ogg", "voice recording"),
+                                       ("files.rar", "send the files as a ZIP"), ("old.doc", "DOCX or PDF"),
+                                       ("app.apk", "phone app"), ("data.xyz", ".xyz is not a file type")])
+def test_a_file_of_a_type_a_case_does_not_take_is_refused_with_the_reason(c01, name, why):
+    path, what = cs.save_upload(c01, name, b"x")
+    assert path is None and what.startswith(f"{name}: not added (") and why in what
+    assert not cs.uploads_dir(c01).exists() or not any(cs.uploads_dir(c01).iterdir())
+
+
+@pytest.mark.parametrize("name", ["IMG_0042.HEIC", "statement.xls", "mail.eml", "outlook.msg", "bundle.7z",
+                                  "note.docx", "page.html", "sheet.ods"])
+def test_every_type_a_case_takes_is_saved(c01, name):
+    assert cs.save_upload(c01, name, f"bytes of {name}".encode())[1] == "saved"
+
+
+def test_a_zip_added_in_the_app_is_taken_apart_when_read_and_a_video_inside_is_named(c01):
+    import io
+    import zipfile
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as zf:
+        zf.writestr("complaints/note.txt", "The complainant called at 14:00.")
+        zf.writestr("screenshots/call.mp4", "x")
+    assert cs.save_upload(c01, "from victim.zip", b.getvalue())[1] == "saved"
+    new, _ = cs.read_new(c01)
+    assert new == 1
+    files = {e.file: e for e in c01.all("evidence")}
+    assert "from victim.zip/complaints/note.txt" in files and "from victim.zip/screenshots/call.mp4" not in files
+    from sakshya_trail.contracts import CaseMeta
+    meta = CaseMeta.model_validate_json((CASES / "C01" / "case_meta.json").read_text(encoding="utf-8"))
+    v = cs.load(c01, meta)                                           # what the screens see
+    box = files["from victim.zip"]
+    assert v.file_word(box) == "Kept"                                 # opened; the video is its own check
+    (check,) = [k for k in v.checks_for(box.evidence_id) if k.check_id.startswith("intake-inside-")]
+    assert "screenshots/call.mp4" in check.message and "a video cannot be used" in check.message
+
+
 def test_a_file_larger_than_the_limit_is_refused(c01, monkeypatch):
     monkeypatch.setattr(cs, "MAX_UPLOAD", 10)
     with pytest.raises(ValueError, match="larger than"):
@@ -109,9 +145,26 @@ def test_a_case_switch_clears_the_ticked_rows_of_every_table():
     """uv's test, 21 Dec: C01's ticked first file stayed ticked on the next case's first file."""
     from app import case as cs
 
-    state = {"files-table": 1, "trail-table": 2, "rows-E01": 3, "rows-E07": 4, "officer": "SI X", "case": "C01"}
+    state = {"files-table": 1, "trail-table": 2, "rows-E01": 3, "rows-E07": 4, "files-table-0a1b2c3d4e5f": 5,
+             "officer": "SI X", "case": "C01"}
     cs.clear_selections(state)
     assert state == {"officer": "SI X", "case": "C01"}
+
+
+def test_removing_a_file_leaves_no_other_file_ticked():
+    """App check, 22 Dec (D1): after chat_instruction.png was removed, the table ticked V1_receipt.png (the file now in
+    its row), opened it and offered to remove it. The table's key names its rows in order, so a removal (or a new
+    file) starts it with nothing ticked; the same rows keep their key, so a tick survives a rerun."""
+    from types import SimpleNamespace as NS
+
+    from app.steps import files
+
+    a, b, c = NS(evidence_id="E01"), NS(evidence_id="E02"), NS(evidence_id="E03")
+    before = files.table_key([a, b, c], [])
+    assert files.table_key([a, b, c], []) == before                     # a rerun keeps the tick
+    assert files.table_key([a, c, b], []) != before                     # E02 removed: moved to the end
+    assert files.table_key([a, b, c], [NS(name="new.png")]) != before   # a file added
+    assert before.startswith("files-table-")                            # cleared on a case switch
 
 
 def _view(store, case_id="C01"):

@@ -22,6 +22,7 @@ trail uses the rows as decided. Decisions that change the numbers raise the revi
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from sakshya_trail import claims, log, read
 from sakshya_trail.common import make_check, now_ist, officer
@@ -39,6 +40,7 @@ from sakshya_trail.contracts import (
     Severity,
 )
 from sakshya_trail.fmt import fmt_rs, fmt_when
+from sakshya_trail.intake import IMAGE_SUFFIXES
 
 ROW_FIELDS = ("utr", "amount_paise", "ts")           # what the officer may correct on a statement or report row
 STATEMENT_KEYS = ("owner_acct", "bank", "period_start", "period_end", "opening_balance_paise",
@@ -57,6 +59,18 @@ class Item:
     file: str
     state: str                    # to_check | confirmed | corrected | rejected | changed (confirmed, then read anew)
     decision: Decision | None = None
+    screenshot: bool = False      # a payment read from a file kept as a screenshot (a picture, or a PDF drawn as one)
+
+    @property
+    def picture(self) -> bool:
+        """Read from a picture (a screenshot, whatever its file type): only these must be confirmed before the trail
+        opens. Statements, the trail report and complaints are read from their own rows and are only looked over
+        (leader, 22 Dec); one read by OCR from a photo of it is a picture too."""
+        return self.screenshot or Path(self.file).suffix.lower() in IMAGE_SUFFIXES
+
+    @property
+    def is_open(self) -> bool:
+        return self.picture and self.state in ("to_check", "changed")
 
 
 @dataclass
@@ -65,7 +79,7 @@ class Status:
 
     @property
     def open(self) -> int:
-        return sum(i.state in ("to_check", "changed") for i in self.items)
+        return sum(i.is_open for i in self.items)
 
     @property
     def done(self) -> bool:
@@ -135,7 +149,9 @@ def status(store) -> Status:
         else:
             state = {DecisionAction.correct: "corrected", DecisionAction.reject: "rejected"}.get(d.action,
                                                                                                 "confirmed")
-        items.append(Item("claim", o.obs_id, o.source.evidence_id, o.source.file, state, d))
+        ev = evidence.get(o.source.evidence_id)
+        items.append(Item("claim", o.obs_id, o.source.evidence_id, o.source.file, state, d,
+                          screenshot=ev is not None and ev.kind == EvidenceKind.screenshot))
     order = {e: n for n, e in enumerate(evidence)}
     items.sort(key=lambda i: (order.get(i.evidence_id, 0), i.target_id))
     return Status(items)
@@ -155,7 +171,7 @@ def confirm_statements(store, by: str, statement_ids: list[str] | None = None) -
     if todo:
         log.record(store.case_id, store.revision(), "decision", "confirm_readings",
                    f"{by} confirmed {len(todo)} statement(s) as read: "
-                   + ", ".join(f"{i.file} ({i.target_id})" for i in todo) + ".",
+                   + ", ".join(i.file for i in todo) + ".",
                    counts=(len(todo), len(todo), 0, 0), actor=Actor.officer, runs_dir=store.runs_dir)
     return len(todo)
 

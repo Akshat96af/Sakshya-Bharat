@@ -241,7 +241,7 @@ def test_chat_with_only_an_account_number():
 
 
 def test_an_amount_with_its_commas_read_as_dots_is_read_whole_and_flagged():
-    # seen on the D3_MESSY blurred photo: 'Rs30.000.00' was read as Rs 30
+    # seen on the 4_messy_files blurred photo: 'Rs30.000.00' was read as Rs 30
     for text, paise in (("Rs30.000.00", 3000000), ("₹ 1.23.456.00", 12345600)):
         f = extract_fields(lines(text))
         assert val(f, "amount_paise") == paise and f["amount_paise"]["check"]
@@ -507,3 +507,45 @@ def test_the_ocr_scorer_can_score_cases_kept_in_another_folder(tmp_path, monkeyp
          {**vars(ev), "__name__": "cli", "sys": sys, "Path": Path})
     assert seen["folder"] == tmp_path / "c" / "S01" / "screenshots"
     assert seen["truth"] == tmp_path / "t" / "screens" / "S01.json"
+
+
+def test_otp_banner_over_a_receipt_is_not_the_payment():
+    """gptimg_hard/notification_overlap.jpg: an OTP notification over a Rs 6,400 receipt was read as Rs 500, an SMS."""
+    r = lines(
+        "Messages - VM-VEGABK: Your OTP for",
+        "Rs 500 txn is 482913. Do not share.",
+        "Tara Pay",
+        "₹6,400",
+        "Payment successful",
+        "06 Dec 2026, 4:12 PM",
+        "To: kiran.d72@okaxis",
+        "From: Kosi Bank •••• 3378",
+        "UPI Ref No: 434069128857",
+    )
+    out = analyse(r)
+    assert out["kind"] == "payment_app"
+    f = out["fields"]
+    assert val(f, "amount_paise") == 640000
+    assert val(f, "utr") == "434069128857"
+    assert val(f, "payee") == "kiran.d72@okaxis"
+
+
+def test_otp_sms_alone_gives_no_payment():
+    f = extract_fields(lines("VM-VEGABK", "Your OTP is 482913 for Rs 2,500 txn. Do not share."))
+    assert val(f, "amount_paise") is None
+    assert val(f, "utr") is None
+
+
+def test_never_share_otp_warning_keeps_the_sms():
+    """A bank SMS that only warns about OTPs has no code: every line is still read."""
+    f = extract_fields(
+        lines(
+            "Rs.25,000.00 debited from A/c XX5512 on 14-12-26 10:31 to VPA lokesh.p88@okicici.",
+            "UPI Ref 436190827715. Never share your OTP.",
+            "Avl Bal: 12500.00 - Kosi Bank",
+        )
+    )
+    assert val(f, "amount_paise") == 2500000
+    assert val(f, "utr") == "436190827715"
+    assert val(f, "payer").endswith("XX5512")
+

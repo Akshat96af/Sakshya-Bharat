@@ -33,6 +33,7 @@ from datetime import datetime, time
 from enum import StrEnum
 from typing import NamedTuple
 
+from sakshya_trail.common import plural
 from sakshya_trail.contracts import (
     GENUINE,
     IST,
@@ -139,11 +140,41 @@ class _Ledger:
         return Counter({s: a for s, a in self.bal.items() if a})
 
 
-def _entity_label(e: Entity | None, eid: str) -> str:
+_PLACE_WORDS = {
+    ExitType.atm: "an ATM",
+    ExitType.aeps: "an AePS cash point",
+    ExitType.pos: "a POS terminal",
+    ExitType.cheque: "a cheque",
+    ExitType.crypto: "a crypto exchange",
+    ExitType.bank_charge: "the bank (a charge)",
+}
+
+
+def _short_account(e: Entity | None) -> str | None:
+    """Bank and account ending ("Yes Bank …0601"), as the app names an account in prose; None when the bank is not
+    known or the number is too short to shorten."""
+    if e is None or not e.accounts or not e.bank or len(e.accounts[0]) <= 6:
+        return None
+    return f"{e.bank} …{e.accounts[0][-4:]}"
+
+
+def _entity_label(e: Entity | None, eid: str, ambiguous: frozenset = frozenset()) -> str:
+    """What an account or party is called in the working and the papers: its bank and account ending, else its
+    account number (bank not known, or another account reads the same) or UPI ID, else what it is in words; never an
+    internal id (app check, 22 Dec: the Magistrate report said "money of the holder of unknown:E06:r9"; app check 2:
+    "from 999200000601" gave the number where the reader needs the bank)."""
+    short = _short_account(e)
+    if short is not None and short not in ambiguous:
+        return short
     if e is not None and e.accounts:
         return e.accounts[0]
     if e is not None and e.upi_ids:
         return e.upi_ids[0]
+    kind = eid.split(":", 1)[0]
+    if kind == "unknown":                   # a statement row that names no other party: interest, a charge, cash
+        return "a row that names no other party"
+    if kind in {x.value for x in ExitType}:
+        return _PLACE_WORDS[ExitType(kind)]
     return eid
 
 
@@ -240,6 +271,8 @@ class _Run:
         self.victim_rank = {v.victim_id: i for i, v in enumerate(self.victims)}
         self.net = {v.victim_id: v.loss_net_paise for v in self.victims}
         self.victim_entities = {eid for eid, e in self.entities.items() if e.party_class == PartyClass.victim}
+        short = Counter(_short_account(e) for e in self.entities.values())
+        self.ambiguous = frozenset(k for k, n in short.items() if k is not None and n > 1)   # these keep the number
         self.by_id = {t.transfer_id: t for t in self.transfers}
         self.ledgers: dict[str, _Ledger] = {}
         self.seed_of: dict[str, str] = {}
@@ -283,7 +316,7 @@ class _Run:
         led = self.ledgers.get(eid)
         if led is None:
             e = self.entities.get(eid)
-            led = _Ledger(entity_id=eid, label=_entity_label(e, eid), bank=e.bank if e else None,
+            led = _Ledger(entity_id=eid, label=_entity_label(e, eid, self.ambiguous), bank=e.bank if e else None,
                           sink=bool(e is not None and e.party_class in CEILING_CLASSES))
             self.ledgers[eid] = led
         return led
@@ -314,7 +347,7 @@ class _Run:
         victim = self.victim_of_entity.get(eid)
         if victim is not None:
             return self.labels[victim]
-        return _entity_label(self.entities.get(eid), eid)
+        return _entity_label(self.entities.get(eid), eid, self.ambiguous)
 
     def _item_words(self, led: _Ledger, eid: str, x: SourceAmount) -> str:
         """One part of what is left, in words. The holder's own money is called that only in the holder's own
@@ -326,7 +359,13 @@ class _Run:
         came: dict[str, int] = {}
         for lot in led.tags.get(GENUINE, []):
             t = by_tid.get(lot.via) if lot.via else None
-            sender = t.from_entity if t is not None and t.from_entity in self.ledgers and t.from_entity != eid else ""
+            sender = t.from_entity if t is not None and t.from_entity != eid else ""
+            # only an account followed on its own statement can pass on its holder's money; money from a party with
+            # no statement (a row naming no one, an outside UPI ID) came in untraced and is this holder's own, as
+            # the line for that payment says (app check, 22 Dec: "the holder's own money Rs 23 (came in before any
+            # victim money)", then "money of the holder of unknown:E06:r9, sent on from there, Rs 23")
+            if sender and not (sender in self.ledgers and self.ledgers[sender].exact):
+                sender = ""
             came[sender] = came.get(sender, 0) + lot.amount
         if sum(came.values()) != x.amount_paise or set(came) == {""}:
             return f"{_TAG_WORDS[GENUINE]} {fmt_rs(x.amount_paise)}"
@@ -383,9 +422,9 @@ class _Run:
                 self._check(CheckCode.SEED_TOTAL_MISMATCH, Severity.serious,
                             f"The payment{self._ref(t)} of {fmt_rs(t.amount_paise)} is confirmed as a disputed payment "
                             f"of {names}, "
-                            f"but it leaves {_entity_label(sender, sender.entity_id)}, which the trail treats as "
-                            f"{sender.party_class.value}, not as the victim's account. It is followed as an ordinary "
-                            "payment and given to no victim.",
+                            f"but it leaves {_entity_label(sender, sender.entity_id, self.ambiguous)}, which the trail "
+                            f"treats as {sender.party_class.value}, not as the victim's account. It is followed as an "
+                            "ordinary payment and given to no victim.",
                             "a payment between case accounts confirmed as a victim's payment by mistake, or the "
                             "victim's account linked to the wrong party",
                             "Check the payment's sending account; confirm the victim's own payment instead.",
@@ -760,8 +799,10 @@ class _Run:
         return "; ".join(bits) + "."
 
     def _debit_line(self, led: _Ledger, t: Transfer, parts: list[_Part], where: str) -> str:
-        return f"{fmt_rs(t.amount_paise)} left at {fmt_when(t.ts)} {where}{self._ref(t)}; " \
-               + self._describe(led, t, parts)
+        # a cash-out with no UTR is already named by `where` ("as ATM cash (not recoverable)"): _ref() would name it
+        # again (app check 2, 22 Dec: "as ATM cash (not recoverable) (ATM cash)" in the Magistrate report)
+        ref = self._ref(t) if t.exit_type is None or t.utr else ""
+        return f"{fmt_rs(t.amount_paise)} left at {fmt_when(t.ts)} {where}{ref}; " + self._describe(led, t, parts)
 
     def _close_accounts(self) -> None:
         for eid in sorted(self.final):
@@ -777,9 +818,9 @@ class _Run:
             if led.other_in:
                 total = sum(a for _, a in led.other_in)
                 self._check(CheckCode.OTHER_MONEY, Severity.warn,
-                            f"{fmt_rs(total)} came into {led.label} from {len(led.other_in)} payment(s) not traced to "
-                            "this case after victim money arrived; kept as other money (the holder's own or other "
-                            "complaints), never given to this case's victims.",
+                            f"{fmt_rs(total)} came into {led.label} from {plural(len(led.other_in), 'payment')} not "
+                            "traced to this case after victim money arrived; kept as other money (the holder's own or "
+                            "other complaints), never given to this case's victims.",
                             "credits from unknown senders; they may belong to complaints in other cases",
                             "Move a credit to a victim of this case only when that victim's complaint is added.",
                             observed={"other_paise": total}, transfer_ids=[tid for tid, _ in led.other_in],

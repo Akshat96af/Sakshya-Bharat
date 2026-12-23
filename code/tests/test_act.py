@@ -24,8 +24,8 @@ from sakshya_trail.contracts import (
     TxnType,
 )
 
-CASES = Path(__file__).resolve().parents[1] / "data" / "cases"
-TRUTH = Path(__file__).resolve().parents[1] / "data" / "truth"
+CASES = Path(__file__).resolve().parents[1] / "data" / "extra_reference" / "cases"
+TRUTH = Path(__file__).resolve().parents[1] / "data" / "extra_reference" / "truth"
 T0 = datetime(2026, 11, 14, 10, 0, tzinfo=IST)
 
 

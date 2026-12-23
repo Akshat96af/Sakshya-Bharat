@@ -1,0 +1,65 @@
+{
+ "_how": "data/build_holds_case.py (seed 5): V1's receipt drawn with data/build_case_screenshots.py, the same receipt re-sent as a JPEG, a copy with the amount edited, and an SMS with the same UTR; images in data/cases/5_holds_and_links/screenshots/",
+ "samples": [
+  {
+   "file": "V1_receipt.png",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "634910050503",
+   "amount_paise": 4000000,
+   "payer": "acct:0503",
+   "payee": "sixteen.73@axl",
+   "ts": "2026-12-15T10:05:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null,
+   "expected": "supports its payment"
+  },
+  {
+   "file": "V1_receipt_resent.jpg",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "634910050503",
+   "amount_paise": 4000000,
+   "payer": "acct:0503",
+   "payee": "sixteen.73@axl",
+   "ts": "2026-12-15T10:05:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null,
+   "expected": "supports its payment; the same receipt sent again",
+   "degraded": {
+    "scale": 1.0,
+    "quality": 80
+   }
+  },
+  {
+   "file": "V2_receipt_edited.png",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "634910050503",
+   "amount_paise": 4800000,
+   "payer": "acct:0503",
+   "payee": "sixteen.73@axl",
+   "ts": "2026-12-15T10:05:00+05:30",
+   "note": "V1_receipt.png with only the amount edited (₹40,000 painted over, ₹48,000 typed in Arial Bold)",
+   "extras": {},
+   "rows": null,
+   "expected": "a near copy of V1_receipt.png with another amount; the bank's amount differs"
+  },
+  {
+   "file": "V2_sms.png",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "634910050503",
+   "amount_paise": 4000000,
+   "payer": "acct:0504",
+   "payee": null,
+   "ts": "2026-12-15T10:05:00+05:30",
+   "note": "the UTR of V1's payment, debited from another account (XX0504, Victim 2's)",
+   "extras": {},
+   "rows": null,
+   "expected": "the same UTR as V1_receipt.png for another payer"
+  }
+ ]
+}

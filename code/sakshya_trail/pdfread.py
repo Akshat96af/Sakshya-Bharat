@@ -6,6 +6,8 @@ NCRP complaints.
     rows = pdfread.line_rows(doc)               each printed line split into cells (to tell what the file is)
     ack = pdfread.ack_no(doc)                   the 14-digit NCRP acknowledgement number, if printed
     ack, place = pdfread.ack_found(doc)         the same with the place of its line (page, box, OCR confidence)
+    page = pdfread.ocr_picture(png, no, w, h, scale)   one picture read by OCR as a page of words (a scanned page,
+                                                and anyfile's photos of a statement, complaint or report)
 
 Text layer: pdfplumber's words, in PDF points with the origin at the top left. A page with almost no text is a
 scanned page: it is drawn at OCR_DPI (pypdfium2) and read by OCR (claims.ocr_reading: PaddleOCR in its own
@@ -52,7 +54,7 @@ from statistics import median
 
 from sakshya_trail.common import norm, norm_label
 
-MAX_PAGES = 200
+MAX_PAGES = 1000           # text pages; a mule's statement runs to hundreds (the judges' sample: 249)
 MAX_OCR_PAGES = 20
 MAX_WORDS = 20_000
 MIN_TEXT_WORDS = 5          # a page with fewer words in its text layer is treated as a scanned page
@@ -71,7 +73,8 @@ _BALANCE_LINE = re.compile(r"^\s*((?:opening|closing)\s+bal(?:ance)?|balance\s+(
                            r"[^0-9-]*?(-?[\d,]+(?:\.\d{1,2})?\s*(?:cr|dr)?)\s*$", re.I)
 _ACK = re.compile(r"\backnowledge?ment\s*(?:no\.?|number|num\.?)?\s*[:.\-]?\s*(\d{14})\b", re.I)
 _DETAIL = re.compile(r"^[^\d:]{2,40}:")           # "Account Number : ...": a details line, label first
-_NO_MERGE = ("opening balance", "closing balance", "brought forward", "carried forward", "total")
+_NO_MERGE = ("opening balance", "closing balance", "brought forward", "carried forward", "total",
+             "layer")                                          # a trail report's "Layer : 2" starts the next layer
 
 
 class Locked(ValueError):
@@ -104,6 +107,7 @@ class Doc:
     pages: list[Page]
     page_count: int
     notes: list[str] = field(default_factory=list)
+    origin: str = "pdf"                    # pdf | picture | text (anyfile: a Word, web, text or table file laid out)
 
     @property
     def ocr_pages(self) -> list[Page]:
@@ -253,8 +257,6 @@ def _load(data: bytes, sha256: str, limit: int, ocr: bool) -> Doc:
 
 def _ocr_page(data: bytes, sha256: str, index: int, w: float, h: float) -> Page:
     """One scanned page: drawn as a picture, read by OCR (cached), boxes back in PDF points."""
-    from sakshya_trail import claims
-
     no = index + 1
     try:
         import pypdfium2 as pdfium
@@ -271,21 +273,42 @@ def _ocr_page(data: bytes, sha256: str, index: int, w: float, h: float) -> Page:
         png = buf.getvalue()
     except Exception as exc:  # noqa: BLE001 - a page that cannot be drawn is a note, never a stop
         return Page(no, w, h, [], "unread", note=f"the page could not be drawn for OCR ({type(exc).__name__})")
-    png_sha = hashlib.sha256(png).hexdigest()
+    read_page = ocr_picture(png, no, w, h, image.width / w if w else OCR_DPI / 72)
+    if read_page.how == "ocr" and dpi < OCR_DPI:
+        read_page.note = f"a very large page, drawn at {dpi:.0f} dpi for OCR"
+    return read_page
+
+
+def picture_file(data: bytes, sha256: str | None = None, ext: str = ".png") -> Path:
+    """A picture to be read by the OCR worker, kept in the OCR cache by its sha256 (the worker reads a file and
+    checks its bytes against the sha256). Raises OSError when it cannot be saved."""
+    from sakshya_trail import claims
+
+    sha256 = sha256 or hashlib.sha256(data).hexdigest()
     folder = claims.CACHE_DIR / "pages"
-    path = folder / f"{png_sha}.png"
+    path = folder / f"{sha256}{ext}"
+    folder.mkdir(parents=True, exist_ok=True)
+    if not path.exists():
+        tmp = folder / f"{sha256}.{id(data)}.tmp"
+        tmp.write_bytes(data)
+        tmp.replace(path)
+    return path
+
+
+def ocr_picture(picture: bytes, no: int, w: float, h: float, scale: float, sha256: str | None = None,
+                ext: str = ".png") -> Page:
+    """One picture of a page read by OCR, as a page of words: the picture's pixels / scale give the page's units
+    (PDF points for a drawn page; 1.0 keeps a photo's own pixels). The reading is cached by the picture's sha256."""
+    from sakshya_trail import claims
+
+    sha256 = sha256 or hashlib.sha256(picture).hexdigest()
     try:
-        folder.mkdir(parents=True, exist_ok=True)
-        if not path.exists():
-            tmp = folder / f"{png_sha}.{index}.tmp"
-            tmp.write_bytes(png)
-            tmp.replace(path)
+        path = picture_file(picture, sha256, ext)
     except OSError as exc:
         return Page(no, w, h, [], "unread", note=f"the page picture could not be saved for OCR ({exc})")
-    reading, _, _, engine_notes = claims.ocr_reading(path, png, png_sha)
+    reading, _, _, engine_notes = claims.ocr_reading(path, picture, sha256)
     if reading is None:
         return Page(no, w, h, [], "unread", note="; ".join(engine_notes) or "no OCR engine on this computer")
-    scale = image.width / w if w else OCR_DPI / 72
     words = []
     for item in (reading.get("result") or {}).get("words") or []:
         try:
@@ -298,8 +321,7 @@ def _ocr_page(data: bytes, sha256: str, index: int, w: float, h: float) -> Page:
             words += _segment_words(text, x0, y0, x1, y1, conf)
             if len(words) > MAX_WORDS:
                 return Page(no, w, h, [], "skipped", note=f"more than {MAX_WORDS:,} words")
-    note = "" if dpi >= OCR_DPI else f"a very large page, drawn at {dpi:.0f} dpi for OCR"
-    return Page(no, w, h, words, "ocr", engine=reading.get("engine_model") or reading.get("engine"), note=note)
+    return Page(no, w, h, words, "ocr", engine=reading.get("engine_model") or reading.get("engine"))
 
 
 def fit_dpi(width_pt: float, height_pt: float, dpi: float, max_pixels: int) -> float:

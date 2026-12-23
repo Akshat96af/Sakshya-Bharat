@@ -1,0 +1,297 @@
+{
+ "_how": "PaddleOCR's lines (PP-OCRv5 mobile, CPU, ocr.read_image) for two pictures of code/data/ocr/synth/tampered/dev, kept so tests/test_edit_signs.py needs no OCR engine: the clean app_status screen and the same screen with its UTR typed again in another font. Synthetic pictures.",
+ "readings": {
+  "app_status__utr_other_font.png": {
+   "sha256": "88f6e252f5f72ee11d620845917685f3d8a0a0b484f89d8532a9ee1b521b5340",
+   "engine": "paddleocr",
+   "words": [
+    {
+     "text": "10:02",
+     "bbox": [
+      24,
+      20,
+      95,
+      54
+     ],
+     "conf": 0.9927
+    },
+    {
+     "text": "4G □61%",
+     "bbox": [
+      564,
+      19,
+      685,
+      50
+     ],
+     "conf": 0.8686
+    },
+    {
+     "text": "子",
+     "bbox": [
+      44,
+      108,
+      49,
+      115
+     ],
+     "conf": 0.2067
+    },
+    {
+     "text": "Transaction",
+     "bbox": [
+      93,
+      93,
+      290,
+      127
+     ],
+     "conf": 0.9998
+    },
+    {
+     "text": "Details",
+     "bbox": [
+      284,
+      89,
+      406,
+      128
+     ],
+     "conf": 0.9995
+    },
+    {
+     "text": "Payment Successful",
+     "bbox": [
+      198,
+      230,
+      521,
+      274
+     ],
+     "conf": 0.997
+    },
+    {
+     "text": "₹58,200",
+     "bbox": [
+      203,
+      311,
+      519,
+      402
+     ],
+     "conf": 0.9461
+    },
+    {
+     "text": "08 Dec 2026, 6:58 PM",
+     "bbox": [
+      234,
+      428,
+      488,
+      458
+     ],
+     "conf": 0.9771
+    },
+    {
+     "text": "To",
+     "bbox": [
+      62,
+      535,
+      103,
+      568
+     ],
+     "conf": 0.9845
+    },
+    {
+     "text": "imran.k10@okicici",
+     "bbox": [
+      439,
+      537,
+      654,
+      565
+     ],
+     "conf": 0.9991
+    },
+    {
+     "text": "From",
+     "bbox": [
+      62,
+      597,
+      131,
+      630
+     ],
+     "conf": 0.9948
+    },
+    {
+     "text": "Kotak Bank - XX9123",
+     "bbox": [
+      412,
+      597,
+      654,
+      627
+     ],
+     "conf": 0.9691
+    },
+    {
+     "text": "UTR No",
+     "bbox": [
+      65,
+      661,
+      155,
+      690
+     ],
+     "conf": 0.9704
+    },
+    {
+     "text": "689640320710",
+     "bbox": [
+      513,
+      664,
+      654,
+      692
+     ],
+     "conf": 0.9993
+    }
+   ]
+  },
+  "app_status__clean.png": {
+   "sha256": "4243b745d1b9c83e9b5a0b684ccecc2abfdd9b50b16da178c204d84f583bdadd",
+   "engine": "paddleocr",
+   "words": [
+    {
+     "text": "10:02",
+     "bbox": [
+      24,
+      20,
+      95,
+      54
+     ],
+     "conf": 0.9927
+    },
+    {
+     "text": "4G □61%",
+     "bbox": [
+      565,
+      21,
+      684,
+      49
+     ],
+     "conf": 0.8693
+    },
+    {
+     "text": "子",
+     "bbox": [
+      44,
+      108,
+      49,
+      115
+     ],
+     "conf": 0.2067
+    },
+    {
+     "text": "Transaction",
+     "bbox": [
+      93,
+      93,
+      290,
+      127
+     ],
+     "conf": 0.9998
+    },
+    {
+     "text": "Details",
+     "bbox": [
+      284,
+      89,
+      406,
+      128
+     ],
+     "conf": 0.9995
+    },
+    {
+     "text": "Payment Successful",
+     "bbox": [
+      198,
+      230,
+      520,
+      274
+     ],
+     "conf": 0.9967
+    },
+    {
+     "text": "₹58,200",
+     "bbox": [
+      203,
+      311,
+      519,
+      402
+     ],
+     "conf": 0.9461
+    },
+    {
+     "text": "08 Dec 2026, 6:58 PM",
+     "bbox": [
+      234,
+      428,
+      488,
+      458
+     ],
+     "conf": 0.9771
+    },
+    {
+     "text": "To",
+     "bbox": [
+      62,
+      535,
+      103,
+      567
+     ],
+     "conf": 0.985
+    },
+    {
+     "text": "imran.k10@okicici",
+     "bbox": [
+      439,
+      536,
+      654,
+      564
+     ],
+     "conf": 0.9991
+    },
+    {
+     "text": "From",
+     "bbox": [
+      62,
+      597,
+      131,
+      630
+     ],
+     "conf": 0.9948
+    },
+    {
+     "text": "Kotak Bank - XX9123",
+     "bbox": [
+      412,
+      598,
+      654,
+      628
+     ],
+     "conf": 0.9692
+    },
+    {
+     "text": "UTR No",
+     "bbox": [
+      65,
+      661,
+      155,
+      690
+     ],
+     "conf": 0.9704
+    },
+    {
+     "text": "689640345710",
+     "bbox": [
+      480,
+      661,
+      652,
+      689
+     ],
+     "conf": 0.9998
+    }
+   ]
+  }
+ }
+}

@@ -2,6 +2,8 @@
 # clone gets the same sha256 for every case file (leader decision #32, 19 Dec 2026).
 code/data/cases/** -text
 code/data/heldout/** -text
+# cases waiting to be opened ("Open a new case" copies them into code/data/cases/ with the same sha256)
+code/data/incoming/** -text
 
 # Pictures, PDFs and spreadsheets are binary everywhere.
 *.png binary

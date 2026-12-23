@@ -1,6 +1,6 @@
 """drafts.word: a paper as a real Word document (.docx), for the officer to fill in, check and sign.
 
-    word.available()      True when python-docx is installed (requirements-extras.txt, setup.ps1 -WithExtras)
+    word.available()      True when python-docx is installed (requirements.txt)
     word.docx(html)       the paper's bytes as .docx: A4, the same headings, paragraphs, lists and tables as the
                           paper drafts.compose wrote, [fill: ...] and [verify] marks kept in their colour to find
 

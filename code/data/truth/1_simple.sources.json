@@ -1,0 +1,96 @@
+{
+  "case_id": "1_simple",
+  "source_case": "D1_CLEAN",
+  "source_builder": "data/build_demo_cases.py (d1_clean) and data/extra_reference/truth/D1_CLEAN.json",
+  "built_by": "data/build_test_sets.py",
+  "files": {
+    "complaints/31511260000501.pdf": {
+      "from": "D1_CLEAN/complaints/31511260000501.pdf",
+      "how": "copied byte for byte",
+      "utrs": [
+        "634310120501"
+      ]
+    },
+    "complaints/31511260000502.pdf": {
+      "from": "D1_CLEAN/complaints/31511260000502.pdf",
+      "how": "copied byte for byte",
+      "utrs": [
+        "HDFCN26343000502"
+      ]
+    },
+    "screenshots/V1_receipt.png": {
+      "from": "D1_CLEAN/screenshots/V1_receipt.png",
+      "how": "copied byte for byte (sharp PNG)"
+    },
+    "screenshots/V1_receipt_hindi.png": {
+      "from": "D1_CLEAN's V1 payment",
+      "how": "drawn by data/build_hindi_screens.py: V1 as a Hindi payment-app receipt (digits 0-9)"
+    },
+    "screenshots/V2_fund_transfer.png": {
+      "from": "D1_CLEAN/screenshots/V2_fund_transfer.png",
+      "how": "copied byte for byte (sharp PNG)"
+    },
+    "screenshots/V2_sms_hindi.png": {
+      "from": "D1_CLEAN's V2 payment",
+      "how": "drawn by data/build_hindi_screens.py: V2 as a Hindi bank debit SMS (Devanagari digits)"
+    },
+    "screenshots/chat_instruction.png": {
+      "from": "D1_CLEAN/screenshots/chat_instruction.png",
+      "how": "copied byte for byte (sharp PNG)"
+    },
+    "statements/M1_bob.pdf": {
+      "from": "D1_CLEAN: statement of M1 (Bank of Baroda, 999200000601)",
+      "how": "the same text PDF page as D1_CLEAN's M1_bob.pdf",
+      "utrs": [
+        "634310120501",
+        "HDFCN26343000502",
+        "434311000601",
+        "434311000602"
+      ],
+      "other_rows": "interest Rs 23, ATM Rs 5,000"
+    },
+    "statements/M2_canara.csv": {
+      "from": "D1_CLEAN: statement of M2 (Canara Bank, 999200000602)",
+      "how": "re-rendered as a CSV with the standard columns (in D1_CLEAN it is a scanned PDF page)",
+      "utrs": [
+        "634218000888",
+        "434311000601",
+        "634311000603"
+      ],
+      "other_rows": "ATM Rs 6,000"
+    },
+    "statements/M3_yes.xlsx": {
+      "from": "D1_CLEAN: statement of M3 (Yes Bank, 999200000603)",
+      "how": "re-rendered as a XLSX with the standard columns (in D1_CLEAN it is a CSV)",
+      "utrs": [
+        "434311000602"
+      ],
+      "other_rows": "ATM Rs 7,000"
+    },
+    "statements/M4_icici.csv": {
+      "from": "D1_CLEAN: statement of M4 (ICICI Bank, 999200000604)",
+      "how": "re-rendered as a CSV with the standard columns (in D1_CLEAN it is an XLSX)",
+      "utrs": [
+        "634311000603"
+      ],
+      "other_rows": "ATM Rs 4,500"
+    },
+    "trail_report/31511260000501.xlsx": {
+      "from": "D1_CLEAN/trail_report/31511260000501.xlsx",
+      "how": "copied byte for byte",
+      "utrs": [
+        "634310120501",
+        "434311000602"
+      ]
+    },
+    "trail_report/31511260000502.xlsx": {
+      "from": "D1_CLEAN/trail_report/31511260000502.xlsx",
+      "how": "copied byte for byte",
+      "utrs": [
+        "HDFCN26343000502",
+        "434311000601",
+        "634311000603"
+      ]
+    }
+  }
+}

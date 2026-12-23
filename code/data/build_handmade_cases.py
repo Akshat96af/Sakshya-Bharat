@@ -13,7 +13,7 @@ Each folder follows CONTRACTS ("Case folder"): statements/ (CSV and XLSX, two di
 trail_report/ (one synthetic trail report per complaint, "modelled on published descriptions": sheet
 "Fraudulent Transaction Details" + sheet "Action Taken by Bank" grouped by "Layer : n"; a Money Transfer
 row under Layer n is money arriving into that row's account, with the sender in "Transferred From"),
-case_meta.json. Truth files go to data/truth/<case_id>.json and are never read by the pipeline.
+case_meta.json. Truth files go to data/extra_reference/truth/<case_id>.json and are never read by the pipeline.
 Expected answers are copied from the design and the SOP (Illustration 2 under sequence is worked by hand,
 see tests/SOP_NOTES.md); a second person must still check every truth file (PLAN section 8).
 """
@@ -32,7 +32,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))     # run as a scri
 from sakshya_trail.contracts import CaseMeta, TruthFile  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-CASES, TRUTH = HERE / "cases", HERE / "truth"
+SHOWN, SHOWN_TRUTH = HERE / "cases", HERE / "truth"            # the cases the app lists (1_simple ... 4_messy_files)
+CASES, TRUTH = HERE / "extra_reference" / "cases", HERE / "extra_reference" / "truth"  # older ones: tests, reference
 SYNTHETIC = "SYNTHETIC DATA - NOT A REAL DOCUMENT"
 REPORT_TITLE = "SYNTHETIC TRAIL REPORT - modelled on published descriptions, not an official format"
 FIXED_TIME = datetime(2026, 12, 18, 0, 0, 0)
@@ -107,13 +108,14 @@ def _exit(acct, kind, bank, when, amount, disputed, place):
     return [acct, "", kind, bank, "", when, amount, disputed, place, "", f"{bank} Nodal Officer", "Next day"]
 
 
-def _write_case(case_id: str, meta: dict, truth: dict) -> None:
-    folder = CASES / case_id
+def _write_case(case_id: str, meta: dict, truth: dict, cases: Path | None = None, truths: Path | None = None) -> None:
+    cases, truths = cases or CASES, truths or TRUTH
+    folder = cases / case_id
     CaseMeta.model_validate(meta)
     (folder / "case_meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8", newline="\n")
-    TRUTH.mkdir(parents=True, exist_ok=True)
+    truths.mkdir(parents=True, exist_ok=True)
     TruthFile.model_validate(truth)
-    (TRUTH / f"{case_id}.json").write_text(json.dumps(truth, indent=2) + "\n", encoding="utf-8", newline="\n")
+    (truths / f"{case_id}.json").write_text(json.dumps(truth, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 def _meta(case_id: str, fir_no: str, fir_date: str, acks: list[str], display_name: str) -> dict:

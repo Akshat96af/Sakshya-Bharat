@@ -1,0 +1,323 @@
+{
+  "case_id": "2_mistakes_in_xl",
+  "victims": [
+    {
+      "victim_id": "V1",
+      "loss_gross_paise": 4500000,
+      "loss_net_paise": 4500000,
+      "seed_utrs": [
+        "634310120501"
+      ]
+    },
+    {
+      "victim_id": "V2",
+      "loss_gross_paise": 3000000,
+      "loss_net_paise": 3000000,
+      "seed_utrs": [
+        "HDFCN26343000502"
+      ]
+    }
+  ],
+  "file_kinds": [
+    {
+      "file": "statements/M1_bob_part1.csv",
+      "kind": "statement"
+    },
+    {
+      "file": "statements/M1_bob_part2.csv",
+      "kind": "statement"
+    },
+    {
+      "file": "statements/M2_canara.xlsx",
+      "kind": "statement"
+    },
+    {
+      "file": "statements/M3_yes.pdf",
+      "kind": "statement"
+    },
+    {
+      "file": "statements/M4_icici.csv",
+      "kind": "statement"
+    },
+    {
+      "file": "trail_report/31511260000501.xlsx",
+      "kind": "trail_report"
+    },
+    {
+      "file": "trail_report/31511260000502.xlsx",
+      "kind": "trail_report"
+    },
+    {
+      "file": "complaints/31511260000501.pdf",
+      "kind": "ncrp_complaint"
+    },
+    {
+      "file": "complaints/31511260000502.pdf",
+      "kind": "ncrp_complaint"
+    },
+    {
+      "file": "screenshots/V1_receipt_blurred.jpg",
+      "kind": "screenshot"
+    },
+    {
+      "file": "screenshots/V2_fund_transfer_lowres.jpg",
+      "kind": "screenshot"
+    },
+    {
+      "file": "screenshots/chat_instruction_forwarded.jpg",
+      "kind": "screenshot"
+    }
+  ],
+  "transfers": [
+    {
+      "utr": "634310120501",
+      "from": "999100000501",
+      "to": "999200000601",
+      "amount_paise": 4500000
+    },
+    {
+      "utr": "HDFCN26343000502",
+      "from": "999100000502",
+      "to": "999200000601",
+      "amount_paise": 3000000
+    },
+    {
+      "utr": "434311000601",
+      "from": "999200000601",
+      "to": "999200000602",
+      "amount_paise": 3500000
+    },
+    {
+      "utr": "434311000602",
+      "from": "999200000601",
+      "to": "999200000603",
+      "amount_paise": 2500000
+    },
+    {
+      "utr": "634311000603",
+      "from": "999200000602",
+      "to": "999200000604",
+      "amount_paise": 2000000
+    },
+    {
+      "utr": "634218000888",
+      "from": "payer.0888@okicici",
+      "to": "999200000602",
+      "amount_paise": 150000
+    }
+  ],
+  "row_classes": [
+    {
+      "file": "statements/M1_bob_part1.csv",
+      "row": 11,
+      "class": "unrelated"
+    },
+    {
+      "file": "statements/M1_bob_part1.csv",
+      "row": 12,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M1_bob_part1.csv",
+      "row": 13,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M1_bob_part2.csv",
+      "row": 10,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M1_bob_part2.csv",
+      "row": 11,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M1_bob_part2.csv",
+      "row": 12,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M2_canara.xlsx",
+      "row": 2,
+      "class": "genuine"
+    },
+    {
+      "file": "statements/M2_canara.xlsx",
+      "row": 3,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M2_canara.xlsx",
+      "row": 4,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M2_canara.xlsx",
+      "row": 5,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M3_yes.pdf",
+      "row": 10,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M3_yes.pdf",
+      "row": 2,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M4_icici.csv",
+      "row": 12,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M4_icici.csv",
+      "row": 13,
+      "class": "trail"
+    }
+  ],
+  "party_classes": [
+    {
+      "account_or_upi": "999100000501",
+      "class": "victim",
+      "layer": null
+    },
+    {
+      "account_or_upi": "999100000502",
+      "class": "victim",
+      "layer": null
+    },
+    {
+      "account_or_upi": "999200000601",
+      "class": "mule",
+      "layer": 1
+    },
+    {
+      "account_or_upi": "999200000602",
+      "class": "mule",
+      "layer": 2
+    },
+    {
+      "account_or_upi": "999200000603",
+      "class": "mule",
+      "layer": 2
+    },
+    {
+      "account_or_upi": "999200000604",
+      "class": "mule",
+      "layer": 3
+    },
+    {
+      "account_or_upi": "payer.0888@okicici",
+      "class": "genuine",
+      "layer": null
+    }
+  ],
+  "splits": {
+    "sequence": {
+      "holds": [
+        {
+          "account_or_upi": "999200000601",
+          "hold_paise": 1000000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000602",
+          "hold_paise": 900000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000603",
+          "hold_paise": 1800000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000604",
+          "hold_paise": 1550000,
+          "hold_kind": "exact"
+        }
+      ],
+      "shares": [
+        {
+          "victim_id": "V1",
+          "total_paise": 3300000
+        },
+        {
+          "victim_id": "V2",
+          "total_paise": 1950000
+        }
+      ]
+    },
+    "pro_rata": {
+      "holds": [
+        {
+          "account_or_upi": "999200000601",
+          "hold_paise": 1000000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000602",
+          "hold_paise": 900000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000603",
+          "hold_paise": 1800000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000604",
+          "hold_paise": 1550000,
+          "hold_kind": "exact"
+        }
+      ],
+      "shares": [
+        {
+          "victim_id": "V1",
+          "total_paise": 3150000
+        },
+        {
+          "victim_id": "V2",
+          "total_paise": 2100000
+        }
+      ]
+    }
+  },
+  "next_notices": [],
+  "action_order": [
+    "999200000603",
+    "999200000604",
+    "999200000601",
+    "999200000602"
+  ],
+  "planted": [],
+  "fields": [
+    {
+      "file": "screenshots/V1_receipt_blurred.jpg",
+      "utr": "634310120501",
+      "amount_paise": 4500000,
+      "payer": "acct:0501",
+      "payee": "eleven.99@okicici",
+      "ts": "2026-12-09T10:12:00+05:30"
+    },
+    {
+      "file": "screenshots/V2_fund_transfer_lowres.jpg",
+      "utr": "HDFCN26343000502",
+      "amount_paise": 3000000,
+      "payer": "acct:0502",
+      "payee": "acct:000601",
+      "ts": "2026-12-09T10:41:00+05:30"
+    },
+    {
+      "file": "screenshots/chat_instruction_forwarded.jpg",
+      "utr": null,
+      "amount_paise": null,
+      "payer": null,
+      "payee": "acct:999200000601",
+      "ts": null
+    }
+  ],
+  "sop_illustration": null
+}

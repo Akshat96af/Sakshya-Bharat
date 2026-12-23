@@ -1,0 +1,92 @@
+{
+ "_how": "data/build_test_sets.py: case D1_CLEAN's pictures, distorted (see DISTORT_LADDERS); images in data/cases/3_distorted_image/screenshots/",
+ "samples": [
+  {
+   "file": "V1_receipt_photo_of_screen.jpg",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "634310120501",
+   "amount_paise": 4500000,
+   "payer": "acct:0501",
+   "payee": "eleven.99@okicici",
+   "ts": "2026-12-09T10:12:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null,
+   "expected": "supports its payment",
+   "degraded": {
+    "level": 5,
+    "perspective": 0.12,
+    "rotate": 5,
+    "glare": 0.55,
+    "moire": 0.12,
+    "blur": 1.1,
+    "quality": 45
+   }
+  },
+  {
+   "file": "V2_fund_transfer_shadow_skew.jpg",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "HDFCN26343000502",
+   "amount_paise": 3000000,
+   "payer": "acct:0502",
+   "payee": "acct:000601",
+   "ts": "2026-12-09T10:41:00+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "BARB0RISHIK"
+   },
+   "rows": null,
+   "expected": "supports its payment",
+   "degraded": {
+    "level": 3,
+    "rotate": -6,
+    "shadow": 0.4,
+    "dark": 0.85,
+    "noise": 0.1,
+    "motion": 3,
+    "scale": 0.8,
+    "quality": 65
+   }
+  },
+  {
+   "file": "V1_receipt_pixelated.jpg",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "634310120501",
+   "amount_paise": 4500000,
+   "payer": "acct:0501",
+   "payee": "eleven.99@okicici",
+   "ts": "2026-12-09T10:12:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null,
+   "expected": "supports its payment",
+   "degraded": {
+    "pixelated": {
+     "block": 11,
+     "blur": 1.2,
+     "quality": 55
+    }
+   }
+  },
+  {
+   "file": "unreadable image.png",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "634310120501",
+   "amount_paise": 4500000,
+   "payer": "acct:0501",
+   "payee": "eleven.99@okicici",
+   "ts": "2026-12-09T10:12:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null,
+   "expected": "supports its payment",
+   "degraded": {
+    "pixelated": "added by hand (uv, 23 Dec): a pixelated copy of V1's receipt, PNG; no reader can read it"
+   }
+  }
+ ]
+}

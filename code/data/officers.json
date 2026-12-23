@@ -1,0 +1,18 @@
+{
+ "officers": [
+  {
+   "id": "UK-DDN-CC-0417",
+   "name": "Inspector Synthetic IO",
+   "station": "Cyber Crime Police Station (synthetic), Dehradun",
+   "salt": "e84ab8b473925e9c768381f2c9882f6a",
+   "hash": "39fdfe008bb573cda76cc608e6b71530588bcf58421f6d9b20ea66017b9307c7"
+  },
+  {
+   "id": "UK-DDN-CC-0418",
+   "name": "Sub-Inspector Synthetic Two",
+   "station": "Cyber Crime Police Station (synthetic), Dehradun",
+   "salt": "b1e2314f6044f554425e083a832b05c8",
+   "hash": "7d554a6b0c97df01435c6eca992283b9eb62170dda361cc37d71937c38841aba"
+  }
+ ]
+}

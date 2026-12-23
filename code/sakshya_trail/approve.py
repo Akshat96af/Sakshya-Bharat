@@ -3,11 +3,19 @@
     approve.victim_payments(store)                     each payment proposed as, or decided to be, a victim's
     approve.confirm_payment(store, tid, victim_id, by) Decision seed/confirm_seed with exactly the v2.3 keys (#34)
     approve.withdraw_payment(store, tid, by, note)     Decision seed/reject (CONTRACTS: withdrawing one)
-    approve.choose_rule(store, rule, by)               Decision rule_choice/choose_rule; approve.chosen_rule(store)
+    approve.choose_rule(store, rule, by)               Decision rule_choice/choose_rule: the rule the officer
+                                                       recommends to the court for sharing the held money
     approve.hold_candidates(store, rule)               [HoldCandidate] proposed | approved | rejected | stale
     approve.approve_hold(store, rule, entity_id, by)   Decision hold/approve, keeping what it was approved for
     approve.reject_hold(store, rule, entity_id, by, note)
-    approve.approved_holds(store)                      the chosen rule's approved holds that are not stale (papers)
+    approve.approved_holds(store)                      the approved holds that are not stale (papers)
+
+Holds need no rule (uv, 22 Dec): the amount to hold on an account is the same under both SOP rules, because under
+both the holder's own money leaves last, so the same total of victims' money stays in each account (checked on every
+demo case, tests/test_approve.py). The rules differ only in which victim the money belongs to, and sharing it out is
+for the court (BNSS s.497/s.503) or an SP/DCP-approved interim custody (SOP, s.106(3)): the app shows that last, as
+the officer's recommendation. Holds are worked out under HOLD_BASIS and approved for their amount and for how much
+of it is the victims' money, never for a victim's share.
 
 An approval keeps the amount, the kind of hold (exact or up to), the payments into the account (each with its UTR,
 both accounts, amount, time and status) and whose money the hold is, as they were when it was given. When a later
@@ -39,6 +47,7 @@ from sakshya_trail.contracts import (
 from sakshya_trail.fmt import fmt_rs, fmt_when
 
 RULE_TARGET = "case"            # one rule for the whole case (a per-account choice is an extra)
+HOLD_BASIS = Rule.sequence      # any rule gives the same hold amounts; this one is used to work them out
 KIND_WORDS = {HoldKind.exact.value: "exact", HoldKind.ceiling.value: "up to (no statement yet)"}
 
 
@@ -119,8 +128,8 @@ def confirm_payment(store, transfer_id: str, victim_id: str, by: str, ack: str |
     d = _decide(store, DecisionTargetType.seed, transfer_id, DecisionAction.confirm_seed, new=value,
                 note=f"confirmed as {victim.name_label}'s payment", by=by, bump=True)   # a name, not V1 (B3)
     log.record(store.case_id, store.revision(), "decision", "confirm_seed",
-               f"{by} confirmed {transfer_id} ({fmt_rs(t.amount_paise)}, UTR {t.utr or 'none'}) as {victim_id}'s "
-               "payment.", counts=(1, 1, 0, 0), actor=Actor.officer, runs_dir=store.runs_dir)
+               f"{by} confirmed the payment of {fmt_rs(t.amount_paise)} (UTR {t.utr or 'none'}) as "
+               f"{victim.name_label}'s payment.", counts=(1, 1, 0, 0), actor=Actor.officer, runs_dir=store.runs_dir)
     return d
 
 
@@ -133,7 +142,8 @@ def withdraw_payment(store, transfer_id: str, by: str, note: str = "") -> Decisi
     d = _decide(store, DecisionTargetType.seed, transfer_id, DecisionAction.reject, old=old,
                 note=note or "not a victim's payment", by=by, bump=True)
     log.record(store.case_id, store.revision(), "decision", "withdraw_seed",
-               f"{by} withdrew {transfer_id} as a victim's payment" + (f": {note}" if note else "") + ".",
+               f"{by} withdrew " + (f"the payment of {fmt_rs(was.amount_paise)} (UTR {was.utr or 'none'})" if was
+                                    else "a payment") + " as a victim's payment" + (f": {note}" if note else "") + ".",
                counts=(1, 0, 1, 0), actor=Actor.officer, runs_dir=store.runs_dir)
     return d
 
@@ -143,10 +153,11 @@ def withdraw_payment(store, transfer_id: str, by: str, note: str = "") -> Decisi
 def choose_rule(store, rule: Rule, by: str) -> Decision:
     rule = Rule(rule)
     d = _decide(store, DecisionTargetType.rule_choice, RULE_TARGET, DecisionAction.choose_rule,
-                new={"rule": rule.value}, note=f"{rule.value.replace('_', '-')} rule used for holds and papers",
+                new={"rule": rule.value}, note=f"{rule.value.replace('_', '-')} rule recommended to the court",
                 by=by, bump=False)
     log.record(store.case_id, store.revision(), "decision", "choose_rule",
-               f"{by} chose the {rule.value.replace('_', '-')} rule for holds and papers.", counts=(1, 1, 0, 0),
+               f"{by} recommended the {rule.value.replace('_', '-')} rule to the court for sharing the held money.",
+               counts=(1, 1, 0, 0),
                actor=Actor.officer, runs_dir=store.runs_dir)
     return d
 
@@ -169,9 +180,7 @@ def _payment_seen(t) -> list:
 
 def _now_value(split, transfers) -> dict:
     into = sorted((t for t in transfers if t.to_entity == split.entity_id), key=lambda t: t.transfer_id)
-    whose: dict[str, int] = {}
-    for part in split.composition:
-        whose[part.source] = whose.get(part.source, 0) + part.amount_paise
+    whose = _whose(split.composition)
     return {"amount_paise": split.hold_paise, "hold_kind": split.hold_kind.value,
             "supporting_transfers": [t.transfer_id for t in into],
             "payments": {t.transfer_id: _payment_seen(t) for t in into}, "composition": whose}
@@ -226,20 +235,42 @@ def _what_changed(was: dict, now: dict) -> str | None:
     return "; ".join(parts) or None
 
 
+def _whose(parts) -> dict[str, int]:
+    """How much of a hold is the victims' money and how much is not: never which victim (that is the court's)."""
+    whose: dict[str, int] = {}
+    for part in parts:
+        key = part.source if part.source in SOURCE_WORDS else "victims"
+        whose[key] = whose.get(key, 0) + part.amount_paise
+    return whose
+
+
+def _old_whose(value: dict) -> dict:
+    """An approval kept before 22 Dec named each victim's part: add them up, as holds are approved now."""
+    was = value.get("composition")
+    if not isinstance(was, dict) or set(was) <= {"victims", *SOURCE_WORDS}:
+        return value
+    whose: dict[str, int] = {}
+    for k, amt in was.items():
+        key = k if k in SOURCE_WORDS else "victims"
+        whose[key] = whose.get(key, 0) + int(amt or 0)
+    return {**value, "composition": whose}
+
+
 def hold_candidates(store, rule: Rule | None = None) -> list[HoldCandidate]:
-    """Each account with money to hold under the rule (default: the chosen rule), as the officer left it."""
-    rule = Rule(rule) if rule is not None else chosen_rule(store)
-    if rule is None:
-        return []
+    """Each account with money to hold (worked out under HOLD_BASIS unless a rule is given), as the officer left it.
+    An approval given under the other rule before 22 Dec still counts: the amounts are the same."""
+    rule = Rule(rule) if rule is not None else HOLD_BASIS
+    other = Rule.pro_rata if rule == Rule.sequence else Rule.sequence
     latest = store.latest_decisions()
     transfers = store.all("transfers")
     revision = store.revision()
     out = []
     splits = {a.entity_id: a for a in store.all("account_splits", group=rule.value)}
     decided = {tid.split(":", 1)[1] for (tt, tid) in latest
-               if tt == DecisionTargetType.hold.value and tid.startswith(f"{rule.value}:")}
+               if tt == DecisionTargetType.hold.value and tid.startswith((f"{rule.value}:", f"{other.value}:"))}
     for entity_id in sorted(set(splits) | decided, key=lambda e: (e not in splits, e)):
-        d = latest.get((DecisionTargetType.hold.value, f"{rule.value}:{entity_id}"))
+        d = (latest.get((DecisionTargetType.hold.value, f"{rule.value}:{entity_id}"))
+             or latest.get((DecisionTargetType.hold.value, f"{other.value}:{entity_id}")))
         a = splits.get(entity_id)
         now = _now_value(a, transfers) if a is not None else {"amount_paise": 0, "hold_kind": HoldKind.exact.value,
                                                               "supporting_transfers": []}
@@ -251,7 +282,7 @@ def hold_candidates(store, rule: Rule | None = None) -> list[HoldCandidate]:
         elif d.action == DecisionAction.reject:
             status = HoldCandidateStatus.rejected
         else:
-            reason = _what_changed(d.new_value_json if isinstance(d.new_value_json, dict) else {}, now)
+            reason = _what_changed(_old_whose(d.new_value_json) if isinstance(d.new_value_json, dict) else {}, now)
             if a is None:
                 reason = "this account is no longer in the split"
             status = HoldCandidateStatus.stale if reason else HoldCandidateStatus.approved
@@ -270,10 +301,11 @@ def _split_or_fail(store, rule: Rule, entity_id: str):
     return a
 
 
-def approve_hold(store, rule: Rule, entity_id: str, by: str, note: str = "", seen: dict | None = None) -> Decision:
+def approve_hold(store, rule: Rule | None, entity_id: str, by: str, note: str = "",
+                 seen: dict | None = None) -> Decision:
     """seen: the amount and kind the officer was shown ({"amount_paise", "hold_kind"}); when the figures changed
     meanwhile (another window, a recompute) nothing is recorded and the officer looks again."""
-    rule, by = Rule(rule), officer(by)
+    rule, by = Rule(rule) if rule is not None else HOLD_BASIS, officer(by)
     a = _split_or_fail(store, rule, entity_id)
     value = _now_value(a, store.all("transfers"))
     if seen is not None and (seen.get("amount_paise"), seen.get("hold_kind")) != (value["amount_paise"],
@@ -283,25 +315,25 @@ def approve_hold(store, rule: Rule, entity_id: str, by: str, note: str = "", see
     d = _decide(store, DecisionTargetType.hold, f"{rule.value}:{entity_id}", DecisionAction.approve, new=value,
                 note=note or "hold approved", by=by, bump=False)
     log.record(store.case_id, store.revision(), "decision", "approve_hold",
-               f"{by} approved a hold of {fmt_rs(a.hold_paise)} ({KIND_WORDS[a.hold_kind.value]}) on {entity_id} "
-               f"under the {rule.value.replace('_', '-')} rule.", counts=(1, 1, 0, 0), actor=Actor.officer,
+               f"{by} approved a hold of {fmt_rs(a.hold_paise)} ({KIND_WORDS[a.hold_kind.value]}) on {entity_id}.",
+               counts=(1, 1, 0, 0), actor=Actor.officer,
                runs_dir=store.runs_dir)
     return d
 
 
-def reject_hold(store, rule: Rule, entity_id: str, by: str, note: str = "") -> Decision:
-    rule = Rule(rule)
+def reject_hold(store, rule: Rule | None, entity_id: str, by: str, note: str = "") -> Decision:
+    rule = Rule(rule) if rule is not None else HOLD_BASIS
     d = _decide(store, DecisionTargetType.hold, f"{rule.value}:{entity_id}", DecisionAction.reject,
                 note=note or "hold not approved", by=by, bump=False)
     log.record(store.case_id, store.revision(), "decision", "reject_hold",
-               f"{by} did not approve a hold on {entity_id} under the {rule.value.replace('_', '-')} rule"
-               + (f": {note}" if note else "") + ".", counts=(1, 0, 1, 0), actor=Actor.officer,
+               f"{by} did not approve a hold on {entity_id}" + (f": {note}" if note else "") + ".",
+               counts=(1, 0, 1, 0), actor=Actor.officer,
                runs_dir=store.runs_dir)
     return d
 
 
 def approved_holds(store) -> list[HoldCandidate]:
-    """What the papers are drafted from: the chosen rule's holds that are approved and not stale."""
+    """What the papers are drafted from: the holds that are approved and not stale."""
     return [h for h in hold_candidates(store) if h.status == HoldCandidateStatus.approved]
 
 

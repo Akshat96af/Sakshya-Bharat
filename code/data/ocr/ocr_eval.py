@@ -160,6 +160,9 @@ if __name__ == "__main__":
             del args[i : i + 2]
     if "--case" in args:                       # a case's screenshots; their truth is kept outside the case folder
         i = args.index("--case")
+        ref = HERE.parents[0] / "extra_reference"     # older datasets kept for reference (C01_SCREENS, C02, ...)
+        if not (cases_dir / args[i + 1]).is_dir() and (ref / "cases" / args[i + 1]).is_dir():
+            cases_dir, truth_dir = ref / "cases", ref / "truth"
         folder = cases_dir / args[i + 1] / "screenshots"
         truth_file = truth_dir / "screens" / f"{args[i + 1]}.json"
         del args[i : i + 2]

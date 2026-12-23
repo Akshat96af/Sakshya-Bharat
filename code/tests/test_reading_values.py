@@ -85,7 +85,7 @@ def test_a_reversal_with_no_debit_to_pair_is_flagged(db, tmp_path):
 
 
 def test_a_payment_that_came_back_is_not_one_account_paying_itself(db, tmp_path):
-    """D3_MESSY: a debit and its reversal print the same UTR and the payee's full account; joined as the two sides
+    """4_messy_files: a debit and its reversal print the same UTR and the payee's full account; joined as the two sides
     of one payment, they made the statement's own account the receiver (a serious ACCOUNT_MISMATCH)."""
     rv = "438100000077"
     s = statement(tmp_path / "a.csv", [
@@ -105,7 +105,7 @@ def test_a_payment_that_came_back_is_not_one_account_paying_itself(db, tmp_path)
 
 
 def test_a_csv_saved_in_utf16_is_read(db, tmp_path):
-    """D3_MESSY: Excel's 'Unicode' save (UTF-16 with a byte-order mark) was read as text full of NULs."""
+    """4_messy_files: Excel's 'Unicode' save (UTF-16 with a byte-order mark) was read as text full of NULs."""
     s = statement(tmp_path / "a.csv", [["14-11-2026 10:00:00", f"UPI/CR/{U}/{V9}/SBI", U, "", "100.00", "100.00"]])
     s.write_bytes(s.read_text(encoding="utf-8").encode("utf-16"))
     (o,) = read_files(db, [s])

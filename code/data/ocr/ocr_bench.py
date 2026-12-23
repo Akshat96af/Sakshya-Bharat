@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "code"))
 def batch() -> list[Path]:
     pics = sorted((HERE / "samples").glob("*.jpg")) + sorted((HERE / "samples").glob("*.png"))
     pics += sorted(p for p in (HERE / "synth" / "dev").iterdir() if p.suffix in (".png", ".jpg"))
-    pics += sorted((HERE.parent / "cases" / "C01_SCREENS" / "screenshots").iterdir())[:1]
+    pics += sorted((HERE.parent / "extra_reference" / "cases" / "C01_SCREENS" / "screenshots").iterdir())[:1]
     return pics[:20]
 
 

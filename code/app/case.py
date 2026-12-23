@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path
 
-from sakshya_trail import act, approve, drafts, intake, log, pipeline, review
+from sakshya_trail import act, approve, drafts, formats, intake, log, pipeline, review
 from sakshya_trail import store as store_mod
 from sakshya_trail.common import plural
 from sakshya_trail.contracts import (
@@ -28,7 +28,6 @@ from sakshya_trail.contracts import (
     Severity,
     case_title,
 )
-from sakshya_trail.read import READ_KINDS, ROUND1  # noqa: F401  one list for the engine and the app (cs.ROUND1)
 from sakshya_trail.store import Store
 
 CODE = Path(__file__).resolve().parents[1]
@@ -38,6 +37,7 @@ UPLOADS = "uploads"
 MAX_UPLOAD = 50 * 1024 * 1024                # the same as server.maxUploadSize in code/.streamlit/config.toml
 NAME_CHARS = re.compile(r'[<>:"/\\|?*\x00-\x1f]')    # not allowed in a Windows file name (':' would be a stream)
 DEVICE_NAMES = {"CON", "PRN", "AUX", "NUL", *(f"COM{n}" for n in range(1, 10)), *(f"LPT{n}" for n in range(1, 10))}
+READ_KINDS = (EvidenceKind.statement, EvidenceKind.trail_report, EvidenceKind.screenshot, EvidenceKind.ncrp_complaint)
 FILE_PROBLEMS = (CheckCode.FILE_UNREADABLE, CheckCode.UNKNOWN_LAYOUT, CheckCode.HASH_CHANGED,
                  CheckCode.PASSWORD_PENDING)
 
@@ -96,13 +96,13 @@ def picker_name(meta: CaseMeta) -> str:
     return f"{fir} · {rest}" if rest else fir
 
 
-TABLE_KEYS = ("files-table", "trail-table")        # and rows-<evidence id> on Readings
+TABLE_KEYS = ("files-table", "trail-table")        # and rows-<evidence id> on Readings, files-table-<order> on Files
 
 
 def clear_selections(state) -> None:
     """Forget every table's ticked row: they are kept by row number, so on another case they would tick another
     file (uv's test, 21 Dec)."""
-    for k in [k for k in state if k in TABLE_KEYS or str(k).startswith("rows-")]:
+    for k in [k for k in state if k in TABLE_KEYS or str(k).startswith(("rows-", "files-table-"))]:
         del state[k]
 
 
@@ -180,10 +180,15 @@ def safe_name(name: str) -> str:
     return base
 
 
-def save_upload(store: Store, name: str, data: bytes) -> tuple[Path | None, str]:
+def save_upload(store: Store, name: str, data: bytes, by: str = "") -> tuple[Path | None, str]:
     """Keep a file the officer added (in the case's runs folder, never in the case folder itself). Returns (path,
-    what happened): "saved"; or not saved because the same bytes are in the case already (named) or were added and
-    wait to be read. A different file with the same name gets a numbered name. Too large: ValueError."""
+    what happened): "saved"; or not saved because its type is not one a case takes (formats.refusal's reason: a
+    video, a RAR...), or the same bytes are in the case already (named) or were added and wait to be read. A ZIP or
+    an email is kept whole and taken apart when it is read (intake), like one in the case folder. A different file
+    with the same name gets a numbered name. Too large: ValueError."""
+    reason = formats.refusal(safe_name(name))
+    if reason:
+        return None, f"{safe_name(name)}: not added ({reason})"
     if len(data) > MAX_UPLOAD:
         raise ValueError(f"{safe_name(name)} is larger than {MAX_UPLOAD // 1024 // 1024} MB")
     digest = hashlib.sha256(data).hexdigest()
@@ -202,6 +207,10 @@ def save_upload(store: Store, name: str, data: bytes) -> tuple[Path | None, str]
         try:
             with open(target, "xb") as f:                 # exclusive: two uploads never write one file
                 f.write(data)
+            # who added it: the Report's file list names the officer (uv, 22 Dec: the IO's transparency)
+            log.record(store.case_id, store.revision(), "intake", "officer_added_file",
+                       f"{by.strip() or 'The officer (name not given)'} added {target.name} (sha256 {digest}) "
+                       "from this computer.", counts=(1, 1, 0, 0), actor="officer", runs_dir=store.runs_dir)
             return target, "saved"
         except FileExistsError:
             if target.read_bytes() == data:
@@ -291,7 +300,8 @@ class View:
         rows, a statement or a picture's reading); Kept (in the case with its hash; this kind is not read)."""
         if e.evidence_id in self.removed:
             return "Removed"
-        codes = {k.code for k in self.checks_for(e.evidence_id)}
+        # a file refused inside a ZIP or email (a video) is its own check; the container itself was opened
+        codes = {k.code for k in self.checks_for(e.evidence_id) if not k.check_id.startswith(intake.INSIDE)}
         if e.status != EvidenceStatus.ok or codes & set(FILE_PROBLEMS):
             return "Not read"
         gave = (any(o.source.evidence_id == e.evidence_id for o in self.observations)
@@ -342,7 +352,7 @@ def load(store: Store, meta: CaseMeta) -> View:
         checks=store.all("checks"), splits=splits,
         shares={r.value: store.all("victim_shares", group=r.value) for r in Rule}, notices=notices,
         screens=store.all("screen_readings"), review=review.status(store), payments=approve.victim_payments(store),
-        rule=rule, holds=approve.hold_candidates(store) if rule else [],
+        rule=rule, holds=approve.hold_candidates(store),
         actions={r.value: act.rank(splits[r.value], notices[r.value], transfers, entities) for r in Rule},
         log=log.read(store.case_id, store.runs_dir), decisions=store.decisions(), pending=pending(store),
         drafts=store.all("drafts"))
@@ -387,49 +397,56 @@ def steps(v: View) -> list[StepState]:
     else:
         out.append(StepState("trail", "Money trail", "Done", f"{plural(len(v.transfers), 'payment')} in the trail."))
 
+    # 4 Approve: the victims' payments, then the holds. Holds need no rule: the amount is the same under both (uv,
+    # 22 Dec), and sharing the money among victims is for the court, so the split is the last step, a recommendation.
     proposed = [p for p in v.payments if p.state in ("proposed", "changed")]
     readings_first = readings_first or (None if v.transfers else ("1 Files: a statement or the trail report",
                                                                   "files"))
-    if readings_first:
-        out.append(StepState("split", "Split", "Waiting", WORDS_WAIT, *readings_first))
-    elif proposed:
-        out.append(StepState("split", "Split", "To do", f"{plural(len(proposed), 'victim payment')} to confirm first."))
-    elif v.rule is None:
-        out.append(StepState("split", "Split", "To do", "Choose the SOP rule for holds and papers."))
-    else:
-        out.append(StepState("split", "Split", "Done", f"The {rule_name(v.rule)} rule is in use."))
-
-    payments_first = (f"the victims' payments: {plural(len(proposed), 'payment')} to confirm or exclude",
-                      "split") if proposed else None
-    split_first = readings_first or payments_first or (None if v.rule else
-                                                       ("4 Split: choose the SOP rule", "split"))
     stale = [h for h in v.holds if h.status == HoldCandidateStatus.stale]
     open_ = [h for h in v.holds if h.status == HoldCandidateStatus.proposed]
-    if split_first:
-        out.append(StepState("approve", "Approve", "Waiting", WORDS_WAIT, *split_first))
+    if readings_first:
+        out.append(StepState("approve", "Approve", "Waiting", WORDS_WAIT, *readings_first))
+    elif proposed:
+        out.append(StepState("approve", "Approve", "To do", f"{plural(len(proposed), 'victim payment')} to confirm, "
+                                                            "then the holds."))
     elif stale:
         out.append(StepState("approve", "Approve", "Needs review", f"{plural(len(stale), 'approval')} went stale."))
     elif open_:
         out.append(StepState("approve", "Approve", "To do", f"{plural(len(open_), 'hold')} to approve or reject."))
     else:
-        out.append(StepState("approve", "Approve", "Done", "Every hold is decided."))
+        out.append(StepState("approve", "Approve", "Done", "Every payment and hold is decided."))
 
+    # 5 Report: always open (the files, hashes and log are there from the start); its papers need approved holds.
     approved = [h for h in v.holds if h.status == HoldCandidateStatus.approved]
-    approve_first = split_first or (None if approved else ("5 Approve: approve at least one hold", "approve"))
-    if approve_first:
-        out.append(StepState("papers", "Papers", "Waiting", WORDS_WAIT, *approve_first))
+    if not v.evidence:
+        out.append(StepState("papers", "Report", "Waiting", WORDS_WAIT, "1 Files: add and read the case files",
+                             "files"))
+    elif not approved:
+        out.append(StepState("papers", "Report", "To do", "The files and the log are ready; the report for the court "
+                                                          "is drafted once a hold is approved in step 4."))
     elif not v.drafts:
-        out.append(StepState("papers", "Papers", "To do", "Read the papers drafted from the approved holds, then "
-                                                          "save them."))
+        out.append(StepState("papers", "Report", "To do", "Read the report and the papers, then save them."))
     elif v.papers_outdated:
-        out.append(StepState("papers", "Papers", "Needs review", "The case changed after the papers were saved: "
+        out.append(StepState("papers", "Report", "Needs review", "The case changed after the papers were saved: "
                                                                  "save them again."))
     elif any(d.status == DraftStatus.provisional for d in v.drafts):
-        out.append(StepState("papers", "Papers", "Needs review", "The papers saved are provisional: the Papers step "
+        out.append(StepState("papers", "Report", "Needs review", "The papers saved are provisional: the Report step "
                                                                  "says why."))
     else:
-        out.append(StepState("papers", "Papers", "Done", f"{plural(len(v.drafts), 'paper')} saved, as the case "
+        out.append(StepState("papers", "Report", "Done", f"{plural(len(v.drafts), 'paper')} saved, as the case "
                                                          "stands now."))
+
+    # 6 Recommendation: how the held money could be shared among the victims, for the court to decide.
+    payments_first = (f"4 Approve: {plural(len(proposed), 'victim payment')} to confirm or exclude",
+                      "approve") if proposed else None
+    if readings_first or payments_first:
+        out.append(StepState("split", "Recommendation", "Waiting", WORDS_WAIT, *(readings_first or payments_first)))
+    elif v.rule is None:
+        out.append(StepState("split", "Recommendation", "To do", "Optional: recommend how the held money is shared "
+                                                                  "among the victims. The court decides."))
+    else:
+        out.append(StepState("split", "Recommendation", "Done", f"The {rule_name(v.rule)} rule is recommended to "
+                                                                "the court."))
     return out
 
 

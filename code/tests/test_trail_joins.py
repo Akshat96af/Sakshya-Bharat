@@ -13,7 +13,7 @@ from sakshya_trail import intake, pipeline, read, sort, trail
 from sakshya_trail.store import Store
 
 CODE = Path(__file__).resolve().parents[1]
-C01 = CODE / "data" / "cases" / "C01"
+C01 = CODE / "data" / "extra_reference" / "cases" / "C01"
 _spec = importlib.util.spec_from_file_location("case_builder", CODE / "data" / "build_handmade_cases.py")
 B = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(B)

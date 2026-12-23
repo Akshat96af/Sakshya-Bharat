@@ -9,7 +9,7 @@ from sakshya_trail import pipeline, review
 from sakshya_trail.contracts import CheckCode
 from tests.test_claims import case_with, fake_ocr, png  # noqa: F401 - fake_ocr is a fixture used below
 
-CASES = Path(__file__).resolve().parents[1] / "data" / "cases"
+CASES = Path(__file__).resolve().parents[1] / "data" / "extra_reference" / "cases"
 BY = "SI Synthetic"
 
 
@@ -28,7 +28,8 @@ def states(store):
 
 def test_each_statement_is_to_check_until_the_officer_confirms_it(c01):
     st = review.status(c01)
-    assert states(c01) == {"S-E01": "to_check", "S-E02": "to_check"} and not st.done and st.open == 2
+    # a statement is only looked over: it does not hold the trail back (only screenshots must be confirmed)
+    assert states(c01) == {"S-E01": "to_check", "S-E02": "to_check"} and st.done and st.open == 0
     assert [i.file for i in st.items] == ["statements/M1_axis.csv", "statements/M2_icici.xlsx"]
     n = review.confirm_statements(c01, BY)
     assert n == 2 and states(c01) == {"S-E01": "confirmed", "S-E02": "confirmed"} and review.status(c01).done
@@ -47,7 +48,7 @@ def test_a_confirmation_lapses_when_the_statement_reads_differently(c01):
     review.confirm_statements(c01, BY)
     st = c01.get("statements", "S-E02")
     c01.put("statements", "S-E02", st.model_copy(update={"closing_balance_paise": 1990000}), group="read")
-    assert states(c01)["S-E02"] == "changed" and not review.status(c01).done
+    assert states(c01)["S-E02"] == "changed" and review.status(c01).done     # a statement does not hold the trail
 
 
 def test_a_removed_file_needs_no_check(c01):

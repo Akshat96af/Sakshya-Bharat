@@ -13,8 +13,8 @@ What it does:
   1. uses the .venv made by setup.ps1
   2. runs all tests (pytest -q), the screenshot OCR smoke test (a warning only: the app falls back to
      Tesseract) and, once it exists, the smoke test on the case
-  3. if everything passes, starts the officer app at http://localhost:8503 (only this computer can open it;
-     the browser opens by itself)
+  3. if everything passes, starts the officer website at http://localhost:8510 (only this computer can open it;
+     the browser opens by itself). The older Streamlit app is never started.
   4. if something fails, saves the details in local\last_error.txt and stops
 #>
 param([string]$Case = 'C01', [switch]$NoApp, [switch]$Fresh)
@@ -118,18 +118,15 @@ if ($Fresh) {
         if (Test-Path $old) { Write-Host "== Old case runs moved to $old; the cases start fresh." -ForegroundColor Cyan }
     }
 }
-$app = Join-Path $CodeDir 'app\main.py'
-if (-not (Test-Path $app)) {
-    Write-Host 'The officer app is missing (code\app\main.py); nothing to open.' -ForegroundColor Cyan
-    exit 0
-}
-Write-Host '== Starting the officer app at http://localhost:8503 (close this window to stop it) ...' -ForegroundColor Cyan
-Push-Location $CodeDir      # Streamlit reads code\.streamlit\config.toml (theme, port) from the folder it starts in
-& $VenvPy -m streamlit run $app --server.address 127.0.0.1 --server.port 8503 --browser.serverAddress localhost --browser.gatherUsageStats false --server.showEmailPrompt false
-$appCode = $LASTEXITCODE
+# the officer website (code\web): the only interface; the older Streamlit app is not started
+Write-Host '== Starting the officer website at http://localhost:8510 (close this window to stop it) ...' -ForegroundColor Cyan
+Push-Location $CodeDir
+Start-Process 'http://localhost:8510'
+& $VenvPy -m web.server --port 8510
+$webCode = $LASTEXITCODE
 Pop-Location
-if ($appCode -ne 0) {
-    Save-Error 'start the app (streamlit)' "streamlit exit code $appCode"
+if ($webCode -ne 0) {
+    Save-Error 'start the website (web.server)' "web.server exit code $webCode"
     exit 1
 }
 exit 0

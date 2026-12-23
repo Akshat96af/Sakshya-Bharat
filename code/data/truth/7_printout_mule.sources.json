@@ -1,0 +1,82 @@
+{
+  "case_id": "7_printout_mule",
+  "source_case": null,
+  "source_builder": "data/build_case7_printout.py",
+  "built_by": "data/build_case7_printout.py",
+  "files": {
+    "statements/M1_bankofindia.pdf": {
+      "how": "the judges' Bank of India sweep-account print (data/build_onspot_statement.py layout): 17 pages, 439 rows, dates only, each row on 2-3 printed lines",
+      "utrs": [
+        "635015100508",
+        "635015130509",
+        "635015150912",
+        "635016110510",
+        "635016130913"
+      ],
+      "trail_rows": [
+        "row 296, page 12 line 6: V1 pays M1",
+        "row 313, page 12 line 57: V2 pays M1",
+        "row 322, page 12 line 84: M1 to M2",
+        "row 342, page 13 line 55: V3 pays M1",
+        "row 363, page 14 line 30: M1 to M3"
+      ],
+      "other_rows": "434 rows of the holder's own and other senders' money; answer key data/truth/7_printout_mule.m1_rows.json"
+    },
+    "statements/M2_baroda.csv": {
+      "how": "CSV, the standard layout of 1_simple",
+      "utrs": [
+        "635015150912"
+      ],
+      "other_rows": "ATM Rs 30,000 at BARB0712 Haridwar"
+    },
+    "statements/M3_kotak.xlsx": {
+      "how": "XLSX, the standard layout",
+      "utrs": [
+        "635016130913",
+        "635016150934"
+      ]
+    },
+    "trail_report/31511260000508.xlsx": {
+      "how": "trail report: V1 to M1, M1 to M2, M2's ATM, M1 to M3, M3 to M4",
+      "utrs": [
+        "635015100508",
+        "635015150912",
+        "635016130913",
+        "635016150934"
+      ]
+    },
+    "trail_report/31511260000509.xlsx": {
+      "how": "trail report: V2 to M1, M1 to M2, M2's ATM",
+      "utrs": [
+        "635015130509",
+        "635015150912"
+      ]
+    },
+    "trail_report/31511260000510.xlsx": {
+      "how": "trail report: V3 to M1, M1 to M3, M3 to M4",
+      "utrs": [
+        "635016110510",
+        "635016130913",
+        "635016150934"
+      ]
+    },
+    "complaints/31511260000508.pdf": {
+      "how": "NCRP complaint, text PDF",
+      "utrs": [
+        "635015100508"
+      ]
+    },
+    "complaints/31511260000509.pdf": {
+      "how": "NCRP complaint, text PDF",
+      "utrs": [
+        "635015130509"
+      ]
+    },
+    "complaints/31511260000510.pdf": {
+      "how": "NCRP complaint, text PDF",
+      "utrs": [
+        "635016110510"
+      ]
+    }
+  }
+}

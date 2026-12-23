@@ -16,10 +16,12 @@ from datetime import date, datetime
 from sakshya_trail.fmt import fmt_date, fmt_rs
 
 # contrast on white: ink 16.5:1, body 11.5:1, muted 5.8:1 (5.4:1 on the panel), accent 6.4:1, serious 6.6:1
-LIGHT = {"page": "#FFFFFF", "surface": "#F5F6F5", "hair": "#E1E4E1", "hair2": "#C9CEC9", "ink": "#1C1F23",
+LIGHT = {"page": "#FFFFFF", "surface": "#F5F6F5", "rail": "#ECEEEC", "hair": "#E1E4E1", "hair2": "#C9CEC9",
+         "ink": "#1C1F23",
          "body": "#343A40", "muted": "#5F6670", "accent": "#1E6B4F", "on_accent": "#FFFFFF", "tint": "#E8F2ED",
          "serious": "#B42318", "warning": "#8F5A00"}
-DARK = {"page": "#17191A", "surface": "#1F2221", "hair": "#343836", "hair2": "#464B48", "ink": "#ECEDEC",
+DARK = {"page": "#17191A", "surface": "#1F2221", "rail": "#232624", "hair": "#343836", "hair2": "#464B48",
+        "ink": "#ECEDEC",
         "body": "#D3D6D4", "muted": "#B2B7B4", "accent": "#5BBF93", "on_accent": "#17191A", "tint": "#1F3A2E",
         "serious": "#F97066", "warning": "#E0B04A"}
 
@@ -33,6 +35,10 @@ WORDS = {
     "Warning": "Worth a look; the results are not affected.",
     "Note": "Information only.",
     "Provisional": "A serious check is open: holds and papers are drafts until it is resolved.",
+    "Recommended": "The officer's recommendation to the court; the court decides how the money is shared.",
+    "Same": "Hashed again just now: the same as when the file was added.",
+    "Hash changed": "The case copy hashes differently from when it was added: it is not the file as received.",
+    "Missing": "The case copy is not there any more.",
     "Exact": "A statement for this account is in the case; this much can be held.",
     "Up to": "No statement for this account yet: an upper limit, to be confirmed with the bank.",
     "OCR": "Read from a picture by OCR; check it against the picture.",
@@ -70,7 +76,7 @@ def txn_type(value: str | None) -> str:
 
 TONE = {"Serious": "serious", "Warning": "warn", "Needs review": "warn", "Stale": "warn", "Changed": "warn",
         "Provisional": "serious", "To do": "strong", "To check": "strong", "Proposed": "strong", "New": "strong",
-        "In use": "strong"}
+        "In use": "strong", "Recommended": "strong", "Hash changed": "serious", "Missing": "serious"}
 
 _RS = re.compile(r"\bRs (?=[0-9])")
 _WHEN = re.compile(r"\b(\d{1,2}:\d{2}) on (\d{1,2} [A-Z][a-z]{2} \d{4})\b")
@@ -185,10 +191,6 @@ p.small, p.lead, p.say {{ max-width: 75ch; }}  /* a line the eye can follow back
 .facts dt {{ color: var(--muted); }} .facts dd {{ margin: 0; color: var(--ink); }}
 .rule-serious {{ box-shadow: inset 2px 0 0 var(--serious); padding-left: 12px; }}
 .rule-warn {{ box-shadow: inset 2px 0 0 var(--hair2); padding-left: 12px; }}
-/* the case bar across the top (Round 1 UI: no sidebar) */
-.st-key-casebar {{ border-bottom: 1px solid var(--hair); padding-bottom: 10px; margin-bottom: 2px; flex-wrap: wrap; }}
-.brand {{ display: flex; flex-direction: column; margin: 0 22px 4px 0; line-height: 1.25; }}
-.brand b {{ font-size: 19px; color: var(--ink); letter-spacing: .01em; }}
 .line {{ padding: 7px 0 7px 12px; border-bottom: 1px solid var(--hair); }}
 .tbl {{ width: 100%; border-collapse: collapse; font-size: 14px; margin: .2rem 0 .6rem 0; }}
 .tbl th {{ background: var(--surface); color: var(--muted); font-weight: 600; font-size: 12.5px; text-align: left;
@@ -211,6 +213,25 @@ p.small, p.lead, p.say {{ max-width: 75ch; }}  /* a line the eye can follow back
 .st-key-stepbar .stepcur {{ box-shadow: inset 0 -2px 0 var(--accent); margin-bottom: -7px; padding-bottom: 7px; }}
 [class*="st-key-stepcur"] button p {{ font-weight: 650; }}
 [class*="st-key-stepcur"] {{ box-shadow: inset 0 -2px 0 var(--accent); }}
+/* the steps down the sidebar, the case tools in one bar at the top (uv, 22 Dec) */
+.navhead {{ font-size: 12px; font-weight: 600; color: var(--muted); margin: 16px 0 4px 2px; }}
+.st-key-stepnav [class*="st-key-step"] {{ padding: 6px 10px 6px 12px; border-radius: 3px; }}
+.st-key-stepnav [class*="st-key-stepcur"] {{ background: var(--page); box-shadow: inset 3px 0 0 var(--accent);
+  outline: 1px solid var(--hair); outline-offset: -1px; }}
+.st-key-stepnav button {{ justify-content: flex-start; padding: 0; min-height: 1.6rem; }}
+.st-key-stepnav button > div {{ justify-content: flex-start; width: 100%; }}
+.st-key-stepnav button p {{ font-size: 15px; font-weight: 500; color: var(--ink); text-align: left; }}
+.st-key-stepnav [class*="st-key-stepcur"] button p {{ font-weight: 650; }}
+.st-key-topbar {{ border-bottom: 1px solid var(--hair); padding-bottom: 12px; margin-bottom: 2px; }}
+.st-key-sidefoot {{ margin-top: 20px; }}
+.rphead {{ margin: 1.1rem 0 .35rem 0; }} .rphead .sec {{ font-size: 21px; }}  /* Report headings, bigger */
+/* Report: figures in a row, full hashes that wrap anywhere (uv, 22 Dec) */
+.figs {{ display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 6px 0 10px; }}
+.hash {{ word-break: break-all; font-size: 12px; }}
+/* Readings: the file list on a grey rail, the open file's reading on white, so the two never blur (uv, 22 Dec) */
+.st-key-readlist {{ background: var(--rail); border: 1px solid var(--hair); border-radius: 3px; padding: 8px; }}
+.st-key-readpanel {{ background: var(--page); border: 1px solid var(--hair); border-radius: 3px;
+  padding: 4px 18px 14px; }}
 [class*="st-key-pick-"], [class*="st-key-picked-"] {{ border-radius: 3px; padding: 2px 0; }}
 [class*="st-key-picked-"] {{ background: var(--page); box-shadow: inset 3px 0 0 var(--accent);
   outline: 1px solid var(--accent); outline-offset: -1px; }}

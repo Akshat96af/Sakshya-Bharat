@@ -8,7 +8,7 @@ from pathlib import Path
 
 from sakshya_trail import read
 
-C01 = Path(__file__).resolve().parents[1] / "data" / "cases" / "C01"
+C01 = Path(__file__).resolve().parents[1] / "data" / "extra_reference" / "cases" / "C01"
 
 
 def test_a_csv_statement_gives_its_holder_bank_account_period_and_opening_balance():

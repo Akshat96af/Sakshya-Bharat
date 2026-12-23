@@ -1,0 +1,84 @@
+{
+  "case_id": "6_deep_layers",
+  "_how": "data/build_deep_layers_case.py: the checks planted in this case, per feature. A target, not a measured result: the checks of the current code are whatever the pipeline raises (tests/test_case6_deep_layers.py checks the ones marked fires: true). The case truth file (TruthFile) has no field for the checks the engine cannot raise, so they are kept here.",
+  "boxes": {
+    "victims": 3,
+    "mule_accounts": 5,
+    "exits": 2,
+    "total": 10,
+    "why": "the website draws a trail whole only up to 12 boxes"
+  },
+  "planted": [
+    {
+      "code": "TIME_GAP",
+      "severity": "warn",
+      "fires": true,
+      "utr": "434915100845",
+      "statement": {
+        "file": "statements/M4_federal.csv",
+        "ts": "2026-12-12T15:10:44+05:30"
+      },
+      "report": {
+        "file": "trail_report/31511260000505.xlsx",
+        "sheet": "Action Taken by Bank",
+        "row": 12,
+        "ts": "2026-12-15T11:20:00+05:30"
+      },
+      "why": "trail.py raises TIME_GAP when two documents print one payment (same UTR and amount) more than 24 hours apart; M4's statement debits the payment to M5 on 12 Dec 15:10, the trail report prints it on 15 Dec 11:20. The statement's time is used."
+    },
+    {
+      "code": "REPORT_ROW_NO_STATEMENT",
+      "severity": "warn",
+      "fires": true,
+      "account": "999200000805",
+      "rows": [
+        {
+          "file": "trail_report/31511260000505.xlsx",
+          "sheet": "Action Taken by Bank",
+          "row": 13
+        }
+      ],
+      "why": "M5's AePS cash-out is in the trail report only and no statement covers M5; its hold is a ceiling and a next-bank notice asks for the facts. (The payment into M5 is in M4's statement, so it is joined and raises no such check.)"
+    },
+    {
+      "code": "CLAIM_NOT_FOUND",
+      "severity": "warn",
+      "fires": true,
+      "file": "screenshots/V2_sms.png",
+      "utr_shown": "634912100536",
+      "bank_utr": "634912100506",
+      "why": "the near-miss UTR in V2's SMS: claims.match looks a picture's UTR up exactly, so a UTR one digit off is 'not in the trail yet'. This is what the near miss raises today, not UTR_NEAR_MISS."
+    }
+  ],
+  "not_raised_by_engine": [
+    {
+      "code": "LOOP_DETECTED",
+      "planted": "M4 sends Rs 4,000 back to M2 (UTR 434914300842)",
+      "rows": [
+        {
+          "file": "trail_report/31511260000505.xlsx",
+          "sheet": "Action Taken by Bank",
+          "row": 11
+        }
+      ],
+      "today": "the code is in CONTRACTS (CheckCode) but no module raises it. The split follows the loop (split/engine.py: 'loops keep their tags'), so M2's hold includes the money that came back; the trail drawing shows the arrow M4 -> M2."
+    },
+    {
+      "code": "PAID_BACK_TO_VICTIM",
+      "planted": "M1 sends Rs 5,000 back to V1 (UTR 434912300801)",
+      "rows": [
+        {
+          "file": "trail_report/31511260000505.xlsx",
+          "sheet": "Action Taken by Bank",
+          "row": 6
+        }
+      ],
+      "today": "no module raises the check. The money is handled: the statement row's category is paid_back_to_victim (trail._category), and the split takes it out of M1 as money returned to a victim (not held). V1's net loss is Rs 40,000, but the engine keeps the victim's loss_net_paise at the gross Rs 45,000 (already_restored_paise 0): no share here reaches the net loss, so no share is capped wrongly in this case."
+    },
+    {
+      "code": "UTR_NEAR_MISS",
+      "planted": "V2's SMS shows UTR 634912100536; the bank's is 634912100506",
+      "today": "no module raises it. A near miss between a statement row and a trail-report row was not planted instead: the two rows would not join (exact UTR), so one payment would become two and the money would be counted twice. The picture raises CLAIM_NOT_FOUND (above)."
+    }
+  ]
+}

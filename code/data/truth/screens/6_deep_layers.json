@@ -1,0 +1,47 @@
+{
+ "_how": "data/build_deep_layers_case.py (seed 6): V1's receipt, V2's debit SMS with the UTR one digit off and V3's receipt (dark), drawn with data/build_case_screenshots.py; images in data/incoming/6_deep_layers/screenshots/",
+ "samples": [
+  {
+   "file": "V1_receipt.png",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "634912050505",
+   "amount_paise": 4500000,
+   "payer": "acct:0505",
+   "payee": "one.32@ibl",
+   "ts": "2026-12-12T10:05:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null,
+   "expected": "supports its payment"
+  },
+  {
+   "file": "V2_sms.png",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "634912100536",
+   "amount_paise": 3000000,
+   "payer": "acct:0506",
+   "payee": null,
+   "ts": "2026-12-12T11:10:00+05:30",
+   "note": "the UTR printed one digit off the bank's (634912100506): 634912100536",
+   "extras": {},
+   "rows": null,
+   "expected": "CLAIM_NOT_FOUND: its UTR is not in the trail (one digit off the bank's UTR)"
+  },
+  {
+   "file": "V3_receipt.png",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "634912400507",
+   "amount_paise": 1000000,
+   "payer": "acct:0507",
+   "payee": "one.67@ibl",
+   "ts": "2026-12-12T11:40:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null,
+   "expected": "supports its payment"
+  }
+ ]
+}

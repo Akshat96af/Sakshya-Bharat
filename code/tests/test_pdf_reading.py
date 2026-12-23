@@ -17,7 +17,7 @@ from sakshya_trail import claims, pdfread, pipeline, read, review
 from sakshya_trail.common import norm_label
 from sakshya_trail.contracts import IST, CheckCode, EvidenceKind, KindBy, ObservationKind, ProvenanceMethod, Severity
 
-C01 = Path(__file__).resolve().parents[1] / "data" / "cases" / "C01"
+C01 = Path(__file__).resolve().parents[1] / "data" / "extra_reference" / "cases" / "C01"
 OFFICER = "SI Synthetic Reviewer"
 
 M2_COLUMNS = [("S No.", 40, "l"), ("Transaction Date", 68, "l"), ("Cheque/Ref No", 145, "l"),
@@ -235,9 +235,12 @@ def test_with_no_ocr_engine_the_officer_sets_the_kind_and_types_the_statement(tm
     store, _ = run(folder, tmp_path)
     try:
         ev = evidence_named(store, "M2_scan.pdf")
-        assert ev.kind == EvidenceKind.other                     # nothing could be read to tell what it is
-        unsure = [k for k in store.all("checks") if k.code == CheckCode.FILE_KIND_UNSURE]
-        assert unsure and "scanned" in unsure[0].message
+        # nothing could be read to tell what it is, but it is in statements/: its folder makes it a statement (23 Dec)
+        assert (ev.kind, ev.kind_by) == (EvidenceKind.statement, KindBy.structure)
+        assert not [k for k in store.all("checks") if k.code == CheckCode.FILE_KIND_UNSURE]
+        unread = [k for k in store.all("checks") if k.code == CheckCode.FILE_UNREADABLE
+                  and k.sources[0].evidence_id == ev.evidence_id]
+        assert unread and "scanned" in unread[0].likely_cause and "type" in unread[0].what_to_do.lower()
         review.set_kind(store, ev.evidence_id, "statement", OFFICER, "the ICICI statement, scanned")
         pipeline.reread(store)
         ev = store.get("evidence", ev.evidence_id)

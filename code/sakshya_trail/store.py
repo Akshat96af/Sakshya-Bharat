@@ -110,6 +110,14 @@ class Store:
                              "DO UPDATE SET grp = excluded.grp, json = excluded.json",
                              (kind, group, record_id, self._json(kind, record)))
 
+    def put_many(self, kind: str, records: list[tuple[str, Contract]], group: str = "") -> None:
+        """put() for many records in one transaction: a statement of thousands of rows is written in one commit,
+        not one commit (and one wait on the disk) per row."""
+        rows = [(kind, group, rid, self._json(kind, r)) for rid, r in records]
+        with self.con:
+            self.con.executemany("INSERT INTO records VALUES (?, ?, ?, ?) ON CONFLICT (kind, record_id) "
+                                 "DO UPDATE SET grp = excluded.grp, json = excluded.json", rows)
+
     def delete(self, kind: str, record_id: str) -> None:
         with self.con:
             self.con.execute("DELETE FROM records WHERE kind = ? AND record_id = ?", (kind, record_id))

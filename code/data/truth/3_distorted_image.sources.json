@@ -1,0 +1,61 @@
+{
+  "case_id": "3_distorted_image",
+  "source_case": "D1_CLEAN",
+  "source_builder": "data/build_demo_cases.py (d1_clean) and data/extra_reference/truth/D1_CLEAN.json",
+  "built_by": "data/build_test_sets.py",
+  "files": {
+    "complaints/31511260000501.pdf": {
+      "from": "D1_CLEAN/complaints/31511260000501.pdf",
+      "how": "copied byte for byte",
+      "utrs": [
+        "634310120501"
+      ]
+    },
+    "screenshots/V1_receipt_photo_of_screen.jpg": {
+      "from": "D1_CLEAN/screenshots/V1_receipt.png",
+      "how": "distorted, level 5: perspective 0.12, rotate 5, glare 0.55, moire 0.12, blur 1.1, quality 45"
+    },
+    "screenshots/V1_receipt_pixelated.jpg": {
+      "from": "D1_CLEAN/screenshots/V1_receipt.png",
+      "how": "pixelated beyond reading: block 11, blur 1.2, quality 55"
+    },
+    "screenshots/V2_fund_transfer_shadow_skew.jpg": {
+      "from": "D1_CLEAN/screenshots/V2_fund_transfer.png",
+      "how": "distorted, level 3: rotate -6, shadow 0.4, dark 0.85, noise 0.1, motion 3, scale 0.8, quality 65"
+    },
+    "statements/mule_statements.xlsx": {
+      "from": "D1_CLEAN: the statements of M1 to M4 (Bank of Baroda, Canara Bank, Yes Bank, ICICI Bank)",
+      "how": "one workbook, one sheet per account, standard layout",
+      "utrs": [
+        "434311000601",
+        "434311000602",
+        "634218000888",
+        "634310120501",
+        "634311000603",
+        "HDFCN26343000502"
+      ],
+      "other_rows": "interest Rs 23, ATM Rs 5,000; ATM Rs 6,000; ATM Rs 7,000; ATM Rs 4,500"
+    },
+    "trail_report/31511260000501.xlsx": {
+      "from": "D1_CLEAN/trail_report/31511260000501.xlsx",
+      "how": "copied byte for byte",
+      "utrs": [
+        "634310120501",
+        "434311000602"
+      ]
+    },
+    "trail_report/31511260000502.xlsx": {
+      "from": "D1_CLEAN/trail_report/31511260000502.xlsx",
+      "how": "copied byte for byte",
+      "utrs": [
+        "HDFCN26343000502",
+        "434311000601",
+        "634311000603"
+      ]
+    },
+    "screenshots/unreadable image.png": {
+      "from": "D1_CLEAN/screenshots/V1_receipt.png",
+      "how": "added by hand (uv, 23 Dec): pixelated beyond reading, PNG; moved here from 4_messy_files, whose unreadable photo was removed"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 """Phase 3 tests: store, process log, intake, sort, read, trail, victims, and the case folders end to end.
 
-Case folders: data/cases/C01 (design 6.5.1 + B6), SOP_ILL1, SOP_ILL2 (SOP Annexure V), built by
+Case folders: data/extra_reference/cases/C01 (design 6.5.1 + B6), SOP_ILL1, SOP_ILL2 (SOP Annexure V), built by
 data/build_handmade_cases.py. Expected answers come from data/truth/<case>.json (copied from the design and
 the SOP) and from the files themselves, never from the code under test. Everything runs offline.
 """
@@ -23,8 +23,8 @@ from sakshya_trail.store import Store
 
 IST = timezone(timedelta(hours=5, minutes=30))
 CODE = Path(__file__).resolve().parents[1]
-CASES = CODE / "data" / "cases"
-TRUTH = CODE / "data" / "truth"
+CASES = CODE / "data" / "extra_reference" / "cases"
+TRUTH = CODE / "data" / "extra_reference" / "truth"
 M1, M2, M3, V1A, V2A = "999200000201", "999200000202", "999200000203", "999100000101", "999100000102"
 
 

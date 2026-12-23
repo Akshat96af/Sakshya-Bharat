@@ -22,8 +22,9 @@ def seed_decision(value, action=c.DecisionAction.confirm_seed):
                       decided_at=T, decided_by="SI Synthetic")
 
 
-def test_version_is_2_3():
-    assert c.CONTRACTS_VERSION == "2.3"
+def test_version_is_2_3_or_later():
+    # v2.4 (23 Dec) adds to v2.3 only, so every v2.3 test here still holds; the exact version is in test_contracts.py
+    assert tuple(int(p) for p in c.CONTRACTS_VERSION.split(".")) >= (2, 3)
 
 
 # ---------------------------------------------------------------- #34 seed confirmation keys

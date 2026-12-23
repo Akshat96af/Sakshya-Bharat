@@ -1,4 +1,4 @@
-"""Sakshya-Trail shared data shapes: CONTRACTS v2.3 as Pydantic v2 models and enums.
+"""Sakshya-Trail shared data shapes: CONTRACTS v2.4 as Pydantic v2 models and enums.
 
 Readable version: context/project/CONTRACTS.md. Field and enum names here are exactly the names
 written there. If the two ever disagree, raise it with the leader; do not quietly change one side.
@@ -42,7 +42,7 @@ from pydantic import (
     model_validator,
 )
 
-CONTRACTS_VERSION = "2.3"
+CONTRACTS_VERSION = "2.4"
 
 IST = timezone(timedelta(hours=5, minutes=30), "IST")
 _IST_OFFSET = timedelta(hours=5, minutes=30)
@@ -148,6 +148,7 @@ Text = Annotated[str, StringConstraints(min_length=1)]  # ids, names, labels: ne
 Label = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]  # shown text: never blank
 VictimId = Annotated[str, StringConstraints(min_length=1), AfterValidator(_not_a_reserved_tag)]
 Sha256 = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
+DHash = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{16}$")]  # 64-bit picture difference hash (v2.4)
 NcrpAckNo = Annotated[str, StringConstraints(pattern=r"^[0-9]{14}$")]
 Cnr = Annotated[str, BeforeValidator(_capitals), StringConstraints(pattern=r"^[A-Z0-9]{16}$")]
 Pixel = Annotated[int, BeforeValidator(_whole_number), Strict(), Field(ge=0)]
@@ -324,7 +325,8 @@ class Severity(StrEnum):
 
 
 class CheckCode(StrEnum):
-    """Check codes in the CONTRACTS v2.2 catalogue order (reading, trail, split, system). The old rules
+    """Check codes in the CONTRACTS catalogue order (reading, trail, split, system; v2.2, with the v2.4 additions
+    at the end of reading and trail). The old rules
     R1, R2, R3, R4, R6 are CLAIM_NOT_FOUND, CLAIM_MISMATCH, TIME_GAP, HASH_CHANGED, BALANCE_BREAK.
     A failed check never stops the run."""
     # reading
@@ -342,6 +344,8 @@ class CheckCode(StrEnum):
     DATE_ONLY_ORDER = "DATE_ONLY_ORDER"
     OVERDRAFT = "OVERDRAFT"
     OPENING_BALANCE_ASSUMED = "OPENING_BALANCE_ASSUMED"
+    PICTURE_EDIT_SIGNS = "PICTURE_EDIT_SIGNS"        # v2.4 (warn): signs of editing on a screenshot, not proof
+    PICTURE_REUSED = "PICTURE_REUSED"                # v2.4 (warn): the same picture, or a near copy, sent twice
     # trail
     CLAIM_NOT_FOUND = "CLAIM_NOT_FOUND"
     CLAIM_MISMATCH = "CLAIM_MISMATCH"
@@ -361,6 +365,7 @@ class CheckCode(StrEnum):
     SEED_PROPOSED = "SEED_PROPOSED"
     SEED_TOTAL_MISMATCH = "SEED_TOTAL_MISMATCH"
     PAID_BACK_TO_VICTIM = "PAID_BACK_TO_VICTIM"
+    UTR_CLAIMED_TWICE = "UTR_CLAIMED_TWICE"          # v2.4 (warn): one UTR claimed for different payers or amounts
     # split
     CONSERVATION_BREAK = "CONSERVATION_BREAK"
     HOLD_ABOVE_BALANCE = "HOLD_ABOVE_BALANCE"
@@ -426,6 +431,7 @@ class PaperType(StrEnum):
     lok_adalat_list = "lok_adalat_list"
     case_diary = "case_diary"
     process_report = "process_report"
+    hold_release_request = "hold_release_request"    # v2.4: release money frozen above the victim money
 
 
 class DraftStatus(StrEnum):
@@ -560,7 +566,8 @@ class Provenance(Contract):
 # ---------------------------------------------------------------- files and readings
 
 class Evidence(Contract):
-    """One file of a case. kind, kind_conf and kind_by stay null until sorting has run."""
+    """One file of a case. kind, kind_conf and kind_by stay null until sorting has run. dhash (v2.4) is the
+    picture's fingerprint: 16 lowercase hex characters, null for a file that is not a picture."""
     evidence_id: Text
     case_id: Text
     file: Text
@@ -573,6 +580,7 @@ class Evidence(Contract):
     kind_by: KindBy | None = None
     status: EvidenceStatus
     exif_json: dict[str, JsonValue] | None = None
+    dhash: DHash | None = None                        # v2.4: pictures only, kept at intake; null in older stores
 
 
 class Statement(Contract):

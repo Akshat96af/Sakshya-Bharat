@@ -15,6 +15,13 @@ paddleocr==3.4.1     # screenshot OCR (PP-OCRv5 mobile models in models/ocr); ne
 paddlex==3.4.3       # PaddleOCR's model runner, the version paddleocr 3.4.1 was proven with; reads models only from models/ocr
 graphviz==0.21       # builds the money-trail graph (DOT text) that st.graphviz_chart draws in the browser
 networkx==3.7        # trail graph analysis: layers, loops, reachability, fan-out
-requests==2.34.2     # talks to the local Ollama server , the offline AI fallback; no cloud calls
+requests==2.34.2     # talks to the local Ollama server, the offline AI fallback; no cloud calls
 pytest==9.2.0        # tests: SOP Annexure V acceptance tests, split invariants, one check per module
+pillow-heif==1.9.0   # opens iPhone photos (HEIC/HEIF) a victim sends; Pillow cannot by itself
+xlrd==2.0.2          # reads old Excel .xls statements banks still send; openpyxl reads only .xlsx
+striprtf==0.0.35     # text of an RTF complaint or letter; no built-in reader
+extract-msg==0.59.0  # Outlook .msg emails: their text and attachments (bank replies, forwarded screenshots)
+py7zr==1.1.4         # unpacks .7z archives the way zipfile unpacks .zip
+python-docx==1.2.0   # reads a Word (.docx) statement, complaint or trail report (anyfile); also writes the papers as Word
+beautifulsoup4==4.15.0  # reads a web-page (.html) statement or complaint (anyfile); came only through extract-msg
 ruff==0.17.8         # one code style and lint for everyone (dev only)

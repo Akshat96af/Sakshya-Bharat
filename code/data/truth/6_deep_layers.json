@@ -1,0 +1,420 @@
+{
+  "case_id": "6_deep_layers",
+  "victims": [
+    {
+      "victim_id": "V1",
+      "loss_gross_paise": 4500000,
+      "loss_net_paise": 4000000,
+      "seed_utrs": [
+        "634912050505"
+      ]
+    },
+    {
+      "victim_id": "V2",
+      "loss_gross_paise": 3000000,
+      "loss_net_paise": 3000000,
+      "seed_utrs": [
+        "634912100506"
+      ]
+    },
+    {
+      "victim_id": "V3",
+      "loss_gross_paise": 1000000,
+      "loss_net_paise": 1000000,
+      "seed_utrs": [
+        "634912400507"
+      ]
+    }
+  ],
+  "file_kinds": [
+    {
+      "file": "statements/M1_indian.pdf",
+      "kind": "statement"
+    },
+    {
+      "file": "statements/M2_indusind.xlsx",
+      "kind": "statement"
+    },
+    {
+      "file": "statements/M3_canara.csv",
+      "kind": "statement"
+    },
+    {
+      "file": "statements/M4_federal.csv",
+      "kind": "statement"
+    },
+    {
+      "file": "trail_report/31511260000505.xlsx",
+      "kind": "trail_report"
+    },
+    {
+      "file": "trail_report/31511260000506.xlsx",
+      "kind": "trail_report"
+    },
+    {
+      "file": "trail_report/31511260000507.xlsx",
+      "kind": "trail_report"
+    },
+    {
+      "file": "complaints/31511260000505.pdf",
+      "kind": "ncrp_complaint"
+    },
+    {
+      "file": "complaints/31511260000506.pdf",
+      "kind": "ncrp_complaint"
+    },
+    {
+      "file": "complaints/31511260000507.pdf",
+      "kind": "ncrp_complaint"
+    },
+    {
+      "file": "screenshots/V1_receipt.png",
+      "kind": "screenshot"
+    },
+    {
+      "file": "screenshots/V2_sms.png",
+      "kind": "screenshot"
+    },
+    {
+      "file": "screenshots/V3_receipt.png",
+      "kind": "screenshot"
+    }
+  ],
+  "transfers": [
+    {
+      "utr": "634912050505",
+      "from": "999100000505",
+      "to": "999200000801",
+      "amount_paise": 4500000
+    },
+    {
+      "utr": "434912300801",
+      "from": "999200000801",
+      "to": "999100000505",
+      "amount_paise": 500000
+    },
+    {
+      "utr": "634912100506",
+      "from": "999100000506",
+      "to": "999200000801",
+      "amount_paise": 3000000
+    },
+    {
+      "utr": "634912400507",
+      "from": "999100000507",
+      "to": "999200000801",
+      "amount_paise": 1000000
+    },
+    {
+      "utr": "434912050812",
+      "from": "999200000801",
+      "to": "999200000802",
+      "amount_paise": 3200000
+    },
+    {
+      "utr": "434912300813",
+      "from": "999200000801",
+      "to": "999200000803",
+      "amount_paise": 2400000
+    },
+    {
+      "utr": "434913100824",
+      "from": "999200000802",
+      "to": "999200000804",
+      "amount_paise": 2400000
+    },
+    {
+      "utr": "434914000834",
+      "from": "999200000803",
+      "to": "999200000804",
+      "amount_paise": 1200000
+    },
+    {
+      "utr": "434914300842",
+      "from": "999200000804",
+      "to": "999200000802",
+      "amount_paise": 400000
+    },
+    {
+      "utr": "434915100845",
+      "from": "999200000804",
+      "to": "999200000805",
+      "amount_paise": 3000000
+    }
+  ],
+  "row_classes": [
+    {
+      "file": "statements/M1_indian.pdf",
+      "row": 9,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M1_indian.pdf",
+      "row": 11,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M1_indian.pdf",
+      "row": 13,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M1_indian.pdf",
+      "row": 15,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M1_indian.pdf",
+      "row": 17,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M1_indian.pdf",
+      "row": 19,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M2_indusind.xlsx",
+      "row": 9,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M2_indusind.xlsx",
+      "row": 10,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M2_indusind.xlsx",
+      "row": 11,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M3_canara.csv",
+      "row": 9,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M3_canara.csv",
+      "row": 10,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M3_canara.csv",
+      "row": 11,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M4_federal.csv",
+      "row": 9,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M4_federal.csv",
+      "row": 10,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M4_federal.csv",
+      "row": 11,
+      "class": "trail"
+    },
+    {
+      "file": "statements/M4_federal.csv",
+      "row": 12,
+      "class": "trail"
+    }
+  ],
+  "party_classes": [
+    {
+      "account_or_upi": "999100000505",
+      "class": "victim",
+      "layer": null
+    },
+    {
+      "account_or_upi": "999100000506",
+      "class": "victim",
+      "layer": null
+    },
+    {
+      "account_or_upi": "999100000507",
+      "class": "victim",
+      "layer": null
+    },
+    {
+      "account_or_upi": "999200000801",
+      "class": "mule",
+      "layer": 1
+    },
+    {
+      "account_or_upi": "999200000802",
+      "class": "mule",
+      "layer": 2
+    },
+    {
+      "account_or_upi": "999200000803",
+      "class": "mule",
+      "layer": 2
+    },
+    {
+      "account_or_upi": "999200000804",
+      "class": "mule",
+      "layer": 3
+    },
+    {
+      "account_or_upi": "999200000805",
+      "class": "mule",
+      "layer": 4
+    }
+  ],
+  "splits": {
+    "sequence": {
+      "holds": [
+        {
+          "account_or_upi": "999200000801",
+          "hold_paise": 2400000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000802",
+          "hold_paise": 1200000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000803",
+          "hold_paise": 600000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000804",
+          "hold_paise": 200000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000805",
+          "hold_paise": 1300000,
+          "hold_kind": "ceiling"
+        }
+      ],
+      "shares": [
+        {
+          "victim_id": "V1",
+          "total_paise": 3200000
+        },
+        {
+          "victim_id": "V2",
+          "total_paise": 1200000
+        },
+        {
+          "victim_id": "V3",
+          "total_paise": 0
+        }
+      ]
+    },
+    "pro_rata": {
+      "holds": [
+        {
+          "account_or_upi": "999200000801",
+          "hold_paise": 2400000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000802",
+          "hold_paise": 1200000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000803",
+          "hold_paise": 600000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000804",
+          "hold_paise": 200000,
+          "hold_kind": "exact"
+        },
+        {
+          "account_or_upi": "999200000805",
+          "hold_paise": 1300000,
+          "hold_kind": "ceiling"
+        }
+      ],
+      "shares": [
+        {
+          "victim_id": "V1",
+          "total_paise": 2200000
+        },
+        {
+          "victim_id": "V2",
+          "total_paise": 1650000
+        },
+        {
+          "victim_id": "V3",
+          "total_paise": 550000
+        }
+      ]
+    }
+  },
+  "next_notices": [
+    {
+      "account_or_upi": "999200000805",
+      "ceiling_paise": 3000000
+    }
+  ],
+  "action_order": [
+    "999200000801",
+    "999200000805",
+    "999200000802",
+    "999200000803",
+    "999200000804"
+  ],
+  "planted": [
+    {
+      "id": "P1",
+      "kind": "time_gap_between_documents",
+      "file": "trail_report/31511260000505.xlsx",
+      "expect_check": "TIME_GAP",
+      "is_decoy": false
+    },
+    {
+      "id": "P2",
+      "kind": "statement_not_received",
+      "file": "trail_report/31511260000505.xlsx",
+      "expect_check": "REPORT_ROW_NO_STATEMENT",
+      "is_decoy": false
+    },
+    {
+      "id": "P3",
+      "kind": "screenshot_utr_one_digit_off",
+      "file": "screenshots/V2_sms.png",
+      "expect_check": "CLAIM_NOT_FOUND",
+      "is_decoy": false
+    }
+  ],
+  "fields": [
+    {
+      "file": "screenshots/V1_receipt.png",
+      "utr": "634912050505",
+      "amount_paise": 4500000,
+      "payer": "acct:0505",
+      "payee": "one.32@ibl",
+      "ts": "2026-12-12T10:05:00+05:30"
+    },
+    {
+      "file": "screenshots/V2_sms.png",
+      "utr": "634912100536",
+      "amount_paise": 3000000,
+      "payer": "acct:0506",
+      "payee": null,
+      "ts": "2026-12-12T11:10:00+05:30"
+    },
+    {
+      "file": "screenshots/V3_receipt.png",
+      "utr": "634912400507",
+      "amount_paise": 1000000,
+      "payer": "acct:0507",
+      "payee": "one.67@ibl",
+      "ts": "2026-12-12T11:40:00+05:30"
+    }
+  ],
+  "sop_illustration": null
+}

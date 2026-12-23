@@ -1,0 +1,72 @@
+{
+  "case_id": "5_holds_and_links",
+  "source_case": null,
+  "source_builder": "data/build_holds_case.py",
+  "built_by": "data/build_holds_case.py",
+  "files": {
+    "statements/A_pnb.pdf": {
+      "how": "text PDF, the time under the date, narrations wrapped",
+      "utrs": [
+        "634910050503",
+        "634910400504",
+        "434911020701",
+        "434911200702"
+      ],
+      "other_rows": "ATM Rs 6,000"
+    },
+    "statements/B_kotak.xlsx": {
+      "how": "XLSX, the standard layout of 1_simple",
+      "utrs": [
+        "434911020701",
+        "634911350703"
+      ],
+      "other_rows": "ATM Rs 6,000"
+    },
+    "statements/S_yes.csv": {
+      "how": "CSV, the standard layout; the same Yes Bank account as 1_simple's M3, opening with its closing balance there",
+      "utrs": [
+        "434911200702"
+      ],
+      "other_rows": "ATM Rs 5,500"
+    },
+    "trail_report/31511260000503.xlsx": {
+      "how": "trail report with hold rows on A and S",
+      "utrs": [
+        "634910050503",
+        "434911200702"
+      ]
+    },
+    "trail_report/31511260000504.xlsx": {
+      "how": "trail report with hold rows on A, B and C",
+      "utrs": [
+        "634910400504",
+        "434911020701",
+        "634911350703"
+      ]
+    },
+    "complaints/31511260000503.pdf": {
+      "how": "NCRP complaint, text PDF",
+      "utrs": [
+        "634910050503"
+      ]
+    },
+    "complaints/31511260000504.pdf": {
+      "how": "NCRP complaint, text PDF",
+      "utrs": [
+        "634910400504"
+      ]
+    },
+    "screenshots/V1_receipt.png": {
+      "how": "supports its payment"
+    },
+    "screenshots/V1_receipt_resent.jpg": {
+      "how": "supports its payment; the same receipt sent again"
+    },
+    "screenshots/V2_receipt_edited.png": {
+      "how": "a near copy of V1_receipt.png with another amount; the bank's amount differs; V1_receipt.png with only the amount edited (₹40,000 painted over, ₹48,000 typed in Arial Bold)"
+    },
+    "screenshots/V2_sms.png": {
+      "how": "the same UTR as V1_receipt.png for another payer; the UTR of V1's payment, debited from another account (XX0504, Victim 2's)"
+    }
+  }
+}

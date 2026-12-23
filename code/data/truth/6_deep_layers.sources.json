@@ -1,0 +1,100 @@
+{
+  "case_id": "6_deep_layers",
+  "source_case": null,
+  "source_builder": "data/build_deep_layers_case.py",
+  "built_by": "data/build_deep_layers_case.py",
+  "files": {
+    "statements/M1_indian.pdf": {
+      "how": "text PDF, the time under the date, narrations wrapped",
+      "utrs": [
+        "634912050505",
+        "434912300801",
+        "634912100506",
+        "634912400507",
+        "434912050812",
+        "434912300813"
+      ],
+      "other_rows": "the Rs 5,000 paid back to V1"
+    },
+    "statements/M2_indusind.xlsx": {
+      "how": "XLSX, the standard layout of 1_simple",
+      "utrs": [
+        "434912050812",
+        "434913100824",
+        "434914300842"
+      ],
+      "other_rows": "the loop: Rs 4,000 back from M4"
+    },
+    "statements/M3_canara.csv": {
+      "how": "CSV, the standard layout",
+      "utrs": [
+        "434912300813",
+        "434914000834"
+      ],
+      "other_rows": "POS Rs 6,000 at a jeweller"
+    },
+    "statements/M4_federal.csv": {
+      "how": "CSV, the standard layout",
+      "utrs": [
+        "434913100824",
+        "434914000834",
+        "434914300842",
+        "434915100845"
+      ],
+      "other_rows": "the payment to M5 on 12 Dec (the report: 15 Dec)"
+    },
+    "trail_report/31511260000505.xlsx": {
+      "how": "trail report: V1 to M1, the refund to V1, M1 to M2, M2 to M4, the loop M4 to M2, M4 to M5 (printed 15 Dec), M5's AePS",
+      "utrs": [
+        "634912050505",
+        "434912300801",
+        "434912050812",
+        "434913100824",
+        "434914300842",
+        "434915100845"
+      ]
+    },
+    "trail_report/31511260000506.xlsx": {
+      "how": "trail report: V2 to M1, M1 to M3, M3's POS, M3 to M4",
+      "utrs": [
+        "634912100506",
+        "434912300813",
+        "434914000834"
+      ]
+    },
+    "trail_report/31511260000507.xlsx": {
+      "how": "trail report: V3 to M1, M1 to M2 (also in ack1's)",
+      "utrs": [
+        "634912400507",
+        "434912050812"
+      ]
+    },
+    "complaints/31511260000505.pdf": {
+      "how": "NCRP complaint, text PDF",
+      "utrs": [
+        "634912050505"
+      ]
+    },
+    "complaints/31511260000506.pdf": {
+      "how": "NCRP complaint, text PDF",
+      "utrs": [
+        "634912100506"
+      ]
+    },
+    "complaints/31511260000507.pdf": {
+      "how": "NCRP complaint, text PDF",
+      "utrs": [
+        "634912400507"
+      ]
+    },
+    "screenshots/V1_receipt.png": {
+      "how": "supports its payment"
+    },
+    "screenshots/V2_sms.png": {
+      "how": "CLAIM_NOT_FOUND: its UTR is not in the trail (one digit off the bank's UTR); the UTR printed one digit off the bank's (634912100506): 634912100536"
+    },
+    "screenshots/V3_receipt.png": {
+      "how": "supports its payment"
+    }
+  }
+}

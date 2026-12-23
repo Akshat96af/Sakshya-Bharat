@@ -11,8 +11,8 @@ Synthetic data only. C01_SCREENS holds C01's statements and trail reports byte f
   - one failed attempt (expected: REVERSED_OR_FAILED, no money moved);
   - one paid amount the trail does not show (expected: CLAIM_NOT_FOUND, ask for the statement);
   - one chat message naming the mule account or UPI ID (expected: kept as evidence, never a payment).
-Truth: data/truth/C01_SCREENS.json (C01's answers + file kinds, screenshot fields and planted checks) and
-data/truth/screens/C01_SCREENS.json (what each picture shows, in the OCR scorer's format:
+Truth: data/extra_reference/truth/C01_SCREENS.json (C01's answers + file kinds, screenshot fields and planted
+checks) and data/extra_reference/truth/screens/C01_SCREENS.json (what each picture shows, in the OCR scorer's format:
 `python data/ocr/ocr_eval.py --case C01_SCREENS`). The pipeline never reads either.
 
 Taken from uv's build_case_screenshots.py (branch uv, commit 42d40d3: the payment list, the Drawer and its layouts)
@@ -34,8 +34,8 @@ CODE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(CODE))
 from sakshya_trail.contracts import CaseMeta, TruthFile  # noqa: E402
 
-CASES = CODE / "data" / "cases"
-TRUTH = CODE / "data" / "truth"
+CASES = CODE / "data" / "extra_reference" / "cases"     # C01_SCREENS and C02 are kept here for reference
+TRUTH = CODE / "data" / "extra_reference" / "truth"
 
 _spec = importlib.util.spec_from_file_location("make_synth", CODE / "data" / "ocr" / "synth" / "make_synth.py")
 ms = importlib.util.module_from_spec(_spec)
@@ -331,19 +331,21 @@ def pictures(data: dict, case_id: str, seed: int) -> list[dict]:
     return out
 
 
-def write_pictures(case_id: str, data: dict, seed: int = 7) -> list[dict]:
+def write_pictures(case_id: str, data: dict, seed: int = 7, cases: Path | None = None,
+                   truths: Path | None = None) -> list[dict]:
     """Draw the pictures into <case>/screenshots/ and the OCR truth into truth/screens/<case>.json."""
-    shots = CASES / case_id / "screenshots"
+    cases, truths = cases or CASES, truths or TRUTH
+    shots = cases / case_id / "screenshots"
     if shots.exists():
         shutil.rmtree(shots)
     shots.mkdir(parents=True)
     items = pictures(data, case_id, seed)
     for s in items:
         s.pop("_im").save(shots / s["file"], quality=90)
-    (TRUTH / "screens").mkdir(parents=True, exist_ok=True)
+    (truths / "screens").mkdir(parents=True, exist_ok=True)
     how = (f"data/build_case_screenshots.py (seed {seed}): pictures of case {case_id}'s own payments; images in "
-           f"data/cases/{case_id}/screenshots/")
-    (TRUTH / "screens" / f"{case_id}.json").write_text(
+           f"{shots.relative_to(CODE).as_posix()}/")
+    (truths / "screens" / f"{case_id}.json").write_text(
         json.dumps({"_how": how, "samples": items}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8",
         newline="\n")
     return items

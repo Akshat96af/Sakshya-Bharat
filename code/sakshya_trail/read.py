@@ -1,12 +1,24 @@
-"""Reading: bank statements (CSV, XLSX and PDF, columns mapped to standard names), the synthetic trail report and
-NCRP complaints, one Observation per row with its source (file, sheet or page, row, sha256), plus the balance chain
+"""Reading: bank statements (columns mapped to standard names), the synthetic trail report, NCRP complaints and
+screenshots, one Observation per row with its source (file, sheet or page, row, sha256), plus the balance chain
 of every statement.
 
     read.run(case_id, db) -> list[Observation]
 
-Only files sorted as statement or trail_report are read. Every value comes from a cell of the file (method
-parser, ai_read false). Which column is which is decided by the header words, so banks that name their columns
-differently ("Withdrawal Amount (INR)", "Debit", "Withdrawal") are read by the same code (layout
+Any file type, any category (uv, 23 Dec): the category the file was sorted into, or the one the officer set, decides
+which reader is used; the file's type (formats, anyfile) only decides how its rows or printed lines are taken out.
+A statement, complaint or trail report is read from rows (a CSV, TSV, XLSX, XLSM, XLS or ODS sheet; the lines and
+tables of a Word, web, RTF or text file) when they hold its columns, else from printed lines (a PDF, a picture read
+by OCR, a text file laid out): the same column rules either way. A screenshot is a picture (an iPhone HEIC photo is
+made PNG for OCR) or the pages of a PDF, each drawn as a picture and read as one (its claims' sources name the page,
+boxes in PDF points); a file of another type kept as a screenshot gives UNKNOWN_LAYOUT with the reason. Layouts:
+known:text_columns (a Word, web or text file's printed lines), known:picture_ocr_columns (a photo read by OCR).
+A trail report printed (PDF, picture, text) has its victims' table and its actions table found anywhere in its lines
+(doc_trail_report); a complaint whose payments are a table of a sheet or a Word file is read from its rows
+(sheet_complaint).
+
+Only files sorted as statement, trail report, complaint or screenshot are read. Every value comes from a cell of the
+file (method parser, ai_read false). Which column is which is decided by the header words, so banks that name their
+columns differently ("Withdrawal Amount (INR)", "Debit", "Withdrawal") are read by the same code (layout
 known:std_columns). A file whose columns are not recognised gives UNKNOWN_LAYOUT and no rows; nothing is guessed.
 A case copy whose sha256 is no longer the one taken at intake is not read (HASH_CHANGED, serious).
 
@@ -30,7 +42,7 @@ rows are actions on the row's account. Date-only times are kept at 00:00 with ra
 """
 
 import hashlib
-import os
+import math
 import re
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
@@ -38,7 +50,7 @@ from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from pathlib import Path
 from time import perf_counter
 
-from sakshya_trail import log, pdfread, tables
+from sakshya_trail import anyfile, formats, log, pdfread, printout, tables
 from sakshya_trail.common import cut_handle, make_check, norm, norm_label, plural, snake, source_of
 from sakshya_trail.contracts import (
     IST,
@@ -66,6 +78,8 @@ from sakshya_trail.intake import integrity_check, verify_copies
 
 LAYOUT = "known:std_columns"
 PDF_LAYOUT, PDF_OCR_LAYOUT, TYPED_LAYOUT = "known:pdf_columns", "known:pdf_ocr_columns", "known:officer_typed"
+PRINTOUT_LAYOUT = "known:pdf_printout"        # a line-printer print: | bars, wrapped rows (printout.py)
+TEXT_LAYOUT, PICTURE_LAYOUT = "known:text_columns", "known:picture_ocr_columns"   # a Word/text file; a photo
 MONEY_ROLES = ("debit", "credit", "amount", "balance", "drcr")
 HEADER_SCAN_ROWS = 60
 
@@ -99,7 +113,7 @@ _STATUS = {"failed": TxnStatus.failed, "failure": TxnStatus.failed, "fail": TxnS
            "declined": TxnStatus.failed, "rejected": TxnStatus.failed, "reversed": TxnStatus.reversed,
            "reversal": TxnStatus.reversed, "returned": TxnStatus.reversed}
 _BLANKS = frozenset({"", "-", "--", "nil", "na", "n a"})
-_REVERSAL = re.compile(r"\b(REV|REVERSAL|REVERSED|RVSL|REVSL|REVERSE)\b", re.I)
+_REVERSAL = re.compile(r"\b(REV|REVERSAL|REVERSED|RVSL|REVSL|REVERSE)\b|(?:UPI|IMPS|NEFT|RTGS)REV\b", re.I)
 _ACCOUNT_LIKE = re.compile(r"(?=(?:.*\d){4})[0-9A-Za-z*@._/-]{4,40}")
 _MASK = re.compile(r"[Xx*]{2,}")
 
@@ -336,6 +350,8 @@ _ACCT = re.compile(r"^[0-9]{9,18}$")
 _VPA = re.compile(r"^[A-Za-z0-9.\-_]{2,}@[A-Za-z0-9.\-_]{2,}$")
 _CHARGE = re.compile(r"\b(CHG|CHGS|CHRG|CHARGE|CHARGES|SMS|GST|FEE|FEES|AMC)\b", re.I)
 _SKIP_WORDS = frozenset({"WDL", "CW", "DR", "CR", "WITHDRAWAL", "CASH"})
+# a rail named with a bank's prefix or suffix: IMPSUAIB, UNAWBNEFT, E01UPI, A01IMPSREV (Bank of India prints)
+_RAIL = re.compile(r"^[A-Z0-9]{0,6}?(UPI|IMPS|NEFT|RTGS)[A-Z]{0,8}$")
 
 
 @dataclass
@@ -391,7 +407,10 @@ def _narration(text: str | None, direction: Direction) -> Narration:
     s = (text or "").strip()
     up = s.upper()
     tokens = [t.strip() for t in re.split(r"[/|]", s) if t.strip()]
+    if len(tokens) > 1 and tokens[0].upper() in ("REV", "REVERSAL", "RVSL"):
+        tokens = tokens[1:]                         # 'REV/IMPSUAIB/<utr>/...': the reversed payment's rail and UTR
     head = tokens[0].upper() if tokens else ""
+    rail = _RAIL.match(head)
     places = [t for t in tokens[1:] if t.upper() not in _SKIP_WORDS]
     if (direction == Direction.debit and head.startswith(("ATM", "NFS", "POS")) and _CHARGE.search(up)
             and not re.search(r"\bWDL\b|WITHDRAW|\bCASH\b|\bCW\b", up)):
@@ -403,8 +422,9 @@ def _narration(text: str | None, direction: Direction) -> Narration:
         n.txn_type, n.exit_type = TxnType.AEPS, ExitType.aeps
     elif head.startswith("POS"):
         n.txn_type, n.exit_type = TxnType.POS, ExitType.pos
-    elif head.startswith(("UPI", "IMPS", "NEFT", "RTGS")):
-        n.txn_type = TxnType(next(k for k in ("UPI", "IMPS", "NEFT", "RTGS") if head.startswith(k)))
+    elif head.startswith(("UPI", "IMPS", "NEFT", "RTGS")) or rail:
+        n.txn_type = TxnType(next((k for k in ("UPI", "IMPS", "NEFT", "RTGS") if head.startswith(k)), None)
+                             or rail.group(1))
         if len(tokens) == 1 and "-" in s:
             return _dash_narration(s, n)
         rest = tokens[1:]
@@ -412,6 +432,8 @@ def _narration(text: str | None, direction: Direction) -> Narration:
             rest = rest[1:]
         if rest and utr_text(rest[0]):
             n.utr, rest = utr_text(rest[0]), rest[1:]
+        if rest and rest[0].upper() in ("CR", "DR"):
+            rest = rest[1:]                         # 'UPI/<utr>/CR/<name>/...': the direction after the UTR
         if rest:
             n.party = rest[0]
             party = account_text(rest[0]) or ""
@@ -496,6 +518,43 @@ def action_header(rows):
 def victim_header(rows):
     return find_header(rows, VICTIM_ROLES,
                        lambda f: {"account", "amount", "ts"} <= f.keys() and ("complainant" in f or "utr" in f))
+
+
+def anywhere(finder):
+    """finder (statement_header, victim_header, action_header) looking at every row, not only the first
+    HEADER_SCAN_ROWS: a printed trail report's actions table can start on page 2."""
+    def find(rows):
+        for start in range(0, max(len(rows), 1), HEADER_SCAN_ROWS):
+            found = finder(rows[start:])
+            if found:
+                return found
+        return None
+    return find
+
+
+def has_header(sheets: list[tables.Sheet], finder) -> bool:
+    return any(anywhere(finder)(rows) for _, rows in sheets)
+
+
+def _parts(rows: list[tables.Row], finders) -> list[list[tables.Row]]:
+    """A sheet cut at each header row (a document or CSV holding the victims' table and the banks' actions one below
+    the other): each part runs from one header to the next; the lines above the first header stay with it."""
+    heads = [i for i, row in enumerate(rows) if sum(isinstance(c, str) for c in row[1]) >= 3
+             and any(f([row]) for f in finders)]
+    if len(heads) <= 1:
+        return [rows]
+    cuts = [0, *heads[1:], len(rows)]
+    return [rows[a:b] for a, b in zip(cuts, cuts[1:], strict=False)]
+
+
+def sheet_ack(sheets: list[tables.Sheet]) -> str | None:
+    """The 14-digit NCRP acknowledgement number printed in the first rows of a sheet ("Acknowledgement No. | ...")."""
+    for _, rows in sheets:
+        for _, cells in rows[:HEADER_SCAN_ROWS]:
+            m = pdfread._ACK.search(" ".join(cell_text(c) or "" for c in cells))
+            if m:
+                return m.group(1)
+    return None
 
 
 def is_trail_report(sheets: list[tables.Sheet]) -> bool:
@@ -593,16 +652,64 @@ class _Reading:
 
     # ------------------------------------------------------------ screenshots (claims, never payments)
 
-    def screenshot(self, ev: Evidence, data: bytes) -> None:
-        """A picture of the case: what OCR read, and the payment it shows as a claim (claims.py)."""
+    def screenshot(self, ev: Evidence, data: bytes, suffix: str = "") -> None:
+        """A picture of the case: what OCR read, and the payment it shows as a claim (claims.py). A picture the OCR
+        worker does not open itself (HEIC) is read as an upright PNG; a PDF is read page by page, each page drawn as
+        a picture; any other type is no screenshot (UNKNOWN_LAYOUT, with the reason)."""
+        real = anyfile.real_suffix(data, suffix)
+        fam = formats.family(f"x{real}")
+        if fam == "pdf":
+            self._pdf_screenshot(ev, data)
+            return
+        if fam != "image":
+            what = {"sheet": "a table", "text": "a text or Word file"}.get(fam or "", f"a {real or 'typeless'} file")
+            self.unknown_layout(ev, f"a screenshot is read from a picture or the pages of a PDF, and this is {what}; "
+                                    "set its kind to what it holds (statement, complaint, trail report) or add the "
+                                    "picture itself")
+            return
+        picture = None
+        if real and real not in anyfile.NATIVE:                 # HEIC/HEIF: made PNG for the OCR worker
+            try:
+                png = anyfile.picture_png(data)
+            except Exception:  # noqa: BLE001 - claims says the picture cannot be opened, with the reason
+                png = None
+            if png is not None:
+                sha = hashlib.sha256(png).hexdigest()
+                picture = (pdfread.picture_file(png, sha), png, sha)
+        self._screen(ev, data, picture)
+
+    def _screen(self, ev: Evidence, data: bytes, picture=None, *, page: int | None = None, scale: float = 1.0,
+                pages: int = 1) -> None:
         from sakshya_trail import claims  # OCR is loaded only when a case has pictures
 
-        screen, obs, checks = claims.read_screenshot(ev, data, self.case_id)
+        screen, obs, checks = claims.read_screenshot(ev, data, self.case_id, picture=picture,
+                                                     tag="" if not page or page == 1 else f":p{page}")
+        if page is not None:                                    # a PDF page: its sources name the page, in points
+            screen = screen.model_copy(update={"extras": {**screen.extras, "page": str(page)}})
+            obs = [o.model_copy(update={"source": _on_page(o.source, ev, page, scale),
+                                        "field_sources": {k: _on_page(v, ev, page, scale)
+                                                          for k, v in o.field_sources.items()}}) for o in obs]
+            for c in checks:
+                c["sources"] = [_on_page(x, ev, page, scale) for x in c.get("sources") or []]
+                if pages > 1:
+                    c["message"] = c["message"].replace(ev.file, f"{ev.file}, page {page}", 1)
         self.screens.append(screen)
         self.obs += obs
         for c in checks:
             self.check(c.pop("code"), c.pop("severity"), c.pop("message"), c.pop("likely_cause"),
                        c.pop("what_to_do"), **c)
+
+    def _pdf_screenshot(self, ev: Evidence, data: bytes) -> None:
+        """A screenshot kept as a PDF: each of its first anyfile.MAX_SCREEN_PAGES pages drawn as a picture
+        (pdfread.OCR_DPI) and read as a screenshot."""
+        drawn, count = anyfile.page_pictures(data)
+        for no, png, dpi in drawn:
+            sha = hashlib.sha256(png).hexdigest()
+            self._screen(ev, png, (pdfread.picture_file(png, sha), png, sha), page=no, scale=72 / dpi,
+                         pages=len(drawn))
+        if count > len(drawn):
+            self.notes.append(f"{ev.file}: a PDF of {count} pages kept as a screenshot; only the first "
+                              f"{len(drawn)} were read")
 
     # ------------------------------------------------------------ statements
 
@@ -799,20 +906,25 @@ class _Reading:
 
     # ------------------------------------------------------------ PDF statements and complaints
 
-    def pdf_statement(self, ev: Evidence, data: bytes) -> None:
+    def pdf_statement(self, ev: Evidence, data: bytes, doc: pdfread.Doc | None = None) -> None:
         """A statement PDF: its table cut into the header's columns, then read as any statement. Each row keeps its
-        page, line and box; rows from scanned pages keep their lowest OCR confidence."""
-        doc = pdfread.load(data, ev.sha256)
+        page, line and box; rows from scanned pages keep their lowest OCR confidence. doc: the printed lines of
+        another file (anyfile.doc: a picture read by OCR, a Word or text file laid out), read the same way."""
+        doc = doc or pdfread.load(data, ev.sha256)
         self.notes += [f"{ev.file}: {n}" for n in doc.notes]
         if not any(p.words for p in doc.pages):
             self._cannot_read(ev, doc, "Type the statement's rows in the form (Readings step), or add the bank's "
                                        "statement as CSV or XLSX.")
             return
-        rows, places, _ = pdfread.table(doc, statement_header, date_role="date", value_roles=MONEY_ROLES,
-                                        parse_date=parse_ts, names=HEADER_NAMES)
+        printed = printout.table(doc, parse_date=parse_ts, paise=paise)       # a line-printer print, else columns
+        if printed:
+            rows, places = printed
+        else:
+            rows, places, _ = pdfread.table(doc, statement_header, date_role="date", value_roles=MONEY_ROLES,
+                                            parse_date=parse_ts, names=HEADER_NAMES)
         engines = sorted({p.engine for p in doc.ocr_pages if p.engine})
         self._places, self._ocr_label = places, ", ".join(engines) or None
-        self._layout = PDF_OCR_LAYOUT if doc.ocr_pages else PDF_LAYOUT
+        self._layout = PRINTOUT_LAYOUT if printed else _doc_layout(doc)
         before = len(self.obs)
         try:
             self.statement(ev, [(None, rows)])
@@ -856,10 +968,11 @@ class _Reading:
                    obs_ids=[o.obs_id for o in low], sources=[o.source for o in low], confidence=min(
                        min(o.fields_conf.values()) for o in low))
 
-    def complaint(self, ev: Evidence, data: bytes) -> None:
+    def complaint(self, ev: Evidence, data: bytes, doc: pdfread.Doc | None = None) -> None:
         """An NCRP complaint PDF: its acknowledgement number and one claim per row of its transaction table (the
-        complainant's account, UTR, date and time, amount). No table: the officer types the payment."""
-        doc = pdfread.load(data, ev.sha256)
+        complainant's account, UTR, date and time, amount). No table: the officer types the payment. doc: the
+        printed lines of another file (anyfile.doc), read the same way."""
+        doc = doc or pdfread.load(data, ev.sha256)
         self.notes += [f"{ev.file}: {n}" for n in doc.notes]
         found = pdfread.ack_found(doc)
         ack = found[0] if found else None
@@ -898,7 +1011,26 @@ class _Reading:
                        sources=[source_of(ev)])
         self._pages_missed(ev, doc)
 
-    def _complaint_rows(self, ev, rows, places, header, ack, engines) -> list[Observation]:
+    def sheet_complaint(self, ev: Evidence, sheets: list[tables.Sheet]) -> None:
+        """A complaint whose payments are rows of a table (a sheet, or a table in a Word or web page): the same
+        claims as from a PDF, each row's source its sheet and row."""
+        ack = sheet_ack(sheets)
+        made: list[Observation] = []
+        for name, rows in sheets:
+            for part in _parts(rows, (victim_header,)):
+                header = anywhere(victim_header)(part)
+                if header is not None:
+                    made += self._complaint_rows(ev, part, {}, header, ack, None, sheet=name)
+        self.obs += made
+        if not made:
+            self.check(CheckCode.UNKNOWN_LAYOUT, Severity.warn,
+                       f"{ev.file}: NCRP complaint {ack or '(acknowledgement number not found)'}: no transaction "
+                       "table could be read, so no payment was taken from it.",
+                       "a complaint written as free text, or a layout the tool does not know",
+                       "Type the payment(s) from the complaint in the form: acknowledgement no., UTR, amount, date and "
+                       "time, from, to.", sources=[source_of(ev)])
+
+    def _complaint_rows(self, ev, rows, places, header, ack, engines, sheet=None) -> list[Observation]:
         head_no, col, printed = header
         head_key = _row_key(next((c for r, c in rows if r == head_no), []))
         out = []
@@ -910,7 +1042,7 @@ class _Reading:
                 i = col.get(role)
                 return cells[i] if i is not None and i < len(cells) else None
 
-            amount, got, place = paise(cell("amount")), parse_ts(cell("ts")), places[row_no]
+            amount, got, place = paise(cell("amount")), parse_ts(cell("ts")), places.get(row_no)
             named_acct = _ACCOUNT_LIKE.fullmatch(account_text(cell("account")) or "")
             shaped = (_VPA.match(str(cell("account") or "").strip()) or _AMOUNT_SHAPED.match(str(cell("amount") or ""))
                       or _DATE_SHAPED.match(str(cell("ts") or "")))   # a payment OCR misread ("5,OOO.OO", "2O26")
@@ -921,10 +1053,12 @@ class _Reading:
                            f"{ev.file}, {self._at(row_no)}: the payment's "
                            + ("amount" if amount is None else "date and time") + " could not be read; the row is not "
                            "used.", "an unusual row in the complaint", "Type the payment in the form.",
-                           sources=[self._src(ev, None, row_no)])
+                           sources=[self._src(ev, sheet, row_no)])
                 continue
-            src = Source(evidence_id=ev.evidence_id, file=ev.file, sha256=ev.sha256, page=place.page,
-                         line_start=place.line, line_end=place.last, bbox=place.bbox)
+            src = source_of(ev, sheet, row_no) if place is None else Source(
+                evidence_id=ev.evidence_id, file=ev.file, sha256=ev.sha256, page=place.page, line_start=place.line,
+                line_end=place.last, bbox=place.bbox)
+            ocr = place is not None and place.ocr
             payer = account_text(cell("account"))
             payer_upi = payer if payer and "@" in payer else None
             payer_acct = None if payer_upi else payer
@@ -938,8 +1072,8 @@ class _Reading:
                 status=TxnStatus.ok, ai_read=False, confirmed_by_officer=False, block_id=ev.evidence_id,
                 raw={"ack": ack, "bank": cell_text(cell("bank")), "complaint_row": cell_text(cell("serial")),
                      "ts_precision": got[1]},
-                field_sources={k: src for k in named}, fields_conf={k: place.conf for k in named} if place.ocr else {},
-                source=src, provenance=Provenance(method=ProvenanceMethod.ocr_rules, model=engines) if place.ocr
+                field_sources={k: src for k in named}, fields_conf={k: place.conf for k in named} if ocr else {},
+                source=src, provenance=Provenance(method=ProvenanceMethod.ocr_rules, model=engines) if ocr
                 else Provenance(method=ProvenanceMethod.parser)))
         return out
 
@@ -989,9 +1123,10 @@ class _Reading:
 
     # ------------------------------------------------------------ trail report
 
-    def trail_report(self, ev: Evidence, sheets: list[tables.Sheet]) -> None:
-        ack = None
-        for _, rows in sheets:
+    def trail_report(self, ev: Evidence, sheets: list[tables.Sheet], ack: str | None = None) -> None:
+        """The trail report's rows: each sheet (or each table of one sheet: a CSV or a document holding both tables)
+        read as the victims' table or the banks' actions. ack: the acknowledgement number when already found."""
+        for _, rows in ([] if ack else sheets):
             for _, cells in rows[:HEADER_SCAN_ROWS]:
                 values = [c for c in cells if c is not None]
                 if len(values) >= 2 and norm(values[0]).startswith("acknowledgement no"):
@@ -999,37 +1134,77 @@ class _Reading:
                     break
             if ack:
                 break
+        ack = ack or sheet_ack(sheets)
         if not ack:
             digits = re.findall(r"\d{14}", Path(ev.file).name)
             ack = digits[0] if digits else None
         before = len(self.obs)
         for si, (sheet, rows) in enumerate(sheets, 1):
-            action = action_header(rows)
-            if action:
-                self._report_rows(ev, si, sheet, rows, action, ack, victim=False)
-                continue
-            victim = victim_header(rows)
-            if victim:
-                self._report_rows(ev, si, sheet, rows, victim, ack, victim=True)
+            for part in _parts(rows, (action_header, victim_header)):
+                action = action_header(part)
+                if action:
+                    self._report_rows(ev, si, sheet, part, action, ack, victim=False)
+                    continue
+                victim = victim_header(part)
+                if victim:
+                    self._report_rows(ev, si, sheet, part, victim, ack, victim=True)
         if len(self.obs) == before:
             self.unknown_layout(ev, "no trail-report rows were found (columns Account No., Action Taken, Amount)")
+
+    def doc_trail_report(self, ev: Evidence, doc: pdfread.Doc) -> None:
+        """A trail report printed (a PDF, a picture of it, a Word or text file): its victims' table and its actions
+        table found anywhere in the lines, each cut into its own columns, then read as the sheets are. Each row
+        keeps its page, line and box, and OCR's confidence on a scan."""
+        self.notes += [f"{ev.file}: {n}" for n in doc.notes]
+        if not any(p.words for p in doc.pages):
+            self._cannot_read(ev, doc, "Add the trail report as XLSX or CSV, or enter its rows by hand.")
+            return
+        found = []
+        for finder, values in ((victim_header, ("amount",)), (action_header, ("amount", "disputed"))):
+            rows, places, header = pdfread.table(doc, anywhere(finder), date_role="ts", value_roles=values,
+                                                 parse_date=parse_ts, names=REPORT_NAMES)
+            if header is not None:
+                found.append((header[0], rows, places))
+        found.sort(key=lambda f: f[0])
+        sheets: list[tables.Sheet] = []
+        places: dict[int, pdfread.Place] = {}
+        for k, (head, rows, at) in enumerate(found):
+            low = 0 if k == 0 else head                         # the title and acknowledgement stay with the first
+            high = found[k + 1][0] if k + 1 < len(found) else len(at) + 1
+            sheets.append((None, [r for r in rows if low <= r[0] < high]))
+            places.update(at)
+        engines = sorted({p.engine for p in doc.ocr_pages if p.engine})
+        self._places, self._ocr_label = places, ", ".join(engines) or None
+        before = len(self.obs)
+        try:
+            self.trail_report(ev, sheets, ack=pdfread.ack_no(doc))
+            self._low_confidence(ev, self.obs[before:], "the trail report")
+        finally:
+            self._places, self._ocr_label = {}, None
+        self._pages_missed(ev, doc)
 
     def _report_rows(self, ev, si, sheet, rows, header, ack, *, victim: bool) -> None:
         header_row, col, printed = header
         layer = None
+
+        def at(n) -> str:
+            return self._at(n) if n in self._places else f"sheet {sheet}, row {n}" if sheet else f"row {n}"
+
         for row_no, cells in rows:
             if row_no <= header_row or all(c is None for c in cells):
                 continue
             first = _first_value(cells)
-            m = re.fullmatch(r"\s*layer\s*[:\-]?\s*(\d+)\s*", str(first), flags=re.I)
+            # "Layer : 1" in one cell, or cut over two by a printed page's columns ("Layer :" | "1")
+            m = re.fullmatch(r"\s*layer\s*[:\-]?\s*(\d+)\s*", " ".join(str(c) for c in cells if c is not None),
+                             flags=re.I)
             if m:
                 layer = int(m.group(1)) or None
                 if layer is None:
                     self.check(CheckCode.UNKNOWN_LAYOUT, Severity.warn,
-                               f"{ev.file}, sheet {sheet}, row {row_no}: the line '{first}' names no layer (layers "
+                               f"{ev.file}, {at(row_no)}: the line '{first}' names no layer (layers "
                                "start at 1); the rows after it are read without a layer.",
                                "a typing error in the report", "Check the layer of these rows in the report.",
-                               sources=[source_of(ev, sheet, row_no)])
+                               sources=[self._src(ev, sheet, row_no)])
                 continue
 
             def cell(role, cells=cells):
@@ -1040,22 +1215,26 @@ class _Reading:
             amount = paise(cell("amount"))
             if amount is None:
                 moves = victim or kind == ReportRowKind.money_transfer_to or kind in EXIT_OF_KIND
-                if _unreadable(cell("amount")) or (moves and (cell("account") or cell("utr"))):
+                # a victims' row is a payment when it names an account or a UTR, or its date reads: a title line
+                # printed between a document's two tables is not one
+                looks = ((_ACCOUNT_LIKE.fullmatch(account_text(cell("account")) or "") or utr_text(cell("utr"))
+                          or parse_ts(cell("ts"))) if victim else (cell("account") or cell("utr")))
+                if (_unreadable(cell("amount")) and (looks or not victim)) or (moves and looks):
                     self.check(CheckCode.UNKNOWN_LAYOUT, Severity.warn,
-                               f"{ev.file}, sheet {sheet}, row {row_no}: its amount "
+                               f"{ev.file}, {at(row_no)}: its amount "
                                + (f"'{cell('amount')}' could not be read" if cell("amount") is not None else
                                   "is empty") + "; the row is not used.",
                                "an unusual amount in the trail report", "Open the row and enter the amount by hand.",
-                               sources=[source_of(ev, sheet, row_no)])
+                               sources=[self._src(ev, sheet, row_no)])
                     continue
-                if moves or not (cell("account") or cell("utr")):
+                if moves or not looks:
                     continue                               # a footer or an empty line
             got = parse_ts(cell("ts"))
             if got is None:
                 self.check(CheckCode.UNKNOWN_LAYOUT, Severity.warn,
-                           f"{ev.file}, sheet {sheet}, row {row_no}: its date could not be read; the row is not used.",
+                           f"{ev.file}, {at(row_no)}: its date could not be read; the row is not used.",
                            "an unusual date in the trail report", "Open the row and enter the date by hand.",
-                           sources=[source_of(ev, sheet, row_no)])
+                           sources=[self._src(ev, sheet, row_no)])
                 continue
             ts, precision = got
             raw = {snake(printed[i]): cell_text(cells[i]) if i < len(cells) else None for i in sorted(printed)}
@@ -1071,25 +1250,89 @@ class _Reading:
                     payer, payee = account_text(cell("from")), account
             payer_upi = payer if payer and "@" in payer else None
             payee_upi = payee if payee and "@" in payee else None
+            src, place = self._src(ev, sheet, row_no), self._places.get(row_no)
+            ocr = place is not None and place.ocr
             self.obs.append(Observation(
                 obs_id=f"{ev.evidence_id}:s{si}:r{row_no}", case_id=self.case_id, kind=ObservationKind.trail_report,
                 claim_payer_upi=payer_upi, claim_payer_acct=None if payer_upi else payer, direction=None,
                 utr=utr_text(cell("utr")), amount_paise=None if amount is None else abs(amount), ts=ts,
                 counterparty_raw=None,
                 counterparty_upi=payee_upi, counterparty_acct=None if payee_upi else payee,
-                ts_ref=TimeRef(evidence_id=ev.evidence_id, column=printed[col["ts"]], row=row_no),
+                ts_ref=TimeRef(evidence_id=ev.evidence_id, column=printed[col["ts"]],
+                               row=None if place else row_no),
                 txn_type=TXN_OF_EXIT[exit_type] if exit_type else None, exit_type=exit_type, status=TxnStatus.ok,
                 ai_read=False, confirmed_by_officer=False, row_index=row_no,
                 report_layer=None if victim else layer, report_row_kind=kind, report_disputed_paise=disputed,
-                raw=raw, field_sources={}, fields_conf={}, source=source_of(ev, sheet, row_no),
-                provenance=Provenance(method=ProvenanceMethod.parser)))
+                raw=raw, field_sources={"ts": src} if place else {},
+                fields_conf={k: place.conf for k in ("ts", "amount_paise", "utr")} if ocr else {}, source=src,
+                provenance=Provenance(method=ProvenanceMethod.ocr_rules, model=self._ocr_label) if ocr
+                else Provenance(method=ProvenanceMethod.parser)))
 
 
-# Round 1 demo (SAKSHYA_ROUND1=1, set by run_round1.ps1): screenshots and chat pictures are kept in the case with
-# their sha256 but not read; their OCR and review return in Round 2. Scanned statements are still read by OCR.
-ROUND1 = os.environ.get("SAKSHYA_ROUND1") == "1"
-READ_KINDS = (EvidenceKind.statement, EvidenceKind.trail_report, EvidenceKind.ncrp_complaint) + (
-    () if ROUND1 else (EvidenceKind.screenshot,))
+    # ------------------------------------------------------------ any file, by its category
+
+    def by_kind(self, ev: Evidence, data: bytes, suffix: str) -> None:
+        """One file read as the category it was sorted into (the officer's, when the officer set it), whatever its
+        type: rows when they hold the category's columns, else printed lines (anyfile)."""
+        if ev.kind == EvidenceKind.screenshot:
+            self.screenshot(ev, data, suffix)
+            return
+        real = anyfile.real_suffix(data, suffix)
+        if real not in formats.READABLE:
+            self.unknown_layout(ev, formats.refusal(f"x{real}") or f"a {real} file is not read")
+            return
+        fam = formats.family(f"x{real}")
+        rows = anyfile.sheets(data, real) if fam in ("sheet", "text") else None
+        if ev.kind == EvidenceKind.statement:
+            doc = anyfile.doc(data, real, ev.sha256) if fam == "text" else None
+            if doc is not None and printout.table(doc, parse_date=parse_ts, paise=paise):
+                self.pdf_statement(ev, data, doc)               # a line-printer print saved as text
+                return
+            if rows is not None and (fam == "sheet" or is_statement(rows)):
+                kept = (len(self.obs), len(self.statements), len(self.checks), len(self.notes))
+                self.statement(ev, rows)
+                if fam == "sheet" or len(self.statements) > kept[1]:
+                    return
+                del self.obs[kept[0]:], self.statements[kept[1]:], self.checks[kept[2]:], self.notes[kept[3]:]
+            self.pdf_statement(ev, data, doc or anyfile.doc(data, real, ev.sha256))   # its printed lines
+        elif ev.kind == EvidenceKind.ncrp_complaint:
+            if rows is not None and (fam == "sheet" or has_header(rows, victim_header)):
+                self.sheet_complaint(ev, rows)
+            else:
+                self.complaint(ev, data, anyfile.doc(data, real, ev.sha256))
+        elif rows is not None and (fam == "sheet" or has_header(rows, action_header)
+                                   or has_header(rows, victim_header)):
+            self.trail_report(ev, rows)
+        else:
+            self.doc_trail_report(ev, anyfile.doc(data, real, ev.sha256))
+
+
+REPORT_NAMES = HEADER_NAMES | frozenset().union(*ACTION_ROLES.values())   # to cut a printed trail report's names
+
+
+def _doc_layout(doc: pdfread.Doc) -> str:
+    if doc.origin == "picture":
+        return PICTURE_LAYOUT
+    if doc.origin == "text":
+        return TEXT_LAYOUT
+    return PDF_OCR_LAYOUT if doc.ocr_pages else PDF_LAYOUT
+
+
+def _on_page(src: Source, ev: Evidence, page: int, scale: float) -> Source:
+    """A source on a PDF page drawn as a picture: the page named, the box from the picture's pixels to points."""
+    if src.evidence_id != ev.evidence_id:
+        return src
+    box = src.bbox and (math.floor(src.bbox[0] * scale), math.floor(src.bbox[1] * scale),
+                        math.ceil(src.bbox[2] * scale), math.ceil(src.bbox[3] * scale))
+    return src.model_copy(update={"page": page, "bbox": box or None})
+
+
+def _screen_key(x) -> str:
+    page = x.extras.get("page", "1")
+    return x.evidence_id if page == "1" else f"{x.evidence_id}:p{page}"
+
+
+READ_KINDS = (EvidenceKind.statement, EvidenceKind.trail_report, EvidenceKind.screenshot, EvidenceKind.ncrp_complaint)
 
 
 def removed_files(db) -> set[str]:
@@ -1111,12 +1354,14 @@ def printed_details(path, data: bytes | None = None) -> list[dict]:
     the holder's name. data: the file's bytes, already read and hashed by the caller (path then gives only the
     file type). A file that is not a readable statement gives []."""
     try:
-        if Path(path).suffix.lower() == ".pdf":
-            doc = pdfread.load(Path(path).read_bytes() if data is None else data)
+        suffix = Path(path).suffix.lower()
+        data = Path(path).read_bytes() if data is None else data
+        real = anyfile.real_suffix(data, suffix)
+        sheets = anyfile.sheets(data, real)
+        if sheets is None or (formats.family(f"x{real}") == "text" and not is_statement(sheets)):
+            doc = anyfile.doc(data, real)
             sheets = [(None, pdfread.table(doc, statement_header, date_role="date", value_roles=MONEY_ROLES,
                                            parse_date=parse_ts, names=HEADER_NAMES)[0])]
-        else:
-            sheets = tables.load(Path(path)) if data is None else tables.load_bytes(data, Path(path).suffix)
     except Exception:                                     # shown only: a file that cannot be read shows nothing
         return []
     out = []
@@ -1163,29 +1408,13 @@ def run(case_id: str, db) -> list[Observation]:
         kept = (len(r.obs), len(r.statements), len(r.checks), len(r.notes))
         suffix = Path(ev.stored_path).suffix.lower()
         try:
-            if ev.kind == EvidenceKind.screenshot:
-                r.screenshot(ev, data)
-                gave_rows += len(r.obs) > before
-                continue
             if ev.kind == EvidenceKind.statement and ev.evidence_id in typed:
                 r.typed_statement(ev, typed[ev.evidence_id])          # the officer's form is this file's reading
-            elif ev.kind == EvidenceKind.ncrp_complaint:
-                if suffix == ".pdf":
-                    r.complaint(ev, data)
-                else:
-                    r.unknown_layout(ev, "a complaint that is not a PDF is not read yet; type its payments in the "
-                                         "form")
-            elif suffix == ".pdf":
-                if ev.kind == EvidenceKind.statement:
-                    r.pdf_statement(ev, data)
-                else:
-                    r.unknown_layout(ev, "a trail report as a PDF is not read; add the report as XLSX")
             else:
-                sheets = tables.load_bytes(data, suffix)
-                if ev.kind == EvidenceKind.statement:
-                    r.statement(ev, sheets)
-                else:
-                    r.trail_report(ev, sheets)
+                r.by_kind(ev, data, suffix)                           # any file type, read as its category
+        except anyfile.Unreadable as exc:
+            del r.obs[kept[0]:], r.statements[kept[1]:], r.checks[kept[2]:], r.notes[kept[3]:]
+            r.unknown_layout(ev, str(exc))
         except tables.TooLarge as exc:
             del r.obs[kept[0]:], r.statements[kept[1]:], r.checks[kept[2]:], r.notes[kept[3]:]
             r.check(CheckCode.FILE_UNREADABLE, Severity.serious, f"{ev.file}: {exc}; it is left out of the trail.",
@@ -1208,7 +1437,7 @@ def run(case_id: str, db) -> list[Observation]:
     db.replace("observations", [(o.obs_id, o) for o in r.obs], group="read")
     db.replace("statements", [(s.statement_id, s) for s in r.statements], group="read")
     db.replace("checks", [(k.check_id, k) for k in r.checks], group="read")
-    db.replace("screen_readings", [(x.evidence_id, x) for x in r.screens], group="read")
+    db.replace("screen_readings", [(_screen_key(x), x) for x in r.screens], group="read")
     n_stmt = sum(o.kind == ObservationKind.statement for o in r.obs)
     n_claim = sum(o.kind == ObservationKind.claim for o in r.obs)
     n_pics = len(r.screens)

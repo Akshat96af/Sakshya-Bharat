@@ -8,7 +8,7 @@ import pytest
 from sakshya_trail import approve, pipeline, review
 from sakshya_trail.contracts import SEED_KEYS, HoldCandidateStatus, Rule
 
-CASES = Path(__file__).resolve().parents[1] / "data" / "cases"
+CASES = Path(__file__).resolve().parents[1] / "data" / "extra_reference" / "cases"
 BY = "SI Synthetic"
 M2, M3 = "999200000202", "999200000203"
 
@@ -108,14 +108,30 @@ def test_a_rejected_hold_stays_rejected(c01):
     assert h.status == HoldCandidateStatus.rejected
 
 
-def test_papers_take_only_the_chosen_rules_approved_holds_that_are_not_stale(c01):
+def test_holds_need_no_rule_and_an_earlier_approval_under_either_rule_counts(c01):
     confirmed(c01)
-    approve.approve_hold(c01, Rule.sequence, M2, BY)
-    approve.approve_hold(c01, Rule.pro_rata, M3, BY)
-    assert approve.approved_holds(c01) == []                         # no rule chosen yet
-    approve.choose_rule(c01, Rule.sequence, BY)
-    assert [h.entity_id for h in approve.approved_holds(c01)] == [M2]
-    assert all(h.revision == c01.revision() for h in approve.hold_candidates(c01, Rule.sequence))
+    assert approve.chosen_rule(c01) is None
+    approve.approve_hold(c01, None, M2, BY)                          # no rule: the hold is the same under both
+    approve.approve_hold(c01, Rule.pro_rata, M3, BY)                 # as kept before 22 Dec, under the other rule
+    assert [h.entity_id for h in approve.approved_holds(c01)] == [M2, M3]
+    approve.choose_rule(c01, Rule.pro_rata, BY)                      # a recommendation to the court: holds unchanged
+    assert [h.entity_id for h in approve.approved_holds(c01)] == [M2, M3]
+    assert all(h.revision == c01.revision() for h in approve.hold_candidates(c01))
+
+
+@pytest.mark.parametrize("case", [CASES / c for c in ("C01", "C02", "SOP_ILL1", "SOP_ILL2", "D1_CLEAN", "D2_GAP")]
+                         + [CASES.parents[1] / "cases" / "4_messy_files"], ids=lambda p: p.name)
+def test_the_amount_to_hold_is_the_same_under_both_rules(case, tmp_path):
+    """Why holds need no rule: the holder's own money leaves last under both, so the same victims' money stays."""
+    store, _ = pipeline.run_folder(case, runs_dir=tmp_path)
+    try:
+        pipeline.confirm_proposed_seeds(store, BY)
+        pipeline.recompute(store)
+        holds = {r: {a.entity_id: (a.hold_paise, a.hold_kind) for a in store.all("account_splits", group=r)}
+                 for r in ("sequence", "pro_rata")}
+        assert holds["sequence"] == holds["pro_rata"] and holds["sequence"]
+    finally:
+        store.close()
 
 
 # ---------------------------------------------------------------- review B fixes (19 Dec)
@@ -135,15 +151,20 @@ def test_an_approval_goes_stale_when_a_payment_into_the_account_changes(c01):
     assert h.status == HoldCandidateStatus.stale and "435100000005" in h.stale_reason
 
 
-def test_an_approval_goes_stale_when_the_victims_money_in_it_changes(c01):
+def test_an_approval_is_for_the_victims_money_not_for_each_victims_share(c01):
+    """Moving money between victims leaves the approval as it is (sharing it out is the court's); money that turns
+    out not to be the victims' makes it stale."""
     _approved_m2(c01)
     a = next(x for x in c01.all("account_splits", group="sequence") if x.entity_id == M2)
-    parts = [p.model_copy(update={"amount_paise": {"V1": 1200000, "V2": 700000}.get(p.source, p.amount_paise)})
-             for p in a.composition]
-    c01.put("account_splits", f"sequence:{M2}", a.model_copy(update={"composition": parts}), group="sequence")
+    shared = [p.model_copy(update={"amount_paise": {"V1": 1200000, "V2": 700000}.get(p.source, p.amount_paise)})
+              for p in a.composition]
+    c01.put("account_splits", f"sequence:{M2}", a.model_copy(update={"composition": shared}), group="sequence")
     h = next(h for h in approve.hold_candidates(c01) if h.entity_id == M2)
-    assert h.amount_paise == 1900000 and h.status == HoldCandidateStatus.stale
-    assert "V1" in h.stale_reason
+    assert h.amount_paise == 1900000 and h.status == HoldCandidateStatus.approved
+    moved = [p.model_copy(update={"source": "genuine"}) if p.source == "V2" else p for p in a.composition]
+    c01.put("account_splits", f"sequence:{M2}", a.model_copy(update={"composition": moved}), group="sequence")
+    h = next(h for h in approve.hold_candidates(c01) if h.entity_id == M2)
+    assert h.status == HoldCandidateStatus.stale and "not the victims" in h.stale_reason
 
 
 def test_an_approval_of_figures_that_changed_meanwhile_is_refused(c01):

@@ -1,0 +1,82 @@
+{
+ "_how": "data/build_test_sets.py: case D1_CLEAN's three sharp pictures, copied, and V1 and V2 again in Hindi (data/build_hindi_screens.py); images in data/cases/1_simple/screenshots/",
+ "samples": [
+  {
+   "file": "V1_receipt.png",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "634310120501",
+   "amount_paise": 4500000,
+   "payer": "acct:0501",
+   "payee": "eleven.99@okicici",
+   "ts": "2026-12-09T10:12:00+05:30",
+   "note": "",
+   "extras": {},
+   "rows": null,
+   "expected": "supports its payment"
+  },
+  {
+   "file": "V2_fund_transfer.png",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "HDFCN26343000502",
+   "amount_paise": 3000000,
+   "payer": "acct:0502",
+   "payee": "acct:000601",
+   "ts": "2026-12-09T10:41:00+05:30",
+   "note": "",
+   "extras": {
+    "ifsc": "BARB0RISHIK"
+   },
+   "rows": null,
+   "expected": "supports its payment"
+  },
+  {
+   "file": "chat_instruction.png",
+   "kind": "chat_instruction",
+   "status": null,
+   "utr": null,
+   "amount_paise": null,
+   "payer": null,
+   "payee": "acct:999200000601",
+   "ts": null,
+   "note": "",
+   "extras": {
+    "payee_account": "999200000601",
+    "ifsc": "BARB0RISHIK"
+   },
+   "rows": null,
+   "expected": "evidence only"
+  },
+  {
+   "file": "V1_receipt_hindi.png",
+   "kind": "payment_app",
+   "status": "success",
+   "utr": "634310120501",
+   "amount_paise": 4500000,
+   "payer": "acct:0501",
+   "payee": "eleven.99@okicici",
+   "ts": "2026-12-09T10:12:00+05:30",
+   "note": "Hindi payment-app receipt of V1, digits 0-9",
+   "extras": {},
+   "rows": null,
+   "expected": "supports its payment"
+  },
+  {
+   "file": "V2_sms_hindi.png",
+   "kind": "sms_alert",
+   "status": "success",
+   "utr": "HDFCN26343000502",
+   "amount_paise": 3000000,
+   "payer": "acct:0502",
+   "payee": "acct:000601",
+   "ts": "2026-12-09T10:41:00+05:30",
+   "note": "Hindi bank debit SMS of V2 in Devanagari digits, with a balance that is not the amount; every value from converted digits is flagged for the officer",
+   "extras": {
+    "ifsc": "BARB0RISHIK"
+   },
+   "rows": null,
+   "expected": "supports its payment"
+  }
+ ]
+}

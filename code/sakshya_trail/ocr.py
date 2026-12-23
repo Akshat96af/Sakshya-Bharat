@@ -22,6 +22,8 @@ Note: PaddleOCR reads whole text lines, so each OcrWord here is one line (text, 
 
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 import os
 import re
@@ -34,10 +36,14 @@ from datetime import datetime
 from importlib import metadata
 from pathlib import Path
 
+from sakshya_trail import indic
 from sakshya_trail.contracts import IST, OcrResult, OcrWord, Provenance, ProvenanceMethod
 
 DET_MODEL = "PP-OCRv5_mobile_det"  # text detection (finds the lines); ~2 s per screenshot vs ~26 s for server_det
 REC_MODEL = "PP-OCRv5_mobile_rec"  # text recognition, multilingual: reads ₹ (the English model read it as 2 or 7)
+# Hindi pass: REC_MODEL has no Devanagari (Hindi words come out as junk, so a balance was taken as the amount).
+# A picture whose Hindi reading holds Hindi letters is read with this model instead (Hindi and Marathi).
+HINDI_REC = "devanagari_PP-OCRv5_mobile_rec"
 LOW_CONF = 0.80  # below this, a line is flagged for the officer to check
 MODELS_DIR = Path(__file__).resolve().parents[2] / "models" / "ocr"  # fixed project folder, gitignored
 MKLDNN = True  # oneDNN on: measured choice, see the research notes (engine section)
@@ -51,6 +57,7 @@ TESSERACT_PLACES = [
 ]
 
 _engine = None
+_hindi_engine = None
 _paddle_broken: str | None = None  # once PaddleOCR failed to load or hung, later images go straight to Tesseract
 _lock = threading.Lock()
 _predict_lock = threading.Lock()
@@ -124,10 +131,12 @@ def _get_engine():
 
 
 def download_models() -> list[Path]:
-    """Setup only (needs the internet once): put both models into MODELS_DIR. Returns their folders."""
+    """Setup only (needs the internet once): put the models into MODELS_DIR (detection, the main recognition
+    model and the Hindi one, about 29 MB). Returns their folders."""
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
     _new_paddle(text_detection_model_name=DET_MODEL, text_recognition_model_name=REC_MODEL)
-    dirs = [model_dir(DET_MODEL), model_dir(REC_MODEL)]
+    _new_paddle(text_detection_model_name=DET_MODEL, text_recognition_model_name=HINDI_REC)
+    dirs = [model_dir(DET_MODEL), model_dir(REC_MODEL), model_dir(HINDI_REC)]
     for d in dirs:
         if not (d / "inference.yml").exists():
             raise RuntimeError(f"model not downloaded: {d}")
@@ -138,6 +147,7 @@ def paddle_label() -> str:
     return (
         f"paddleocr {_version('paddleocr')} + paddlex {_version('paddlex')} + paddlepaddle {_version('paddlepaddle')}"
         f", {DET_MODEL} / {REC_MODEL}, oneDNN {'on' if MKLDNN else 'off'}"
+        + (f", Hindi pass {HINDI_REC}" if hindi_ready() else "")
     )
 
 
@@ -199,11 +209,15 @@ def _reload_without_onednn(err: Exception) -> None:
         _engine = None
 
 
-def _paddle_read(image) -> OcrResult:
+def _paddle_read(image, hindi: bool = False) -> OcrResult:
+    """hindi=True: the Hindi pass (HINDI_REC). Its failure never switches the main reader off."""
     global _paddle_broken
     if _paddle_broken:
         raise EngineUnavailable(_paddle_broken)
     data = _as_input(image)
+    if hindi:
+        res = _with_timeout(lambda: _locked_predict(_get_hindi_engine(), data), PADDLE_TIMEOUT_S)
+        return _paddle_lines(res)
 
     def run():
         with _predict_lock:
@@ -225,6 +239,15 @@ def _paddle_read(image) -> OcrResult:
             _paddle_broken = f"PaddleOCR could not load: {type(e).__name__}: {e}"
             raise EngineUnavailable(_paddle_broken) from e
         raise  # failed on this picture only
+    return _paddle_lines(res)
+
+
+def _locked_predict(engine, data):
+    with _predict_lock:
+        return engine.predict(input=data)
+
+
+def _paddle_lines(res) -> OcrResult:
     lines: list[OcrWord] = []
     slopes: list[float] = []
     for r in res:
@@ -241,6 +264,106 @@ def _paddle_read(image) -> OcrResult:
     # a photo of a screen is often tilted: rows are then grouped along the tilt (median slope of the wide lines)
     lines = reading_order(lines, statistics.median(slopes) if len(slopes) >= 3 else 0.0)
     return OcrResult(text="\n".join(w.text for w in lines), words=lines)
+
+
+# ------------------------------------------------------------------ Hindi pass and the per-picture script record
+
+# Which reader a picture needs, kept by its sha256 so the Hindi check runs once per picture, ever:
+# SCRIPT_HINTS is committed (the case pictures; data/build_hindi_screens.py writes it), LOCAL_HINTS is this PC's own
+# record of every other picture (models/ is gitignored and never cleared, unlike the reading cache).
+SCRIPT_HINTS = Path(__file__).resolve().parents[1] / "data" / "ocr" / "script_hints.json"
+LOCAL_HINTS = MODELS_DIR / "script_hints.json"
+_hints: dict[str, str] | None = None
+_hints_lock = threading.Lock()
+
+
+def hindi_ready() -> bool:
+    """The Hindi pass runs when its model is in models/ocr (setup puts it there) and SAKSHYA_OCR_HINDI is not off."""
+    return (os.environ.get("SAKSHYA_OCR_HINDI", "on").lower() != "off"
+            and (model_dir(HINDI_REC) / "inference.yml").exists())
+
+
+def _get_hindi_engine():
+    global _hindi_engine
+    with _lock:
+        if _hindi_engine is None:
+            _hindi_engine = _new_paddle(
+                text_detection_model_name=DET_MODEL,
+                text_detection_model_dir=str(model_dir(DET_MODEL)),
+                text_recognition_model_name=HINDI_REC,
+                text_recognition_model_dir=str(model_dir(HINDI_REC)),
+            )
+        return _hindi_engine
+
+
+def _load_hints(path: Path) -> dict[str, str]:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return {sha: h["script"] for sha, h in data.get("pictures", {}).items()}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return {}
+
+
+def script_hint(sha256: str) -> str | None:
+    """'deva' (read with the Hindi model), 'none' (the main reader), or None (never checked)."""
+    global _hints
+    with _hints_lock:
+        if _hints is None:
+            _hints = {**_load_hints(LOCAL_HINTS), **_load_hints(SCRIPT_HINTS)}  # the committed record wins
+        return _hints.get(sha256)
+
+
+def remember_script(sha256: str, script: str, letters: int) -> None:
+    """Add a picture to this PC's record (never fails the reading if the file cannot be written)."""
+    with _hints_lock:
+        if _hints is not None:
+            _hints[sha256] = script
+        try:
+            data = json.loads(LOCAL_HINTS.read_text(encoding="utf-8")) if LOCAL_HINTS.exists() else {}
+        except (OSError, ValueError):
+            data = {}
+        data.setdefault("_how", "sakshya_trail/ocr.py: which reader each picture needs, by sha256; 'deva' = the "
+                                "Hindi model (Hindi letters found by the Hindi pass), 'none' = the main reader")
+        data.setdefault("pictures", {})[sha256] = {
+            "script": script, "hindi_letters": letters, "checked": datetime.now(IST).isoformat(timespec="seconds")}
+        try:
+            LOCAL_HINTS.parent.mkdir(parents=True, exist_ok=True)
+            tmp = LOCAL_HINTS.with_suffix(".tmp")
+            tmp.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            os.replace(tmp, LOCAL_HINTS)
+        except OSError:
+            pass
+
+
+def _image_bytes(image) -> bytes:
+    return bytes(image) if isinstance(image, (bytes, bytearray)) else Path(image).read_bytes()
+
+
+def _paddle_any_script(image) -> tuple[OcrResult, str]:
+    """PaddleOCR with the Hindi pass: (reading, recognition model used). A picture with a record goes straight to
+    its reader; a new one is read by both and recorded: Hindi when the Hindi reading holds at least
+    indic.MIN_LETTERS Hindi letters (measured 23 Dec: 58 and 98 on case 1's Hindi pictures, 0 on its English ones)."""
+    if not hindi_ready():
+        return _paddle_read(image), REC_MODEL
+    data = _image_bytes(image)
+    sha = hashlib.sha256(data).hexdigest()
+    hint = script_hint(sha)
+    if hint == "deva":
+        try:
+            return _paddle_read(data, hindi=True), HINDI_REC
+        except Exception:  # noqa: BLE001 - the Hindi model failed: the main reader still reads the digits
+            return _paddle_read(data), REC_MODEL
+    first = _paddle_read(data)
+    if hint == "none":
+        return first, REC_MODEL
+    try:
+        second = _paddle_read(data, hindi=True)
+    except Exception:  # noqa: BLE001 - not recorded, so the check runs again next time
+        return first, REC_MODEL
+    letters = indic.letters(second.text, "deva")
+    script = "deva" if letters >= indic.MIN_LETTERS else "none"
+    remember_script(sha, script, letters)
+    return (second, HINDI_REC) if script == "deva" else (first, REC_MODEL)
 
 
 # ------------------------------------------------------------------ Tesseract fallback
@@ -332,7 +455,7 @@ def _tesseract_read(image) -> OcrResult:
 
 # ------------------------------------------------------------------ one entry point that never crashes
 
-_READERS = {"paddleocr": lambda img: _paddle_read(img), "tesseract": lambda img: _tesseract_read(img)}
+_READERS = {"paddleocr": lambda img: _paddle_any_script(img), "tesseract": lambda img: _tesseract_read(img)}
 _LABELS = {"paddleocr": lambda: paddle_label(), "tesseract": lambda: tesseract_label()}
 
 
@@ -347,10 +470,16 @@ def read_image(image: str | Path | bytes, engines: tuple[str, ...] = ENGINES) ->
         except Exception as e:  # noqa: BLE001 - any engine failure means: try the next one
             notes.append(f"{name}: {type(e).__name__}: {e}")
             continue
+        model = None
+        if isinstance(result, tuple):
+            result, model = result
         try:
             label = _LABELS[name]()
         except Exception:  # noqa: BLE001
             label = name
+        if model == HINDI_REC:
+            label += "; this picture: Hindi words, read with " + HINDI_REC
+            notes.append("Hindi letters found: read with the Hindi model " + HINDI_REC)
         return Reading(
             result=result,
             engine=name,
@@ -441,12 +570,16 @@ UTR_VALUE = re.compile(r"(?<!\d)(\d{12})(?!\d)")  # UPI / IMPS reference (RRN): 
 # Only taken next to a UTR label. An IFSC is 11 characters, so it never matches.
 UTR_ALNUM = re.compile(r"(?<![A-Z0-9])([A-Z]{4}N[A-Z0-9]{11}|[A-Z]{4}R[A-Z0-9]{17})(?![A-Z0-9])")
 UTR_ALNUM_OTHER = re.compile(r"(?<![A-Z0-9])([A-Z0-9]{16,22})(?![A-Z0-9])")  # other bank formats: check=True
-CURRENCY = r"(?:₹|rs\.?|inr|\u20b9)"
+CURRENCY = r"(?:₹|rs\.?|inr|\u20b9|" + indic.RUPEE_BEFORE + r")"  # रु. / रू. / రూ. are written before it too
 # The mark must start its word: "INR" inside an RTGS UTR ("SBINR5202...", bank code + R) is not a currency.
 AMOUNT_WITH_CURRENCY = re.compile(r"(?<![A-Za-z0-9])" + CURRENCY + r"\s*([0-9][0-9,]*(?:\.\d{1,2})?)", re.I)
 # The group commas misread as dots: 'Rs30.000.00', 'Rs 1.23.456.00' (paise always last, two digits)
 AMOUNT_DOTTED = re.compile(r"(?<![A-Za-z0-9])" + CURRENCY + r"\s*(\d{1,3}(?:\.\d{2,3})+\.\d{2})(?![\d.])", re.I)
 AMOUNT_LABEL = re.compile(r"\b(amount|paid|debited|credited|sent|received|total)\b", re.I)
+# "Avl Bal Rs 9,500.00", "शेष राशि ₹42,180.00": a balance is never the payment amount
+BALANCE_LABEL = re.compile(r"\b(?:avl|available|closing|ledger|clear)?\.?\s*bal(?:ance)?\b|" + indic.BALANCE.pattern, re.I)
+# Bengali and Hindi can write the currency after the number: "3,200.00 টাকা", "15,000 रुपये"
+AMOUNT_RUPEE_AFTER = re.compile(r"(?<![\d,.])([0-9][0-9,]*(?:\.\d{1,2})?)\s*(?:" + indic.RUPEE_AFTER.pattern + r")")
 # A lone symbol before the number on a line of its own: the big "₹5,000" of a payment screen whose ₹ was
 # misread (seen: "天5,000", "<48,500"). The number must look like an amount (comma groups or paise), and the
 # symbol may not be + or - (seen: "+919876543210", a phone number). A leading DIGIT is never stripped:
@@ -464,7 +597,12 @@ NAME = re.compile(r"\bname\s*:\s*(.+)", re.I)
 PHONE = re.compile(r"\+91[\s\-]?\d{5}[\s\-]?\d{5}(?!\d)|(?<!\d)[6-9]\d{4}[\s\-]?\d{5}(?!\d)")
 PAYEE_LABEL = re.compile(r"\b(to|paid\s*to|sent\s*to|beneficiary|payee|credited\s*to)\b", re.I)
 PAYER_LABEL = re.compile(r"\b(from|debited\s*from|paid\s*by|sender|payer|sent\s*by|debit\s*(?:account|a/?c))\b", re.I)
+PAYEE_ANY = re.compile(PAYEE_LABEL.pattern + "|" + indic.PAYEE.pattern, re.I)  # + प्राप्तकर्ता, लाभार्थी ...
+PAYER_ANY = re.compile(PAYER_LABEL.pattern + "|" + indic.PAYER.pattern, re.I)  # + खाते से ...
 SMS_SENDER = re.compile(r"\b[A-Z]{2}-[A-Z0-9]{5,9}\b")  # AD-SBIALERT, AX-AXISBK, VM-HDFCBK
+# An OTP message (a notification over a receipt, or an OTP SMS) is never a payment record: "OTP" with its code
+OTP_WORD = re.compile(r"\bOTP\b|one[\s-]*time\s*pass(?:word|code)|" + indic.OTP.pattern, re.I)
+OTP_CODE = re.compile(r"(?:\bOTP\b|\bis|" + indic.OTP.pattern + r")\s*:?\s*\d{4,8}\b(?![.,]\d)", re.I)
 
 # Status of the payment, from the words on screen (checked in this order; failed screens often say
 # "it will be refunded", so a future refund is not a reversal).
@@ -532,7 +670,7 @@ def classify(words: list[OcrWord]) -> tuple[str, str]:
     The kind decides which rules run: a chat telling the victim where to pay has no UTR, amount or time."""
     text = "\n".join(w.text for w in words)
     low = text.lower()
-    has_ref = any(UTR_LABEL.search(w.text) for w in words)
+    has_ref = any(UTR_LABEL.search(w.text) or indic.REFERENCE.search(w.text) for w in words)
     refs = {m.group(1) for w in words if (m := STATEMENT_REF.search(w.text.replace(" ", "")))}
     amounts = sum(1 for w in words if SIGNED_AMOUNT.match(w.text))
     if len(refs) >= 2 and amounts >= 2:
@@ -553,20 +691,25 @@ def classify(words: list[OcrWord]) -> tuple[str, str]:
         )
     ):
         return "chat_instruction", "a UPI ID / account and 'pay / send' with no transaction reference"
-    verb = re.search(r"debited|credited|withdrawn|withdrawal", low)
-    if verb and (re.search(r"avl\.?\s*bal|available\s*bal", low) or SMS_SENDER.search(text)):
+    verb = re.search(r"debited|credited|withdrawn|withdrawal", low) or indic.DEBIT.search(text) or indic.CREDIT.search(text)
+    if verb and (re.search(r"avl\.?\s*bal|available\s*bal", low) or indic.BALANCE.search(text) or SMS_SENDER.search(text)):
         return "sms_alert", "debited/credited/withdrawn with a balance or an SMS sender ID"
     if SMS_SENDER.search(text) and (UTR_VALUE.search(_no_phones(text)) or ACCOUNT.search(text)):
         return "sms_alert", "SMS sender ID with a reference or account (words not read, e.g. Hindi)"
-    if done or re.search(r"upi\s*transaction\s*id|utr|upi\s*ref|paid\s*to|txn\s*id", low):
+    if done or re.search(r"upi\s*transaction\s*id|utr|upi\s*ref|paid\s*to|txn\s*id", low) or indic.REFERENCE.search(text):
         return "payment_app", "payment status message or a transaction-ID label"
     return "unknown", "none of the known layouts"
+
+
+_INDIC_STATUS = dict(indic.STATUS)  # असफल / विफल, रिफंड, लंबित / పెండింగ్, सफल ...
+# as in English ("debited" is a done payment): डेबिट किए गए, जमा किए गए ...
+_INDIC_STATUS["success"] = re.compile("|".join(p.pattern for p in (_INDIC_STATUS["success"], indic.DEBIT, indic.CREDIT)))
 
 
 def find_status(words: list[OcrWord]):
     for status, pat in STATUS_WORDS:
         for w in words:
-            if m := pat.search(w.text):
+            if m := pat.search(w.text) or _INDIC_STATUS[status].search(w.text):
                 return _field(status, w, f"the word '{m.group(0)}'")
     return None
 
@@ -609,7 +752,7 @@ def find_rows(words: list[OcrWord]) -> list[dict]:
 
 def _find_utr(words, allow_unlabelled=True):
     for i, w in enumerate(words):
-        if UTR_LABEL.search(w.text):
+        if UTR_LABEL.search(w.text) or indic.REFERENCE.search(w.text):  # UPI संदर्भ संख्या
             for v in _near(words, i):
                 t = v.text.replace(" ", "")
                 if m := UTR_VALUE.search(t):
@@ -642,12 +785,44 @@ def _same_text(a: OcrWord, b: OcrWord) -> bool:
     return across > 0 and down > 0.5 * min(ay1 - ay0, by1 - by0)
 
 
+def _is_balance(words, w: OcrWord, start: int) -> bool:
+    """The number at position start of line w is a balance, not the payment: a balance word before it on its
+    line ("Avl Bal Rs 9,500.00", "शेष राशि ₹42,180.00"), or the number starts its line and the line before is a
+    balance label with no amount of its own ("शेष राशि" / "₹42,180.00")."""
+    head = w.text[:start]
+    if BALANCE_LABEL.search(head):
+        return True
+    if re.sub(CURRENCY, "", head, flags=re.I).strip(" :.-*"):
+        return False
+    i = next((k for k, v in enumerate(words) if v is w), 0)
+    if i == 0:
+        return False
+    prev = words[i - 1].text
+    return bool(BALANCE_LABEL.search(prev)) and not (AMOUNT_WITH_CURRENCY.search(prev) or AMOUNT_BARE.search(prev))
+
+
+_GROUPED = re.compile(r"\d{1,2}(?:,\d{2})*,\d{3}(?:\.\d{1,2})?|\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?")
+
+
+def _grouping_ok(number: str) -> bool:
+    """Commas in Indian (1,00,000) or Western (100,000) places only. '30,000,00' is a misread decimal point
+    (Tesseract on ₹३०,०००.००): taken as written it would be Rs 30 lakh, so it is never read."""
+    return "," not in number or bool(_GROUPED.fullmatch(number))
+
+
+def _amount_label(text: str) -> bool:
+    return bool(AMOUNT_LABEL.search(text) or indic.AMOUNT.search(text) or indic.DEBIT.search(text)
+                or indic.CREDIT.search(text))
+
+
 def _find_amount(words):
     for w in words:
-        if d := AMOUNT_DOTTED.search(w.text):          # 'Rs30.000.00' (a blurred photo): read as 'Rs30', a wrong value
+        d = AMOUNT_DOTTED.search(w.text)
+        if d and not _is_balance(words, w, d.start()):  # 'Rs30.000.00' (a blurred photo): read as 'Rs30', a wrong value
             return _field(_paise(re.sub(r"\.(?=\d+\.)", ",", d.group(1))), w,
                           "number after ₹ / Rs / INR with its commas read as dots", check=True)
-        m = AMOUNT_WITH_CURRENCY.search(w.text)
+        m = next((x for x in AMOUNT_WITH_CURRENCY.finditer(w.text)
+                  if not _is_balance(words, w, x.start()) and _grouping_ok(x.group(1))), None)
         if m and _paise(m.group(1)):
             if not re.fullmatch(AMOUNT_SHAPE, m.group(1)):     # "Rs 2": short; a whole amount may overlap it
                 whole = [(v, _paise(x.group(1))) for v in words
@@ -658,20 +833,24 @@ def _find_amount(words):
                     v, p = whole[0]
                     return _field(p, v, f"whole amount in the box overlapping '{w.text.strip()}'")
             return _field(_paise(m.group(1)), w, "number after ₹ / Rs / INR")
+        a = next((x for x in AMOUNT_RUPEE_AFTER.finditer(w.text)
+                  if not _is_balance(words, w, x.start()) and _grouping_ok(x.group(1))), None)
+        if a and _paise(a.group(1)):
+            return _field(_paise(a.group(1)), w, "number before रुपये / টাকা (the currency after the number)")
     for w, nxt in zip(words, words[1:], strict=False):
         if re.fullmatch(r"\s*" + CURRENCY + r"\s*", w.text, re.I) and (
             m := re.fullmatch(r"\s*" + AMOUNT_SHAPE + r"\s*", nxt.text)
-        ):
+        ) and not _is_balance(words, w, 0) and _grouping_ok(m.group(1)):
             return _field(_paise(m.group(1)), nxt, f"number in the box after '{w.text.strip()}'")
     for w in words:
         m = AMOUNT_ODD_SIGN.match(_no_phones(w.text))
-        if m and _paise(m.group(2)):
+        if m and _paise(m.group(2)) and not _is_balance(words, w, m.start(2)) and _grouping_ok(m.group(2)):
             return _field(_paise(m.group(2)), w, f"number after '{m.group(1)}', probably a misread ₹", check=True)
     for i, w in enumerate(words):
-        if AMOUNT_LABEL.search(w.text):
+        if _amount_label(w.text):
             for v in _near(words, i):
                 m = AMOUNT_BARE.search(v.text)
-                if m and _paise(m.group(1)):
+                if m and _paise(m.group(1)) and not _is_balance(words, v, m.start()) and _grouping_ok(m.group(1)):
                     return _bare_amount(m.group(1), v)
     return None
 
@@ -719,7 +898,7 @@ def _find_party(words, label: re.Pattern, skip: set[str]):
     return None
 
 
-def _sms_account(words, verb: str):
+def _sms_account(words, verb: str, said: str):
     """Bank SMS: 'Your A/c XXXXXX4821 has been debited ...' - the account is the subject of the verb,
     within two lines before it (the sentence wraps) or the line after."""
     for i, w in enumerate(words):
@@ -727,7 +906,7 @@ def _sms_account(words, verb: str):
             for v in [w] + words[max(0, i - 2) : i][::-1] + words[i + 1 : i + 2]:
                 m = ACCOUNT.search(v.text)
                 if m:
-                    return _field(m.group(1), v, f"the account that was {verb} (bank SMS)")
+                    return _field(m.group(1), v, f"the account that was {said} (bank SMS)")
     return None
 
 
@@ -810,8 +989,56 @@ def _joined_at(words: list[OcrWord]) -> list[OcrWord]:
     return [w.model_copy(update={"text": _AT_GAP.sub("@", w.text)}) if "@" in w.text else w for w in words]
 
 
+def _drop_otp(words: list[OcrWord]) -> list[OcrWord]:
+    """Set aside an OTP message: a line with "OTP" whose code ("is 482913", "OTP: 4821") is on it or on the next
+    line, with that next line. Its "Rs 500" and its sender ID were read as the payment (gptimg_hard/
+    notification_overlap.jpg: an OTP banner over a Rs 6,400 receipt gave Rs 500 and "bank SMS"). A bank SMS that
+    only warns "never share your OTP" has no code, so it keeps every line."""
+    out, skip = [], set()
+    for i, w in enumerate(words):
+        if i in skip:
+            continue
+        if OTP_WORD.search(w.text):
+            if OTP_CODE.search(w.text):
+                continue
+            if i + 1 < len(words) and OTP_CODE.search(words[i + 1].text):
+                skip.add(i + 1)
+                continue
+        out.append(w)
+    return out
+
+
+def _indian_text(words: list[OcrWord], raw_of: dict[str, tuple[str, str | None]]) -> list[OcrWord]:
+    """Indian-language lines: one spelling per word (NFC, no zero-width joiners) and 0-9 for native digits
+    (०-९, ০-৯, ౦-౯ ...), month names as Jan-Dec inside a date. raw_of keeps, for each changed line, the text
+    as read and the script of its converted digits (None: only words changed)."""
+    out = []
+    for w in words:
+        text, script = indic.ascii_digits(indic.clean(w.text))
+        text = indic.months_to_english(text)  # "9 दिसंबर 2026" -> "9 Dec 2026"
+        if text != w.text:
+            raw_of[text] = (w.text, script)
+        out.append(w if text == w.text else w.model_copy(update={"text": text}))
+    return out
+
+
+def _flag_converted(found: list[dict | None], raw_of: dict[str, tuple[str, str | None]]) -> None:
+    """A value read from native digits keeps its line as read and is always checked by the officer: readers
+    without that script turn native digits into wrong Latin ones (measured 23 Dec: ₹१५,५०० read as ₹94,400)."""
+    for f in found:
+        if f and f.get("line") in raw_of:
+            raw, script = raw_of[f["line"]]
+            f["line"] = raw                   # the line as read is the evidence
+            if not script:
+                continue
+            f["check"] = True
+            if "rule" in f:
+                f["rule"] += f"; digits read in {script} script and shown as 0-9: compare with the picture"
+
+
 def _analyse(result: OcrResult) -> dict:
-    ws = _joined_at(result.words)
+    raw_of: dict[str, tuple[str, str | None]] = {}
+    ws = _drop_otp(_indian_text(_joined_at(result.words), raw_of))
     result = result.model_copy(update={"words": ws, "text": "\n".join(w.text for w in ws)})
     kind, why = classify(ws)
     status, rows = None, None
@@ -832,14 +1059,16 @@ def _analyse(result: OcrResult) -> dict:
         fields = {"utr": None, "amount_paise": None, "payer": None, "payee": None, "ts": None}
         status = _field("success", ws[0], "lines in a statement are posted transactions", check=True) if ws else None
     else:
-        payee = _find_party(ws, PAYEE_LABEL, set())
-        payer = _find_party(ws, PAYER_LABEL, {payee["value"].lower()} if payee else set())
+        payee = _find_party(ws, PAYEE_ANY, set())
+        payer = _find_party(ws, PAYER_ANY, {payee["value"].lower()} if payee else set())
         if kind == "sms_alert":
             low = result.text.lower()
-            if payer is None and re.search("debited|withdrawn", low):
-                payer = _sms_account(ws, "debited|withdrawn")
-            elif payee is None and "credited" in low and "debited" not in low:
-                payee = _sms_account(ws, "credited")
+            debit = re.search("debited|withdrawn", low) or indic.DEBIT.search(result.text)
+            credit = "credited" in low or indic.CREDIT.search(result.text)
+            if payer is None and debit:
+                payer = _sms_account(ws, "debited|withdrawn|" + indic.DEBIT.pattern, "debited")
+            elif payee is None and credit and not debit:
+                payee = _sms_account(ws, "credited|" + indic.CREDIT.pattern, "credited")
         if kind == "payment_app" and payee is None:
             # the "To" label can be cut off or misread; a receipt's one UPI ID that is not the payer is the payee
             payer_v = (payer or {}).get("value", "").lower()
@@ -861,6 +1090,8 @@ def _analyse(result: OcrResult) -> dict:
         f = fields.get(k)
         if f and cut_handle(str(f.get("value") or "")):
             fields[k] = None                  # a UPI ID cut off at the picture's edge: unread beats wrong
+    if raw_of:
+        _flag_converted([*fields.values(), status, *(rows or [])], raw_of)
     return {
         "kind": kind,
         "kind_why": why,

@@ -1,0 +1,110 @@
+{
+ "_how": "data/ocr/make_script_hints.py: each case picture read once with devanagari_PP-OCRv5_mobile_rec; 'deva' when its reading holds at least 6 Hindi letters (then the app reads it with that model), 'none' otherwise (the main reader). Keyed by the picture's sha256.",
+ "pictures": {
+  "7958cfdbd5834dc197e6949725148da3fc7304b3a6d4b4ddd57f1c5cbf8e3f1d": {
+   "script": "none",
+   "hindi_letters": 0,
+   "file": "cases/1_simple/screenshots/V1_receipt.png"
+  },
+  "3577f5fd8bd1b2cd31b8bf91e88f22dd4265af38cbddd05cc99d86e0af576425": {
+   "script": "deva",
+   "hindi_letters": 58,
+   "file": "cases/1_simple/screenshots/V1_receipt_hindi.png"
+  },
+  "5c6cf0f26bdbc80896153a352e96b5a61940105b2c432c473e3ee10a5fef0488": {
+   "script": "none",
+   "hindi_letters": 0,
+   "file": "cases/1_simple/screenshots/V2_fund_transfer.png"
+  },
+  "4ec1aa421e8a2cc1b01bac308a09059143e92a830d053e7e11e15f2d5d3b429c": {
+   "script": "deva",
+   "hindi_letters": 98,
+   "file": "cases/1_simple/screenshots/V2_sms_hindi.png"
+  },
+  "99e775f2d01962efb3f0ef901eb0b933fb899f3b6ecde3228233bd5c380afdd5": {
+   "script": "none",
+   "hindi_letters": 0,
+   "file": "cases/1_simple/screenshots/chat_instruction.png"
+  },
+  "2314d2da64f797846f4bb764733852001fbacd87463e20117bad542307d23364": {
+   "script": "none",
+   "hindi_letters": 0,
+   "file": "cases/2_mistakes_in_xl/screenshots/V1_receipt_blurred.jpg"
+  },
+  "7d6d9c4353993a87a611dfcad94fc70c8704763a23fc85d78b2e832cf75b963d": {
+   "script": "none",
+   "hindi_letters": 0,
+   "file": "cases/2_mistakes_in_xl/screenshots/V2_fund_transfer_lowres.jpg"
+  },
+  "e7d4de19b55348ed45b29417955fdcb394372eca0274266ec90e410e115084b6": {
+   "script": "none",
+   "hindi_letters": 0,
+   "file": "cases/2_mistakes_in_xl/screenshots/chat_instruction_forwarded.jpg"
+  },
+  "0c0a52dd5b6d9ada80e91fb5514a7e81db95868ebe7169320cf8e0b1d509dde2": {
+   "script": "none",
+   "hindi_letters": 0,
+   "file": "cases/3_distorted_image/screenshots/V1_receipt_photo_of_screen.jpg"
+  },
+  "c3a4f3fdb256a54b73c997182ed443f04ae7b830d588f66c42afc10256217a31": {
+   "script": "none",
+   "hindi_letters": 0,
+   "file": "cases/3_distorted_image/screenshots/V1_receipt_pixelated.jpg"
+  },
+  "c965d96fb841e74d0f466ee404f4cc741bc3edd107993fad0595e0938b610fd3": {
+   "script": "none",
+   "hindi_letters": 0,
+   "file": "cases/3_distorted_image/screenshots/V2_fund_transfer_shadow_skew.jpg"
+  },
+  "c36f4b3840cc7725e8cd8e95484c5cc1acd83f9c303a73d7254d53a73fb5da9f": {
+   "script": "none",
+   "hindi_letters": 0,
+   "file": "cases/3_distorted_image/screenshots/unreadable image.png"
+  },
+  "766617c6fcf1327ec4964b0995697b8e07cc17d393136c53b1d9d00dee1c958c": {
+   "script": "none",
+   "hindi_letters": 0,
+   "file": "cases/4_messy_files/screenshots/V1_debit_sms.png"
+  },
+  "4ee8a8c1df0ab02259410025aff1d9aee4af35d65140832d1a2aeb28ae46ac04": {
+   "script": "none",
+   "hindi_letters": 1,
+   "file": "cases/4_messy_files/screenshots/V1_failed_attempt.png"
+  },
+  "05268ece0374d3dd7cc22b7443b7aaf9545ea3463918fefdffac2ae95c1f8bc4": {
+   "script": "none",
+   "hindi_letters": 0,
+   "file": "cases/4_messy_files/screenshots/V2_fund_transfer.png"
+  },
+  "ee8475b5929202feadbcc8ff4a9fdb659b31993d65e79b8295abb1416609dd53": {
+   "script": "none",
+   "hindi_letters": 0,
+   "file": "cases/4_messy_files/screenshots/V2_payment_not_in_trail.png"
+  },
+  "ce11b3fd90362b6fd5ce38a14c3bcf2d9bbcb4f913d17bbb59e2e7a38dfa537c": {
+   "script": "none",
+   "hindi_letters": 0,
+   "file": "cases/4_messy_files/screenshots/chat_instruction.png"
+  },
+  "328758cc74b10914f6fbdf604ac63be65f78ee65d152569be441f99afecdefae": {
+   "script": "none",
+   "hindi_letters": 0,
+   "file": "cases/5_holds_and_links/screenshots/V1_receipt.png"
+  },
+  "486ea20e642471ca72b00ca4349edf8cae9cde1486ed6bae5684177c280d31ad": {
+   "script": "none",
+   "hindi_letters": 1,
+   "file": "cases/5_holds_and_links/screenshots/V1_receipt_resent.jpg"
+  },
+  "4091f161740ad39caa75b8351bfaf6478ae302f24f81a081992d62865b4c2f11": {
+   "script": "none",
+   "hindi_letters": 0,
+   "file": "cases/5_holds_and_links/screenshots/V2_receipt_edited.png"
+  },
+  "c1a19918fba2f9b9d6c732cd94c9e0b538c9c7f7574a70fcbf2182eb5d72339e": {
+   "script": "none",
+   "hindi_letters": 0,
+   "file": "cases/5_holds_and_links/screenshots/V2_sms.png"
+  }
+ }
+}

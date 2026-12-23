@@ -60,6 +60,9 @@ SEED_WINDOW = timedelta(minutes=10)
 _INTEREST = re.compile(r"\bINT\b|\bINTEREST\b", re.I)
 _FULL_ACCT = re.compile(r"[0-9]{9,18}")
 _CLASS_RANK = {PartyClass.victim: 0, PartyClass.cashout_point: 1, PartyClass.mule: 2, PartyClass.genuine: 3}
+_CASH_WORDS = {ExitType.atm: "ATM cash", ExitType.aeps: "AePS cash", ExitType.pos: "a POS payment",
+               ExitType.cheque: "a cheque", ExitType.crypto: "a crypto exchange payment",
+               ExitType.bank_charge: "a bank charge"}
 
 
 def _payer(o: Observation) -> str | None:
@@ -246,8 +249,35 @@ class _Trail:
         self.tx.append(entry)
         return entry
 
+    def _party(self, eid: str | None) -> str:
+        """An account in the officer's words: its number or UPI ID; a cash-out by its kind and place; a row that
+        names no other party in words. Never an internal id such as 'atm:CNRB0712' or 'unknown:E12:r9' (app check
+        2, 22 Dec)."""
+        if not eid:
+            return "an account not named"
+        if eid.startswith("unknown:"):
+            return "an account the row does not name"
+        kind = next((x for x in ExitType if eid.startswith(f"{x.value}:")), None)
+        if kind is None:
+            return eid
+        place = self.cash_places.get(eid) or ""
+        return _CASH_WORDS[kind] + ("" if not place or place.startswith(f"{kind.value} of ") else f" at {place}")
+
     def _where(self, e: dict) -> str:
-        return f"{fmt_rs(e['amount'])} from {e['from']} to {e['to']} at {fmt_when(e['ts'])}"
+        """Rs 6,000 taken out of 999200000602 as ATM cash at CNRB0712 / Dehradun (12:10 on 9 Dec 2026); Rs 15,000
+        from 999200000601 to 999200000699 at 10:05 on 9 Dec 2026."""
+        if e["exit_type"] is not None:
+            return (f"{fmt_rs(e['amount'])} taken out of {self._party(e['from'])} as {self._party(e['to'])} "
+                    f"({fmt_when(e['ts'])})")
+        return f"{fmt_rs(e['amount'])} from {self._party(e['from'])} to {self._party(e['to'])} at {fmt_when(e['ts'])}"
+
+    def _named(self, e: dict) -> str:
+        """A payment as the officer knows it: by its UTR, else by what it was."""
+        return f"UTR {e['utr']} ({self._where(e)})" if e["utr"] else self._where(e)
+
+    @staticmethod
+    def _utr(e: dict) -> str:
+        return f" (UTR {e['utr']})" if e["utr"] else ""
 
     def _report_only_checks(self, e: dict, payer: str | None, payee: str | None) -> None:
         first = next(o for o in e["rows"] if o.kind == ObservationKind.trail_report)
@@ -255,14 +285,14 @@ class _Trail:
         known = [a for a in (payee, payer) if a and not a.startswith("unknown:")]
         if covering:
             self._check(CheckCode.SOURCES_DISAGREE, Severity.warn,
-                        f"The trail report shows {self._where(e)} ({e['tid']}), but the statement of "
+                        f"The trail report shows {self._where(e)}{self._utr(e)}, but the statement of "
                         f"{' and '.join(covering)} covers that day and has no such row.",
                         "a row missed while reading, a statement of the wrong period, or a report error",
                         "Compare the report row with the statement; the statement shows what the bank booked.",
                         obs_ids=e["obs"], transfer_ids=[e["tid"]], entity_ids=covering, sources=e["sources"])
         else:
             self._check(CheckCode.REPORT_ROW_NO_STATEMENT, Severity.warn,
-                        f"The trail report shows {self._where(e)} ({e['tid']}), but no statement in the case shows "
+                        f"The trail report shows {self._where(e)}{self._utr(e)}, but no statement in the case shows "
                         "it yet; what happens to the money after it is only a ceiling.",
                         "the statement of this account has not been received or added",
                         f"Ask the bank of {known[0]} for the statement and add it to the case." if known else
@@ -306,7 +336,8 @@ class _Trail:
 
         for o in self.stmt_rows:
             # the credit that gives back a reversed debit is the same payment coming back to the same account, not
-            # the receiver's side of it: joining the two made one account pay itself (D3_MESSY). The debit stays.
+            # the receiver's side of it: joining the two made one account pay itself (4_messy_files, first built as
+            # D3_MESSY). The debit stays.
             if o.reversal_pair_id and o.direction == Direction.credit:
                 continue
             if o.exit_type is None and o.utr:
@@ -423,7 +454,7 @@ class _Trail:
         if far:
             others = ", ".join(f"{fmt_when(o.ts)} ({o.source.file})" for o in far)
             self._check(CheckCode.TIME_GAP, Severity.warn,
-                        f"{e['tid']}: the times differ by more than 24 hours: {fmt_when(chosen.ts)} "
+                        f"{self._named(e)}: the times differ by more than 24 hours: {fmt_when(chosen.ts)} "
                         f"({chosen.source.file}) and {others}. "
                         + ("The statement's time is used." if chosen.kind == ObservationKind.statement
                            else "The earliest time is used."),
@@ -496,7 +527,7 @@ class _Trail:
             parts.append(f"times {', '.join(fmt_when(x) for x in times)} (the earliest is used)")
         if parts:
             self._check(CheckCode.SOURCES_DISAGREE, Severity.info,
-                        f"{e['tid']}: the trail reports print this payment with different " + " and ".join(parts)
+                        f"{self._named(e)}: the trail reports print this payment with different " + " and ".join(parts)
                         + ".", "the reports were made at different times or by different banks",
                         "Nothing to do unless the difference matters; every report row is kept as printed.",
                         obs_ids=[o.obs_id for o in ev.rows], transfer_ids=[e["tid"]],
@@ -517,14 +548,15 @@ class _Trail:
     def _not_in_report(self, e: dict) -> None:
         if not self.has_report or e["status"] != TxnStatus.ok:      # a failed or reversed row moved no money
             return
+        to = self._party(e["to"])
         if any(s.owner_acct == e["to"] for s in self.statements):
-            follow, todo = (f"The money is followed into the statement of {e['to']}.",
+            follow, todo = (f"The money is followed into the statement of {to}.",
                             "Check that the payment is part of the fraud.")
         else:
-            follow, todo = (f"The money is followed; the bank of {e['to']} gets a notice for what it may still hold.",
+            follow, todo = (f"The money is followed; the bank of {to} gets a notice for what it may still hold.",
                             "Check the receiving account; send the notice if the money is part of the fraud.")
         self._check(CheckCode.NOT_IN_REPORT, Severity.warn,
-                    f"{e['tid']}: {self._where(e)} is in the statement but not in the trail report. {follow}",
+                    f"{self._where(e)}{self._utr(e)} is in the statement but not in the trail report. {follow}",
                     "an onward payment the banks did not report, or the account holder's own payment", todo,
                     obs_ids=e["obs"], transfer_ids=[e["tid"]], entity_ids=[e["from"], e["to"]], sources=e["sources"])
 
@@ -621,7 +653,7 @@ class _Trail:
               and e["status"] == TxnStatus.ok):
             name = {"atm": "an ATM", "aeps": "an AePS", "pos": "a POS"}.get(exit_type.value, f"a {exit_type.value}")
             self._check(CheckCode.NOT_IN_REPORT, Severity.info,
-                        f"{e['tid']}: {name} cash-out of {fmt_rs(e['amount'])} from {frm} at "
+                        f"{name[0].upper()}{name[1:]} cash-out of {fmt_rs(e['amount'])} from {self._party(frm)} at "
                         f"{fmt_when(e['ts'])} is in the statement but not in the trail report.",
                         "a cash-out the bank did not report", "Nothing to freeze: the money left as cash.",
                         obs_ids=e["obs"], transfer_ids=[e["tid"]], entity_ids=[frm], sources=e["sources"])
@@ -676,6 +708,11 @@ class _Trail:
                 if not ent(e["to"])["names"]:
                     ent(e["to"])["names"].append(self.cash_places[e["to"]])
                 give(e["from"], PartyClass.mule, 0.6)
+            elif e["status"] != TxnStatus.ok:
+                # a reversed or failed payment moved no money, so it makes no one a mule (app check 2: the payee of
+                # a reversed payment in 4_messy_files was drawn as a layer-2 mule); other rows still can
+                give(e["from"], PartyClass.genuine, 0.3)
+                give(e["to"], PartyClass.genuine, 0.3)
             elif e["seen"] == SeenIn.statement_only:
                 if e["rows"][0].direction == Direction.debit:
                     give(e["to"], PartyClass.mule, 0.5)       # paid onward by a case account
@@ -710,8 +747,8 @@ class _Trail:
         for _ in range(len(self.tx) + 1):
             changed = False
             for e in sorted(self.tx, key=lambda x: (x["ts"], x["row"], x["tid"])):
-                if e["exit_type"] is not None or e["layer"] is not None:
-                    continue
+                if e["exit_type"] is not None or e["layer"] is not None or e["status"] != TxnStatus.ok:
+                    continue                          # a reversed or failed payment moved no money onward
                 src, dst = info[e["from"]], info[e["to"]]
                 if dst["cls"] in (PartyClass.victim, PartyClass.cashout_point, PartyClass.genuine):
                     continue
@@ -726,12 +763,13 @@ class _Trail:
             if not changed:
                 break
         for e in self.tx:
-            if e["layer"] is None and e["exit_type"] is None and e["to"] in inferred:
+            if e["layer"] is None and e["exit_type"] is None and e["status"] == TxnStatus.ok and e["to"] in inferred:
                 e["layer"], e["layer_source"] = info[e["to"]]["layer"], LayerSource.inferred
         for eid, layer in sorted(inferred.items()):
+            who = self._party(eid)
             self._check(CheckCode.LAYER_INFERRED, Severity.info,
-                        f"{eid} is not given a layer in the trail report; it is placed at layer {layer}, one after "
-                        "the account that paid it.", "the account appears only in a statement",
+                        f"{who[:1].upper()}{who[1:]} is not given a layer in the trail report; it is placed at layer "
+                        f"{layer}, one after the account that paid it.", "the account appears only in a statement",
                         "Nothing to do unless the report places it elsewhere.", entity_ids=[eid])
 
     # ------------------------------------------------------------ victims and seeds
@@ -794,8 +832,8 @@ class _Trail:
                 return e | {"how": "its UTR"}
             wrong = e
             self._check(CheckCode.ACCOUNT_MISMATCH, Severity.warn,
-                        f"{label}'s payment (UTR {o.utr}) is in the trail as {e['tid']}, but it leaves "
-                        f"{e['from']}, not {payer} named in the complaint; it is not proposed as {label}'s payment. "
+                        f"{label}'s payment (UTR {o.utr}) is in the trail, but it leaves {self._party(e['from'])}, "
+                        f"not {payer} named in the complaint; it is not proposed as {label}'s payment. "
                         "A payment of the same amount from that account is looked for instead.",
                         "a typing error in the account number or UTR, or another person's payment",
                         "Check the complainant's account number and UTR.", obs_ids=[o.obs_id],
@@ -846,18 +884,22 @@ class _Trail:
             was = {k: cv[k] for k in now if k in cv}
             if e and any(now[k] != v for k, v in was.items()):
                 del confirmed[tid]
+                utr = f" with UTR {e['utr']}" if e["utr"] else ""
                 self._check(CheckCode.SEED_TOTAL_MISMATCH, Severity.warn,
-                            f"{tid} was confirmed as a victim's payment ({fmt_rs(was.get('amount_paise', 0))} from "
-                            f"{was.get('from_entity', '?')} to {was.get('to_entity', '?')}), but {tid} is now "
-                            f"{fmt_rs(e['amount'])} from {e['from']} to {e['to']} (files were added or changed). The "
-                            "confirmation is not used; the payment is proposed again.",
+                            f"The payment{utr} was confirmed as a victim's payment "
+                            f"({fmt_rs(was.get('amount_paise', 0))} from {self._party(was.get('from_entity'))} to "
+                            f"{self._party(was.get('to_entity'))}), but it is now {self._where(e)} (files were added "
+                            "or changed). The confirmation is not used; the payment is proposed again.",
                             "a file added later printed the same reference", "Confirm the victims' payments again.",
                             expected=was, observed=now, transfer_ids=[tid])
         order = [e["tid"] for e in sorted(self.tx, key=lambda x: (x["ts"], x["row"], x["tid"]))]
         missing = sorted(t for t in confirmed if t not in self.ids)
         if missing:
+            said = [f"UTR {confirmed[t]['utr']}" if confirmed[t].get("utr") else
+                    f"{fmt_rs(confirmed[t].get('amount_paise', 0))} from {self._party(confirmed[t].get('from_entity'))}"
+                    for t in missing]
             self._check(CheckCode.SEED_TOTAL_MISMATCH, Severity.warn,
-                        f"Payment(s) {', '.join(missing)} were confirmed as victims' payments but are no longer in the "
+                        f"Payment(s) {', '.join(said)} were confirmed as victims' payments but are no longer in the "
                         "trail (a file was changed or removed); they are not used.",
                         "the files were read again and the payment changed", "Confirm the victims' payments again.",
                         transfer_ids=missing)
@@ -876,8 +918,8 @@ class _Trail:
             acks = list(dict.fromkeys(ack for _, ack, *_ in named))
             if len(acks) > 1:
                 self._check(CheckCode.AMBIGUOUS_MATCH, Severity.warn,
-                            f"{tid} ({fmt_rs(named[0][4]['amount'])} from {named[0][4]['from']}) is named by "
-                            f"complaints {', '.join(acks)}; it is not proposed for either. "
+                            f"The payment {self._named(named[0][4])} is named by complaints {', '.join(acks)}; it is "
+                            "not proposed for either. "
                             + ("It stays confirmed as decided." if tid in confirmed else ""),
                             "two complaints about one payment, or a wrong UTR in one of them",
                             "Say whose payment it is (confirm it for that victim).",
@@ -889,8 +931,9 @@ class _Trail:
                 continue
             self._check(CheckCode.SEED_PROPOSED, Severity.info,
                         f"{label}'s payment of {fmt_rs(o.amount_paise)} {_when(o)} (UTR {o.utr or 'not printed'}) is "
-                        f"{e['tid']}, from {e['from']} to {e['to']}, found by {e['how']}. Confirm it as {label}'s "
-                        "disputed payment so the split follows it.",
+                        f"the payment {self._where(e)}"
+                        + (f" (UTR {e['utr']})" if e["utr"] and e["utr"] != o.utr else "")
+                        + f", found by {e['how']}. Confirm it as {label}'s disputed payment so the split follows it.",
                         f"the complaint (acknowledgement {ack}) names this payment",
                         "Confirm it, or reject it if it is not the complainant's payment.",
                         expected={"victim_id": vid, "ack": ack},
@@ -966,6 +1009,20 @@ class _Trail:
             return Category.interest, RowClass.unrelated, 0.8
         return Category.other_credit, RowClass.genuine, 0.5         # money from outside the case: officer confirms
 
+    def _cite_reversals(self) -> None:
+        """A reversed payment cites the credit that gave it back as well as its debit (app check 2: the payment
+        cited statement line 15 only, not the reversal on line 17). The credit is not a payment of its own and
+        does not join the payment's rows, so its category still follows the debit's."""
+        used = {oid for e in self.tx for oid in e["obs"]}
+        back = {o.reversal_pair_id: o for o in self.stmt_rows
+                if o.reversal_pair_id and o.direction == Direction.credit and o.obs_id not in used}
+        for e in self.tx:
+            for o in [r for r in e["rows"] if r.reversal_pair_id and r.direction == Direction.debit]:
+                c = back.pop(o.reversal_pair_id, None)
+                if c is not None:
+                    e["obs"].append(c.obs_id)
+                    e["sources"].append(c.source)
+
     # ------------------------------------------------------------ build
 
     def build(self):
@@ -985,6 +1042,7 @@ class _Trail:
         for o in self.stmt_rows:
             if o.exit_type is None and not o.utr:
                 self._statement_only(o)
+        self._cite_reversals()
         plan, victims_by_acct = self._victims()
         entities = self._entities(victims_by_acct)
         victims = self._victim_records(plan)
@@ -1010,13 +1068,15 @@ def run(observations: list[Observation], db, stored: dict[str, Observation] | No
     t = _Trail(db.case_id, db.revision(), observations, db.get("case_meta", db.case_id), db.latest_decisions(),
                db.all("statements") if statements is None else statements)
     entities, transfers, victims, checks = t.build()
+    changed = []
     for o in observations:
         if o.kind == ObservationKind.statement:
             cat, cls, conf = t.categories.get(o.obs_id, (None, None, None))
             r = (stored or {}).get(o.obs_id, o)
             if (r.category, r.row_class, r.row_class_conf) != (cat, cls, conf):
-                db.put("observations", r.obs_id,                 # stays in the reading's group
-                       r.model_copy(update={"category": cat, "row_class": cls, "row_class_conf": conf}), group="read")
+                changed.append((r.obs_id, r.model_copy(update={"category": cat, "row_class": cls,
+                                                               "row_class_conf": conf})))
+    db.put_many("observations", changed, group="read")              # stays in the reading's group, one commit
     db.replace("entities", [(e.entity_id, e) for e in entities], group="trail")
     db.replace("transfers", [(x.transfer_id, x) for x in transfers], group="trail")
     db.replace("victims", [(v.victim_id, v) for v in victims], group="trail")

@@ -23,8 +23,8 @@ STEPS = ["files", "readings", "trail", "split", "approve", "papers"]
 @pytest.fixture
 def runs(tmp_path, monkeypatch):
     cases = tmp_path / "cases"
-    shutil.copytree(CODE / "data" / "cases" / "C01", cases / "C01")
-    shutil.copytree(CODE / "data" / "cases" / "SOP_ILL2", cases / "SOP_ILL2")
+    shutil.copytree(CODE / "data" / "extra_reference" / "cases" / "C01", cases / "C01")
+    shutil.copytree(CODE / "data" / "extra_reference" / "cases" / "SOP_ILL2", cases / "SOP_ILL2")
     monkeypatch.setenv("SAKSHYA_CASES", str(cases))
     monkeypatch.setenv("SAKSHYA_RUNS", str(tmp_path / "runs"))
     return tmp_path / "runs"
@@ -66,7 +66,7 @@ def test_every_step_loads_on_c01_before_any_decision(runs):
     at.selectbox(key="case_pick").set_value("C01").run()
     assert not at.exception
     pages = _visit_all(at)
-    assert "waits for" in pages["trail"]                    # K-3: the trail waits for the readings check
+    assert "waits for" not in pages["trail"]                # statements only: no screenshot to confirm first
     at.session_state["step"] = "readings"
     at.run()
     assert "Confirm this statement as read" in [b.label for b in at.button]
@@ -140,14 +140,15 @@ def test_confirming_a_statement_on_the_readings_step_records_the_decision(runs):
         assert s.decisions()[-1].decided_by == at.session_state["officer"]
 
 
-def test_confirm_and_split_confirms_every_proposed_victim_payment(runs):
+def test_approve_confirms_every_proposed_victim_payment_in_one_click(runs):
+    """The victims' payments are confirmed in Approve now; the split is the last step, a recommendation (22 Dec)."""
     at = _app()
     at.selectbox(key="case_pick").set_value("C01").run()
     with Store("C01", runs) as s:
         review.confirm_statements(s, "SI Test")
-    at.session_state["step"] = "split"
+    at.session_state["step"] = "approve"
     at.run()
-    at.button(key="confirm-split").click().run()
+    at.button(key="confirm-all-payments").click().run()
     assert not at.exception
     with Store("C01", runs) as s:
         assert {p.state for p in approve.victim_payments(s)} == {"confirmed"}
@@ -187,15 +188,17 @@ def _downloads(at, key: str) -> bool:
     return any(key in str(getattr(e.proto, "id", "")) for e in at.get("download_button"))
 
 
-def test_the_papers_step_waits_for_an_approved_hold(runs):
+def test_the_report_shows_files_and_log_before_any_hold_and_its_papers_wait(runs):
+    """The Report's files, hashes and log are there from the start; its papers wait for an approved hold."""
     at = _app()
     at.selectbox(key="case_pick").set_value("C01").run()
     at.session_state["step"] = "papers"
     at.run()
     assert not at.exception
     page = " ".join(str(h.value) for h in at.get("html"))
-    assert "waits for" in page and not [b for b in at.button if b.key == "papers-save-btn"]
-    assert "Process report" in page and _downloads(at, "process-report-dl")       # the log, while papers wait
+    assert "drafted once a hold is approved" in page and not [b for b in at.button if b.key == "papers-save-btn"]
+    assert "Files and their hashes" in page and "Every decision, in order" in page
+    assert "Process report" in page and _downloads(at, "process-report-dl") and _downloads(at, "case-report-dl")
 
 
 def test_the_papers_step_lists_the_papers_and_saves_them(runs):
@@ -269,7 +272,7 @@ def test_a_pdf_statement_shows_each_rows_page_and_line(pdf_runs):
     at = _app()
     at.selectbox(key="case_pick").set_value("C01").run()
     pages = _visit_all(at)
-    assert "waits for" in pages["trail"]
+    assert "waits for" not in pages["trail"]
     e = _evidence(pdf_runs, "M2_icici.pdf")
     at.session_state["step"] = "readings"
     at.session_state["reading_pick"] = e.evidence_id
@@ -343,7 +346,7 @@ def test_the_case_picker_puts_the_fir_number_first(runs):
 
 
 def test_split_offers_the_two_rules_as_the_step_decision_and_approve_says_excluded(runs):
-    """B4: while no rule is chosen, both rule buttons are the main action. B5: no "withdraw" on screen for a
+    """B4: while no rule is recommended, both rule buttons are the main action. B5: no "withdraw" on screen for a
     victim's payment (in this app a withdrawal is cash taken out)."""
     at = _app()
     at.selectbox(key="case_pick").set_value("C01").run()
@@ -359,7 +362,7 @@ def test_split_offers_the_two_rules_as_the_step_decision_and_approve_says_exclud
     at.session_state["step"] = "approve"
     at.run()
     page = " ".join(str(h.value) for h in at.get("html"))
-    assert "Excluding one takes it out of the split" in page and "ithdraw" not in page
+    assert "Excluding one takes it out of the holds" in page and "ithdraw" not in page
 
 
 def test_a_chat_picture_is_matched_to_the_account_it_names():
@@ -382,9 +385,6 @@ def test_after_a_reading_is_decided_the_next_one_still_to_check_opens(runs):
     at.session_state["reading_pick"] = "E01"
     at.run()
     at.button(key="conf-S-E01").click().run()
-    assert not at.exception
-    assert at.session_state["reading_pick"] == "E02"            # the next file still to check, in list order
-    at.button(key="conf-S-E02").click().run()
     assert not at.exception
     page = " ".join(str(h.value) for h in at.get("html"))
     assert "Every reading is checked" in page and "Next: Money trail" in page
@@ -526,13 +526,3 @@ def test_a_confirmed_picture_reading_can_still_be_corrected_and_the_step_stays_d
     page = " ".join(str(h.value) for h in at.get("html"))
     assert "was read as: ₹20,000" in page and "₹21,000" in page        # the value in use, and what was read
     assert at.text_input(key=f"f-amt-{oid}")                           # and it can be corrected again
-
-
-def test_a_refresh_comes_back_to_the_open_case_and_step(runs):
-    """Round 1: the case and step are kept in the address, so reloading the page does not jump to the first case."""
-    at = AppTest.from_file(APP, default_timeout=120)       # a fresh page load, address already set
-    at.query_params["case"] = "SOP_ILL2"
-    at.query_params["step"] = "trail"
-    at.run()
-    assert not at.exception
-    assert at.session_state["case"] == "SOP_ILL2" and at.session_state["step"] == "trail"

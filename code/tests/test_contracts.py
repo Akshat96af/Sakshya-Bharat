@@ -1,4 +1,5 @@
-"""Tests for sakshya_trail.contracts (CONTRACTS v2.3; the v2.3 additions also in test_contracts_v23.py).
+"""Tests for sakshya_trail.contracts (CONTRACTS v2.4; the v2.3 additions also in test_contracts_v23.py, the v2.4
+additions at the end of this file).
 
 Expected values here are written by hand from context/project/CONTRACTS.md and from the SOP
 Annexure V Illustration 2 table (printed page 96 of 98); none is computed with the code under test.
@@ -90,7 +91,7 @@ FIELDS = {
     "Source": "evidence_id file sha256 page sheet row line_start line_end bbox",
     "TimeRef": "evidence_id column row",
     "Evidence": "evidence_id case_id file stored_path sha256 size_bytes added_at kind kind_conf kind_by "
-                "status exif_json",
+                "status exif_json dhash",
     "Statement": "statement_id evidence_id owner_acct bank period_start period_end opening_balance_paise "
                  "closing_balance_paise row_count layout",
     "Observation": "obs_id case_id kind statement_owner claim_payer_upi claim_payer_acct direction utr "
@@ -152,13 +153,13 @@ FIELDS = {
 }
 
 # Fields that may be left out: the `|null` fields of CONTRACTS, plus legal_basis (CONTRACTS gives its default)
-# and AccountSplit.assumed_via (v2.3, defaults to [] so v2.2 stores still load).
+# AccountSplit.assumed_via (v2.3, defaults to [] so v2.2 stores still load) and Evidence.dhash (v2.4, null).
 # Everything else is required ("every other field is required"), lists and dicts included.
 OPTIONAL = {
     "CaseMeta": "display_name zero_fir cnr legal_basis",
     "Source": "page sheet row line_start line_end bbox",
     "TimeRef": "column row",
-    "Evidence": "kind kind_conf kind_by exif_json",
+    "Evidence": "kind kind_conf kind_by exif_json dhash",
     "Statement": "opening_balance_paise closing_balance_paise",
     "Observation": "statement_owner claim_payer_upi claim_payer_acct direction utr amount_paise ts "
                    "counterparty_raw counterparty_upi counterparty_acct ts_ref value_date balance_after_paise "
@@ -230,7 +231,7 @@ ENUMS = {
     "HoldCandidateStatus": "proposed approved rejected stale",
     "PaperType": "s106_notice seizure_report_magistrate s63_part_a s107_application s94_notice "
                  "next_bank_notice mrm_restoration_note io_report_to_court grievance_reply "
-                 "chargesheet_annexure lok_adalat_list case_diary process_report",
+                 "chargesheet_annexure lok_adalat_list case_diary process_report hold_release_request",
     "DraftStatus": "draft provisional stale",
     "LegalBasis": "s106_seizure s107_attachment",
     "Actor": "system officer",
@@ -251,15 +252,15 @@ def test_check_codes_include_the_five_named_in_contracts():
     assert all(m.value == m.value.upper() for m in c.CheckCode)
 
 
-# CONTRACTS v2.2 "Codes" line, in its order (reading, trail, split, system).
+# CONTRACTS "Codes" line (v2.2, with the v2.4 additions), in its order (reading, trail, split, system).
 CHECK_CODES = (
     "BALANCE_BREAK HASH_CHANGED FILE_KIND_UNSURE FILE_UNREADABLE PASSWORD_PENDING UNKNOWN_LAYOUT "
     "AI_VALUE_NOT_IN_SOURCE OCR_LOW_CONFIDENCE DUPLICATE_FILE STATEMENT_OVERLAP PERIOD_NOT_COVERED "
-    "DATE_ONLY_ORDER OVERDRAFT OPENING_BALANCE_ASSUMED "
+    "DATE_ONLY_ORDER OVERDRAFT OPENING_BALANCE_ASSUMED PICTURE_EDIT_SIGNS PICTURE_REUSED "
     "CLAIM_NOT_FOUND CLAIM_MISMATCH TIME_GAP REPORT_ROW_NO_STATEMENT UTR_NEAR_MISS AMOUNT_MISMATCH "
     "ACCOUNT_MISMATCH SOURCES_DISAGREE MASKED_ACCOUNT_PARTIAL REVERSED_OR_FAILED REVERSAL_UNPAIRED "
     "AMBIGUOUS_MATCH LOOP_DETECTED NOT_IN_REPORT LAYER_INFERRED SEED_PROPOSED SEED_TOTAL_MISMATCH "
-    "PAID_BACK_TO_VICTIM "
+    "PAID_BACK_TO_VICTIM UTR_CLAIMED_TWICE "
     "CONSERVATION_BREAK HOLD_ABOVE_BALANCE SHARE_ABOVE_LOSS SHARES_ABOVE_FROZEN BALANCE_GAP SHARE_CAPPED "
     "OTHER_MONEY VICTIM_PAYMENT_NOT_SEED TIE_ORDER_CHANGES_SHARE REPORT_HOLD_DIFFERS DISPUTED_VS_COMPUTED "
     "ACCOUNT_IN_OTHER_CASE "
@@ -637,6 +638,74 @@ def test_self_checks_still_catch_a_broken_split_under_python_dash_o():
     r = subprocess.run([sys.executable, "-O", "-c", code], cwd=CODE_DIR, capture_output=True, text=True,
                        timeout=120)
     assert "largest_remainder" in r.stdout, r.stdout + r.stderr
+
+
+# ---------------------------------------------------------------- v2.4 additions (build brief of 23 Dec, section 1)
+
+V23_EVIDENCE = {"evidence_id": "E07", "case_id": "C01", "file": "UPI-02.png",
+                "stored_path": "runs/C01/evidence/E07_UPI-02.png", "sha256": SHA, "size_bytes": 48213,
+                "added_at": "2026-11-14T10:32:05+05:30", "kind": "screenshot", "kind_conf": 1.0,
+                "kind_by": "structure", "status": "ok", "exif_json": None}       # a v2.3 record: no dhash
+
+
+def test_version_is_2_4():
+    assert c.CONTRACTS_VERSION == "2.4"
+
+
+def test_the_three_new_check_codes_exist_with_their_contract_names():
+    assert c.CheckCode.PICTURE_EDIT_SIGNS == "PICTURE_EDIT_SIGNS"
+    assert c.CheckCode.PICTURE_REUSED == "PICTURE_REUSED"
+    assert c.CheckCode.UTR_CLAIMED_TWICE == "UTR_CLAIMED_TWICE"
+
+
+@pytest.mark.parametrize("code", ["PICTURE_EDIT_SIGNS", "PICTURE_REUSED", "UTR_CLAIMED_TWICE"])
+def test_a_warn_check_with_a_new_code_validates_and_round_trips(code):
+    k = c.Check.model_validate({**sample(c.Check).model_dump(), "code": code, "severity": "warn"})
+    assert k.code == c.CheckCode(code) and k.severity == c.Severity.warn
+    assert c.Check.model_validate_json(k.model_dump_json()) == k
+
+
+def test_hold_release_request_is_a_paper_type():
+    assert c.PaperType.hold_release_request == "hold_release_request"
+    d = c.Draft.model_validate({**sample(c.Draft).model_dump(), "paper_type": "hold_release_request"})
+    assert d.paper_type == c.PaperType.hold_release_request
+
+
+def test_evidence_dhash_defaults_to_null():
+    assert sample(c.Evidence).dhash is None
+    assert c.Evidence.model_validate(V23_EVIDENCE).dhash is None
+
+
+def test_evidence_dhash_is_16_lowercase_hex_and_round_trips():
+    e = c.Evidence.model_validate({**V23_EVIDENCE, "dhash": "0f1e2d3c4b5a6978"})
+    assert e.dhash == "0f1e2d3c4b5a6978"
+    assert c.Evidence.model_validate_json(e.model_dump_json()) == e
+
+
+@pytest.mark.parametrize("bad", ["", "0F1E2D3C4B5A6978", "0f1e2d3c4b5a697", "0f1e2d3c4b5a69780", "0f1e2d3c4b5a697g",
+                                 1234567890123456])
+def test_evidence_dhash_rejects_anything_else(bad):
+    with pytest.raises(ValidationError):
+        c.Evidence.model_validate({**V23_EVIDENCE, "dhash": bad})
+
+
+def test_a_v23_evidence_record_still_loads_from_json():
+    e = c.Evidence.model_validate_json(json.dumps(V23_EVIDENCE))
+    assert e.dhash is None and e.file == "UPI-02.png"
+
+
+def test_an_older_sqlite_store_with_evidence_without_dhash_still_loads(tmp_path):
+    from sakshya_trail.store import Store
+    with Store("C01", tmp_path) as db:                    # written the way a v2.3 store wrote it: no dhash key
+        with db.con:
+            db.con.execute("INSERT INTO records VALUES (?, ?, ?, ?)",
+                           ("evidence", "", "E07", json.dumps(V23_EVIDENCE)))
+    with Store("C01", tmp_path) as db:
+        [e] = db.all("evidence")
+        assert e.dhash is None and e.evidence_id == "E07"
+        assert db.get("evidence", "E07") == e
+        db.put("evidence", "E07", e.model_copy(update={"dhash": "0f1e2d3c4b5a6978"}))
+        assert db.get("evidence", "E07").dhash == "0f1e2d3c4b5a6978"
 
 
 # ---------------------------------------------------------------- the module's own self-checks

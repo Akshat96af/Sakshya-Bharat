@@ -43,6 +43,8 @@ from data.build_handmade_cases import (  # noqa: E402
     CASES,
     COMPLAINT_COLUMNS,
     COMPLAINT_TITLE,
+    SHOWN,
+    SHOWN_TRUTH,
     SYNTHETIC,
     TRUTH,
     _exit,
@@ -317,14 +319,14 @@ def _sheet(path: Path, rows: list[list]) -> None:
     _save_xlsx(wb, path)
 
 
-def d3_messy(case_id: str = "D3_MESSY", seed: int = 1) -> None:
+def d3_messy(case_id: str = "4_messy_files", seed: int = 1) -> None:
     """The same fraud as D1_CLEAN, with the files as they often really arrive. Each problem is planted on purpose
     and named in the truth with the check it must raise; the money answer must stay right wherever the files
     allow, and be "up to" where they do not.
     Files: M2's statement is a PDF locked with a password; M3's CSV is saved in UTF-16 (must still be read: a
     decoy); a second M3 file is empty; ICICI's resent M4 file is cut off (damaged); V1's complaint is there twice;
-    a call-record sheet, a KYC sheet and the IO's note sit in other/ (kept, never read as money); one picture is
-    too blurred to read.
+    a call-record sheet, a KYC sheet and the IO's note sit in other/ (kept, never read as money). The photo too
+    blurred to read (P11) moved to 3_distorted_image as "unreadable image.png" (uv, 23 Dec); P11 stays unused.
     Money: M1 prints one balance wrong (16,520.00 for 16,250.00); a 15,000 IMPS from M1 failed and came back
     (moves no money); an unknown sender paid M3 Rs 2,000 after the victim money arrived (other money, never the
     victims'); the bank marks only 20,000 of the 25,000 to M3 as disputed; V1's failed first attempt and V2's
@@ -334,7 +336,7 @@ def d3_messy(case_id: str = "D3_MESSY", seed: int = 1) -> None:
     35,000 that arrived. M3 keeps victim 18,000 (the 2,000 other money and 3,400 own stay apart). Holds: M3 18,000,
     M4 15,500, M1 10,000 exact; M2 up to 9,000. Shares count exact holds only: sequence V1 10,000 + 18,000 =
     28,000, V2 15,500; pro-rata V1 6,000 + 10,800 + 9,300 = 26,100, V2 4,000 + 7,200 + 6,200 = 17,400."""
-    d, src, folder = D, CASES / "D1_CLEAN", CASES / case_id
+    d, src, folder = D, CASES / "D1_CLEAN", SHOWN / case_id      # first built as D3_MESSY; the app lists it
     if folder.exists():
         shutil.rmtree(folder)
     st, comp, other = folder / "statements", folder / "complaints", folder / "other"
@@ -398,12 +400,7 @@ def d3_messy(case_id: str = "D3_MESSY", seed: int = 1) -> None:
         "extra": shots.P("V2", "634312300777", 5000, (*day, 12, 30), d["v2"], None, "SYNTHETIC HOLDER FIFTEEN"),
         "mule": (d["m1"], "BARB0RISHIK", "SYNTHETIC HOLDER ELEVEN", "Bank of Baroda"),
         "banks": {d["v1"]: "SBI", d["v2"]: "HDFC Bank"},
-    }, seed)
-    shots_dir = folder / "screenshots"
-    first = next(s["file"] for s in items if s["file"].startswith("V2_") and "not_in_trail" not in s["file"])
-    from PIL import Image, ImageEnhance, ImageFilter
-    im = Image.open(shots_dir / first).convert("RGB").filter(ImageFilter.GaussianBlur(9))
-    ImageEnhance.Brightness(im).enhance(0.35).save(shots_dir / "V2_photo_unreadable.jpg", quality=60)
+    }, seed, SHOWN, SHOWN_TRUTH)
     kinds, fields, planted = shots.truth_parts(items)
 
     holds = [{"account_or_upi": d[m], "hold_paise": _rs(r), "hold_kind": k}
@@ -416,8 +413,7 @@ def d3_messy(case_id: str = "D3_MESSY", seed: int = 1) -> None:
         # of two copies with the same bytes the app keeps the first by name: "... (1).pdf" sorts before ".pdf"
         file_kinds=[k for k in truth["file_kinds"] if k["file"] in keep or k["file"].startswith(("trail", "compl"))
                     and k["file"] != f"complaints/{d['ack1']}.pdf"]
-        + [{"file": f"complaints/{d['ack1']} (1).pdf", "kind": "ncrp_complaint"},
-           {"file": "screenshots/V2_photo_unreadable.jpg", "kind": "screenshot"}, *kinds],
+        + [{"file": f"complaints/{d['ack1']} (1).pdf", "kind": "ncrp_complaint"}, *kinds],
         row_classes=[{"file": "statements/M1_bob.pdf", "row": _printed_line(m1, t), "class": k} for t, k in (
             ("INT.PD:01-09-2026 TO", "unrelated"), (f"UPI/CR/{d['utr1']}/", "trail"),
             (f"NEFT/CR/{d['utr2']}/", "trail"), (f"IMPS/DR/{d['utr_m2']}/", "trail"),
@@ -446,22 +442,22 @@ def d3_messy(case_id: str = "D3_MESSY", seed: int = 1) -> None:
                 ("empty_file", "statements/M3_yes_part2.csv", "FILE_KIND_UNSURE", False),
                 ("note_not_a_record", "other/IO_note.txt", "FILE_KIND_UNSURE", False),
                 ("money_from_unknown_sender", "statements/M3_yes.csv", "OTHER_MONEY", False),
-                ("picture_too_blurred", "screenshots/V2_photo_unreadable.jpg", "OCR_LOW_CONFIDENCE", False),
+                (None, None, None, None),     # P11, the blurred photo: moved to 3_distorted_image (uv, 23 Dec)
                 ("csv_saved_in_utf16", "statements/M3_yes.csv", "UNKNOWN_LAYOUT", True),
                 ("call_record_sheet", "other/CDR_9300731695.xlsx", "FILE_KIND_UNSURE", True),
                 ("kyc_sheet", "other/KYC_M1_bank_of_baroda.xlsx", "FILE_KIND_UNSURE", True),
-            ], 1)]],
+            ], 1) if kind]],
     )
     _write_case(case_id, _meta(case_id, "0303", "2026-12-10", [d["ack1"], d["ack2"]],
-                               "Part-time task job fraud, files as they arrived (locked, damaged, doubled), "
-                               "FIR 0303/2026"), truth)
+                               "4th messy files: part-time task job fraud, files as they arrived (locked, damaged, "
+                               "doubled), FIR 0303/2026"), truth, SHOWN, SHOWN_TRUTH)
 
 
 if __name__ == "__main__":
     d1_clean()
     d2_gap()
     d3_messy()
-    for case in ("D1_CLEAN", "D2_GAP", "D3_MESSY"):
-        for p in sorted((CASES / case).rglob("*")):
+    for folder in (CASES / "D1_CLEAN", CASES / "D2_GAP", SHOWN / "4_messy_files"):
+        for p in sorted(folder.rglob("*")):
             if p.is_file():
-                print(p.relative_to(CASES))
+                print(p.relative_to(folder.parents[1]))
