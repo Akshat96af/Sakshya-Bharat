@@ -1,5 +1,5 @@
-# Extras (after M2, CONTRACTS v2.1 "Draft" formats): paper downloads. Install with: setup.ps1 -WithExtras
+# Extras: only for rebuilding the synthetic PDF cases and one PDF test. Install with: setup.ps1 -WithExtras
 # Same rules as requirements.txt: exact versions, sub-dependencies frozen in constraints.txt.
 
 # python-docx (Word versions of the drafted papers) is in requirements.txt since 23 Dec: Word files are read too.
-reportlab==5.1.3     # PDF versions of the same papers, without needing Word or LibreOffice
+reportlab==5.1.3     # writes test PDFs (data/build_demo_cases.py, tests/test_pdf_reading.py); the app makes no PDF papers

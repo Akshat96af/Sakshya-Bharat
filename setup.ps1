@@ -4,7 +4,7 @@ Sakshya-Trail: one-time setup for a fresh copy of the project (Windows 10/11).
 HOW TO RUN (open PowerShell in the project folder, then type):
     powershell -ExecutionPolicy Bypass -File .\setup.ps1
 Options:
-    -WithExtras   also install the Word/PDF paper libraries (requirements-extras.txt)
+    -WithExtras   also install reportlab, used only to rebuild the synthetic PDF cases (requirements-extras.txt)
     -SkipModel    do not download the local AI model
 
 What it does, step by step (each step explains itself as it runs):
@@ -222,19 +222,19 @@ if (-not $PackagesOk) {
 
 # ---------------------------------------------------------------- 6. Graphviz
 Show-Step 'Step 6 of 8: Graphviz'
-Show-Info 'Draws the money trail as a picture file for exports. (The on-screen graph draws in the browser without it.)'
+Show-Info 'Optional. The app does not run it: the browser draws the money trail and saves it as SVG or PNG.'
 $dot = Find-Tool 'dot' @("$env:ProgramFiles\Graphviz\bin\dot.exe", "${env:ProgramFiles(x86)}\Graphviz\bin\dot.exe")
 if ($dot) {
     $ver = (& $dot -V 2>&1 | Select-Object -First 1)
     if ($LASTEXITCODE -eq 0) { Add-Result 'Graphviz' $true "$ver" }
     else { Add-Result 'Graphviz' $false "dot was found ($dot) but did not run (exit $LASTEXITCODE). Reinstall: winget install -e --id Graphviz.Graphviz" }
 } else {
-    Add-Result 'Graphviz' $false 'Not found (needed only for picture exports). Install: winget install -e --id Graphviz.Graphviz'
+    Add-Result 'Graphviz' $false 'Not found (optional; the app does not use it). Install: winget install -e --id Graphviz.Graphviz'
 }
 
 # ---------------------------------------------------------------- 7. Ollama + model
 Show-Step 'Step 7 of 8: Ollama (local AI) and the qwen3-vl:2b model'
-Show-Info 'Reads complaint text on this PC with no internet. Models are large, so they go on the E: drive when there is one.'
+Show-Info 'Optional second reader for screenshots, on this PC with no internet. Models are large, so they go on the E: drive when there is one.'
 $ModelsDir = $null
 $JustSet = $false
 $current = [Environment]::GetEnvironmentVariable('OLLAMA_MODELS', 'User')
@@ -303,7 +303,7 @@ if (-not $ollama) {
             if ($tags) { $names = @($tags.models | ForEach-Object { $_.name }) }
             if ($names -contains 'qwen3-vl:2b') {
                 $manifest = $null
-                if ($ModelsDir) { $manifest = Join-Path $ModelsDir 'manifests\registry.ollama.ai\library\qwen2.5\3b' }
+                if ($ModelsDir) { $manifest = Join-Path $ModelsDir 'manifests\registry.ollama.ai\library\qwen3-vl\2b' }
                 if ($manifest -and -not (Test-Path $manifest)) {
                     Add-Result 'Model qwen3-vl:2b' $false ("Available, but not stored in $ModelsDir (Ollama was started before " +
                         'OLLAMA_MODELS was set). Quit Ollama from the tray, run setup again.')

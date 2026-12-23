@@ -3,8 +3,9 @@
     python data/build_deep_layers_case.py      (from code/)
 
 The case is not written to data/cases/: it goes to data/incoming/6_deep_layers/ (complaints/, statements/,
-trail_report/, screenshots/) with no case_meta.json. The website's "Open a new case" lists the folders in
-data/incoming/, asks the officer for the FIR details, writes case_meta.json and copies the folder into data/cases/.
+trail_report/, screenshots/) with no case_meta.json. On the website, "Open a new case" opens the browser's folder
+picker; the officer picks this folder, types the FIR details, and the site writes case_meta.json and copies the files
+into data/cases/ (web/incoming.py).
 What the officer should type is kept in data/truth/6_deep_layers.case_meta.json (a valid CaseMeta).
 
 What the case carries, on a trail drawing of 10 boxes (3 victims, 5 mule accounts, 2 exits; the website draws a trail

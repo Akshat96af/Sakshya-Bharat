@@ -1,11 +1,11 @@
 # Sakshya-Trail: runtime and dev dependencies. Python 3.12 only.
 # Exact versions, installed together into a fresh .venv on Windows 11 + Python 3.12.10 (17 Dec 2026)
 # with the contract self-checks passing. Sub-dependencies are frozen in constraints.txt; setup.ps1
-# installs with both files so every laptop gets the same set. Paper downloads: requirements-extras.txt.
+# installs with both files so every laptop gets the same set. Test-fixture PDFs: requirements-extras.txt.
 # Adding a library: say why in the journal, then regenerate constraints.txt (see its header).
 
 pydantic==2.14.4     # shared data shapes (contracts.py): enums, integer paise, +05:30 times, JSON round-trip
-streamlit==1.68.0    # the officer's six screens on localhost; works with the network off
+streamlit==1.68.0    # the code/app screens; the officer website (code/web) reuses their modules
 pdfplumber==0.11.11  # rows from text-PDF bank statements; brings pypdfium2, which renders pages for the source viewer
 openpyxl==3.1.5      # reads the trail report and Excel statements; writes the case workbook
 pillow==13.0.0       # images: EXIF at intake, clean-up before OCR, highlight boxes in the source viewer
@@ -13,9 +13,9 @@ pytesseract==0.3.13  # calls the local Tesseract OCR (English + Hindi): scans, a
 paddlepaddle==3.2.2  # PaddleOCR's engine, CPU. 3.3.1 crashes on Windows with oneDNN on and is ~4x slower with it off (measured 18 Dec)
 paddleocr==3.4.1     # screenshot OCR (PP-OCRv5 mobile models in models/ocr); newest that fits numpy 2.5.5: 3.5-3.8 need numpy < 2.4
 paddlex==3.4.3       # PaddleOCR's model runner, the version paddleocr 3.4.1 was proven with; reads models only from models/ocr
-graphviz==0.21       # builds the money-trail graph (DOT text) that st.graphviz_chart draws in the browser
-networkx==3.7        # trail graph analysis: layers, loops, reachability, fan-out
-requests==2.34.2     # talks to the local Ollama server, the offline AI fallback; no cloud calls
+graphviz==0.21       # not imported by the code now (app/graph.py writes DOT text itself); setup.ps1 checks it
+networkx==3.7        # not imported by the code now (trail.py works without it); setup.ps1 checks it
+requests==2.34.2     # not imported by the code now (vlm.py calls Ollama with urllib); setup.ps1 checks it
 pytest==9.2.0        # tests: SOP Annexure V acceptance tests, split invariants, one check per module
 pillow-heif==1.9.0   # opens iPhone photos (HEIC/HEIF) a victim sends; Pillow cannot by itself
 xlrd==2.0.2          # reads old Excel .xls statements banks still send; openpyxl reads only .xlsx

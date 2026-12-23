@@ -1034,7 +1034,7 @@ def _utr_claimed_twice(claims_now: list[Observation], transfers: list[Transfer],
 
 # Fingerprints (common.dhash) at most this many bits apart are near. Tuned on the dev pairs only
 # (data/ocr/dhash_eval.py on synth/tampered/dev + synth/dev): every copy the values can judge was within 7 bits, so 7
-# plus one bit of margin. The table and the unseen score: docs/features/wp3-fingerprint.md.
+# plus one bit of margin. The table and the unseen score: docs/features/reused-pictures.md.
 REUSE_DISTANCE = 8
 _FIELDS = ("utr", "amount_paise")
 _FIELD_WORDS = {"utr": "UTR", "amount_paise": "amount"}

@@ -88,7 +88,7 @@ It runs the full test suite and an OCR self-test, then opens the officer website
 **Sign in** with one of the two synthetic demo officers already listed on the sign-in page
 (password `trail-demo-2026`).
 
-Options: `setup.ps1 -WithExtras` installs the PDF paper library; `setup.ps1 -SkipModel` skips the local AI model;
+Options: `setup.ps1 -WithExtras` installs reportlab, used only to rebuild the synthetic PDF cases; `setup.ps1 -SkipModel` skips the local AI model;
 `run_demo.ps1 -NoApp` runs the checks only. Full details: [docs/setup.md](docs/setup.md).
 
 ## Sample cases
