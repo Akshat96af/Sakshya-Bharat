@@ -8,7 +8,7 @@
 | Institution | Graphic Era (Deemed to be University), Dehradun |
 | Event | Surakshit Bharat Innovation Challenge, grand finale, 22–23 December 2026 |
 | Theme | AI-Powered Tools to Analyse Digital Evidence |
-| Repository | `Akshat96af/Sakshya-Bharat` (MIT License) |
+| Repository | https://github.com/Akshat96af/Sakshya-Bharat (MIT License) |
 
 ---
 
@@ -20,7 +20,8 @@ Courts increasingly set aside holds on whole accounts and expect a hold limited 
 Magistrate. Today this is done by hand in spreadsheets, from the CFCFRMS money-trail report (the trail report), bank
 statements in many formats, complaints and payment screenshots.
 
-Sakshya-Trail is an offline tool for one office computer. It takes these files in as evidence, hashes them, reads
+Sakshya-Trail is an offline tool that runs entirely on a single computer at the police station, with no internet
+connection and no case data sent outside. It takes these files in as evidence, hashes them, reads
 them, rebuilds and checks the money trail, and divides the held money among victims under both rules of the Ministry
 of Home Affairs (MHA) Standard Operating Procedure. It then drafts the hold notices, the report to the Magistrate and
 the evidence register for the certificate under Section 63 of the Bharatiya Sakshya Adhiniyam (BSA). AI is used only
@@ -29,10 +30,10 @@ languages, an optional local vision model as a second reader, and checks for edi
 component decides a match, a hold or a share. The officer confirms every reading and approves every hold, and every
 figure links back to the file, page and row it came from.
 
-On twelve synthetic test cases with hand-made answer keys, the tool identified 111/111 files, found 64 of 65 transfers
-with no false ones, reproduced both worked illustrations of the MHA SOP to the rupee, caught 21/21 planted problems and
-got 41 of 42 holds right under each rule. Its main measured gap is a bank statement split across two spreadsheet sheets,
-which it flags but does not read.
+Tested on twelve synthetic cases with hand-made answer keys, the tool recognised every file, found all but one money
+transfer without inventing any, reproduced both worked examples of the MHA SOP to the rupee, flagged every problem
+planted in the test data, and got the hold amount right for all but one account under each rule. That one miss comes
+from a bank statement split across two spreadsheet sheets, which the tool flags but does not yet read.
 
 ---
 
@@ -71,7 +72,7 @@ claimed twice. The officer needs a result they can defend line by line.
 ### 1.4 User
 
 An officer at a district cyber crime police station, working one FIR with a few victims and several mule accounts, on
-a single office computer that may not have reliable internet and must not send case data outside.
+the station's own computer, which may not have reliable internet and must keep case data on the premises.
 
 ---
 
@@ -120,7 +121,10 @@ flowchart LR
 
 ## 4. System design
 
-The full module map is in [architecture.md](architecture.md).
+Figure 2 shows how the parts fit together: the officer's website, the local web server, and the engine with its
+processing steps, from intake to papers.
+
+![Figure 2. Sakshya-Trail architecture: the officer's website, the local web server and the engine.](architecture.svg)
 
 ### 4.1 Intake and integrity
 
@@ -246,29 +250,33 @@ on an Intel Core i7-12650H laptop, CPU only, without the optional second reader 
 
 ### 7.2 Results on twelve cases
 
-| Measure | Result |
-|---|---|
-| File kinds identified | 111/111 |
-| Transfers found (precision / recall) | 64/64 / 64/65 |
-| Accounts: class and layer | 75/76 |
-| Victim payments proposed | 28/28 |
-| Holds, sequence rule / pro-rata rule | 41/42 / 41/42 |
-| Shares, sequence rule / pro-rata rule | 26/28 / 26/28 |
-| SOP Annexure V illustrations reproduced | 2/2 |
-| Planted problems caught / decoys left alone | 21/21 / 4/4 |
-| Screenshot values read | 153/185 (83%) |
-| Sources that resolve to the file's hash | 314/314 |
-| Time, all twelve cases, files to split | 30 s |
+Each result is given as the number correct out of the total, with what it means.
+
+| Measure | Result | What it means |
+|---|---|---|
+| File kinds identified | 111 of 111 | Every file was recognised correctly as a statement, trail report, complaint, screenshot or other file. |
+| Transfers reported that are real (precision) | 64 of 64 | Every money transfer the tool reported was a real one; it invented none. |
+| Real transfers found (recall) | 64 of 65 | The tool found all but one transfer. The one it missed is in the two-sheet statement (section 7.4). |
+| Account role and layer | 75 of 76 | All but one account got the right role (victim, mule, cash-out point and so on) and the right place in the chain. |
+| Victim payments proposed | 28 of 28 | The tool found every victim's payment and put it to the officer to confirm. |
+| Hold amounts, under each SOP rule | 41 of 42 | The amount to hold was right to within Rs 1 for all but one account, under both rules. |
+| Victim shares, under each SOP rule | 26 of 28 | Each victim's share of the held money was right except for two, and both come from the same two-sheet statement. |
+| SOP worked examples reproduced | 2 of 2 | Both worked illustrations in Annexure V of the MHA SOP gave exactly the published figures. |
+| Planted problems caught | 21 of 21 | Every problem deliberately planted in the test cases was flagged. |
+| Decoys left alone | 4 of 4 | None of the decoys, made to look like problems, raised a false alarm. |
+| Screenshot values read | 153 of 185 (83%) | The UTR, amount, payer, payee and time read from screenshots. The rest were left blank for the officer, never guessed. |
+| Values traced to their source | 314 of 314 | Every payment and check links back to the exact file it came from, confirmed by that file's SHA-256 hash. |
+| Processing time | 30 seconds | All twelve cases, from the case files to the split, on one laptop. |
 
 ### 7.3 Feature checks
 
-| Check | Measured on synthetic sets |
-|---|---|
-| Bank hold differs from victim money | 3/3 differing accounts flagged, 0 false flags |
-| One UTR claimed twice | 2/2 planted, 0 false |
-| Reused or edited copy of a receipt (unseen set) | 207/213 re-saved and 407/495 edited copies caught; 0 false flags in 23,953 pairs |
-| Signs of editing (unseen set) | 32/132 edited pictures flagged; 4/72 clean pictures falsely flagged |
-| Line-printer statement (case 7) | 439/439 rows read; holds and shares exact under both rules |
+| Check | What it looks for | Result on synthetic sets |
+|---|---|---|
+| Bank hold check | A bank's hold that differs from the victim money in the account | All 3 such accounts flagged, with no false flags |
+| One UTR claimed twice | The same payment reference claimed by different payers or for different amounts | Both planted cases flagged, with no false flags |
+| Reused or edited receipt (unseen set) | A receipt that is a re-saved or edited copy of another | 97% of re-saved copies and 82% of edited copies caught; no false flags among 23,953 pairs of different receipts |
+| Signs of editing (unseen set) | Traces of editing inside a picture | About 1 in 4 edited pictures flagged; 4 of 72 clean pictures wrongly flagged |
+| Line-printer statement (case 7) | A 17-page bank statement printed on a line printer | Every row read; holds and shares exact under both rules |
 
 ### 7.4 What was missed
 
@@ -276,10 +284,10 @@ on an Intel Core i7-12650H laptop, CPU only, without the optional second reader 
    unknown layout and not read. Unless the officer types the rows in, one hold is shown as a ceiling and two victims'
    shares are wrong. This accounts for every money miss in the results.
 2. **Screenshot payer fields**, often masked or split across two text boxes, are the largest group of unread values
-   (17 of 32).
+   (just over half of them).
 3. **Badly degraded pictures** (pixelated or deliberately unreadable) give no values and are flagged.
-4. **Hindi screenshots** lose values without the Hindi model. With it, case 1 was measured at 23/25 values instead of
-   17/25.
+4. **Hindi screenshots** lose values without the Hindi model. With it, 23 of the 25 values in case 1 were read,
+   against 17 without it.
 
 Every screenshot miss is a value left unread, not a wrong value. The signs-of-editing check catches about a quarter of
 edited pictures. It is a prompt to look closer; checking each screenshot against the bank rows remains the main
@@ -327,7 +335,7 @@ how it will perform on real cases.
 ## 11. Conclusion
 
 Sakshya-Trail turns the officer's most error-prone task, attributing mixed victim money across mule accounts and
-stating an exact hold, into a checked, explained and traceable result on an ordinary office computer. It uses AI only
+stating an exact hold, into a checked, explained and traceable result on a standard police-station computer. It uses AI only
 for reading and for warnings, keeps every decision with the officer, and shows the source of every figure. On
 synthetic cases it reproduces the SOP's own worked examples and catches every planted problem. Its measured weak
 points are listed in section 7.4 and are the focus of further work.
@@ -354,8 +362,13 @@ powershell -ExecutionPolicy Bypass -File .\setup.ps1      # one-time setup
 powershell -ExecutionPolicy Bypass -File .\run_demo.ps1   # tests, then the website at http://localhost:8510
 ```
 
-Sign in with a synthetic demo officer (password `trail-demo-2026`). Details: [setup.md](setup.md) and
-[user-guide.md](user-guide.md).
+Requirements: Windows 10 or 11 and Python 3.12. `setup.ps1` also checks for Tesseract OCR with Hindi, creates the
+`.venv`, installs the pinned packages, downloads the OCR models and ends with a PASS/FAIL table. Internet is needed only
+once, for this first setup.
+
+Sign in with one of the synthetic demo officers listed on the sign-in page (password `trail-demo-2026`).
+
+Source code and documentation: https://github.com/Akshat96af/Sakshya-Bharat
 
 ## Appendix B: Check codes used in this report
 

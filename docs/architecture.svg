@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" font-family="Calibri, 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1E6B4F"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5F6670"/>
+    </marker>
+    <style>
+      .lane { fill: #F5F6F5; stroke: #B9C0BB; stroke-width: 1.2; }
+      .lt { font-size: 15px; font-weight: 700; fill: #1E6B4F; }
+      .box { fill: #FFFFFF; stroke: #1E6B4F; stroke-width: 1.6; }
+      .soft { fill: #FFFFFF; stroke: #5F6670; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .store { fill: #EEF5F1; stroke: #1E6B4F; stroke-width: 1.4; }
+      .t { font-size: 14px; font-weight: 700; fill: #1C1F23; text-anchor: middle; }
+      .s { font-size: 11.5px; fill: #3F4650; text-anchor: middle; }
+      .n { font-size: 12px; fill: #5F6670; text-anchor: middle; font-style: italic; }
+      .ln { stroke: #1E6B4F; stroke-width: 1.6; fill: none; }
+      .dl { stroke: #5F6670; stroke-width: 1.3; fill: none; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+
+  <!-- Lane 1: the officer's browser -->
+  <rect class="lane" x="20" y="16" width="960" height="92" rx="6"/>
+  <text class="lt" x="36" y="40">Officer's browser (this computer only)</text>
+  <rect class="box" x="345" y="46" width="310" height="48" rx="5"/>
+  <text class="t" x="500" y="66">Officer's website</text>
+  <text class="s" x="500" y="84">HTML, CSS and JavaScript · five interface languages</text>
+
+
+  <!-- Lane 2: the local web server -->
+  <rect class="lane" x="20" y="140" width="960" height="108" rx="6"/>
+  <text class="lt" x="36" y="164">Local web server (127.0.0.1)</text>
+  <rect class="box" x="110" y="178" width="230" height="52" rx="5"/>
+  <text class="t" x="225" y="199">Sign-in</text>
+  <text class="s" x="225" y="217">salted password hashes</text>
+  <rect class="box" x="385" y="178" width="230" height="52" rx="5"/>
+  <text class="t" x="500" y="199">Open a new case</text>
+  <text class="s" x="500" y="217">from a folder or picked files</text>
+  <rect class="box" x="660" y="178" width="230" height="52" rx="5"/>
+  <text class="t" x="775" y="199">What each step shows</text>
+  <text class="s" x="775" y="217">checks placed on each file and step</text>
+
+
+  <!-- Lane 3: the engine -->
+  <rect class="lane" x="20" y="280" width="960" height="404" rx="6"/>
+  <text class="lt" x="36" y="304">Engine (sakshya_trail)</text>
+  <text class="n" x="720" y="330">Pipeline: runs every step in order, and runs again after every officer decision</text>
+  <line class="ln" x1="96" y1="336" x2="96" y2="368" marker-end="url(#a)"/>
+
+  <!-- pipeline row -->
+  <rect class="box" x="40"  y="370" width="112" height="60" rx="5"/>
+  <text class="t" x="96"  y="395">Intake</text><text class="s" x="96"  y="413">copy + SHA-256</text>
+  <rect class="box" x="173" y="370" width="112" height="60" rx="5"/>
+  <text class="t" x="229" y="395">Sort</text><text class="s" x="229" y="413">by content</text>
+  <rect class="box" x="306" y="370" width="112" height="60" rx="5"/>
+  <text class="t" x="362" y="395">Read</text><text class="s" x="362" y="413">fixed rules</text>
+  <rect class="box" x="439" y="370" width="112" height="60" rx="5"/>
+  <text class="t" x="495" y="395">Money trail</text><text class="s" x="495" y="413">match each hop</text>
+  <rect class="box" x="572" y="370" width="112" height="60" rx="5"/>
+  <text class="t" x="628" y="395">Split</text><text class="s" x="628" y="413">sequence + pro-rata</text>
+  <rect class="box" x="705" y="370" width="112" height="60" rx="5"/>
+  <text class="t" x="761" y="395">Further checks</text><text class="s" x="761" y="413">holds, links</text>
+  <rect class="box" x="838" y="370" width="112" height="60" rx="5"/>
+  <text class="t" x="894" y="395">Papers</text><text class="s" x="894" y="413">Word export</text>
+  <line class="ln" x1="152" y1="400" x2="171" y2="400" marker-end="url(#a)"/>
+  <line class="ln" x1="285" y1="400" x2="304" y2="400" marker-end="url(#a)"/>
+  <line class="ln" x1="418" y1="400" x2="437" y2="400" marker-end="url(#a)"/>
+  <line class="ln" x1="551" y1="400" x2="570" y2="400" marker-end="url(#a)"/>
+  <line class="ln" x1="684" y1="400" x2="703" y2="400" marker-end="url(#a)"/>
+  <line class="ln" x1="817" y1="400" x2="836" y2="400" marker-end="url(#a)"/>
+
+  <!-- below the row -->
+  <rect class="box" x="276" y="476" width="172" height="56" rx="5"/>
+  <text class="t" x="362" y="498">Screenshot OCR</text><text class="s" x="362" y="516">PaddleOCR, Tesseract fallback</text>
+  <line class="ln" x1="362" y1="430" x2="362" y2="474" marker-end="url(#a)"/>
+
+  <rect class="soft" x="282" y="560" width="160" height="48" rx="5"/>
+  <text class="t" x="362" y="580">Second reader</text><text class="s" x="362" y="597">optional, on this computer</text>
+  <line class="dl" x1="362" y1="532" x2="362" y2="558" marker-end="url(#g)"/>
+
+  <rect class="box" x="456" y="476" width="118" height="56" rx="5"/>
+  <text class="t" x="515" y="498">Screenshots</text><text class="s" x="515" y="516">checked as claims</text>
+  <line class="ln" x1="510" y1="430" x2="510" y2="474" marker-end="url(#a)"/>
+
+  <rect class="box" x="590" y="476" width="230" height="56" rx="5"/>
+  <text class="t" x="705" y="498">Officer review and approval</text>
+  <text class="s" x="705" y="516">confirms readings, approves every hold</text>
+  <line class="ln" x1="620" y1="476" x2="540" y2="432" marker-end="url(#a)"/>
+  <line class="ln" x1="790" y1="476" x2="880" y2="432" marker-end="url(#a)"/>
+
+  <!-- store -->
+  <rect class="store" x="40" y="628" width="910" height="40" rx="5"/>
+  <text class="t" x="495" y="653">Case store: one SQLite file per case · hash-chained process log · case data stays on this computer</text>
+  <line class="dl" x1="96" y1="430" x2="96" y2="626" marker-end="url(#g)"/>
+  <!-- connectors drawn last so the panels do not hide them -->
+  <line class="ln" x1="500" y1="98" x2="500" y2="176" marker-start="url(#a)" marker-end="url(#a)"/>
+  <line class="ln" x1="500" y1="230" x2="500" y2="336"/>
+  <line class="ln" x1="500" y1="336" x2="96" y2="336"/>
+</svg>
