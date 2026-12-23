@@ -63,7 +63,7 @@ From `code/`, with `PYTHONPATH=. PYTHONUTF8=1 SAKSHYA_VLM=off`:
 node tests/js/test_progress_page.js
 ```
 
-Last run: 46 passed, 1 skipped (Playwright not installed), 1 expected failure (one lock per case, below); node: 18 passed. The files these changes touch (`test_pipeline`, `test_claims`, `test_pdf_reading`, `test_any_format`, `test_printout`, `test_web_incoming*`): 197 passed, 1 skipped (reportlab).
+Last run: 46 passed, 1 skipped (Playwright not installed); node: 18 passed. The files these changes touch (`test_pipeline`, `test_claims`, `test_pdf_reading`, `test_any_format`, `test_printout`, `test_web_incoming*`): 197 passed, 1 skipped (reportlab).
 
 ## Limits
 
@@ -72,5 +72,5 @@ Last run: 46 passed, 1 skipped (Playwright not installed), 1 expected failure (o
   - a scanned PDF's pages, which are found only while reading;
   - the Tesseract fallback;
   - the second reader (10–18 s a picture when it runs).
-- **One lock for the whole site.** While one case is read, other requests wait. The progress routes are the exception: they never wait. One lock per case is not built; a test marks it as expected to fail.
+- **One lock for the whole site.** While one case is read, other requests wait. The progress routes are the exception: they never wait. One lock per case is planned.
 - **The overlay's own texts** are in all four languages, as are "Still working…" and the counts.

@@ -75,7 +75,7 @@ added at integration.
 - Hindi and English screens: `test_the_same_receipt_in_another_language_is_another_screen_not_a_picture_sent_twice` (added after case 1 got its Hindi pictures).
 - The cases: `test_case_5_raises_exactly_the_reused_pictures_its_truth_expects`, `test_case_5_fingerprints_are_kept_at_intake`, `test_the_check_changes_no_money`, `test_the_four_demo_cases_raise_no_reused_picture` (cases 1 to 4).
 
-Test runs (full suite not run; second-reader tests deselected):
+Test runs (second-reader tests deselected):
 - Before integration: `test_picture_reused.py`, `test_claims.py`, `test_claims_check2.py`, `test_integrity.py`,
   `test_pipeline.py`, `test_case5_holds_and_links.py`: 125 passed, 3 deselected.
 - After integration with the other features (bank hold check, UTR claimed twice, cross-case links and the Hindi

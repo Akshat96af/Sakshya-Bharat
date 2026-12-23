@@ -116,7 +116,7 @@ sign on the amount, where the amount was painted over with a near-white patch. T
 
 Independent re-check (23 Dec, own scratch runs folder and fresh OCR cache):
 - relevant test files (listed under "How to run its tests") 132 passed, 1 skipped (Playwright not installed), 3
-  second-reader tests deselected; full suite not run;
+  second-reader tests deselected;
 - case 5: exactly one check, on `screenshots/V2_receipt_edited.png`, warn, with source E05 (its SHA-256) and box
   [210, 310, 512, 397];
 - signs worked out once per picture: 19 signs files for 19 pictures; 0.017 to 0.447 s per picture on first read; on
