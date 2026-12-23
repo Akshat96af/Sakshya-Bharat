@@ -13,6 +13,9 @@ models/
 
 # Per-case working data, regenerated on every run (case database, evidence copies, OCR cache)
 code/data/runs/
+
+# Cases removed on the website (kept, never deleted; moved back by hand)
+code/data/removed_cases/
 *.sqlite
 *.db
 

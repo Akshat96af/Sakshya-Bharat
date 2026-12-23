@@ -183,18 +183,19 @@ def victim_known(v) -> bool:
         p.state in ("proposed", "confirmed", "changed") for p in v.payments)
 
 
-def grouped(v, top: int = TOP_PARTIES) -> dict:
+def grouped(v, top: int = TOP_PARTIES, holders: set[str] | None = None) -> dict:
     """The trail with no victim known (a statement alone, files with no backstory): each statement's account in the
     middle, the money in on the left and out on the right. Parties printed by name only (no account, no UPI ID) are
     grouped by that printed name, marked "name only, may be more than one person"; the `top` largest on each side
     are drawn, the rest are one box. Payments between two statement accounts are drawn as they are. For looking only:
-    nothing here feeds the holds, which follow only payments named as a victim's (approve.name_victim_payment)."""
+    nothing here feeds the holds, which follow only payments named as a victim's (approve.name_victim_payment).
+    holders: only these statement accounts (one file's trail); default every one."""
     from sakshya_trail import whois
 
     rows = [r for r in whois.rows(v.store) if r.side != "other" and r.status == "ok"]
     nodes: dict[str, dict] = {}
     edges: list[dict] = []
-    for holder in sorted({r.holder for r in rows if r.holder}):
+    for holder in sorted({r.holder for r in rows if r.holder and (holders is None or r.holder in holders)}):
         mine = [r for r in rows if r.holder == holder]
         ins = [r for r in mine if r.side == "in"]
         outs = [r for r in mine if r.side == "out"]
@@ -238,3 +239,21 @@ def _group_edge(nid: str, holder: str, side: str, rows: list) -> dict:
             "amount": rs(sum(r.amount_paise for r in rows)),
             "time": _hm(rows[0].ts) if one else f"{len(rows)} payments", "ok": True, "status": "ok",
             "dashed": False, "serious": False}
+
+
+def file_trails(v) -> list[dict]:
+    """With no victim known, one trail per statement file: [{"id": "file:<evidence id>", "name": "File n: <short
+    name>", "holders": {accounts}}], in the order the files were added (uv, 23 Dec: see which file has which trail)."""
+    out: dict[str, set[str]] = {}
+    for s in v.statements:
+        if s.owner_acct and s.evidence_id not in v.removed:
+            out.setdefault(s.evidence_id, set()).add(s.owner_acct)
+    order = {e.evidence_id: n for n, e in enumerate(v.evidence)}
+    files = []
+    for i, eid in enumerate(sorted(out, key=lambda x: (order.get(x, 0), x)), 1):
+        e = v.ev(eid)
+        name = (e.file.replace("\\", "/").rsplit("/", 1)[-1]) if e else eid
+        short = name if len(name) <= 28 else name[:25] + "…"
+        files.append({"id": f"file:{eid}", "name": f"File {i}: {short}", "full": e.file if e else eid,
+                      "holders": out[eid]})
+    return files

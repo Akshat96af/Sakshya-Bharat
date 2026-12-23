@@ -208,6 +208,8 @@
  "Not read": "পড়া হয়নি",
  "The file is in the case but gave no rows (see the checks).": "ফাইলটি মামলায় আছে কিন্তু কোনো সারি পাওয়া যায়নি (যাচাই দেখুন)।",
  "Kept": "রাখা হয়েছে",
+ "Unsure": "অনিশ্চিত",
+ "What this file is could not be told from what it holds: open it and set what it is.": "ফাইলটিতে কী আছে তা থেকে এটি কী তা বোঝা যায়নি: এটি খুলুন এবং এটি কী তা ঠিক করুন।",
  "In the case with its hash; nothing is read from this kind of file.": "হ্যাশসহ মামলায় আছে; এই ধরনের ফাইল থেকে কিছু পড়া হয় না।",
  "Removed": "সরানো হয়েছে",
  "Taken out of the case by the officer; the copy and its hash stay on record.": "অফিসার মামলা থেকে সরিয়েছেন; কপি ও তার হ্যাশ রেকর্ডে থাকে।",
@@ -675,5 +677,9 @@
  "Reading the case again…": "মামলাটি আবার পড়া হচ্ছে…",
  "Resetting every case…": "সব মামলা রিসেট হচ্ছে…",
  "{0}% done": "{0}% সম্পন্ন",
- "Stopped.": "থেমে গেছে।"
+ "Stopped.": "থেমে গেছে।",
+ "Bring the case files in: single files, a whole folder or a ZIP. What each file is (statement, complaint, trail report, screenshot) is worked out when the case is read.": "কেসের ফাইল আনুন: আলাদা ফাইল, পুরো ফোল্ডার বা ZIP। প্রতিটি ফাইল কী (স্টেটমেন্ট, অভিযোগ, ট্রেইল রিপোর্ট, স্ক্রিনশট) তা কেস পড়ার সময় ঠিক হয়।",
+ "Drop files or a folder here": "ফাইল বা ফোল্ডার এখানে ছাড়ুন",
+ "or": "অথবা",
+ "Choose a folder": "ফোল্ডার বাছুন"
 }

@@ -208,6 +208,8 @@
  "Not read": "वाचली नाही",
  "The file is in the case but gave no rows (see the checks).": "फाइल प्रकरणात आहे, पण तिच्यातून ओळी मिळाल्या नाहीत (तपासण्या पाहा).",
  "Kept": "ठेवली",
+ "Unsure": "अनिश्चित",
+ "What this file is could not be told from what it holds: open it and set what it is.": "या फाइलमध्ये जे आहे त्यावरून ती काय आहे हे ठरवता आले नाही: ती उघडा आणि ती काय आहे ते निवडा.",
  "In the case with its hash; nothing is read from this kind of file.": "हॅशसह प्रकरणात आहे; अशा प्रकारच्या फाइलमधून काहीही वाचले जात नाही.",
  "Removed": "काढली",
  "Taken out of the case by the officer; the copy and its hash stay on record.": "अधिकाऱ्याने प्रकरणातून काढली; प्रत आणि तिचा हॅश नोंदीत राहतात.",
@@ -675,5 +677,9 @@
  "Reading the case again…": "प्रकरण पुन्हा वाचत आहे…",
  "Resetting every case…": "प्रत्येक प्रकरण रीसेट करत आहे…",
  "{0}% done": "{0}% पूर्ण",
- "Stopped.": "थांबले."
+ "Stopped.": "थांबले.",
+ "Bring the case files in: single files, a whole folder or a ZIP. What each file is (statement, complaint, trail report, screenshot) is worked out when the case is read.": "केसच्या फाइल आणा: स्वतंत्र फाइल, संपूर्ण फोल्डर किंवा ZIP. प्रत्येक फाइल काय आहे (स्टेटमेंट, तक्रार, ट्रेल रिपोर्ट, स्क्रीनशॉट) हे केस वाचताना ठरते.",
+ "Drop files or a folder here": "फाइल किंवा फोल्डर येथे सोडा",
+ "or": "किंवा",
+ "Choose a folder": "फोल्डर निवडा"
 }

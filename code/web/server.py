@@ -309,9 +309,15 @@ def readings_body(v) -> dict:
 
 def check_json(k, rules=frozenset(), srcs=None) -> dict:
     tag = "" if not rules or len(rules) == 2 else f" (under the {cs.rule_name(next(iter(rules)))} rule)"
-    return {"word": W(frame.SEVERITY_WORD[k.severity]), "serious": k.severity == Severity.serious,
-            "message": prose(k.message) + tag, "cause": prose(k.likely_cause), "todo": prose(k.what_to_do),
-            "sources": sources(srcs if srcs is not None else k.sources)}
+    out = {"word": W(frame.SEVERITY_WORD[k.severity]), "serious": k.severity == Severity.serious,
+           "message": prose(k.message) + tag, "cause": prose(k.likely_cause), "todo": prose(k.what_to_do),
+           "sources": sources(srcs if srcs is not None else k.sources)}
+    left = (k.observed or {}).get("not_taken")
+    if left and isinstance(left, list):              # files a ZIP or email held that were not taken: one line each
+        box = (k.sources[0].file if k.sources else "") or k.message.split(":", 1)[0]
+        out["message"] = f"{plural(len(left), 'file')} inside {box} {'was' if len(left) == 1 else 'were'} not taken."
+        out["items"] = [{"name": x.get("path", ""), "why": prose(x.get("reason", ""))} for x in left]
+    return out
 
 
 def _checks_here(v, e, codes=None) -> list[dict]:
@@ -641,9 +647,15 @@ def trail_body(v, victim: str | None) -> dict:
     large = known and gr.too_large(v)
     names = [{"id": x.victim_id, "name": x.name_label} for x in v.victims] if known else []
     if known:
+        victim = None if victim and victim.startswith("file:") else victim   # a file picked before a victim was named
         graph = trail_graph(v, victim=victim, fold=large and victim is not None)
-    else:                                              # no victim known: the money around each statement account
-        graph = {**gr.grouped(v), "rule": cs.rule_name(v.rule.value if v.rule else "sequence")}
+    else:                                              # no victim known: the money around each statement account,
+        files = gr.file_trails(v)                      # one trail per file to pick (uv, 23 Dec)
+        names = [{"id": f["id"], "name": f["name"], "full": f["full"]} for f in files]
+        pick = next((f for f in files if f["id"] == victim), None)
+        victim = pick["id"] if pick else None
+        graph = {**gr.grouped(v, holders=pick["holders"] if pick else None),
+                 "rule": cs.rule_name(v.rule.value if v.rule else "sequence")}
     support = claims.supports(v.store, v.transfers)
     shots = {o.obs_id: o.source.file for o in v.observations if o.kind.value == "claim"}
     seen = tr.seen_in_files(v, support)                  # a complaint is named as a complaint (app check 2 bug 4)
@@ -658,7 +670,8 @@ def trail_body(v, victim: str | None) -> dict:
                      "status": "" if t.status.value == "ok" else t.status.value, "pics": pics,
                      "sources": sources(t.sources)})
     return {"serious": serious, "too_large": large, "victims": names, "victim": victim, "graph": graph,
-            "no_victim": None if known else whois.situation(v.store)["words"], "payments": pays,
+            "no_victim": None if known else whois.situation(v.store)["words"], "of": "victim" if known else "file",
+            "payments": pays,
             "rule": cs.rule_name(v.rule) if v.rule else None, "behaviour": behaviour_panels(v)}
 
 
@@ -666,8 +679,9 @@ WHOIS_PAGE = 25
 
 
 def whois_body(store, v, q: dict) -> dict:
-    """Who is the victim (whois.py): the situation in words, the victims already in the case, the suggested
-    payments with their reasons (side in or out), the statement accounts' facts, and one page of the search."""
+    """Who is the victim (whois.py): the situation in words, the victims already in the case, and one page of the
+    search. The guesses (the suggested payments with their reasons, side in or out, and the statement accounts'
+    facts) are worked out only when the officer asks for them (guess=1, the "Guess for me" button; uv, 23 Dec)."""
     rows = whois.rows(store)
     side = q.get("side") if q.get("side") in ("in", "out") else None
     found = whois.search(rows, q.get("q", ""), side)
@@ -687,11 +701,12 @@ def whois_body(store, v, q: dict) -> dict:
                 "status": "" if r.status == "ok" else r.status, "state": state, "confirmed": r.state == "confirmed",
                 "sources": sources(r.sources, 3)}
 
-    return {"situation": whois.situation(store, rows),
+    guess = q.get("guess") == "1"
+    return {"situation": whois.situation(store, rows), "guessed": guess,
             "suggest": [{**row(s.row), "reasons": [money(w) for w in s.reasons]}
-                        for s in whois.suggest(rows, side or "in")],
+                        for s in whois.suggest(rows, side or "in")] if guess else [],
             "holders": [{**h, "account": v.entity_name(h["holder"]), "facts": [money(f) for f in h["facts"]]}
-                        for h in whois.holder_facts(rows)],
+                        for h in whois.holder_facts(rows)] if guess else [],
             "rows": [row(r) for r in found[start:start + WHOIS_PAGE]], "total": len(found), "from": start,
             "page": WHOIS_PAGE}
 
@@ -1122,9 +1137,14 @@ def act(o: Open, body: dict) -> dict:
     elif name == "set_kind":
         e = v.ev(body["evidence_id"])
         kind = EvidenceKind(body["kind"])
+        money = e.kind in read.READ_KINDS or kind in read.READ_KINDS   # a statement, report, complaint or picture
         review.set_kind(s, e.evidence_id, kind.value, by)
-        pipeline.reread(s)
-        message = f"{e.file} is now a {cs.KIND_NAMES.get(kind, 'file').lower()}; the case was read again."
+        if money:
+            pipeline.reread(s, only={e.evidence_id})    # that file alone: the others keep their readings
+            message = f"{e.file} is now a {cs.KIND_NAMES.get(kind, 'file').lower()}; that file was read again."
+        else:                                           # KYC, call records, a log, a chat, other: kept, never read,
+            recompute = False                           # so no reading and no money changes
+            message = f"{e.file} is now a {cs.KIND_NAMES.get(kind, 'file').lower()}; nothing in the trail changes."
         advance = e.evidence_id
     elif name == "confirm_statement":
         e = v.ev(body["evidence_id"])
@@ -1205,7 +1225,7 @@ def act(o: Open, body: dict) -> dict:
         if problem:
             raise Refused(problem[:1].upper() + problem[1:] + ".")
         review.type_statement(s, e.evidence_id, value, by)
-        pipeline.reread(s)
+        pipeline.reread(s, only={e.evidence_id})
         message = f"{e.file}: the statement you typed is read ({len(value['rows'])} rows)."
         advance = e.evidence_id
     elif name == "confirm_payment":
@@ -1528,6 +1548,23 @@ class Handler(BaseHTTPRequestHandler):
                     "note": RESET_NOTE})
             except Exception as exc:  # noqa: BLE001 - every error is a plain diagnosis
                 self._error(exc, "reset", "")
+            return
+        if url.path == "/api/remove_case":             # Cases page: take a case off it (moved, never deleted)
+            size = int(self.headers.get("Content-Length") or 0)
+            try:
+                body = json.loads(self.rfile.read(min(size, 16384)).decode("utf-8") or "{}") if size else {}
+                case_id = str(body.get("case_id") or "")
+                with LOCK:
+                    try:
+                        where = cs.remove_case(case_id, officer["name"], str(body.get("reason") or ""))
+                    except ValueError as e:
+                        raise Refused(f"Not removed: {e}.") from None
+                    jobs.clear_cases()
+                self._json({"removed": case_id, "message": f"Case {case_id} is removed from the Cases page. Its folder "
+                            f"and work are kept in the removed cases folder as {where.name} (nothing was deleted).",
+                            "kept_in": str(where)})
+            except Exception as exc:  # noqa: BLE001 - every error is a plain diagnosis
+                self._error(exc, "remove_case", "")
             return
         if url.path in ("/api/incoming/start", "/api/incoming/file", "/api/incoming/add"):
             # Open a new case: a folder picked in the browser arrives file by file, then becomes a case

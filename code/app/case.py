@@ -8,9 +8,12 @@ SAKSHYA_CASES and SAKSHYA_RUNS point the app at other folders (the screen tests 
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import re
+import shutil
 from dataclasses import dataclass, field
+from datetime import datetime
 from functools import cached_property
 from pathlib import Path
 
@@ -48,6 +51,49 @@ def cases_dir() -> Path:
 
 def runs_dir() -> Path:
     return Path(os.environ.get("SAKSHYA_RUNS") or store_mod.RUNS_DIR)
+
+
+def removed_dir() -> Path:
+    """Where a removed case goes (code/data/removed_cases beside the cases folder, or SAKSHYA_REMOVED): the website
+    never reads it, git ignores it, and Reset never cleans it up."""
+    return Path(os.environ.get("SAKSHYA_REMOVED") or cases_dir().parent / "removed_cases")
+
+
+def remove_case(case_id: str, by: str, reason: str = "") -> Path:
+    """Take a case off the Cases page (uv, 23 Dec): its folder and all its work (copies, readings, decisions, log)
+    move to removed_dir()/<case>_<time>/ as case/ and runs/, with removed.json saying who, when, why and from where.
+    Nothing is deleted: moving the case/ folder back into the cases folder brings the case back (not started). Its
+    lines in the cross-case index go, so no other case links to it. Returns the folder it went to."""
+    from sakshya_trail import crosscase
+
+    root = cases_dir().resolve()
+    src = cases_dir() / str(case_id or "")
+    if (not case_id or not re.fullmatch(r"[A-Za-z0-9_.-]+", case_id) or case_id.startswith(".")
+            or not src.is_dir() or src.resolve().parent != root):
+        raise ValueError(f"there is no case {case_id} on the Cases page")
+    runs = runs_dir()
+    rev = 0
+    if (runs / f"{case_id}.sqlite").is_file():
+        with Store(case_id, runs) as st:             # never open_store: that would read the case
+            rev = st.revision()
+    who = by.strip() or "The officer (name not given)"
+    log.record(case_id, rev, "intake", "remove_case",
+               f"{who} removed case {case_id} from the Cases page" + (f": {reason.strip()}" if reason.strip() else "")
+               + ". Its folder and work were moved to the removed cases folder; nothing was deleted.",
+               actor="officer", runs_dir=runs)
+    dest = removed_dir() / f"{case_id}_{datetime.now():%Y%m%d-%H%M%S}"
+    (dest / "runs").mkdir(parents=True)
+    shutil.move(str(src), str(dest / "case"))
+    for p in [runs / case_id, *runs.glob(f"{case_id}.sqlite*")]:
+        if p.exists():
+            shutil.move(str(p), str(dest / "runs" / p.name))
+    (dest / "removed.json").write_text(json.dumps(
+        {"case_id": case_id, "removed_by": who, "at": datetime.now().isoformat(timespec="seconds"),
+         "reason": reason.strip(), "from": str(src), "work_from": str(runs),
+         "to_bring_back": f"move case/ back into {cases_dir()} as {case_id}"}, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8")
+    crosscase.forget(runs, case_id)
+    return dest
 
 
 def list_cases() -> list[CaseMeta]:
@@ -296,14 +342,18 @@ class View:
         return [k for k in self.checks if any(s.evidence_id == evidence_id for s in k.sources)]
 
     def file_word(self, e) -> str:
-        """Removed; Not read (a problem, or a statement, report or picture that gave nothing); Read (it gave
-        rows, a statement or a picture's reading); Kept (in the case with its hash; this kind is not read)."""
+        """Removed; Not read (a problem, or a statement, report or picture that gave nothing); Unsure (sorting
+        could not tell what it is: empty, damaged, a scan no OCR read, a layout the tool does not know; until the
+        officer sets what it is); Read (it gave rows, a statement or a picture's reading); Kept (in the case with
+        its hash; this kind is not read)."""
         if e.evidence_id in self.removed:
             return "Removed"
         # a file refused inside a ZIP or email (a video) is its own check; the container itself was opened
         codes = {k.code for k in self.checks_for(e.evidence_id) if not k.check_id.startswith(intake.INSIDE)}
         if e.status != EvidenceStatus.ok or codes & set(FILE_PROBLEMS):
             return "Not read"
+        if CheckCode.FILE_KIND_UNSURE in codes:          # never quiet: an unsorted file looked like a kept KYC sheet
+            return "Unsure"
         gave = (any(o.source.evidence_id == e.evidence_id for o in self.observations)
                 or any(s.evidence_id == e.evidence_id for s in self.statements)
                 or any(x.evidence_id == e.evidence_id for x in self.screens))
@@ -365,13 +415,16 @@ def steps(v: View) -> list[StepState]:
     out = []
     live = [e for e in v.evidence if e.evidence_id not in v.removed]
     bad = [e for e in live if v.file_word(e) == "Not read"]
+    unsure = [e for e in live if v.file_word(e) == "Unsure"]
     if not live:
         out.append(StepState("files", "Files", "To do", "Add the case files and read them."))
     elif v.pending:
         out.append(StepState("files", "Files", "To do", f"{plural(len(v.pending), 'new file')} waiting to be read."))
-    elif bad:
-        out.append(StepState("files", "Files", "Needs review",
-                             f"{plural(len(bad), 'file')} gave no rows; see the checks."))
+    elif bad or unsure:
+        out.append(StepState("files", "Files", "Needs review", " ".join(
+            ([f"{plural(len(bad), 'file')} gave no rows; see the checks."] if bad else [])
+            + ([f"{plural(len(unsure), 'file')} could not be sorted; open each and set what it is."] if unsure
+               else []))))
     else:
         out.append(StepState("files", "Files", "Done", f"{plural(len(live), 'file')} read."))
 

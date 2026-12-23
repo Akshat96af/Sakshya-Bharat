@@ -97,6 +97,52 @@ def test_a_zip_added_in_the_app_is_taken_apart_when_read_and_a_video_inside_is_n
     assert v.file_word(box) == "Kept"                                 # opened; the video is its own check
     (check,) = [k for k in v.checks_for(box.evidence_id) if k.check_id.startswith("intake-inside-")]
     assert "screenshots/call.mp4" in check.message and "a video cannot be used" in check.message
+    from web import server
+
+    shown = server.check_json(check)                                  # on the page: one line a file (uv, 23 Dec)
+    assert shown["message"] == "1 file inside from victim.zip was not taken."
+    assert shown["items"] == [{"name": "screenshots/call.mp4", "why": check.observed["not_taken"][0]["reason"]}]
+
+
+def test_a_file_that_could_not_be_sorted_is_unsure_never_kept_and_a_locked_inner_archive_says_so(c01):
+    """uv, 23 Dec: an empty, damaged or unknown file showed 'Other, Kept' like a KYC sheet kept on purpose, and
+    counted nowhere; a locked 7Z inside a ZIP had no line of its own. Now: 'Unsure' and the Files step needs review
+    until the officer sets what it is; the locked archive is 'Not read' with its own password check."""
+    import io
+    import zipfile
+
+    import py7zr
+
+    from sakshya_trail import review
+    from sakshya_trail.contracts import CaseMeta, CheckCode
+    locked = io.BytesIO()
+    with py7zr.SevenZipFile(locked, "w", password="synthetic") as z:
+        z.writestr("SYNTHETIC", "note.txt")
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as zf:
+        zf.writestr("x81.pdf", b"")                                           # empty
+        zf.writestr("q7.txt", "To the SHO, some money was taken from my account. Kindly help.")   # a letter
+        zf.writestr("k2.csv", "Customer ID,Customer Name,Account No,PAN\nCIF1,ASHA,999200000201,XXXXX1234X\n")
+        zf.writestr("inner.7z", locked.getvalue())
+    assert cs.save_upload(c01, "bundle.zip", b.getvalue())[1] == "saved"
+    cs.read_new(c01)
+    meta = CaseMeta.model_validate_json((CASES / "C01" / "case_meta.json").read_text(encoding="utf-8"))
+    v = cs.load(c01, meta)
+    files = {e.file: e for e in v.evidence}
+    words = {name: v.file_word(files[f"bundle.zip/{name}"]) for name in ("x81.pdf", "q7.txt", "k2.csv", "inner.7z")}
+    assert words == {"x81.pdf": "Unsure", "q7.txt": "Unsure", "k2.csv": "Kept", "inner.7z": "Not read"}
+    inner = files["bundle.zip/inner.7z"]
+    assert [k.code for k in v.checks_for(inner.evidence_id)] == [CheckCode.PASSWORD_PENDING]
+    files_step = next(s for s in cs.steps(v) if s.key == "files")
+    assert files_step.word == "Needs review" and "2 files could not be sorted" in files_step.hover
+    assert "inner.7z" not in files_step.hover and "1 file gave no rows" in files_step.hover
+
+    for name in ("x81.pdf", "q7.txt"):                                          # the officer says what they are
+        review.set_kind(c01, files[f"bundle.zip/{name}"].evidence_id, "other", "IO test")
+    v = cs.load(c01, meta)
+    assert v.file_word(files["bundle.zip/q7.txt"]) == "Kept"
+    files_step = next(s for s in cs.steps(v) if s.key == "files")
+    assert "could not be sorted" not in files_step.hover
 
 
 def test_a_file_larger_than_the_limit_is_refused(c01, monkeypatch):

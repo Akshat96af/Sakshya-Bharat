@@ -590,15 +590,17 @@ def read_screenshot(ev: Evidence, data: bytes, case_id: str, *, picture: tuple[P
         sharp = sharpness(data)
         saw = ", ".join(f"{FIELD_WORDS[k]} {v!r}" for k, v in merged.suggested.items())
         ai = (f"the AI reader ({second.label}) saw {saw} but none of it is in the text the OCR found" if saw
-              else (f"the AI reader was not used ({second.note})" if second.note else "the AI reader gave no answer")
-              if second.values is None
+              else "the AI reader could not read it either: too little detail is left in the picture"
+              if second.values is None                  # uv, 23 Dec: the plain words on screen; the technical
+                                                        # reason (second.note) is kept in the reading as ai_detail
               else f"the AI reader ({second.label}) read nothing it could use")
         seen = f"found only '{first_seen}'" if first_seen else "found no text"
         fb = (f"found only '{fallback_seen}'" if fallback_seen else fallback_note or "was not tried")
         looks = (f"it looks pixelated or blurred (sharp-edge share {sharp:.3f}; a clear screenshot has 0.02 or more)"
                  if sharp is not None and sharp < SHARP_SHARE else "its text is lost")
         extras.update(unreadable="yes", seen_ocr=first_seen, seen_fallback=fallback_seen or "",
-                      fallback_note=fallback_note, ai_note=ai, sharpness=f"{sharp:.4f}" if sharp is not None else "")
+                      fallback_note=fallback_note, ai_note=ai, ai_detail=second.note or "",
+                      sharpness=f"{sharp:.4f}" if sharp is not None else "")
         for k, val in merged.suggested.items():
             extras[f"ai_saw_{k}"] = str(val)
         checks.append(_check(

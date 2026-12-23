@@ -22,8 +22,11 @@ After signing in, **Your cases** lists every case with its FIR number and status
 case opens as Not started. From this page you can:
 
 - open a case to work on it;
-- click **Open a new case** and pick a folder of case files, then fill in the FIR details;
-- click **Open from files** and pick one or more files; the case gets an automatic name.
+- click **Open a new case** and drop files, a folder or a ZIP on the drop area (or use **Choose files** or
+  **Choose a folder**), then fill in the FIR details. A single folder names the case; anything else gets an automatic
+  name;
+- click **Remove case** on a case to take it off the list, with an optional reason. Nothing is deleted: the case and
+  all its work move to `code/data/removed_cases/` with a note on who removed it, when, why and how to bring it back.
 
 Files are copied byte for byte, each with its SHA-256 recorded. When files are picked one by one, a file of a known
 kind goes into its kind's folder; an archive, an email or an unknown file stays where it is and is unpacked or sorted
@@ -66,9 +69,10 @@ screenshot readings are confirmed.
 The source viewer opens the original file at the page, row or picture region a value came from.
 
 **Who is the victim?** (below the files) helps when a case has a bank statement but no complaint and no trail report,
-so the files do not say whose money it is. It shows whether a victim is known, facts about each statement account,
-up to 20 payments worth looking at first (each with its reasons; a reading aid, never a finding), and a search over
-every payment read (UTR, account, UPI ID, name, amount or date). Mark a row **Victim's payment** to name it for a victim
+so the files do not say whose money it is. It shows whether a victim is known and a search over every payment read
+(UTR, account, UPI ID, name, amount or date). Nothing is suggested until you press **Guess for me**: then it shows facts
+about each statement account and up to 20 payments worth looking at first, each with its reasons (a reading aid, never
+a finding). **Hide the guesses** puts them away. Mark a row **Victim's payment** to name it for a victim
 already in the case or a new one; the trail and the holds then follow it. You can withdraw it in the Approve step.
 
 ### 3. Money trail
@@ -132,8 +136,8 @@ report is saved on this computer in `code/data/runs/errors/`.
 
 ## Developer panel
 
-For demonstrations only, not part of the officer's work. Open it with **Developer** below the steps. It shows the
-expected holds from the synthetic cases' truth files beside the computed ones, and has a **Reset every case** button.
+For demonstrations only, not part of the officer's work. Open it with **Developer** below the steps. It holds one
+button, **Reset every case**.
 
 Reset returns every case to Not started. It moves case work, the reading cache and cases added on the website to
 `code/data/runs/_earlier/`, so every picture is read again; this takes about as long as the first start. The five

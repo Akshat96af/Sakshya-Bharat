@@ -56,6 +56,7 @@ WORDS = {
     "Read": "The file was read and its rows are in the case.",
     "Not read": "The file is in the case but gave no rows (see the checks).",
     "Kept": "In the case with its hash; nothing is read from this kind of file.",
+    "Unsure": "What this file is could not be told from what it holds: open it and set what it is.",
     "Removed": "Taken out of the case by the officer; the copy and its hash stay on record.",
     "New": "Added to the case folder but not read yet.",
     "Saved": "The papers are saved in the case folder papers/, each with its sha256 in the process log.",
@@ -74,7 +75,8 @@ def txn_type(value: str | None) -> str:
     return TXN_TYPE.get(value or "", value or "")
 
 
-TONE = {"Serious": "serious", "Warning": "warn", "Needs review": "warn", "Stale": "warn", "Changed": "warn",
+TONE = {"Serious": "serious", "Warning": "warn", "Needs review": "warn", "Unsure": "warn", "Stale": "warn",
+        "Changed": "warn",
         "Provisional": "serious", "To do": "strong", "To check": "strong", "Proposed": "strong", "New": "strong",
         "In use": "strong", "Recommended": "strong", "Hash changed": "serious", "Missing": "serious"}
 

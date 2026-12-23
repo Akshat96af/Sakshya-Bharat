@@ -185,17 +185,20 @@ def test_the_website_shows_the_box_and_names_a_payment(tmp_path):
     store = statement_alone(tmp_path)
     with store:
         v = view(store)
-        body = web.whois_body(store, v, {"q": "", "side": "in"})
-        assert body["situation"]["state"] == "none" and body["suggest"] and body["holders"]
+        plain = web.whois_body(store, v, {"q": "", "side": "in"})
+        assert plain["situation"]["state"] == "none" and plain["rows"]      # the search is there at once
+        assert not plain["guessed"] and plain["suggest"] == [] and plain["holders"] == []   # no guess unasked
+        body = web.whois_body(store, v, {"q": "", "side": "in", "guess": "1"})   # "Guess for me"
+        assert body["guessed"] and body["suggest"] and body["holders"]
         assert body["total"] == sum(r.side == "in" for r in whois.rows(store)) and len(body["rows"]) == web.WHOIS_PAGE
         assert all("Rs " not in x for s in body["suggest"] for x in s["reasons"])     # rupee sign on the website
         trail = web.trail_body(v, None)
         assert trail["no_victim"] and "No victim is known" in trail["no_victim"] and trail["graph"]["heads"]
         r = body["suggest"][0]
 
-        class O:                                     # the website's open case, as act() uses it
+        class OpenCase:                              # the website's open case, as act() uses it
             pass
-        o = O()
+        o = OpenCase()
         o.store, o.v = store, v
         out = web.act(o, {"action": "name_victim", "by": "Test IO", "transfer_id": r["id"], "label": "Asha"})
         assert "Asha" in out["message"]
@@ -204,3 +207,32 @@ def test_the_website_shows_the_box_and_names_a_payment(tmp_path):
         assert any(x.name_label == "Asha" and x.seed_transfer_ids == [r["id"]] for x in v.victims)
         again = web.whois_body(store, v, {"q": r["utr"]})
         assert again["rows"][0]["confirmed"] and "Asha's payment" in again["rows"][0]["state"]
+
+
+def test_with_no_victim_each_file_has_its_own_trail(tmp_path):
+    """Two statements and no victim: the Trail step offers one trail per file (File 1, File 2, by short name);
+    picking one draws only that file's account (uv, 23 Dec)."""
+    from web import server as web
+
+    folder = tmp_path / "two" / "case"
+    (folder / "statements").mkdir(parents=True)
+    for name in ("onspot_small.pdf", "onspot_medium.pdf"):
+        shutil.copy(DATA / "onspot" / name, folder / "statements" / name)
+    meta = json.loads((DATA / "cases" / "1_simple" / "case_meta.json").read_text(encoding="utf-8"))
+    meta.update(case_id="case", ncrp_ack_nos=[STAND_IN_ACK])
+    (folder / "case_meta.json").write_text(json.dumps(meta), encoding="utf-8")
+    store, _ = pipeline.run_folder(folder, runs_dir=tmp_path / "two" / "runs")
+    with store:
+        v = view(store)
+        files = gr.file_trails(v)
+        assert [f["name"].split(":")[0] for f in files] == ["File 1", "File 2"]
+        assert {f["full"].rsplit("/", 1)[-1] for f in files} == {"onspot_small.pdf", "onspot_medium.pdf"}
+        assert all(len(f["holders"]) == 1 for f in files) and files[0]["holders"] != files[1]["holders"]
+        every = web.trail_body(v, None)
+        assert every["of"] == "file" and [x["id"] for x in every["victims"]] == [f["id"] for f in files]
+        holders = {n["id"] for n in every["graph"]["nodes"] if n["col"] == 2}
+        assert holders == files[0]["holders"] | files[1]["holders"]
+        one = web.trail_body(v, files[1]["id"])
+        assert one["victim"] == files[1]["id"]
+        assert {n["id"] for n in one["graph"]["nodes"] if n["col"] == 2} == files[1]["holders"]
+        assert all(e["from"] in {n["id"] for n in one["graph"]["nodes"]} for e in one["graph"]["edges"])

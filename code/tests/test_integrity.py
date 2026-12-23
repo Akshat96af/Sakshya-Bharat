@@ -210,3 +210,35 @@ def test_call_records_kyc_and_login_logs_are_told_by_their_columns(tmp_path):
         (tmp_path / name).write_text(text, encoding="utf-8")
         got[name] = sorting.kind_of(tmp_path / name)[0].value
     assert got == {"cdr.csv": "cdr", "kyc.csv": "kyc", "ip.csv": "ip_log", "list.csv": "other"}
+
+
+def test_call_records_kyc_and_login_logs_printed_in_a_pdf_are_told_by_their_columns(tmp_path):
+    """A KYC sheet saved as a PDF was sorted as 'other' (uv, 23 Dec): the printed column names now tell it, as in a
+    table; a fixed-width text without table cells too. A printed list with one key word stays other."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from data import pdfmake as pm
+
+    tables_ = {
+        "cdr": (["Calling Number", "Called Number", "Call Date", "Call Time", "Duration", "First Cell ID", "IMEI"],
+                ["5511111111", "5522222222", "01/11/2026", "10:00:00", "40", "405-10-1234-11111", "356789012345678"]),
+        "kyc": (["Customer ID", "Customer Name", "Account No", "PAN", "Aadhaar", "Mobile", "Address"],
+                ["CIF100000001", "ASHA NEGI", "999200000201", "XXXXX1234X", "XXXX XXXX 1234", "5500000001", "Roorkee"]),
+        "ip_log": (["User ID", "Login Time", "IP Address", "Port", "User Agent", "Session ID"],
+                   ["asha1@ybl", "01-11-2026 10:00:00", "203.0.113.7", "443", "okhttp/4.9.3", "a1b2c3d4"]),
+        "other": (["Name", "Mobile", "City"], ["ASHA NEGI", "5500000001", "Dehradun"]),
+    }
+    got = {}
+    for kind, (header, row) in tables_.items():
+        xs = [40 + 110 * i for i in range(len(header))]
+        page = [(40, 50, 9, "SYNTHETIC DATA - NOT A REAL DOCUMENT")]
+        for y, cells in ((80, header), *((95 + 13 * n, row) for n in range(5))):
+            page += [(x, y, 6, c) for x, c in zip(xs, cells, strict=True)]
+        (tmp_path / f"{kind}.pdf").write_bytes(pm.text_pdf([page], size=(842.0, 595.0)))
+        got[f"{kind}.pdf"] = sort.kind_of(tmp_path / f"{kind}.pdf")[0].value
+        lines = ["SYNTHETIC DATA - NOT A REAL DOCUMENT", "", *("".join(c.ljust(22) for c in r)
+                                                            for r in (header, row, row))]
+        (tmp_path / f"{kind}.txt").write_text("\n".join(lines), encoding="utf-8")
+        got[f"{kind}.txt"] = sort.kind_of(tmp_path / f"{kind}.txt")[0].value
+    assert got == {"cdr.pdf": "cdr", "kyc.pdf": "kyc", "ip_log.pdf": "ip_log", "other.pdf": "other",
+                   "cdr.txt": "cdr", "kyc.txt": "kyc", "ip_log.txt": "ip_log", "other.txt": "other"}

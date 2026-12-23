@@ -168,6 +168,19 @@ def index_case(store, runs_dir=None) -> int:
     return len(rows)
 
 
+def forget(runs_dir, case_id: str) -> None:
+    """Take a removed case out of the index: no other case links to it any more."""
+    if not index_path(runs_dir).is_file():
+        return
+    con = _connect(runs_dir)
+    try:
+        with con:
+            con.execute("DELETE FROM ids WHERE case_id = ?", (case_id,))
+            con.execute("DELETE FROM cases WHERE case_id = ?", (case_id,))
+    finally:
+        con.close()
+
+
 def rebuild(runs_dir, from_dir=None) -> list[str]:
     """Empty the index in runs_dir and index every case store found directly in from_dir (default: runs_dir).
     Folders inside it, such as runs/_earlier, are skipped, so work set aside leaves no stale link. Returns the

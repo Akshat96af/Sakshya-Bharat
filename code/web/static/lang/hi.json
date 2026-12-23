@@ -208,6 +208,8 @@
  "Not read": "नहीं पढ़ा गया",
  "The file is in the case but gave no rows (see the checks).": "फ़ाइल केस में है पर इससे कोई पंक्ति नहीं मिली (जाँचें देखें)।",
  "Kept": "रखा गया",
+ "Unsure": "अनिश्चित",
+ "What this file is could not be told from what it holds: open it and set what it is.": "इस फ़ाइल में क्या है, यह इसकी सामग्री से तय नहीं हो सका: इसे खोलें और बताएँ कि यह क्या है।",
  "In the case with its hash; nothing is read from this kind of file.": "हैश सहित केस में; इस प्रकार की फ़ाइल से कुछ पढ़ा नहीं जाता।",
  "Removed": "हटाया गया",
  "Taken out of the case by the officer; the copy and its hash stay on record.": "अधिकारी ने केस से हटाया; प्रति और उसका हैश रिकॉर्ड में रहते हैं।",
@@ -675,5 +677,9 @@
  "Reading the case again…": "केस फिर से पढ़ा जा रहा है…",
  "Resetting every case…": "हर केस रीसेट हो रहा है…",
  "{0}% done": "{0}% पूरा",
- "Stopped.": "रुक गया।"
+ "Stopped.": "रुक गया।",
+ "Bring the case files in: single files, a whole folder or a ZIP. What each file is (statement, complaint, trail report, screenshot) is worked out when the case is read.": "केस की फ़ाइलें लाएँ: अलग-अलग फ़ाइलें, पूरा फ़ोल्डर या ZIP। हर फ़ाइल क्या है (स्टेटमेंट, शिकायत, ट्रेल रिपोर्ट, स्क्रीनशॉट), यह केस पढ़ते समय तय होता है।",
+ "Drop files or a folder here": "फ़ाइलें या फ़ोल्डर यहाँ छोड़ें",
+ "or": "या",
+ "Choose a folder": "फ़ोल्डर चुनें"
 }

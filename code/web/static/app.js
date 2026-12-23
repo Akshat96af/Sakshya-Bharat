@@ -199,7 +199,7 @@ async function attachRunning() {
   try { running = PROGRESS.jobs(await get("/api/progress")); } catch { return; }
   const j = running[0];
   if (!j) return;
-  let text = { read_new: "Reading the new files…", reread: "Reading the case again…",
+  let text = { read_new: "Reading the new files…", reread: "Reading that file again…",
     reset: "Resetting every case…" }[j.kind] || "Loading…";
   if (j.kind === "first_open" && j.case) {
     try { text = (await get(`/api/case/${encodeURIComponent(j.case)}/opening`)).message || text; } catch { /* Loading… */ }
@@ -243,7 +243,7 @@ async function act(action, args = {}) {
 const xjob = (done) => (done && done.job ? { "X-Job": done.job } : undefined);
 const jobUrl = (caseId = S.caseId) => (tok) =>
   `/api/case/${encodeURIComponent(caseId)}/progress?job=${encodeURIComponent(tok)}`;
-const READS_AGAIN = new Set(["set_kind", "type_statement"]);   // the case is read again: worth a bar
+const READS_AGAIN = new Set(["set_kind", "type_statement"]);   // that file is read again: worth a bar
 
 async function tryAct(action, args) {
   try { await act(action, args); } catch (e) { toast(e.refused || (e.error && e.error.what) || "Not recorded.", true); }
@@ -294,7 +294,7 @@ async function ask(spec, action, args, mapVals) {
   if (!can()) { toast(NEED, true); return; }
   let got = await form(spec);
   while (got) {
-    const done = READS_AGAIN.has(action) ? busy("Reading the case again…", { job: jobUrl() }) : null;
+    const done = READS_AGAIN.has(action) ? busy("Reading that file again…", { job: jobUrl() }) : null;
     try {
       const res = await post(api("/act"), { action, by: officer(), ...args, ...(mapVals ? mapVals(got.vals) : got.vals) },
         false, xjob(done));
@@ -322,7 +322,8 @@ async function ask(spec, action, args, mapVals) {
 const REASON = (label = "Reason", placeholder = "") => ({ name: "reason", label, required: true, placeholder });
 
 // ------------------------------------------------------------------ dialogs
-function dialog(title, html) {
+function dialog(title, html, size = "") {
+  $("#dlg").classList.toggle("dlg-small", size === "small");
   $("#dlg-title").textContent = title;
   $("#dlg").dataset.title = title;          // the English title: i18n.js may show another language
   $("#dlg-body").innerHTML = html;
@@ -338,8 +339,11 @@ function dlgFill(title, html) {
 }
 
 function checkHtml(k) {
+  // a list (the files a ZIP held that were not taken): one line each, the file's name and why
+  const items = (k.items || []).length ? `<ul class="check-items" translate="no">` + k.items.map((x) =>
+    `<li><span class="mono">${esc(x.name)}</span><span class="why">${esc(x.why)}</span></li>`).join("") + "</ul>" : "";
   return `<div class="check${k.serious ? " serious" : ""}"><div>${w(k.word)}&ensp;<span class="msg" translate="no">` +
-    `${esc(k.message)}</span></div>${srcs(k.sources)}<details><summary>Cause and what to do</summary>` +
+    `${esc(k.message)}</span></div>${items}${srcs(k.sources)}<details><summary>Cause and what to do</summary>` +
     `<dl class="facts"><dt>Likely cause</dt><dd translate="no">${esc(k.cause)}</dd><dt>What to do</dt>` +
     `<dd translate="no">${esc(k.todo)}</dd></dl>` +
     `</details></div>`;
@@ -423,20 +427,12 @@ function openWords() {
     `</tr>`)));
 }
 
-async function openDev() {
-  dialog("Developer", `<p class="small">For the team: not part of the officer's work.</p>`);
-  try {
-    const d = await get(api("/developer"));
-    dlgFill("Developer", `<p class="small">For the team: not part of the officer's work.</p>` +
-      (d.truth.length ? `<h3>Expected holds (truth file) and computed</h3>` + table(["Rule", "Account", "Expected",
-        "Now", ""], d.truth.map((r) => `<tr><td>${esc(r[0])}</td><td class="mono">${esc(r[1])}</td>` +
-        `<td class="num">${esc(r[2])}</td><td class="num">${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`), { num: [2, 3] })
-        : "") + d.ocr.map((x) => `<div class="small">${esc(x)}</div>`).join("") + `<p class="small">${esc(d.counts)}` +
-      `</p><div class="dev-reset"><h3>Reset</h3><p class="small">Clears everything done on this website: every case `
-      + "goes back to Not started, with no readings, decisions or log. The work is moved aside, not deleted.</p>" +
-      `<p class="small"><b>${esc(d.reset_note)}</b></p><div class="row-btns"><button type="button" class="btn out" ` +
-      `id="dev-reset">Reset every case</button></div></div>`);
-  } catch (e) { dlgFill("Developer", errorPanel(e)); }
+/* Developer: Reset alone (uv, 23 Dec: the truth-file table, the OCR engines and the counts were taken out). */
+function openDev() {
+  dialog("Developer", `<div class="dev-reset"><h3>Reset</h3><p class="small">Clears everything done on this website: ` +
+    "every case goes back to Not started, with no readings, decisions or log. The work is moved aside, not deleted." +
+    `</p><div class="row-btns"><button type="button" class="btn out" id="dev-reset">Reset every case</button></div>` +
+    "</div>", "small");
 }
 
 /* Developer: every case back to Not started (POST /api/reset); the reading cache is set aside too. */
@@ -594,7 +590,9 @@ function caseRow(c) {
   const prog = (c.marks || ["", "", "", "", "", ""]).map((m) => `<span class="${m}"></span>`).join("");
   return `<li><div class="case-row${f === "serious" ? " serious" : c.held_paise ? " ready" : ""}"><div>` +
     `<div class="c-fir">FIR ${esc(c.fir)}</div><div class="c-name" translate="no"><a href="#/${esc(c.id)}/files">${esc(c.name)}</a>` +
-    `</div><div class="c-meta">${esc(meta)}</div></div><div><div class="col-k">${c.started ? `Step ${c.step_no} of ` +
+    `</div><div class="c-meta">${esc(meta)}</div><button type="button" class="btn small out c-remove" ` +
+    `data-remove-case="${esc(c.id)}" style="margin-top:8px">Remove case</button></div><div><div class="col-k">` +
+    `${c.started ? `Step ${c.step_no} of ` +
     `${c.steps}` : "Not started"}</div><div class="prog" aria-hidden="true">${prog}</div><div class="prog-l">` +
     `${esc(c.started ? c.step_label : "Files not read yet")}</div></div><div><div class="col-k">Money</div>` +
     `<dl class="money"><dt>Lost</dt><dd>${esc(c.started ? c.lost : "–")}</dd><dt>Held</dt><dd${c.held_paise
@@ -604,34 +602,129 @@ function caseRow(c) {
     `</span></div></div></li>`;
 }
 
+/* Remove a case (app/case.remove_case): it leaves the Cases page; its folder and all its work move to the removed
+   cases folder (code/data/removed_cases). Nothing is deleted; moving the folder back brings the case back. */
+async function removeCase(id) {
+  if (!can()) { toast(NEED, true); return; }
+  const c = S.cases.find((x) => x.id === id);
+  if (!c) return;
+  let got = await form({ title: "Remove this case?", submit: "Remove the case", out: true,
+    lead: `FIR ${c.fir}, ${c.name}. It leaves the Cases page. Its folder and all its work (readings, decisions, ` +
+      "log) move to the removed cases folder, code/data/removed_cases. Nothing is deleted: moving the folder back " +
+      "into the cases folder brings the case back.",
+    fields: [{ name: "reason", label: "Reason", hint: "optional", placeholder: "For example: added twice" }] });
+  while (got) {
+    try {
+      const res = await post("/api/remove_case", { case_id: id, reason: got.vals.reason || "" });
+      got.close();
+      toast(res.message);
+      if (await loadCases()) drawDesk();
+      return;
+    } catch (e) {
+      got.error(e.refused || (e.error && e.error.what) || "Not removed.");
+      got = await new Promise((resolve) => {
+        const el = $("#form-el");
+        const dlg = $("#form");
+        dlg.onclose = () => resolve(null);
+        el.onsubmit = (ev) => {
+          ev.preventDefault();
+          resolve({ vals: Object.fromEntries(new FormData(el).entries()), close: () => dlg.close(), error: formError });
+        };
+      });
+    }
+  }
+}
+
 /* Open a new case (web/incoming.py): the browser's own folder picker opens; the picked folder's case files are sent
    one at a time to a holding folder (runs/_picked), the officer types the FIR details, and the server copies them
    into the case folder with its case_meta.json and logs who added it. The case then shows as Not started. A file of a
    type a case does not take (a video) is not sent and is named with the reason; files the computer made are skipped. */
 
-function pickCaseFolder(ev, loose = false) {
+/* One button, one place to bring the files (uv, 23 Dec): a browser's picker takes either a folder or files, never
+   both, so "Open a new case" opens a drop area that takes files, a folder or a ZIP dropped together, with "Choose
+   files" and "Choose a folder" for the pickers. One folder alone names the case; anything else gets an automatic name. */
+function openNewCase() {
   if (!can()) { toast(NEED, true); return; }
+  dialog("Open a new case", `<p class="small">Bring the case files in: single files, a whole folder or a ZIP. ` +
+    "What each file is (statement, complaint, trail report, screenshot) is worked out when the case is read.</p>" +
+    `<div class="drop-area" id="nc-drop" tabindex="0" aria-label="Drop files or a folder here">` +
+    `<p class="drop-big">Drop files or a folder here</p><p class="small">or</p><div class="row-btns drop-btns">` +
+    `<button type="button" class="btn main" id="nc-files">Choose files</button>` +
+    `<button type="button" class="btn" id="nc-folder">Choose a folder</button></div></div>`);
+  const zone = $("#nc-drop");
+  const go = (files, top) => { $("#dlg").close(); newCase(files, top); };
+  $("#nc-files").addEventListener("click", () => pickCase(true, go));
+  $("#nc-folder").addEventListener("click", () => pickCase(false, go));
+  ["dragenter", "dragover"].forEach((t) => zone.addEventListener(t, (ev) => {
+    ev.preventDefault();
+    ev.dataTransfer.dropEffect = "copy";
+    zone.classList.add("over");
+  }));
+  zone.addEventListener("dragleave", (ev) => { if (!zone.contains(ev.relatedTarget)) zone.classList.remove("over"); });
+  zone.addEventListener("drop", async (ev) => {
+    ev.preventDefault();
+    zone.classList.remove("over");
+    const { files, top } = await droppedFiles(ev.dataTransfer);
+    if (files.length) go(files, top);
+  });
+}
+
+function pickCase(loose, then) {           // loose: one or more files; else a folder (its name names the case)
   const inp = document.createElement("input");
   inp.type = "file";
   inp.multiple = true;
-  inp.webkitdirectory = !loose;          // Pick files: one or more files, no folder; the case gets an automatic name
+  inp.webkitdirectory = !loose;
   inp.className = "visually-hidden";
-  inp.addEventListener("change", () => { const files = [...inp.files]; inp.remove(); newCase(files); });
+  inp.addEventListener("change", () => {
+    const picked = [...inp.files];
+    inp.remove();
+    if (!picked.length) return;
+    const top = loose ? "" : picked[0].webkitRelativePath.split("/")[0];
+    then(picked.map((f) => ({ f, rel: loose ? f.name : f.webkitRelativePath.split("/").slice(1).join("/") })), top);
+  });
   inp.addEventListener("cancel", () => inp.remove());
   document.body.append(inp);
   inp.click();
 }
 
-async function newCase(picked) {
+/* What was dropped, as {f, rel}: folders walked to the end (a browser lists a folder 100 entries at a time). The
+   entries are taken before any wait: the browser empties a drop's list once the handler yields. */
+async function droppedFiles(dt) {
+  const entries = [...dt.items].filter((i) => i.kind === "file").map((i) => i.webkitGetAsEntry && i.webkitGetAsEntry())
+    .filter(Boolean);
+  if (!entries.length) return { files: [...dt.files].map((f) => ({ f, rel: f.name })), top: "" };
+  const out = [];
+  const fileOf = (entry) => new Promise((resolve, reject) => entry.file(resolve, reject));
+  async function walk(entry, at) {
+    if (entry.isFile) { out.push({ f: await fileOf(entry), rel: at + entry.name }); return; }
+    const reader = entry.createReader();
+    for (;;) {
+      const batch = await new Promise((resolve, reject) => reader.readEntries(resolve, reject));
+      if (!batch.length) break;
+      for (const e of batch) await walk(e, `${at}${entry.name}/`);
+    }
+  }
+  const one = entries.length === 1 && entries[0].isDirectory;
+  if (one) {                                       // one folder: the case is named after it, paths inside it
+    const reader = entries[0].createReader();
+    for (;;) {
+      const batch = await new Promise((resolve, reject) => reader.readEntries(resolve, reject));
+      if (!batch.length) break;
+      for (const e of batch) await walk(e, "");
+    }
+    return { files: out, top: entries[0].name };
+  }
+  for (const e of entries) await walk(e, "");
+  return { files: out, top: "" };
+}
+
+async function newCase(picked, top = "") {
   if (!picked.length) return;
   await formatsInfo();
-  const loose = !picked[0].webkitRelativePath;     // single files: no folder name, the server names the case
-  const top = loose ? "" : picked[0].webkitRelativePath.split("/")[0];
   let id = top.replace(/[^A-Za-z0-9_-]+/g, "_").replace(/^[_-]+|_+$/g, "").slice(0, 64);
   const notes = [];
   const files = [];
-  picked.forEach((f) => {
-    const rel = loose ? f.name : f.webkitRelativePath.split("/").slice(1).join("/");
+  picked.forEach(({ f, rel }) => {
     if (!rel || rel === "case_meta.json" || isJunk(rel)) return;
     const why = refusalOf(rel);
     if (why) notes.push(`${rel}: not added (${why})`);
@@ -852,6 +945,11 @@ const NOW = {
     }
     if (!b.rows.length) return ["Add the case files: the statements, the trail report and any screenshots.", "", ""];
     const s = stepOf("files");
+    if (s && s.word && s.word.w === "Needs review") {   // a file gave nothing or could not be sorted: never "done"
+      const first = b.rows.find((r) => !r.removed && ["Unsure", "Not read"].includes(r.status.w));
+      return [s.hover, first && first.id !== S.sel ? btn(`Look at ${first.file.split("/").pop()}`,
+        `data-sel="${esc(first.id)}"`, "main", false) : nextBtn("readings"), ""];
+    }
     return [`${plural(b.rows.filter((r) => !r.removed).length, "file")} in the case, each hashed when it was added.`,
       nextBtn("readings"), "done"];
   },
@@ -989,10 +1087,11 @@ AFTER.readings = () => { if (S.body.files.length) { loadPanel(); loadWhois(); } 
 async function loadWhois() {
   const box = $("#whois");
   if (!box) return;
-  const w = S.who && S.who.caseId === S.caseId ? S.who : (S.who = { caseId: S.caseId, q: "", side: "in", from: 0 });
+  const w = S.who && S.who.caseId === S.caseId ? S.who
+    : (S.who = { caseId: S.caseId, q: "", side: "in", from: 0, guess: false });
   let d;
   try {
-    d = await get(api(`/whois?q=${encodeURIComponent(w.q)}&side=${w.side}&from=${w.from}`));
+    d = await get(api(`/whois?q=${encodeURIComponent(w.q)}&side=${w.side}&from=${w.from}&guess=${w.guess ? 1 : 0}`));
   } catch (e) { box.innerHTML = `<p class="small">${esc(e.refused || "Not available.")}</p>`; return; }
   if (!box.isConnected) return;
   const sit = d.situation;
@@ -1012,13 +1111,18 @@ async function loadWhois() {
       + "(a bank statement alone), find the victim's payment here and name it. The suggestions are fixed rules with "
       + "their reasons: a reading aid, never a finding. Nothing is held until a payment is named.", "About naming the victim") +
     `</div><div class="lined${sit.state === "none" ? " warn" : ""}" style="margin:0 0 14px"><p>${esc(sit.words)}</p></div>` +
-    d.holders.map((h) => `<p class="small"><b>${esc(h.account)}</b>: ${esc(h.facts.join(" "))} ${esc(h.pattern)}</p>`).join("") +
-    `<div class="trail-tools" style="margin:12px 0"><span class="small">Whose statement is it?</span>` +
-    sideBtn("in", "It received the fraud money: look at money in") +
-    sideBtn("out", "It is the victim's own: look at money out") + `</div>` +
-    (d.suggest.length ? `<div class="sec"><h3>Look at these first</h3></div>` +
-      table([...head, "Why", ""], d.suggest.map((r) => line(r, esc(r.reasons.join("; "))))) :
-      `<p class="small">No payment meets two of the suggestion rules on this side.</p>`) +
+    (!d.guessed ? `<div class="trail-tools" style="margin:0 0 12px"><button type="button" class="btn" ` +
+      `data-who-guess="1">Guess for me</button><span class="small">Shows the payments that look like a victim's, ` +
+      `with the reasons. A guess only: you name the payment.</span></div>` :
+      `<div class="sec"><h3>Guesses</h3><button type="button" class="btn small ghost" data-who-guess="0">` +
+      `Hide the guesses</button></div>` +
+      d.holders.map((h) => `<p class="small"><b>${esc(h.account)}</b>: ${esc(h.facts.join(" "))} ${esc(h.pattern)}</p>`).join("") +
+      `<div class="trail-tools" style="margin:12px 0"><span class="small">Whose statement is it?</span>` +
+      sideBtn("in", "It received the fraud money: look at money in") +
+      sideBtn("out", "It is the victim's own: look at money out") + `</div>` +
+      (d.suggest.length ? `<div class="sec"><h3>Look at these first</h3></div>` +
+        table([...head, "Why", ""], d.suggest.map((r) => line(r, esc(r.reasons.join("; "))))) :
+        `<p class="small">No payment meets two of the suggestion rules on this side.</p>`)) +
     `<div class="sec" style="margin-top:16px"><h3>Find a payment</h3></div>` +
     `<form id="who-find" class="trail-tools" style="margin:0 0 10px"><input type="search" name="q" value="${esc(w.q)}" ` +
     `placeholder="UTR, account, name, amount or date" aria-label="Find a payment" style="min-width:320px">` +
@@ -1034,6 +1138,8 @@ async function loadWhois() {
     w.q = new FormData(ev.target).get("q") || ""; w.from = 0; loadWhois();
   };
   box.onclick = (ev) => {
+    const gb = ev.target.closest("[data-who-guess]");
+    if (gb) { w.guess = gb.dataset.whoGuess === "1"; loadWhois(); return; }
     const s = ev.target.closest("[data-who-side]");
     if (s) { w.side = s.dataset.whoSide; w.from = 0; loadWhois(); return; }
     const pg = ev.target.closest("[data-who-page]");
@@ -1209,9 +1315,10 @@ STEPS.trail = () => {
     `class="btn small ghost" id="save-svg">Save drawing (SVG)</button>`;
   if (b.too_large && !S.victim && b.victims.length) { S.victim = b.victims[0].id; setTimeout(() => load(false)); }
   const pills = b.victims.length > 1 ? `<div class="trail-tools"><span class="small">Show the trail of</span>` +
-    (b.too_large ? "" : `<button type="button" class="pill" data-victim="" aria-pressed="${!S.victim}">Every victim` +
-      `</button>`) + b.victims.map((x) => `<button type="button" class="pill" data-victim="${esc(x.id)}" ` +
-      `aria-pressed="${S.victim === x.id}">${esc(x.name)}</button>`).join("") +
+    (b.too_large ? "" : `<button type="button" class="pill" data-victim="" aria-pressed="${!S.victim}">` +
+      `${b.of === "file" ? "Every file" : "Every victim"}</button>`) + b.victims.map((x) => `<button type="button" ` +
+      `class="pill" data-victim="${esc(x.id)}" aria-pressed="${S.victim === x.id}"${x.full ? ` title="${esc(x.full)}"`
+        : ""}>${esc(x.name)}</button>`).join("") +
     `<span style="margin-left:auto"></span>${tools}</div>` : `<div class="trail-tools"><span style="margin-left:auto">` +
     `</span>${tools}</div>`;
   const nobody = b.no_victim ? `<div class="lined warn" style="margin:0 0 14px"><p>${esc(b.no_victim)}</p>` +
@@ -1628,9 +1735,9 @@ document.addEventListener("click", async (ev) => {
     const kinds = S.body.kinds || (S.panel && S.panel.kinds) || [];
     const row = (S.body.rows || []).find((x) => x.id === d.kind);
     const cur = row ? row.kind_value : S.panel && S.panel.kind_value;
-    await ask({ title: "Set what it is", lead: "Set the right type and the case is read again.",
+    await ask({ title: "Set what it is", lead: "Set the right type and that file alone is read again.",
       fields: [{ name: "kind", label: "Type of file", type: "select", options: kinds, value: cur }],
-      submit: "Set and read again" }, "set_kind", { evidence_id: d.kind });
+      submit: "Set and read it again" }, "set_kind", { evidence_id: d.kind });
     return;
   }
   if (d.fixRow) {
@@ -1775,7 +1882,7 @@ async function typeStatement() {
   const rows = () => $$("#st-rows tr").map((tr) => Object.fromEntries($$("input", tr).map((i) => [i.dataset.col, i.value])));
   let got = await p;
   while (got) {
-    const done = busy("Reading the case again…", { job: jobUrl() });
+    const done = busy("Reading that file again…", { job: jobUrl() });
     try {
       const res = await post(api("/act"), { action: "type_statement", by: officer(), evidence_id: S.pick,
         ...got.vals, rows: rows() }, false, xjob(done));
@@ -1828,8 +1935,11 @@ $("#desk-filters").addEventListener("click", (e) => {
   const t = e.target.closest("[data-filter]");
   if (t) { S.filter = t.dataset.filter; drawDesk(); }
 });
-$("#new-case").addEventListener("click", pickCaseFolder);
-$("#new-case-files").addEventListener("click", (ev) => pickCaseFolder(ev, true));
+$("#new-case").addEventListener("click", openNewCase);
+$("#case-list").addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-remove-case]");
+  if (b) removeCase(b.dataset.removeCase);
+});
 $("#open-log").addEventListener("click", openLog);
 $("#open-words").addEventListener("click", openWords);
 $("#open-dev").addEventListener("click", openDev);

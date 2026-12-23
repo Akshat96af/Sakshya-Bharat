@@ -208,6 +208,8 @@
  "Not read": "చదవలేదు",
  "The file is in the case but gave no rows (see the checks).": "ఫైల్ కేసులో ఉంది కానీ వరుసలు ఏవీ రాలేదు (తనిఖీలు చూడండి).",
  "Kept": "ఉంచబడింది",
+ "Unsure": "అనిశ్చితం",
+ "What this file is could not be told from what it holds: open it and set what it is.": "ఈ ఫైల్‌లో ఉన్నదాని నుండి ఇది ఏమిటో చెప్పలేకపోయాం: దీన్ని తెరిచి ఇది ఏమిటో ఎంచుకోండి.",
  "In the case with its hash; nothing is read from this kind of file.": "దాని హ్యాష్‌తో కేసులో ఉంది; ఈ రకం ఫైల్ నుండి ఏమీ చదవబడదు.",
  "Removed": "తొలగించబడింది",
  "Taken out of the case by the officer; the copy and its hash stay on record.": "అధికారి కేసు నుండి తీసివేశారు; కాపీ, దాని హ్యాష్ రికార్డులో ఉంటాయి.",
@@ -675,5 +677,9 @@
  "Reading the case again…": "కేసును మళ్లీ చదువుతోంది…",
  "Resetting every case…": "ప్రతి కేసును రీసెట్ చేస్తోంది…",
  "{0}% done": "{0}% పూర్తయింది",
- "Stopped.": "ఆగిపోయింది."
+ "Stopped.": "ఆగిపోయింది.",
+ "Bring the case files in: single files, a whole folder or a ZIP. What each file is (statement, complaint, trail report, screenshot) is worked out when the case is read.": "కేసు ఫైళ్లను తీసుకురండి: విడి ఫైళ్లు, మొత్తం ఫోల్డర్ లేదా ZIP. ప్రతి ఫైల్ ఏమిటో (స్టేట్‌మెంట్, ఫిర్యాదు, ట్రైల్ రిపోర్ట్, స్క్రీన్‌షాట్) కేసు చదివేటప్పుడు నిర్ణయించబడుతుంది.",
+ "Drop files or a folder here": "ఫైళ్లు లేదా ఫోల్డర్‌ను ఇక్కడ వదలండి",
+ "or": "లేదా",
+ "Choose a folder": "ఫోల్డర్‌ను ఎంచుకోండి"
 }

@@ -4,7 +4,8 @@
     new, reused = pipeline.read_new(store, paths)               only files not yet in the case (then recompute)
     n = pipeline.confirm_proposed_seeds(store, decided_by=...)  the officer confirms the proposed victim payments
     res = pipeline.recompute(store)                             trail and split again (after any decision)
-    pipeline.reread(store)                                      read every file again (a kind set, a statement typed)
+    pipeline.reread(store, only)                                read again (a kind set, a statement typed): only those
+                                                                files when given, every file otherwise
 
 The case folder holds case_meta.json, statements/, trail_report/ and any other files (CONTRACTS "Case folder").
 Results live in the case's SQLite store (code/data/runs/<case_id>.sqlite) and are returned as a Result. Both SOP
@@ -120,10 +121,11 @@ def read_new(store: Store, paths) -> tuple[int, int]:
     return len(fresh), reused
 
 
-def reread(store: Store) -> None:
-    """Read every file of the case again: after the officer set a file's kind or typed a statement. The OCR cache
-    keeps pictures from being read twice. Call recompute afterwards."""
-    read.run(store.case_id, store)
+def reread(store: Store, only: set[str] | None = None) -> None:
+    """Read files of the case again: after the officer set a file's kind or typed a statement, only that file
+    (only: evidence ids; every other file keeps its reading), else every file. The OCR cache keeps pictures from
+    being read twice. Call recompute afterwards."""
+    read.run(store.case_id, store, only)
 
 
 def recompute(store: Store) -> Result:

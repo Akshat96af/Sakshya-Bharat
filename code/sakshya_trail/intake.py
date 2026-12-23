@@ -227,6 +227,27 @@ def is_container(ev_or_name) -> bool:
     return archives.is_container(getattr(ev_or_name, "file", ev_or_name))
 
 
+_UNOPENED = ("locked", "damaged", "deep", "limit")
+
+
+def _not_opened(box: Evidence, why: archives.NotTaken, db) -> Evidence:
+    """A ZIP, 7Z or email whose files could not be taken out: its status (password pending or unreadable) and its
+    own check, so its row on the Files step never looks like a file kept on purpose."""
+    locked = why.why == "locked"
+    box = box.model_copy(update={"status": EvidenceStatus.password_pending if locked else EvidenceStatus.unreadable})
+    db.put("evidence", box.evidence_id, box)
+    check_id = f"intake-container-{box.evidence_id}"
+    db.put("checks", check_id, make_check(
+        check_id, box.case_id, db.revision(), CheckStage.reading,
+        CheckCode.PASSWORD_PENDING if locked else CheckCode.FILE_UNREADABLE, Severity.warn,
+        f"{box.file}: {why.reason}.",
+        "victims often send their files packed in a ZIP or attached to an email; this one could not be opened"
+        if not locked else "the archive was packed with a password",
+        "Ask the victim or the bank for the files again" + (" without a password." if locked else "."),
+        observed={"reason": why.reason}, sources=[source_of(box)], confidence=0.0), group="intake")
+    return box
+
+
 def _as_container(ev: Evidence) -> Evidence:
     """A container is told by its structure here (it is opened to take its files out); sorting leaves it alone."""
     return ev.model_copy(update={"kind": EvidenceKind.other, "kind_conf": 1.0, "kind_by": KindBy.structure})
@@ -265,19 +286,7 @@ def _unpack(box: Evidence, db, known: dict, number: int, unreadable: list[str]):
                                              "damaged")]
     whole = next((x for x in left if x.path == ""), None)
     if whole is not None:
-        locked = whole.why == "locked"
-        box = box.model_copy(update={"status": EvidenceStatus.password_pending if locked
-                                     else EvidenceStatus.unreadable})
-        db.put("evidence", box.evidence_id, box)
-        check_id = f"intake-container-{box.evidence_id}"
-        db.put("checks", check_id, make_check(
-            check_id, case_id, db.revision(), CheckStage.reading,
-            CheckCode.PASSWORD_PENDING if locked else CheckCode.FILE_UNREADABLE, Severity.warn,
-            f"{box.file}: {whole.reason}.",
-            "victims often send their files packed in a ZIP or attached to an email; this one could not be opened"
-            if not locked else "the archive was packed with a password",
-            "Ask the victim or the bank for the files again" + (" without a password." if locked else "."),
-            observed={"reason": whole.reason}, sources=[source_of(box)], confidence=0.0), group="intake")
+        box = _not_opened(box, whole, db)
     out: list[Evidence] = []
     new = reused = 0
     for f in files:
@@ -307,6 +316,11 @@ def _unpack(box: Evidence, db, known: dict, number: int, unreadable: list[str]):
         known[sha] = ev
         out.append(ev)
         new += 1
+    by_label = {e.file: e for e in out}
+    for x in left:                                    # an archive inside that could not be opened (locked,
+        inner = by_label.get(f"{box.file}/{x.path}")  # damaged): its own row says so, as a whole one does
+        if inner is not None and x.why in _UNOPENED and is_container(inner.file):
+            _not_opened(inner, x, db)
     refused = [x for x in left if x.path and x.why != "junk"]
     junk = [x for x in left if x.why == "junk"]
     if refused:

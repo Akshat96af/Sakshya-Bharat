@@ -16,7 +16,8 @@ officer).
   officer may change it).
 - A PDF is read as printed lines (pdfread: the text layer, or OCR for a scanned page): a 14-digit NCRP
   acknowledgement number with the portal's name or a complaint's transaction table is an NCRP complaint; statement
-  columns are a statement. A PDF locked with a password gets PASSWORD_PENDING; a scanned PDF that no OCR engine
+  columns are a statement; the column names of call records, KYC or a login log (as in a table) make it one of
+  those. A PDF locked with a password gets PASSWORD_PENDING; a scanned PDF that no OCR engine
   could read stays "other" and says so.
 - A Word, web, RTF or text file without such a table is read as printed lines, as a PDF is.
 - Anything else is "other" with a FILE_KIND_UNSURE check for the officer. The AI step (design B4) is not run
@@ -56,6 +57,7 @@ _RECORD_COLUMNS = {
                            "device id"),
                           ("ip address", "ip")),
 }
+RECORD_NAMES = frozenset(c for columns, _ in _RECORD_COLUMNS.values() for c in columns)   # to cut printed names
 _RECORD_WORDS = {EvidenceKind.cdr: "call record (CDR)", EvidenceKind.kyc: "KYC",
                  EvidenceKind.ip_log: "login (IP) log"}
 
@@ -148,6 +150,14 @@ def doc_kind(doc: pdfread.Doc) -> tuple[EvidenceKind, float, str] | None:
         return EvidenceKind.statement, 0.9, "statement columns (date, debit, credit, narration)"
     if printout.table(doc, parse_date=read.parse_ts, paise=read.paise):
         return EvidenceKind.statement, 0.9, "a printed bank statement: dated rows between | bars, with a balance"
+    return printed_record(doc)
+
+
+def printed_record(doc: pdfread.Doc) -> tuple[EvidenceKind, float, str] | None:
+    """Call records, KYC or a login log printed as a table (a PDF, or a document without table cells): told by
+    the printed column names, as record_kind tells them in a sheet."""
+    for kind, words in record_kind([(None, pdfread.line_rows(doc, RECORD_NAMES))]):
+        return kind, 0.8, f"{_RECORD_WORDS[kind]} columns ({', '.join(words)}) printed in the document"
     return None
 
 
@@ -190,6 +200,9 @@ def pdf_kind(data: bytes) -> tuple[EvidenceKind, float, str]:
         return EvidenceKind.statement, 0.9, "statement columns (date, debit, credit, narration) in the PDF" + how
     if printout.table(doc, parse_date=read.parse_ts, paise=read.paise):
         return EvidenceKind.statement, 0.9, "a printed bank statement: dated rows between | bars, with a balance"
+    found = printed_record(doc)
+    if found:
+        return found[0], found[1], found[2] + how
     if doc.pages and not any(p.words for p in doc.pages):
         notes = "; ".join(sorted({p.note for p in doc.pages if p.note}))
         return EvidenceKind.other, 0.0, "a scanned PDF that no OCR engine could read" + (f": {notes}" if notes else "")

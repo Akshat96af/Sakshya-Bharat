@@ -623,6 +623,7 @@ class _Reading:
         self.notes: list[str] = []
         self._places: dict[int, pdfread.Place] = {}       # the PDF being read: each row's page, line and box
         self._layout, self._ocr_label, self._typed = LAYOUT, None, False
+        self.first_check = 0                              # reading some files only: number checks after the kept ones
 
     def _src(self, ev: Evidence, sheet=None, row_no=None) -> Source:
         """A row's source: sheet and row of a table; page, line and box of a PDF."""
@@ -640,7 +641,7 @@ class _Reading:
         return f"typed row {row_no}" if self._typed else f"row {row_no}"
 
     def check(self, code, severity, message, likely_cause, what_to_do, **kw):
-        n = len(self.checks) + 1
+        n = self.first_check + len(self.checks) + 1
         self.checks.append(make_check(f"read-{n:03d}", self.case_id, self.revision, CheckStage.reading, code,
                                       severity, message, likely_cause, what_to_do, **kw))
 
@@ -1327,6 +1328,19 @@ def _on_page(src: Source, ev: Evidence, page: int, scale: float) -> Source:
     return src.model_copy(update={"page": page, "bbox": box or None})
 
 
+def _kept_readings(db, only: set[str]) -> dict[str, list]:
+    """The stored readings of every file not in only: kept as they are when only those files are read again."""
+    def other(eid) -> bool:
+        return eid not in only
+    return {
+        "observations": [o for o in db.all("observations", group="read") if other(o.source.evidence_id)],
+        "statements": [s for s in db.all("statements", group="read") if other(s.evidence_id)],
+        "checks": [k for k in db.all("checks", group="read")
+                   if not any(s.evidence_id in only for s in k.sources)],
+        "screen_readings": [x for x in db.all("screen_readings", group="read") if other(x.evidence_id)],
+    }
+
+
 def _screen_key(x) -> str:
     page = x.extras.get("page", "1")
     return x.evidence_id if page == "1" else f"{x.evidence_id}:p{page}"
@@ -1397,17 +1411,24 @@ def progress_plan(todo: list[Evidence]) -> list[tuple[str, float]]:
     return out
 
 
-def run(case_id: str, db) -> list[Observation]:
+def run(case_id: str, db, only: set[str] | None = None) -> list[Observation]:
     """Read every statement, trail report and screenshot of the case; store observations, statements, screenshot
-    readings and reading checks. Files the officer removed are left out."""
+    readings and reading checks. Files the officer removed are left out.
+    only: these files' evidence ids alone (the officer set a file's kind or typed its statement): their old readings
+    go and they are read again; every other file keeps its readings and checks as stored (each file is read on its
+    own: no reading depends on another file's). Returns the observations of the files read."""
     started = perf_counter()
     r = _Reading(case_id, db.revision())
+    stay = _kept_readings(db, only) if only is not None else None
+    if stay:
+        r.first_check = max((int(k.check_id[5:]) for k in stay["checks"] if k.check_id[5:].isdigit()), default=0)
     files, gave_rows = [], 0
     changed = verify_copies(db)                           # old R4: every case copy must be the file as received
     removed = removed_files(db)
     typed = typed_statements(db)
     todo = [ev for ev in db.all("evidence")
-            if ev.status == EvidenceStatus.ok and ev.kind in READ_KINDS and ev.evidence_id not in removed]
+            if ev.status == EvidenceStatus.ok and ev.kind in READ_KINDS and ev.evidence_id not in removed
+            and (only is None or ev.evidence_id in only)]
     if progress.active():                                 # the website's loading bar only; nothing is logged
         progress.plan(progress_plan(todo), tail=progress.TRAIL)
     for i, ev in enumerate(todo):
@@ -1461,10 +1482,11 @@ def run(case_id: str, db) -> list[Observation]:
                     sources=[source_of(ev)])
         gave_rows += len(r.obs) > before
     progress.end()
-    db.replace("observations", [(o.obs_id, o) for o in r.obs], group="read")
-    db.replace("statements", [(s.statement_id, s) for s in r.statements], group="read")
-    db.replace("checks", [(k.check_id, k) for k in r.checks], group="read")
-    db.replace("screen_readings", [(_screen_key(x), x) for x in r.screens], group="read")
+    old = stay or {"observations": [], "statements": [], "checks": [], "screen_readings": []}
+    db.replace("observations", [(o.obs_id, o) for o in old["observations"] + r.obs], group="read")
+    db.replace("statements", [(s.statement_id, s) for s in old["statements"] + r.statements], group="read")
+    db.replace("checks", [(k.check_id, k) for k in old["checks"] + r.checks], group="read")
+    db.replace("screen_readings", [(_screen_key(x), x) for x in old["screen_readings"] + r.screens], group="read")
     n_stmt = sum(o.kind == ObservationKind.statement for o in r.obs)
     n_claim = sum(o.kind == ObservationKind.claim for o in r.obs)
     n_pics = len(r.screens)
@@ -1488,7 +1510,9 @@ def run(case_id: str, db) -> list[Observation]:
             "as claims, compared with the trail, never used as payments." if n_pics else "")
     if n_claim - n_shown:
         pics += (f" {n_claim - n_shown} payment(s) read from NCRP complaints are kept as claims the same way.")
-    text = (f"Read {len(files)} file(s): {len(r.statements)} statement(s) with {n_stmt} rows and "
+    text = (("Read again only " + ", ".join(e.file for e in files) + f" ({len(files)} file(s)); every other file "
+             "keeps its reading. " if only is not None else "")
+            + f"Read {len(files)} file(s): {len(r.statements)} statement(s) with {n_stmt} rows and "
             f"{len(r.obs) - n_stmt - n_claim} trail-report rows. " + chain + pics
             + "".join(f" {n}." for n in r.notes))
     log.record(case_id, db.revision(), "read", "read_files", text,

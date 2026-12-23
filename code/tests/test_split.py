@@ -498,6 +498,24 @@ def test_same_time_tie_that_changes_a_share_is_warned_with_the_other_result():
     assert "Rs 4,000" in tie[0].message
 
 
+@pytest.mark.parametrize("rule", RULES)
+def test_no_confirmed_victim_payment_tries_no_other_order(rule, monkeypatch):
+    """No victim payment confirmed (a statement alone, uv 23 Dec): every share is zero in any order, so the
+    same-time pairs are not re-run (they took about 5 s on 4,000 rows) and no tie check is raised."""
+    from sakshya_trail.split import engine
+    transfers, victims, entities, statements = _tie_case()
+    victims = [v.model_copy(update={"seed_transfer_ids": []}) for v in victims]
+    runs = []
+    real = engine._Run.compute
+    monkeypatch.setattr(engine._Run, "compute", lambda self, order=None: runs.append(order) or real(self, order))
+    _, shares, _, checks = run_checks((transfers, victims, entities, statements), rule)
+    assert runs == [None]                              # the split itself, and no re-run in another order
+    assert all(s.total_paise == 0 for s in shares) and "TIE_ORDER_CHANGES_SHARE" not in codes(checks)
+    runs.clear()
+    run_checks(_tie_case(), rule)                      # with the victims' payments the pair is still tried where
+    assert len(runs) == (2 if rule == "sequence" else 1)   # it may matter (pro rata: two arrivals, provably not)
+
+
 def test_same_time_tie_that_changes_nothing_raises_no_warning():
     _, shares, _, checks = run_checks(_tie_case(), "pro_rata")
     assert {v: s.total_paise for v, s in by_victim(shares).items()} == {"V1": rs(7000), "V2": rs(7000)}
