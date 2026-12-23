@@ -10,7 +10,7 @@ Jobs have their own lock, never the server's LOCK, so the progress routes answer
 order: LOCK may be held when this lock is taken, never the other way round. One job per case (the server reads one
 case at a time); "_site" holds the Developer panel's Reset. Finished jobs are dropped after KEEP_S seconds.
 
-Answer (context/research/2026-12-23_loading-progress-design.md section 3.1):
+Answer (the team's research notes section 3.1):
     {"case", "kind": first_open|read_new|reread|reset, "state": queued|running|done|failed|refused, "percent",
      "item", "items", "note", "updated", "error"}
 A token this server has not seen, or a finished job asked for without its token, answers "queued" with percent 0.

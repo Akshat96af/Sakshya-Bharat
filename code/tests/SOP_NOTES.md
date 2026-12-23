@@ -14,7 +14,7 @@ Tests: `test_split.py` (`sop_ill1`, `sop_ill2`); in-code copies with the publish
 | Illustration 2 text and statement (pro-rata, "attribution not possible") | 95 of 98 | 97 |
 | Illustration 2 action summary (pro-rata shares) | 96 of 98 | 98 |
 
-`context/research/2026-12-17_sop-rules-tools.md` and design v3 §6.5 cite pp. 94-97; the printed numbers are
+the team's research notes and design v3 §6.5 cite pp. 94-97; the printed numbers are
 93-96 (the PDF numbers are 95-98). Only the page numbers differ, not the figures.
 
 ## Illustration 1 (sequence) as transfers

@@ -1,6 +1,6 @@
 """Hindi, Marathi, Bengali and Telugu screenshots: OCR rules on hand-made lines (no OCR engine needed).
 
-Words come from context/research/2026-12-23_indic-payment-words-*.md (bank, app or news evidence only).
+Words come from the team's research notes (bank, app or news evidence only).
 """
 
 from sakshya_trail import indic

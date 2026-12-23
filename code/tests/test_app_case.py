@@ -99,13 +99,13 @@ def test_a_zip_added_in_the_app_is_taken_apart_when_read_and_a_video_inside_is_n
     assert "screenshots/call.mp4" in check.message and "a video cannot be used" in check.message
     from web import server
 
-    shown = server.check_json(check)                                  # on the page: one line a file (uv, 23 Dec)
+    shown = server.check_json(check)                                  # on the page: one line a file (23 Dec)
     assert shown["message"] == "1 file inside from victim.zip was not taken."
     assert shown["items"] == [{"name": "screenshots/call.mp4", "why": check.observed["not_taken"][0]["reason"]}]
 
 
 def test_a_file_that_could_not_be_sorted_is_unsure_never_kept_and_a_locked_inner_archive_says_so(c01):
-    """uv, 23 Dec: an empty, damaged or unknown file showed 'Other, Kept' like a KYC sheet kept on purpose, and
+    """23 Dec: an empty, damaged or unknown file showed 'Other, Kept' like a KYC sheet kept on purpose, and
     counted nowhere; a locked 7Z inside a ZIP had no line of its own. Now: 'Unsure' and the Files step needs review
     until the officer sets what it is; the locked archive is 'Not read' with its own password check."""
     import io

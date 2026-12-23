@@ -8,7 +8,7 @@
 
 Called by build_test_sets.set1_clean; run on its own to redraw the two pictures:
     python data/build_hindi_screens.py
-Words are from context/research/2026-12-23_indic-payment-words-north.md (bank or app evidence).
+Words are from the team's research notes (bank or app evidence).
 """
 
 import sys

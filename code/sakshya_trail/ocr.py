@@ -1,4 +1,4 @@
-"""Screenshot OCR: read the text on this PC, then rules that pick out payment fields (role C module `ocr`).
+"""Screenshot OCR: read the text on this PC, then rules that pick out payment fields (module `ocr`).
 
 Two steps, kept apart so a wrong answer can be traced to the step that caused it:
   read(image)            -> OcrResult   text lines with box and confidence (CONTRACTS `ocr.read`)
@@ -16,7 +16,7 @@ Engines, tried in order; a picture never stops the case:
 Every value records the engine that read it (Provenance method ocr_rules, model = engine and version).
 
 The rules need only the standard library, so code/tests/test_ocr_rules.py runs without any OCR engine.
-Layouts, traps, research and scores behind these rules: context/research/2026-12-18_ocr-screenshot-rules.md.
+Layouts, traps, research and scores behind these rules: the team's research notes
 Note: PaddleOCR reads whole text lines, so each OcrWord here is one line (text, box, confidence).
 """
 

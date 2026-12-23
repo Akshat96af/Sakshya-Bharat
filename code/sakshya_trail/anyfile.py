@@ -1,4 +1,4 @@
-"""Any readable file of a case, in the two shapes the readers take (uv, 23 Dec): rows of a table, or printed lines of
+"""Any readable file of a case, in the two shapes the readers take (23 Dec): rows of a table, or printed lines of
 positioned words. The category the file was sorted into (statement, complaint, trail report, screenshot) decides how
 it is read; the file's type only decides how its text and tables are taken out.
 

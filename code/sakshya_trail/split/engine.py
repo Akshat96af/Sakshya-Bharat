@@ -990,7 +990,7 @@ class _Run:
 
     def tie_checks(self, inputs) -> None:
         """D-21: same-time transfers are taken in row order; warn when the other order changes a share.
-        No confirmed victim payment (uv, 23 Dec): victim money enters only through one (seed_of, fixed before the
+        No confirmed victim payment (23 Dec): victim money enters only through one (seed_of, fixed before the
         order), so every share is zero in any order and nothing is re-run (about 5 s on 4,000 rows)."""
         if not self.seed_of:
             return

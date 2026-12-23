@@ -15,7 +15,7 @@ entity_id, role), kinds:
     utr          a payment's UTR in upper case (entity_id: the account it went to, role "payment")
 plus cases(case_id, fir, acks): the case's FIR and NCRP acknowledgement numbers.
 
-The rules (build brief WP5 and uv's decision of 23 Dec):
+The rules (build brief WP5 and the team's decision of 23 Dec):
 - two cases that share an NCRP acknowledgement number hold the same complaints: one info line ("case X holds the same
   complaints (ack ...)"), and no warning per account between them;
 - otherwise a full account number, UPI ID or UTR found in another case is ACCOUNT_IN_OTHER_CASE (warn), one check per

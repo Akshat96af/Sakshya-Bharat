@@ -1,4 +1,4 @@
-"""The Report step's two parts, as HTML built from the case data only (uv, 22 Dec, from the IO's feedback):
+"""The Report step's two parts, as HTML built from the case data only (22 Dec, from the IO's feedback):
 
     court(v)      the report for the court: the case at a glance, the money traced, the holds and who approved them,
                   where to act first, what is still open, and the sharing among victims as a recommendation only
@@ -54,7 +54,7 @@ def _table(head: list[str], rows: list[list[str]], num: frozenset[int] = frozens
 
 
 def _h(title: str, about: str = "") -> str:
-    """A section heading; what the section is shows only on the (i) beside it (uv, 22 Dec). The download shows it
+    """A section heading; what the section is shows only on the (i) beside it (22 Dec). The download shows it
     as a line under the heading (CSS below)."""
     from app.frame import info
     return (f'<div class="head sechead rphead"><p class="sec">{esc(title)}</p>'

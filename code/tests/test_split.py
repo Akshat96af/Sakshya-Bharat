@@ -500,7 +500,7 @@ def test_same_time_tie_that_changes_a_share_is_warned_with_the_other_result():
 
 @pytest.mark.parametrize("rule", RULES)
 def test_no_confirmed_victim_payment_tries_no_other_order(rule, monkeypatch):
-    """No victim payment confirmed (a statement alone, uv 23 Dec): every share is zero in any order, so the
+    """No victim payment confirmed (a statement alone, 23 Dec): every share is zero in any order, so the
     same-time pairs are not re-run (they took about 5 s on 4,000 rows) and no tie check is raised."""
     from sakshya_trail.split import engine
     transfers, victims, entities, statements = _tie_case()

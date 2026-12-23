@@ -1,6 +1,6 @@
 """progress.py: how much of a long job is done, for the website's loading bar. Kept in memory only.
 
-The rules (context/research/2026-12-23_loading-progress-design.md section 2): the percent never goes down, stays at
+The rules (the team's research notes section 2): the percent never goes down, stays at
 99 or below while the job runs, an item gets its units only when it ends (a long item holds the bar), an error in the
 receiver never stops the reading, and with no receiver nothing happens at all.
 """

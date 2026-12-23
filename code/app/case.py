@@ -58,7 +58,7 @@ def removed_dir() -> Path:
 
 
 def remove_case(case_id: str, by: str, reason: str = "") -> Path:
-    """Take a case off the Cases page (uv, 23 Dec): its folder and all its work (copies, readings, decisions, log)
+    """Take a case off the Cases page (23 Dec): its folder and all its work (copies, readings, decisions, log)
     move to removed_dir()/<case>_<time>/ as case/ and runs/, with removed.json saying who, when, why and from where.
     Nothing is deleted: moving the case/ folder back into the cases folder brings the case back (not started). Its
     lines in the cross-case index go, so no other case links to it. Returns the folder it went to."""
@@ -233,7 +233,7 @@ def save_upload(store: Store, name: str, data: bytes, by: str = "") -> tuple[Pat
         try:
             with open(target, "xb") as f:                 # exclusive: two uploads never write one file
                 f.write(data)
-            # who added it: the Report's file list names the officer (uv, 22 Dec: the IO's transparency)
+            # who added it: the Report's file list names the officer (22 Dec: the IO's transparency)
             log.record(store.case_id, store.revision(), "intake", "officer_added_file",
                        f"{by.strip() or 'The officer (name not given)'} added {target.name} (sha256 {digest}) "
                        "from this computer.", counts=(1, 1, 0, 0), actor="officer", runs_dir=store.runs_dir)
@@ -432,8 +432,8 @@ def steps(v: View) -> list[StepState]:
     else:
         out.append(StepState("trail", "Money trail", "Done", f"{plural(len(v.transfers), 'payment')} in the trail."))
 
-    # 4 Approve: the victims' payments, then the holds. Holds need no rule: the amount is the same under both (uv,
-    # 22 Dec), and sharing the money among victims is for the court, so the split is the last step, a recommendation.
+    # 4 Approve: the victims' payments, then the holds. Holds need no rule: the amount is the same under both
+    # (22 Dec), and sharing the money among victims is for the court, so the split is the last step, a recommendation.
     proposed = [p for p in v.payments if p.state in ("proposed", "changed")]
     readings_first = readings_first or (None if v.transfers else ("1 Files: a statement or the trail report",
                                                                   "files"))

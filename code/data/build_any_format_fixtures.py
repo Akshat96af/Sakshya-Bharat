@@ -1,4 +1,4 @@
-"""Old-Excel (.xls) copies of two synthetic statements, for tests/test_any_format.py (uv, 23 Dec).
+"""Old-Excel (.xls) copies of two synthetic statements, for tests/test_any_format.py (23 Dec).
 
 Every other format of the any-format tests is made at test time from the case files; an XLS needs a writer this
 project does not install (xlwt, BIFF8), so the two XLS files are made once and kept in tests/fixtures/any_format/:

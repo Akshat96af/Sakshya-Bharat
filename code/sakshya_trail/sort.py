@@ -4,7 +4,7 @@ officer).
     sort.classify(evidence, db) -> list[Evidence]          (same order; stored as well)
     sort.kind_of(path, rel) -> (kind, confidence, why)     rel: the file's path inside the case folder
 
-- The case sub-folder decides first (uv, 23 Dec): a readable file (formats.READABLE) under statements/,
+- The case sub-folder decides first (23 Dec): a readable file (formats.READABLE) under statements/,
   complaints/, trail_report/ or screenshots/ (formats.kind_of_folder, any folder level) is of that kind, whatever
   its type (a photo in statements/ is a statement), confidence FOLDER_CONF. A file that cannot be read at all
   keeps what its content says: empty, damaged (it cannot be opened) or locked with a password.

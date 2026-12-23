@@ -1,4 +1,4 @@
-"""Open a new case from a folder of files: the website's "Open a new case" (uv, 23 Dec).
+"""Open a new case from a folder of files: the website's "Open a new case" (23 Dec).
 
 The officer clicks Open a new case and the browser's own folder picker opens. They pick the case's folder (complaints,
 statements, trail reports, screenshots, other papers; code/data/incoming/ holds the demo ones), wherever it is. The page

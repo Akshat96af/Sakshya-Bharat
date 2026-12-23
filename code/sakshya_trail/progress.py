@@ -9,7 +9,7 @@ the store or any file, and it never changes what is read or computed.
 
 begin(TAIL, ...) opens the slice after the files (working out the trail and the split). Without a sink every call
 does nothing, so the command line, the tests and the start-up reading behave exactly as before. The rules
-(context/research/2026-12-23_loading-progress-design.md section 2): an item gets its units only when it ends, so a
+(the team's research notes section 2): an item gets its units only when it ends, so a
 file that runs long holds the bar and never takes from the next; the percent never goes down; it stays at 99 or
 below while the job runs (100 is set once, by whoever ends the job). An error in the receiver is caught and ignored.
 

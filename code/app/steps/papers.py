@@ -1,4 +1,4 @@
-"""Step 5, Report (was Papers; uv, 22 Dec, from the IO's feedback), in two parts:
+"""Step 5, Report (was Papers; 22 Dec, from the IO's feedback), in two parts:
   Report for the court: what was traced, the holds and who approved them, where to act first, what is still open, the
     sharing among victims as a recommendation only (app/report.py), and the papers to send: drafted from the approved
     holds only (drafts.compose), read on screen, downloaded for Word (to edit), and saved into the case folder with
@@ -16,9 +16,9 @@ from collections.abc import Callable
 
 from sakshya_trail.drafts import word as wordfile
 
-# Papers are downloaded for Word, not printed from the app (uv, 21 Dec: the officer edits them, filling each
+# Papers are downloaded for Word, not printed from the app (21 Dec: the officer edits them, filling each
 # [fill: ...] and checking each [verify]). With python-docx installed (requirements-extras.txt) each paper is a real
-# .docx (drafts.word, uv 22 Dec). Without it, the fallback below: an HTML document saved with Word's own page settings,
+# .docx (drafts.word, 22 Dec). Without it, the fallback below: an HTML document saved with Word's own page settings,
 # which Word opens as an editable document in Print Layout, A4.
 _WORD_CSS = """
 @page WordSection1 { size: 595.3pt 841.9pt; margin: 51pt 48pt 51pt 48pt; }

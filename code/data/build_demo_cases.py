@@ -326,7 +326,7 @@ def d3_messy(case_id: str = "4_messy_files", seed: int = 1) -> None:
     Files: M2's statement is a PDF locked with a password; M3's CSV is saved in UTF-16 (must still be read: a
     decoy); a second M3 file is empty; ICICI's resent M4 file is cut off (damaged); V1's complaint is there twice;
     a call-record sheet, a KYC sheet and the IO's note sit in other/ (kept, never read as money). The photo too
-    blurred to read (P11) moved to 3_distorted_image as "unreadable image.png" (uv, 23 Dec); P11 stays unused.
+    blurred to read (P11) moved to 3_distorted_image as "unreadable image.png" (23 Dec); P11 stays unused.
     Money: M1 prints one balance wrong (16,520.00 for 16,250.00); a 15,000 IMPS from M1 failed and came back
     (moves no money); an unknown sender paid M3 Rs 2,000 after the victim money arrived (other money, never the
     victims'); the bank marks only 20,000 of the 25,000 to M3 as disputed; V1's failed first attempt and V2's
@@ -442,7 +442,7 @@ def d3_messy(case_id: str = "4_messy_files", seed: int = 1) -> None:
                 ("empty_file", "statements/M3_yes_part2.csv", "FILE_KIND_UNSURE", False),
                 ("note_not_a_record", "other/IO_note.txt", "FILE_KIND_UNSURE", False),
                 ("money_from_unknown_sender", "statements/M3_yes.csv", "OTHER_MONEY", False),
-                (None, None, None, None),     # P11, the blurred photo: moved to 3_distorted_image (uv, 23 Dec)
+                (None, None, None, None),     # P11, the blurred photo: moved to 3_distorted_image (23 Dec)
                 ("csv_saved_in_utf16", "statements/M3_yes.csv", "UNKNOWN_LAYOUT", True),
                 ("call_record_sheet", "other/CDR_9300731695.xlsx", "FILE_KIND_UNSURE", True),
                 ("kyc_sheet", "other/KYC_M1_bank_of_baroda.xlsx", "FILE_KIND_UNSURE", True),

@@ -19,7 +19,7 @@ const PROGRESS = (() => {
   const ENDED = new Set(["done", "failed", "refused"]);
   const STEPS = [25, 50, 75];
 
-  /* How the bar moves (uv, 23 Dec: one percent bar only, quick to start, and research-based).
+  /* How the bar moves (23 Dec: one percent bar only, quick to start, and research-based).
      The work: the server's percent (files finished, each weighted by its measured seconds) and `next`, the percent
      once the file being read now is finished, with `expect`, that file's median seconds.
      Inside a file the bar creeps from percent towards next: fast at first, slower as it nears, 90% of the gap at most,

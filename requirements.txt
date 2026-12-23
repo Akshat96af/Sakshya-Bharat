@@ -2,7 +2,7 @@
 # Exact versions, installed together into a fresh .venv on Windows 11 + Python 3.12.10 (17 Dec 2026)
 # with the contract self-checks passing. Sub-dependencies are frozen in constraints.txt; setup.ps1
 # installs with both files so every laptop gets the same set. Test-fixture PDFs: requirements-extras.txt.
-# Adding a library: say why in the journal, then regenerate constraints.txt (see its header).
+# Adding a library: regenerate constraints.txt (see its header).
 
 pydantic==2.14.4     # shared data shapes (contracts.py): enums, integer paise, +05:30 times, JSON round-trip
 pdfplumber==0.11.11  # rows from text-PDF bank statements; brings pypdfium2, which renders pages for the source viewer

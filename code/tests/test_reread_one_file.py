@@ -1,4 +1,4 @@
-"""Setting one file's kind reads that file alone again (uv, 23 Dec): the officer waited for the whole case to be read
+"""Setting one file's kind reads that file alone again (23 Dec): the officer waited for the whole case to be read
 again when one file's type changed. Every other file keeps its readings and checks as stored, and reading the one file
 gives what reading every file gives."""
 

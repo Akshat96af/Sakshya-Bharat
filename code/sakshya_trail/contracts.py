@@ -1,6 +1,6 @@
 """Sakshya-Trail shared data shapes: CONTRACTS v2.4 as Pydantic v2 models and enums.
 
-Readable version: context/project/CONTRACTS.md. Field and enum names here are exactly the names
+Readable version: docs/features/data-contracts.md. Field and enum names here are exactly the names
 written there. If the two ever disagree, raise it with the leader; do not quietly change one side.
 
 What the models enforce (shapes and formats only):

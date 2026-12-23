@@ -1,4 +1,4 @@
-"""Which files a case can hold, by family, and which are refused with a plain reason (uv, 23 Dec).
+"""Which files a case can hold, by family, and which are refused with a plain reason (23 Dec).
 
 One list for every stage: the website's uploads (Open a new case, Add files), intake, sorting and reading. A file of
 any readable family can be any category (statement, complaint, trail report, screenshot): the category decides how

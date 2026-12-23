@@ -533,13 +533,13 @@ GREY = (96, 96, 96)
 # asks for it again, and that any value it then suggests is marked as a suggestion for the officer to verify.
 PIXELATED = ("V1_receipt.png", "V1_receipt_pixelated.jpg", {"block": 11, "blur": 1.2, "quality": 55})
 
-# A picture uv made by hand (23 Dec): another pixelated copy of V1's receipt, as a PNG, that no reader can read. It
+# A picture made by hand (23 Dec): another pixelated copy of V1's receipt, as a PNG, that no reader can read. It
 # replaces the unreadable photo 4_messy_files had. Its original is kept in data/hand_added/<case>/ (never wiped), and
 # distorted_image() copies it into the case, so a rebuild keeps it.
 HAND = CODE / "data" / "hand_added"
 HAND_ADDED = ("V1_receipt.png", "unreadable image.png",
-              "added by hand (uv, 23 Dec): a pixelated copy of V1's receipt, PNG; no reader can read it",
-              ("added by hand (uv, 23 Dec): pixelated beyond reading, PNG; moved here from 4_messy_files, whose "
+              "added by hand (23 Dec): a pixelated copy of V1's receipt, PNG; no reader can read it",
+              ("added by hand (23 Dec): pixelated beyond reading, PNG; moved here from 4_messy_files, whose "
               "unreadable photo was removed"))
 
 

@@ -85,7 +85,7 @@
    "rows": null,
    "expected": "supports its payment",
    "degraded": {
-    "pixelated": "added by hand (uv, 23 Dec): a pixelated copy of V1's receipt, PNG; no reader can read it"
+    "pixelated": "added by hand (23 Dec): a pixelated copy of V1's receipt, PNG; no reader can read it"
    }
   }
  ]

@@ -144,7 +144,7 @@ def _group_edge(nid: str, holder: str, side: str, rows: list) -> dict:
 
 def file_trails(v) -> list[dict]:
     """With no victim known, one trail per statement file: [{"id": "file:<evidence id>", "name": "File n: <short
-    name>", "holders": {accounts}}], in the order the files were added (uv, 23 Dec: see which file has which trail)."""
+    name>", "holders": {accounts}}], in the order the files were added (23 Dec: see which file has which trail)."""
     out: dict[str, set[str]] = {}
     for s in v.statements:
         if s.owner_acct and s.evidence_id not in v.removed:

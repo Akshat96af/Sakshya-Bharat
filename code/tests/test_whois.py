@@ -211,7 +211,7 @@ def test_the_website_shows_the_box_and_names_a_payment(tmp_path):
 
 def test_with_no_victim_each_file_has_its_own_trail(tmp_path):
     """Two statements and no victim: the Trail step offers one trail per file (File 1, File 2, by short name);
-    picking one draws only that file's account (uv, 23 Dec)."""
+    picking one draws only that file's account (23 Dec)."""
     from web import server as web
 
     folder = tmp_path / "two" / "case"

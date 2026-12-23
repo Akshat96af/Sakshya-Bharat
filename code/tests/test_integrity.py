@@ -213,7 +213,7 @@ def test_call_records_kyc_and_login_logs_are_told_by_their_columns(tmp_path):
 
 
 def test_call_records_kyc_and_login_logs_printed_in_a_pdf_are_told_by_their_columns(tmp_path):
-    """A KYC sheet saved as a PDF was sorted as 'other' (uv, 23 Dec): the printed column names now tell it, as in a
+    """A KYC sheet saved as a PDF was sorted as 'other' (23 Dec): the printed column names now tell it, as in a
     table; a fixed-width text without table cells too. A printed list with one key word stays other."""
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))

@@ -1,5 +1,5 @@
 """Bank statements printed like a line printer's report: columns drawn with | bars and rows of dashes, one fixed
-character width, a row that wraps onto the next line(s), a narration that overflows onto a line of its own (uv, 23 Dec;
+character width, a row that wraps onto the next line(s), a narration that overflows onto a line of its own (23 Dec;
 the judges' sample is a Bank of India "SWEEP FACILITY ACCOUNTS STATEMENTS" print, 249 pages).
 
     found = printout.table(doc, parse_date=read.parse_ts, paise=read.paise)

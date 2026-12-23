@@ -15,7 +15,7 @@ Truth: data/extra_reference/truth/C01_SCREENS.json (C01's answers + file kinds, 
 checks) and data/extra_reference/truth/screens/C01_SCREENS.json (what each picture shows, in the OCR scorer's format:
 `python data/ocr/ocr_eval.py --case C01_SCREENS`). The pipeline never reads either.
 
-Taken from uv's build_case_screenshots.py (branch uv, commit 42d40d3: the payment list, the Drawer and its layouts)
+Taken from an earlier build_case_screenshots.py (the payment list, the Drawer and its layouts)
 and changed by the leader (19 Dec): the pictures go into their own case folder, so C01 and its tests stay free of
 OCR; the case truth file gets the screenshot fields; a function for other cases' screenshots (new cases).
 Pictures are drawn with data/ocr/synth/make_synth.py (Windows fonts; DejaVu where they are missing).

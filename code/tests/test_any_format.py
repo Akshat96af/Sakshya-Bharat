@@ -1,4 +1,4 @@
-"""Any file type, read as its category (uv, 23 Dec): the same statement, complaint, trail report and screenshot in
+"""Any file type, read as its category (23 Dec): the same statement, complaint, trail report and screenshot in
 every format a victim or a bank may send gives the same rows. Every format is made at test time from the synthetic
 case files (1_simple; 6_deep_layers in data/incoming), except old Excel (.xls), kept in tests/fixtures/any_format/
 (data/build_any_format_fixtures.py: this project installs no XLS writer).

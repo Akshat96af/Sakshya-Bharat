@@ -1,5 +1,5 @@
 /* Sakshya-Trail website in Indian languages: English, Hindi, Bengali, Marathi and Telugu (the four most spoken after
-   English, uv 23 Dec). app.js still draws every page in English; this file swaps each English text the page shows for
+   English, 23 Dec). app.js still draws every page in English; this file swaps each English text the page shows for
    its translation in /lang/<code>.json, as the page is drawn, and puts the English back when English is picked.
 
    A catalog maps English to the language: exact texts ("Open the case": "केस खोलें") and patterns whose {0}, {1} stand

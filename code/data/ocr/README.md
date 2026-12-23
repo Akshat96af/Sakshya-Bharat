@@ -22,4 +22,4 @@ Test screenshots for `sakshya_trail.ocr` and the tools that score it. Synthetic 
 
 Runs in the team `.venv` (PaddleOCR versions in `requirements.txt`; models in `<repo>/models/ocr`, put there by
 `setup.ps1`). Rules, layouts, research and scores:
-`context/research/2026-12-18_ocr-screenshot-rules.md`. Truth files are for scoring only; the pipeline never reads them.
+the team's research notes. Truth files are for scoring only; the pipeline never reads them.

@@ -1,10 +1,10 @@
-"""A second reader for screenshots: a local vision model through Ollama on this computer (AI_CHANGES.md 4.2).
+"""A second reader for screenshots: a local vision model through Ollama on this computer (the AI design notes 4.2).
 
     vlm.ready()                             -> None when the second reader can run, else why not (kept as a note)
     vlm.read(data, sha256, cache_dir)       -> Seen: the five values the model saw, as printed, or why there are none
     vlm.merge(fields, words, seen, kind)    -> Merged: PaddleOCR's fields with the model's, by the source rule
 
-The source rule (AI_CHANGES.md: a value AI read that cannot be found in the source is dropped):
+The source rule (the AI design notes: a value AI read that cannot be found in the source is dropped):
 - both readers read the same value: PaddleOCR's value, line and box, marked "two readers agree" and no longer
   flagged; agreement is the confidence, the model's own score is never used;
 - only PaddleOCR read it: unchanged;
@@ -45,7 +45,7 @@ from urllib.parse import urlparse
 from sakshya_trail import ocr
 from sakshya_trail.contracts import OcrWord
 
-MODEL_DEFAULT = "qwen3-vl:2b"       # step 0 (context/research/2026-12-22_vlm-timing-and-second-reader.md): 4 GB GPU
+MODEL_DEFAULT = "qwen3-vl:2b"       # step 0 (the team's research notes): 4 GB GPU
 HOST_DEFAULT = "http://127.0.0.1:11434"
 LOOPBACK = {"127.0.0.1", "localhost", "::1"}
 PROMPT_VERSION = "screens-v1"
@@ -357,7 +357,7 @@ def in_source(name: str, value, words: list[OcrWord], utr: str | None = None) ->
 
 
 def needed(fields: dict, kind: str) -> bool:
-    """Ask the second reader only when PaddleOCR missed or flagged the UTR, amount or payer (AI_CHANGES.md F7); a
+    """Ask the second reader only when PaddleOCR missed or flagged the UTR, amount or payer (the AI design notes F7); a
     clean reading stays as it is, and a missing payee or time alone (often not shown, as in an ATM SMS) is not worth
     a read. From a chat only the payee counts; a list of payments is never sent."""
     if kind == "transaction_list":

@@ -1,11 +1,605 @@
 {
-  "run_at": "2026-12-19T16:51:20+05:30",
-  "commit": "a1ebec1",
+  "run_at": "2026-12-23T17:21:27+05:30",
+  "commit": "e8d8e91",
   "stand_in": "scorer (confirms the proposed victim payments, as the officer would)",
   "dev": [
     {
-      "case_id": "C01",
+      "case_id": "1_simple",
+      "seconds": 0.6,
+      "measures": [
+        {
+          "name": "file kinds",
+          "right": 13,
+          "total": 13,
+          "misses": []
+        },
+        {
+          "name": "transfers found that are in the truth (precision)",
+          "right": 6,
+          "total": 6,
+          "misses": []
+        },
+        {
+          "name": "truth transfers found (recall)",
+          "right": 6,
+          "total": 6,
+          "misses": []
+        },
+        {
+          "name": "statement rows: class",
+          "right": 14,
+          "total": 14,
+          "misses": []
+        },
+        {
+          "name": "parties: class and layer",
+          "right": 7,
+          "total": 7,
+          "misses": []
+        },
+        {
+          "name": "victim payments proposed",
+          "right": 2,
+          "total": 2,
+          "misses": []
+        },
+        {
+          "name": "holds, sequence rule (to Rs 1)",
+          "right": 4,
+          "total": 4,
+          "misses": []
+        },
+        {
+          "name": "shares, sequence rule (to Rs 1)",
+          "right": 2,
+          "total": 2,
+          "misses": []
+        },
+        {
+          "name": "next-bank notices, sequence rule (up to, to Rs 1)",
+          "right": 0,
+          "total": 0,
+          "misses": []
+        },
+        {
+          "name": "where to act first, sequence rule (whole order)",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "holds, pro-rata rule (to Rs 1)",
+          "right": 4,
+          "total": 4,
+          "misses": []
+        },
+        {
+          "name": "shares, pro-rata rule (to Rs 1)",
+          "right": 2,
+          "total": 2,
+          "misses": []
+        },
+        {
+          "name": "next-bank notices, pro-rata rule (up to, to Rs 1)",
+          "right": 0,
+          "total": 0,
+          "misses": []
+        },
+        {
+          "name": "where to act first, pro-rata rule (whole order)",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "screenshot values read (UTR, amount, payer, payee, time)",
+          "right": 17,
+          "total": 25,
+          "misses": [
+            "screenshots/V1_receipt.png payer: None, truth 'acct:0501'",
+            "screenshots/V1_receipt_hindi.png payer: None, truth 'acct:0501'",
+            "screenshots/V1_receipt_hindi.png payee: None, truth 'eleven.99@okicici'",
+            "screenshots/V1_receipt_hindi.png time: None, truth '2026-12-09T10:12:00+05:30'",
+            "screenshots/V2_sms_hindi.png UTR: None, truth 'HDFCN26343000502'",
+            "screenshots/V2_sms_hindi.png payer: None, truth 'acct:0502'",
+            "screenshots/V2_sms_hindi.png payee: None, truth 'acct:000601'",
+            "screenshots/V2_sms_hindi.png time: None, truth '2026-12-09T10:41:00+05:30'"
+          ]
+        },
+        {
+          "name": "sources of payments and checks that resolve to the file (sha256)",
+          "right": 27,
+          "total": 27,
+          "misses": []
+        }
+      ],
+      "notes": [
+        "1 statement row(s) with no named other party (interest, cash at the counter) are not counted as transfers; their class is counted with the statement rows."
+      ]
+    },
+    {
+      "case_id": "2_mistakes_in_xl",
       "seconds": 0.4,
+      "measures": [
+        {
+          "name": "file kinds",
+          "right": 12,
+          "total": 12,
+          "misses": []
+        },
+        {
+          "name": "transfers found that are in the truth (precision)",
+          "right": 5,
+          "total": 5,
+          "misses": []
+        },
+        {
+          "name": "truth transfers found (recall)",
+          "right": 5,
+          "total": 6,
+          "misses": [
+            "UTR 634218000888 payer.0888@okicici -> 999200000602 1,500.00"
+          ]
+        },
+        {
+          "name": "statement rows: class",
+          "right": 10,
+          "total": 14,
+          "misses": [
+            "statements/M2_canara.xlsx row 2: not read, truth genuine",
+            "statements/M2_canara.xlsx row 3: not read, truth trail",
+            "statements/M2_canara.xlsx row 4: not read, truth trail",
+            "statements/M2_canara.xlsx row 5: not read, truth trail"
+          ]
+        },
+        {
+          "name": "parties: class and layer",
+          "right": 6,
+          "total": 7,
+          "misses": [
+            "payer.0888@okicici: not found, truth genuine layer None"
+          ]
+        },
+        {
+          "name": "victim payments proposed",
+          "right": 2,
+          "total": 2,
+          "misses": []
+        },
+        {
+          "name": "holds, sequence rule (to Rs 1)",
+          "right": 3,
+          "total": 4,
+          "misses": [
+            "999200000602: 9,000.00 ceiling, truth 9,000.00 exact"
+          ]
+        },
+        {
+          "name": "shares, sequence rule (to Rs 1)",
+          "right": 0,
+          "total": 2,
+          "misses": [
+            "V1: 28,000.00",
+            "V2: 15,500.00"
+          ]
+        },
+        {
+          "name": "next-bank notices, sequence rule (up to, to Rs 1)",
+          "right": 0,
+          "total": 0,
+          "misses": []
+        },
+        {
+          "name": "where to act first, sequence rule (whole order)",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "holds, pro-rata rule (to Rs 1)",
+          "right": 3,
+          "total": 4,
+          "misses": [
+            "999200000602: 9,000.00 ceiling, truth 9,000.00 exact"
+          ]
+        },
+        {
+          "name": "shares, pro-rata rule (to Rs 1)",
+          "right": 0,
+          "total": 2,
+          "misses": [
+            "V1: 26,100.00",
+            "V2: 17,400.00"
+          ]
+        },
+        {
+          "name": "next-bank notices, pro-rata rule (up to, to Rs 1)",
+          "right": 0,
+          "total": 0,
+          "misses": []
+        },
+        {
+          "name": "where to act first, pro-rata rule (whole order)",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "screenshot values read (UTR, amount, payer, payee, time)",
+          "right": 12,
+          "total": 15,
+          "misses": [
+            "screenshots/V1_receipt_blurred.jpg payer: None, truth 'acct:0501'",
+            "screenshots/V2_fund_transfer_lowres.jpg payer: None, truth 'acct:0502'",
+            "screenshots/V2_fund_transfer_lowres.jpg time: None, truth '2026-12-09T10:41:00+05:30'"
+          ]
+        },
+        {
+          "name": "sources of payments and checks that resolve to the file (sha256)",
+          "right": 24,
+          "total": 24,
+          "misses": []
+        }
+      ],
+      "notes": [
+        "1 statement row(s) with no named other party (interest, cash at the counter) are not counted as transfers; their class is counted with the statement rows."
+      ]
+    },
+    {
+      "case_id": "3_distorted_image",
+      "seconds": 0.4,
+      "measures": [
+        {
+          "name": "file kinds",
+          "right": 8,
+          "total": 8,
+          "misses": []
+        },
+        {
+          "name": "transfers found that are in the truth (precision)",
+          "right": 6,
+          "total": 6,
+          "misses": []
+        },
+        {
+          "name": "truth transfers found (recall)",
+          "right": 6,
+          "total": 6,
+          "misses": []
+        },
+        {
+          "name": "statement rows: class",
+          "right": 0,
+          "total": 0,
+          "misses": []
+        },
+        {
+          "name": "parties: class and layer",
+          "right": 7,
+          "total": 7,
+          "misses": []
+        },
+        {
+          "name": "victim payments proposed",
+          "right": 2,
+          "total": 2,
+          "misses": []
+        },
+        {
+          "name": "holds, sequence rule (to Rs 1)",
+          "right": 4,
+          "total": 4,
+          "misses": []
+        },
+        {
+          "name": "shares, sequence rule (to Rs 1)",
+          "right": 2,
+          "total": 2,
+          "misses": []
+        },
+        {
+          "name": "next-bank notices, sequence rule (up to, to Rs 1)",
+          "right": 0,
+          "total": 0,
+          "misses": []
+        },
+        {
+          "name": "where to act first, sequence rule (whole order)",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "holds, pro-rata rule (to Rs 1)",
+          "right": 4,
+          "total": 4,
+          "misses": []
+        },
+        {
+          "name": "shares, pro-rata rule (to Rs 1)",
+          "right": 2,
+          "total": 2,
+          "misses": []
+        },
+        {
+          "name": "next-bank notices, pro-rata rule (up to, to Rs 1)",
+          "right": 0,
+          "total": 0,
+          "misses": []
+        },
+        {
+          "name": "where to act first, pro-rata rule (whole order)",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "screenshot values read (UTR, amount, payer, payee, time)",
+          "right": 8,
+          "total": 20,
+          "misses": [
+            "screenshots/V1_receipt_photo_of_screen.jpg payer: None, truth 'acct:0501'",
+            "screenshots/V2_fund_transfer_shadow_skew.jpg time: None, truth '2026-12-09T10:41:00+05:30'",
+            "screenshots/V1_receipt_pixelated.jpg UTR: None, truth '634310120501'",
+            "screenshots/V1_receipt_pixelated.jpg amount: None, truth 4500000",
+            "screenshots/V1_receipt_pixelated.jpg payer: None, truth 'acct:0501'",
+            "screenshots/V1_receipt_pixelated.jpg payee: None, truth 'eleven.99@okicici'",
+            "screenshots/V1_receipt_pixelated.jpg time: None, truth '2026-12-09T10:12:00+05:30'",
+            "screenshots/unreadable image.png UTR: None, truth '634310120501'",
+            "screenshots/unreadable image.png amount: None, truth 4500000",
+            "screenshots/unreadable image.png payer: None, truth 'acct:0501'",
+            "screenshots/unreadable image.png payee: None, truth 'eleven.99@okicici'",
+            "screenshots/unreadable image.png time: None, truth '2026-12-09T10:12:00+05:30'"
+          ]
+        },
+        {
+          "name": "sources of payments and checks that resolve to the file (sha256)",
+          "right": 28,
+          "total": 28,
+          "misses": []
+        }
+      ],
+      "notes": [
+        "1 statement row(s) with no named other party (interest, cash at the counter) are not counted as transfers; their class is counted with the statement rows."
+      ]
+    },
+    {
+      "case_id": "4_messy_files",
+      "seconds": 0.6,
+      "measures": [
+        {
+          "name": "file kinds",
+          "right": 12,
+          "total": 12,
+          "misses": []
+        },
+        {
+          "name": "transfers found that are in the truth (precision)",
+          "right": 6,
+          "total": 6,
+          "misses": []
+        },
+        {
+          "name": "truth transfers found (recall)",
+          "right": 6,
+          "total": 6,
+          "misses": []
+        },
+        {
+          "name": "statement rows: class",
+          "right": 10,
+          "total": 10,
+          "misses": []
+        },
+        {
+          "name": "parties: class and layer",
+          "right": 6,
+          "total": 6,
+          "misses": []
+        },
+        {
+          "name": "victim payments proposed",
+          "right": 2,
+          "total": 2,
+          "misses": []
+        },
+        {
+          "name": "holds, sequence rule (to Rs 1)",
+          "right": 4,
+          "total": 4,
+          "misses": []
+        },
+        {
+          "name": "shares, sequence rule (to Rs 1)",
+          "right": 2,
+          "total": 2,
+          "misses": []
+        },
+        {
+          "name": "next-bank notices, sequence rule (up to, to Rs 1)",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "where to act first, sequence rule (whole order)",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "holds, pro-rata rule (to Rs 1)",
+          "right": 4,
+          "total": 4,
+          "misses": []
+        },
+        {
+          "name": "shares, pro-rata rule (to Rs 1)",
+          "right": 2,
+          "total": 2,
+          "misses": []
+        },
+        {
+          "name": "next-bank notices, pro-rata rule (up to, to Rs 1)",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "where to act first, pro-rata rule (whole order)",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "planted problems caught",
+          "right": 12,
+          "total": 12,
+          "misses": []
+        },
+        {
+          "name": "decoys left alone (no false alarm)",
+          "right": 3,
+          "total": 3,
+          "misses": []
+        },
+        {
+          "name": "screenshot values read (UTR, amount, payer, payee, time)",
+          "right": 24,
+          "total": 25,
+          "misses": [
+            "screenshots/V2_payment_not_in_trail.png payer: None, truth 'acct:0502'"
+          ]
+        },
+        {
+          "name": "sources of payments and checks that resolve to the file (sha256)",
+          "right": 45,
+          "total": 45,
+          "misses": []
+        }
+      ],
+      "notes": [
+        "1 statement row(s) with no named other party (interest, cash at the counter) are not counted as transfers; their class is counted with the statement rows."
+      ]
+    },
+    {
+      "case_id": "5_holds_and_links",
+      "seconds": 0.5,
+      "measures": [
+        {
+          "name": "file kinds",
+          "right": 11,
+          "total": 11,
+          "misses": []
+        },
+        {
+          "name": "transfers found that are in the truth (precision)",
+          "right": 5,
+          "total": 5,
+          "misses": []
+        },
+        {
+          "name": "truth transfers found (recall)",
+          "right": 5,
+          "total": 5,
+          "misses": []
+        },
+        {
+          "name": "statement rows: class",
+          "right": 10,
+          "total": 10,
+          "misses": []
+        },
+        {
+          "name": "parties: class and layer",
+          "right": 6,
+          "total": 6,
+          "misses": []
+        },
+        {
+          "name": "victim payments proposed",
+          "right": 2,
+          "total": 2,
+          "misses": []
+        },
+        {
+          "name": "holds, sequence rule (to Rs 1)",
+          "right": 4,
+          "total": 4,
+          "misses": []
+        },
+        {
+          "name": "shares, sequence rule (to Rs 1)",
+          "right": 2,
+          "total": 2,
+          "misses": []
+        },
+        {
+          "name": "next-bank notices, sequence rule (up to, to Rs 1)",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "where to act first, sequence rule (whole order)",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "holds, pro-rata rule (to Rs 1)",
+          "right": 4,
+          "total": 4,
+          "misses": []
+        },
+        {
+          "name": "shares, pro-rata rule (to Rs 1)",
+          "right": 2,
+          "total": 2,
+          "misses": []
+        },
+        {
+          "name": "next-bank notices, pro-rata rule (up to, to Rs 1)",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "where to act first, pro-rata rule (whole order)",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "bank holds against the victim money (hold check)",
+          "right": 4,
+          "total": 4,
+          "misses": []
+        },
+        {
+          "name": "planted problems caught",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "screenshot values read (UTR, amount, payer, payee, time)",
+          "right": 20,
+          "total": 20,
+          "misses": []
+        },
+        {
+          "name": "sources of payments and checks that resolve to the file (sha256)",
+          "right": 41,
+          "total": 41,
+          "misses": []
+        }
+      ],
+      "notes": []
+    },
+    {
+      "case_id": "C01",
+      "seconds": 0.2,
       "measures": [
         {
           "name": "file kinds",
@@ -108,7 +702,7 @@
     },
     {
       "case_id": "C01_SCREENS",
-      "seconds": 0.6,
+      "seconds": 0.4,
       "measures": [
         {
           "name": "file kinds",
@@ -221,7 +815,7 @@
     },
     {
       "case_id": "C02",
-      "seconds": 1.1,
+      "seconds": 0.6,
       "measures": [
         {
           "name": "file kinds",
@@ -321,19 +915,238 @@
         },
         {
           "name": "screenshot values read (UTR, amount, payer, payee, time)",
-          "right": 21,
+          "right": 22,
           "total": 25,
           "misses": [
             "screenshots/V1_receipt.png payer: None, truth 'acct:0301'",
-            "screenshots/V2_fund_transfer.png amount: 200, truth 2000000",
             "screenshots/V1_failed_attempt.png payer: None, truth 'acct:0301'",
             "screenshots/V2_payment_not_in_trail.png payer: None, truth 'acct:0302'"
           ]
         },
         {
           "name": "sources of payments and checks that resolve to the file (sha256)",
-          "right": 26,
-          "total": 26,
+          "right": 23,
+          "total": 23,
+          "misses": []
+        }
+      ],
+      "notes": [
+        "1 statement row(s) with no named other party (interest, cash at the counter) are not counted as transfers; their class is counted with the statement rows."
+      ]
+    },
+    {
+      "case_id": "D1_CLEAN",
+      "seconds": 0.5,
+      "measures": [
+        {
+          "name": "file kinds",
+          "right": 11,
+          "total": 11,
+          "misses": []
+        },
+        {
+          "name": "transfers found that are in the truth (precision)",
+          "right": 6,
+          "total": 6,
+          "misses": []
+        },
+        {
+          "name": "truth transfers found (recall)",
+          "right": 6,
+          "total": 6,
+          "misses": []
+        },
+        {
+          "name": "statement rows: class",
+          "right": 14,
+          "total": 14,
+          "misses": []
+        },
+        {
+          "name": "parties: class and layer",
+          "right": 7,
+          "total": 7,
+          "misses": []
+        },
+        {
+          "name": "victim payments proposed",
+          "right": 2,
+          "total": 2,
+          "misses": []
+        },
+        {
+          "name": "holds, sequence rule (to Rs 1)",
+          "right": 4,
+          "total": 4,
+          "misses": []
+        },
+        {
+          "name": "shares, sequence rule (to Rs 1)",
+          "right": 2,
+          "total": 2,
+          "misses": []
+        },
+        {
+          "name": "next-bank notices, sequence rule (up to, to Rs 1)",
+          "right": 0,
+          "total": 0,
+          "misses": []
+        },
+        {
+          "name": "where to act first, sequence rule (whole order)",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "holds, pro-rata rule (to Rs 1)",
+          "right": 4,
+          "total": 4,
+          "misses": []
+        },
+        {
+          "name": "shares, pro-rata rule (to Rs 1)",
+          "right": 2,
+          "total": 2,
+          "misses": []
+        },
+        {
+          "name": "next-bank notices, pro-rata rule (up to, to Rs 1)",
+          "right": 0,
+          "total": 0,
+          "misses": []
+        },
+        {
+          "name": "where to act first, pro-rata rule (whole order)",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "screenshot values read (UTR, amount, payer, payee, time)",
+          "right": 14,
+          "total": 15,
+          "misses": [
+            "screenshots/V1_receipt.png payer: None, truth 'acct:0501'"
+          ]
+        },
+        {
+          "name": "sources of payments and checks that resolve to the file (sha256)",
+          "right": 25,
+          "total": 25,
+          "misses": []
+        }
+      ],
+      "notes": [
+        "1 statement row(s) with no named other party (interest, cash at the counter) are not counted as transfers; their class is counted with the statement rows."
+      ]
+    },
+    {
+      "case_id": "D2_GAP",
+      "seconds": 0.4,
+      "measures": [
+        {
+          "name": "file kinds",
+          "right": 10,
+          "total": 10,
+          "misses": []
+        },
+        {
+          "name": "transfers found that are in the truth (precision)",
+          "right": 6,
+          "total": 6,
+          "misses": []
+        },
+        {
+          "name": "truth transfers found (recall)",
+          "right": 6,
+          "total": 6,
+          "misses": []
+        },
+        {
+          "name": "statement rows: class",
+          "right": 12,
+          "total": 12,
+          "misses": []
+        },
+        {
+          "name": "parties: class and layer",
+          "right": 7,
+          "total": 7,
+          "misses": []
+        },
+        {
+          "name": "victim payments proposed",
+          "right": 2,
+          "total": 2,
+          "misses": []
+        },
+        {
+          "name": "holds, sequence rule (to Rs 1)",
+          "right": 4,
+          "total": 4,
+          "misses": []
+        },
+        {
+          "name": "shares, sequence rule (to Rs 1)",
+          "right": 2,
+          "total": 2,
+          "misses": []
+        },
+        {
+          "name": "next-bank notices, sequence rule (up to, to Rs 1)",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "where to act first, sequence rule (whole order)",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "holds, pro-rata rule (to Rs 1)",
+          "right": 4,
+          "total": 4,
+          "misses": []
+        },
+        {
+          "name": "shares, pro-rata rule (to Rs 1)",
+          "right": 2,
+          "total": 2,
+          "misses": []
+        },
+        {
+          "name": "next-bank notices, pro-rata rule (up to, to Rs 1)",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "where to act first, pro-rata rule (whole order)",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "planted problems caught",
+          "right": 1,
+          "total": 1,
+          "misses": []
+        },
+        {
+          "name": "screenshot values read (UTR, amount, payer, payee, time)",
+          "right": 14,
+          "total": 15,
+          "misses": [
+            "screenshots/V1_receipt.png payer: None, truth 'acct:0501'"
+          ]
+        },
+        {
+          "name": "sources of payments and checks that resolve to the file (sha256)",
+          "right": 24,
+          "total": 24,
           "misses": []
         }
       ],
@@ -343,7 +1156,7 @@
     },
     {
       "case_id": "SOP_ILL1",
-      "seconds": 0.4,
+      "seconds": 0.2,
       "measures": [
         {
           "name": "file kinds",
@@ -446,7 +1259,7 @@
     },
     {
       "case_id": "SOP_ILL2",
-      "seconds": 0.4,
+      "seconds": 0.3,
       "measures": [
         {
           "name": "file kinds",

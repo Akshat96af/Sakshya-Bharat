@@ -20,14 +20,13 @@ Which papers, by the legal basis in case_meta.json:
                    (locked, empty, damaged), a second copy with the same bytes listed under the first, for Part A of
                    the certificate in the BSA Schedule (s.63(4)).
 
-Rules, from role D's drafts/templates/README.md: only approved holds that are not stale; the amount printed is the
+Rules, from drafts/templates/README.md: only approved holds that are not stale; the amount printed is the
 approved hold's amount; every amount and UTR names the file and row it was read from, and each file referred to is
 listed with its full SHA-256; the footer says the paper is a draft for the IO to check and sign. Legal wording not
 yet checked against the bare act and the SOP carries [verify] (research 2026-12-17_real-cases-papers-gaps.md:
 "unverified wording is marked '[verify]'"); a fact the tool does not have carries [fill: ...]. While a serious
 check is open, a reading is unchecked, a victim's payment is undecided or an approval went stale, every paper says
-PROVISIONAL and why. Legal sources: context/research/2026-12-17_real-cases-papers-gaps.md (papers 2, 3, 4, 6, 10) and
-2026-12-17_sop-rules-tools.md; wording advice from context/roles/D-pitch-docs/claims_check.md (B2-B4, B9, B12, B18).
+PROVISIONAL and why. Legal sources and wording advice: the team's research notes.
 """
 
 from __future__ import annotations

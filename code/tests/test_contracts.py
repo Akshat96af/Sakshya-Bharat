@@ -1,7 +1,7 @@
 """Tests for sakshya_trail.contracts (CONTRACTS v2.4; the v2.3 additions also in test_contracts_v23.py, the v2.4
 additions at the end of this file).
 
-Expected values here are written by hand from context/project/CONTRACTS.md and from the SOP
+Expected values here are written by hand from the data contracts and from the SOP
 Annexure V Illustration 2 table (printed page 96 of 98); none is computed with the code under test.
 """
 

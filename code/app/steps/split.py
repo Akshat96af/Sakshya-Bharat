@@ -1,7 +1,7 @@
 """Step 6, Recommendation (was Split): how the money held could be shared among the victims under both SOP rules
 (Annexure V), side by side, with the working in words. The IO cannot decide the sharing: the court does (BNSS s.497,
 s.503, s.107), or the SP/DCP approves an interim custody under s.106(3) (MHA SOP). So the officer only recommends a
-rule; holds and papers do not depend on it (uv, 22 Dec, from the IO's feedback)."""
+rule; holds and papers do not depend on it (22 Dec, from the IO's feedback)."""
 
 from __future__ import annotations
 

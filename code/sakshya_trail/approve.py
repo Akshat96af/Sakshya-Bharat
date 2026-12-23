@@ -14,7 +14,7 @@
     approve.reject_hold(store, rule, entity_id, by, note)
     approve.approved_holds(store)                      the approved holds that are not stale (papers)
 
-Holds need no rule (uv, 22 Dec): the amount to hold on an account is the same under both SOP rules, because under
+Holds need no rule (22 Dec): the amount to hold on an account is the same under both SOP rules, because under
 both the holder's own money leaves last, so the same total of victims' money stays in each account (checked on every
 demo case, tests/test_approve.py). The rules differ only in which victim the money belongs to, and sharing it out is
 for the court (BNSS s.497/s.503) or an SP/DCP-approved interim custody (SOP, s.106(3)): the app shows that last, as

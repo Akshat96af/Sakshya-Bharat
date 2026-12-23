@@ -1,10 +1,10 @@
 """The look: colour tokens, the app's CSS, and small text helpers (status words, rupees, times, hashes).
 
-The rules are in context/research/2026-12-19_app-design.md, section 2: white pages and a light grey panel, graphite
+The rules are in the team's research notes, section 2: white pages and a light grey panel, graphite
 text in three shades (no blue), forest green only for the main action, the current step and money to hold, red for
 a button that takes something out (reject, leave out, remove) and for the word of a serious item, ochre for the word
 of a warning, status as small-capital words with hover text, 3 px corners, hairline borders, no shadows
-(uv, 21 Dec: graphite and forest green replaces navy and saffron).
+(21 Dec: graphite and forest green replaces navy and saffron).
 """
 
 from __future__ import annotations

@@ -4,7 +4,7 @@ of every statement.
 
     read.run(case_id, db) -> list[Observation]
 
-Any file type, any category (uv, 23 Dec): the category the file was sorted into, or the one the officer set, decides
+Any file type, any category (23 Dec): the category the file was sorted into, or the one the officer set, decides
 which reader is used; the file's type (formats, anyfile) only decides how its rows or printed lines are taken out.
 A statement, complaint or trail report is read from rows (a CSV, TSV, XLSX, XLSM, XLS or ODS sheet; the lines and
 tables of a Word, web, RTF or text file) when they hold its columns, else from printed lines (a PDF, a picture read

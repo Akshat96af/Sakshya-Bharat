@@ -1,6 +1,6 @@
 """Remove a case (app/case.remove_case, POST /api/remove_case): the case leaves the Cases page; its folder and all its
 work move to the removed cases folder with a note of who, when and why; nothing is deleted; moving the folder back
-brings the case back (uv, 23 Dec). Every case may be removed, the demo ones too."""
+brings the case back (23 Dec). Every case may be removed, the demo ones too."""
 
 from __future__ import annotations
 

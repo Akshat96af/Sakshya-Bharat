@@ -5,7 +5,7 @@ Used by ocr.py before its rules run. Three jobs:
    text as read, and any value taken from converted digits is flagged for the officer (measured 23 Dec: native
    digits are often misread, e.g. ₹१५,५०० read as ₹94,400 by a reader without that script).
 2. Words. Balance, debit, credit, amount, reference and status words in the four languages, taken only from the
-   rows of context/research/2026-12-23_indic-payment-words-*.md that were seen in bank, app or news text
+   rows of the team's research notes that were seen in bank, app or news text
    (dictionary-only words are left out). A balance is never taken as the payment amount.
 3. Script. Which of the three scripts a reading holds (letters counted per Unicode block).
 
@@ -24,7 +24,7 @@ SCRIPTS = {
     "telu": (0x0C00, 0x0C7F),  # Telugu
 }
 SCRIPT_NAME = {"deva": "Devanagari (Hindi / Marathi)", "beng": "Bengali", "telu": "Telugu"}
-MIN_LETTERS = 6  # a reading holds a script when it has at least this many of its letters (measured, see journal)
+MIN_LETTERS = 6  # a reading holds a script when it has at least this many of its letters (measured)
 
 _JOINERS = dict.fromkeys(map(ord, "\u200c\u200d"))  # ZWNJ / ZWJ: invisible, change no meaning, break matching
 
@@ -67,7 +67,7 @@ def _any(*words: str) -> re.Pattern:
     return re.compile("|".join(re.escape(clean(w)) for w in sorted(words, key=len, reverse=True)))
 
 
-# --- words (evidence in context/research/2026-12-23_indic-payment-words-*.md) ---
+# --- words (evidence in the team's research notes) ---
 BALANCE = _any(
     "शेष राशि", "शेषराशि", "उपलब्ध शेष", "शेष", "बैलेंस",  # hi
     "शिल्लक", "बॅलन्स",  # mr (शेष above: YONO Marathi)

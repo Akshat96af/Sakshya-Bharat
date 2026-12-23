@@ -1,4 +1,4 @@
-"""App check 2 (22 Dec, context/research/2026-12-22_app-check2-d1-d3.md), bugs 4, 5, 6, 12 and 13: what the money
+"""App check 2 (22 Dec, the team's research notes), bugs 4, 5, 6, 12 and 13: what the money
 trail says confirms a payment, the low-confidence check after the officer's decision, the count of checked
 readings, the reading time, and the width of the payments table.
 
@@ -66,7 +66,7 @@ def test_two_files_of_one_kind_are_named_in_the_plural():
 @pytest.mark.parametrize("action,value", [("confirm", None), ("correct", {"payer": "XX0501"}), ("reject", None)])
 def test_low_confidence_goes_once_the_officer_decides_the_reading(tmp_path, action, value):
     """D3 (4_messy_files): a low-confidence picture kept its warning after the officer decided its reading. The
-    unreadable photo moved to 3_distorted_image (uv, 23 Dec), so V1_failed_attempt.png (E08) is the picture here."""
+    unreadable photo moved to 3_distorted_image (23 Dec), so V1_failed_attempt.png (E08) is the picture here."""
     store, _ = pipeline.run_folder(D3, runs_dir=tmp_path)
     with store:
         before = {k.obs_ids[0]: k.check_id for k in low_confidence(store)}

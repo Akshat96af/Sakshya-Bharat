@@ -650,7 +650,7 @@ def trail_body(v, victim: str | None) -> dict:
         victim = None if victim and victim.startswith("file:") else victim   # a file picked before a victim was named
         graph = trail_graph(v, victim=victim, fold=large and victim is not None)
     else:                                              # no victim known: the money around each statement account,
-        files = gr.file_trails(v)                      # one trail per file to pick (uv, 23 Dec)
+        files = gr.file_trails(v)                      # one trail per file to pick (23 Dec)
         names = [{"id": f["id"], "name": f["name"], "full": f["full"]} for f in files]
         pick = next((f for f in files if f["id"] == victim), None)
         victim = pick["id"] if pick else None
@@ -681,7 +681,7 @@ WHOIS_PAGE = 25
 def whois_body(store, v, q: dict) -> dict:
     """Who is the victim (whois.py): the situation in words, the victims already in the case, and one page of the
     search. The guesses (the suggested payments with their reasons, side in or out, and the statement accounts'
-    facts) are worked out only when the officer asks for them (guess=1, the "Guess for me" button; uv, 23 Dec)."""
+    facts) are worked out only when the officer asks for them (guess=1, the "Guess for me" button; 23 Dec)."""
     rows = whois.rows(store)
     side = q.get("side") if q.get("side") in ("in", "out") else None
     found = whois.search(rows, q.get("q", ""), side)
@@ -1422,7 +1422,7 @@ class Handler(BaseHTTPRequestHandler):
             if rest == "/opening":
                 meta = find_meta(case_id)
                 first, pictures = cs.first_open(case_id)
-                # only "Loading" and the FIR while a case opens (uv, 23 Dec), not what is being copied and read
+                # only "Loading" and the FIR while a case opens (23 Dec), not what is being copied and read
                 self._json({"first": first, "pictures": pictures,
                             "message": f"Loading FIR {meta.fir_no}/{meta.fir_year}…"})
                 return

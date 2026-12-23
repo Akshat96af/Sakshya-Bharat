@@ -1,4 +1,4 @@
-"""Step 0 of AI_CHANGES.md: time local vision models through Ollama on a case's screenshots.
+"""Step 0 of the AI design notes: time local vision models through Ollama on a case's screenshots.
 
     .venv\\Scripts\\python.exe code\\data\\ocr\\vlm_timing.py                # qwen3-vl:4b and :2b on C01_SCREENS
     .venv\\Scripts\\python.exe code\\data\\ocr\\vlm_timing.py --models qwen3-vl:2b    # one model

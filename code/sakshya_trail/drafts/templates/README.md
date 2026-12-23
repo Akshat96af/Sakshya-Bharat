@@ -1,11 +1,11 @@
-# Draft templates (Role D)
+# Draft templates
 Used by `drafts.hold_request(case_id, approved_hold_candidates, db) -> str` and `drafts.s63_packet(case_id, evidence) -> str` (CONTRACTS.md). Templates only: no real names, accounts or case data.
 
 ## Placeholder syntax
 - `{{Model.field}}`: filled from a CONTRACTS shape, e.g. `{{HoldCandidate.amount_paise}}`, `{{Entity.accounts[0]}}`, `{{Source.sha256}}`.
 - `{{#each X}} ... {{/each}}`: one block per item (e.g. per supporting Transfer).
 - `{{IO: name}}`: typed by the IO at approval time; **not** in CONTRACTS. Listed below so the leader can decide whether to add them.
-- `[LEGAL CHECK: ...]`: wording a lawyer or the certifying expert must confirm before real use. See `context/roles/D-pitch-docs/claims_check.md`.
+- `[LEGAL CHECK: ...]`: wording a lawyer or the certifying expert must confirm before real use.
 - Amounts: CONTRACTS stores integer paise. The renderer prints them as rupees with Indian grouping (e.g. 9640000 paise -> "₹96,400.00") using the filter `| rupees`.
 
 ## Fields used from CONTRACTS
@@ -20,7 +20,7 @@ Used by `drafts.hold_request(case_id, approved_hold_candidates, db) -> str` and 
 | decided_at, decided_by | Decision (the approve decision) |
 
 ## Fields not in CONTRACTS (IO types them)
-FIR number and date, police station, district, IO name and rank, bank branch / nodal officer address, IFSC, offence sections, the party and expert details in the s.63 certificate. Request to the leader recorded in Role D STATUS.md.
+FIR number and date, police station, district, IO name and rank, bank branch / nodal officer address, IFSC, offence sections, the party and expert details in the s.63 certificate.
 
 ## Rules the renderer must keep
 - Draft only if every HoldCandidate is `approved` and not `stale` (CONTRACTS: stale approvals block drafting).

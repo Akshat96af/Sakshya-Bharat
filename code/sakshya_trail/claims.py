@@ -15,7 +15,7 @@ A picture never stops the case (D-23):
 - the signs of editing (authentic.signs, WP2) are looked for on every reading, fresh or cached, and cached under a key
   that holds the OCR lines and the versions of authentic.py and ocr.py: one PICTURE_EDIT_SIGNS warn check per
   picture with signs (reasons to look closer, never proof; no money figure changes).
-Claims come from uv's ocr_claims.py and claims.py (branch uv, 42d40d3), reworked: the cache, the limits, the
+Claims come from earlier ocr_claims.py and claims.py prototypes, reworked: the cache, the limits, the
 worker process, the ScreenReading record (CONTRACTS v2.3) and the officer's decisions.
 """
 
@@ -591,7 +591,7 @@ def read_screenshot(ev: Evidence, data: bytes, case_id: str, *, picture: tuple[P
         saw = ", ".join(f"{FIELD_WORDS[k]} {v!r}" for k, v in merged.suggested.items())
         ai = (f"the AI reader ({second.label}) saw {saw} but none of it is in the text the OCR found" if saw
               else "the AI reader could not read it either: too little detail is left in the picture"
-              if second.values is None                  # uv, 23 Dec: the plain words on screen; the technical
+              if second.values is None                  # 23 Dec: the plain words on screen; the technical
                                                         # reason (second.note) is kept in the reading as ai_detail
               else f"the AI reader ({second.label}) read nothing it could use")
         seen = f"found only '{first_seen}'" if first_seen else "found no text"

@@ -427,7 +427,7 @@ function openWords() {
     `</tr>`)));
 }
 
-/* Developer: Reset alone (uv, 23 Dec: the truth-file table, the OCR engines and the counts were taken out). */
+/* Developer: Reset alone (23 Dec: the truth-file table, the OCR engines and the counts were taken out). */
 function openDev() {
   dialog("Developer", `<div class="dev-reset"><h3>Reset</h3><p class="small">Clears everything done on this website: ` +
     "every case goes back to Not started, with no readings, decisions or log. The work is moved aside, not deleted." +
@@ -640,7 +640,7 @@ async function removeCase(id) {
    into the case folder with its case_meta.json and logs who added it. The case then shows as Not started. A file of a
    type a case does not take (a video) is not sent and is named with the reason; files the computer made are skipped. */
 
-/* One button, one place to bring the files (uv, 23 Dec): a browser's picker takes either a folder or files, never
+/* One button, one place to bring the files (23 Dec): a browser's picker takes either a folder or files, never
    both, so "Open a new case" opens a drop area that takes files, a folder or a ZIP dropped together, with "Choose
    files" and "Choose a folder" for the pickers. One folder alone names the case; anything else gets an automatic name. */
 function openNewCase() {
@@ -885,8 +885,8 @@ function draw() {
   AFTER[S.step] && !blocked && AFTER[S.step]();
 }
 
-/* The band under the header: what to do now, or that the step is done. There is no red "Look first" band (uv,
-   23 Dec): a check shows on the file it is about (web/check_place.py), not in a band; an action that was urgent
+/* The band under the header: what to do now, or that the step is done. There is no red "Look first" band
+   (23 Dec): a check shows on the file it is about (web/check_place.py), not in a band; an action that was urgent
    (an approval gone stale, a file changed) is an ordinary "Now". */
 function band(text, button = "", tone = "", sub = "") {
   if (tone === "serious") tone = "";
@@ -1824,7 +1824,7 @@ document.addEventListener("keydown", (ev) => {
   }
 });
 /* The full account of a trail box, in a label just above the box (below it when there is no room above): the
-   browser's own tooltip sat under the pointer, over the box's text (uv, 23 Dec). */
+   browser's own tooltip sat under the pointer, over the box's text (23 Dec). */
 function nodeTip(e) {
   const n = e.target.closest && e.target.closest(".g-node[data-full]");
   let t = $("#gtip");

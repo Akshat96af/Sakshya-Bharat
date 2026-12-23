@@ -1,5 +1,5 @@
 """Containers a victim sends: ZIP and 7Z archives and emails (.eml, Outlook .msg). Their files are taken out one by
-one (uv, 23 Dec: "extract zip files"), so a statement inside a ZIP is read like any other statement.
+one (23 Dec: "extract zip files"), so a statement inside a ZIP is read like any other statement.
 
     archives.unpack(data, name) -> (files, not_taken)
         files      [Inner(path, data)]: every file inside, in order. Paths keep their folders ("statements/M1.pdf"),
