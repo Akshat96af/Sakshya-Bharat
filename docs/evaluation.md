@@ -44,7 +44,7 @@ illustrations).
 | Decoys left alone (no false alarm) | 4/4 |
 | Screenshot values read (UTR, amount, payer, payee, time) | 153/185 (83%) |
 | Payments and checks whose source resolves to the file's SHA-256 | 314/314 |
-| Time, files to split, all 12 cases | 30 s |
+| Time, files to split, all 12 cases | 7 s (pictures already in the OCR cache; 30 s in an earlier run) |
 
 Four cases are complete on every count: `5_holds_and_links`, C01 and both SOP illustrations. Every case except
 `2_mistakes_in_xl` is complete on every money count (holds, shares, notices and order of action).

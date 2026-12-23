@@ -7,6 +7,7 @@
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/site.css">
   <script src="/i18n.js" defer></script>
+  <script src="/progress.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -125,6 +126,7 @@
   </div>
 
   <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <p class="visually-hidden" id="busy-say" role="status" aria-live="polite"></p>
   <dialog id="dlg" class="dlg" aria-labelledby="dlg-title">
     <div class="dlg-bar">
       <h2 id="dlg-title"></h2>

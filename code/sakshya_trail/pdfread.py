@@ -52,6 +52,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from statistics import median
 
+from sakshya_trail import progress
 from sakshya_trail.common import norm, norm_label
 
 MAX_PAGES = 1000           # text pages; a mule's statement runs to hundreds (the judges' sample: 249)
@@ -242,6 +243,7 @@ def _load(data: bytes, sha256: str, limit: int, ocr: bool) -> Doc:
                 out.append(Page(no, w, h, [], "skipped", note=f"over {MAX_OCR_PAGES} scanned pages"))
                 continue
             ocr_done += 1
+            progress.note(f"scanned page {no} of {count}")   # the loading bar's note only; nothing is logged
             read_page = _ocr_page(data, sha256, i, w, h)
             if read_page.how == "skipped":
                 notes.append(f"page {no} has more than {MAX_WORDS:,} words and was not read")

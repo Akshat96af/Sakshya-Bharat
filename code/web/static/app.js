@@ -43,8 +43,8 @@ function table(cols, rows, opts = {}) {
     `<tbody>${rows.join("")}</tbody></table></div>`;
 }
 
-async function get(path) {
-  const r = await fetch(path, { headers: { Accept: "application/json" } });
+async function get(path, headers) {
+  const r = await fetch(path, { headers: { Accept: "application/json", ...headers } });
   let j;
   try { j = await r.json(); } catch { throw { refused: `The site answered ${r.status}.` }; }
   if (r.status === 401 && j.signin) signedOut();
@@ -52,9 +52,9 @@ async function get(path) {
   return j;
 }
 
-async function post(path, body, raw) {
-  const r = await fetch(path, raw ? { method: "POST", body } : {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+async function post(path, body, raw, headers) {
+  const r = await fetch(path, raw ? { method: "POST", body, headers } : {
+    method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(body),
   });
   let j;
   try { j = await r.json(); } catch { throw { refused: `The site answered ${r.status}.` }; }
@@ -96,12 +96,119 @@ function toast(text, bad) {
   setTimeout(() => t.remove(), bad ? 9000 : 5500);
 }
 
-function busy(text) {
+/* The waiting overlay. The page behind it is inert at once (no click, key or screen reader reaches it) and the card
+   shows after 300 ms, so a short wait shows only the progress cursor. Without opts it is the plain card it always was.
+   opts.job(token) gives the URL that answers for that job: the overlay then polls it (progress.js) and draws a bar and
+   the percent, which only the server's job record moves. opts.list(jobs) picks the job from GET /api/progress (Reset,
+   and a job another tab started). opts.count: the browser counts itself, through done.count(). The card shows only
+   its text (for a case: "Loading FIR …"), the bar and the percent (D1 a); the line under them is for a count
+   ("Sending file 3 of 13", "Reading case 2 of 5") or for "Still working…". Returns the remover; done.job is the token
+   to send as X-Job (made for opts.job, or opts.token with opts.list), done.ok() / done.fail() mark the end for the
+   screen reader (#busy-say, outside #site, at 25/50/75 %, done and failure, at most every 5 s). */
+let BUSY = 0;
+let BUSY_ID = 0;
+function busy(text, opts = {}) {
+  const P = PROGRESS;
+  const host = $("#form").open ? $("#form") : $("#dlg").open ? $("#dlg") : document.body;
+  const id = `busy-text-${++BUSY_ID}`;
+  const bar = Boolean(opts.job || opts.list || opts.count);
   const b = document.createElement("div");
   b.className = "busy";
-  b.innerHTML = `<p>${esc(text)}</p>`;
-  document.body.append(b);
-  return () => b.remove();
+  b.innerHTML = `<div class="busy-card"><p class="busy-text" id="${id}">${esc(text)}</p>` + (bar
+    ? `<div class="busy-row"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" ` +
+      `aria-labelledby="${id}">` +
+    `<div class="fill"></div></div><span class="pct" translate="no">0%</span></div><p class="busy-line" hidden></p>`
+    : "") + `</div>`;
+  const back = document.activeElement;
+  const shut = host === document.body ? [] : [...host.children].filter((el) => !el.inert);
+  const keep = (ev) => ev.preventDefault();          // Esc would close the dialog and the overlay with it
+  if (host !== document.body) host.addEventListener("cancel", keep);
+  shut.forEach((el) => { el.inert = true; });
+  if (++BUSY === 1) { $("#site").inert = true; $("#step").setAttribute("aria-busy", "true"); }
+  host.append(b);
+  const shown = setTimeout(() => b.classList.add("show"), P.T.card);
+  const m = P.meter(Date.now());
+  const say = (t) => {                              // emptied first, so the same words are spoken again
+    const s = $("#busy-say");
+    if (!s || !t) return;
+    s.textContent = "";
+    setTimeout(() => { s.textContent = t; }, 60);
+  };
+  const draw = (v) => {
+    if (!bar) return;
+    const el = $(".bar", b);
+    const pct = v.percent || 0;
+    $(".fill", b).style.width = `${pct}%`;
+    el.setAttribute("aria-valuenow", String(pct));
+    $(".pct", b).textContent = `${pct}%`;
+    const ln = $(".busy-line", b);
+    const t = v.stall || v.line || "";
+    if (ln.textContent !== t) ln.textContent = t;
+    ln.hidden = !t;
+    say(v.say);
+  };
+  let stop = () => {};
+  const tick = bar ? setInterval(() => { if (!m.ended) draw(P.frame(m, Date.now())); }, 100) : null;
+  const token = opts.job || opts.token ? P.token() : undefined;
+  if (opts.job || opts.list) {
+    const fetchState = opts.job ? () => get(opts.job(token)) : async () => {
+      const j = opts.list(P.jobs(await get("/api/progress")));
+      return j || (opts.gone ? { state: opts.gone } : { state: "queued" });
+    };
+    stop = P.poll(fetchState, (s) => {
+      const v = P.update(m, s, Date.now());
+      draw(v);
+      if (v.ended && opts.onEnd) opts.onEnd(v.ended);
+    }, { giveUp: opts.giveUp });
+  }
+  let ended = false;
+  const finish = (state) => { if (!ended) { ended = true; stop(); draw(P.update(m, { state }, Date.now())); } };
+  let gone = false;
+  const done = () => {
+    if (gone) return;
+    gone = true;
+    stop();
+    clearInterval(tick);
+    clearTimeout(shown);
+    // a finished bar is seen at 100% for a quarter of a second, so the end reads as done, not cut off at 69%
+    if (bar && m.state === "done" && b.classList.contains("show")) setTimeout(() => b.remove(), 250);
+    else b.remove();
+    if (host !== document.body) host.removeEventListener("cancel", keep);
+    shut.forEach((el) => { el.inert = false; });
+    if (--BUSY === 0) {
+      $("#site").inert = false;
+      $("#step").removeAttribute("aria-busy");
+      if (back && back.isConnected && document.activeElement === document.body) back.focus({ preventScroll: true });
+    }
+  };
+  done.job = token;
+  done.ok = () => finish("done");
+  done.fail = () => finish("failed");
+  done.count = (n, of, bytes, total) => {
+    const v = P.count(m, bytes, total, Date.now());
+    v.line = `Sending file ${n} of ${of}`;
+    draw(v);
+  };
+  return done;
+}
+
+/* A job another tab (or this page before a reload) started: its overlay shows until the job ends, then the page goes
+   on. Asked before the cases are loaded, because that request would wait behind the job anyway. */
+async function attachRunning() {
+  let running;
+  try { running = PROGRESS.jobs(await get("/api/progress")); } catch { return; }
+  const j = running[0];
+  if (!j) return;
+  let text = { read_new: "Reading the new files…", reread: "Reading the case again…",
+    reset: "Resetting every case…" }[j.kind] || "Loading…";
+  if (j.kind === "first_open" && j.case) {
+    try { text = (await get(`/api/case/${encodeURIComponent(j.case)}/opening`)).message || text; } catch { /* Loading… */ }
+  }
+  await new Promise((resolve) => {
+    const end = () => { done(); resolve(); };
+    const done = busy(text, { list: (js) => js.find((x) => x.case === j.case && x.kind === j.kind), gone: "done",
+      onEnd: end, giveUp: end });
+  });
 }
 
 function errorPanel(e) {
@@ -120,16 +227,23 @@ function errorPanel(e) {
 /* One officer action: sent with the officer's name; the page is drawn again from the engine's answer. What was done
    is not announced in a pop-up: the page shows it and the process log records it. Only a refusal pops up. */
 async function act(action, args = {}) {
+  const long = action === "read_new";
   const done = busy(action.includes("claim") || action.includes("row") ? "Saving and opening the next one…"
-    : action === "read_new" ? "Reading the new files. A screenshot or a scanned page can take up to a minute the "
-      + "first time." : "Saving…");
+    : long ? "Reading the new files…" : "Saving…", long ? { job: jobUrl() } : {});
   try {
-    const res = await post(api("/act"), { action, by: officer(), ...args });
+    const res = await post(api("/act"), { action, by: officer(), ...args }, false, xjob(done));
+    if (long) done.ok();
     if (res.next) { S.toPanel = res.next !== S.pick; S.pick = res.next; }
     await load(false);
     return res;
-  } finally { done(); }
+  } catch (e) { if (long) done.fail(); throw e; } finally { done(); }
 }
+
+/* The X-Job header for a long request whose overlay polls its progress; the progress URL of the open case. */
+const xjob = (done) => (done && done.job ? { "X-Job": done.job } : undefined);
+const jobUrl = (caseId = S.caseId) => (tok) =>
+  `/api/case/${encodeURIComponent(caseId)}/progress?job=${encodeURIComponent(tok)}`;
+const READS_AGAIN = new Set(["set_kind", "type_statement"]);   // the case is read again: worth a bar
 
 async function tryAct(action, args) {
   try { await act(action, args); } catch (e) { toast(e.refused || (e.error && e.error.what) || "Not recorded.", true); }
@@ -180,13 +294,17 @@ async function ask(spec, action, args, mapVals) {
   if (!can()) { toast(NEED, true); return; }
   let got = await form(spec);
   while (got) {
+    const done = READS_AGAIN.has(action) ? busy("Reading the case again…", { job: jobUrl() }) : null;
     try {
-      const res = await post(api("/act"), { action, by: officer(), ...args, ...(mapVals ? mapVals(got.vals) : got.vals) });
+      const res = await post(api("/act"), { action, by: officer(), ...args, ...(mapVals ? mapVals(got.vals) : got.vals) },
+        false, xjob(done));
+      if (done) { done.ok(); done(); }
       got.close();
       if (res.next) S.pick = res.next;
       await load(false);
       return;
     } catch (e) {
+      if (done) { done.fail(); done(); }
       got.error(e.refused || (e.error && e.error.what) || "Not recorded.");
       got = await new Promise((resolve) => {
         const el = $("#form-el");
@@ -328,13 +446,20 @@ async function resetAll() {
     + "picture is read again: this takes about as long as the first start.", fields: [],
   submit: "Reset every case", out: true });
   if (!got) return;
+  const done = busy("Resetting every case…", { token: true, list: (js) => js.find((j) => j.kind === "reset") });
   try {
-    const res = await post("/api/reset", {});
+    const res = await post("/api/reset", {}, false, xjob(done));
+    done.ok();
+    done();
     got.close();
     $("#dlg").open && $("#dlg").close();
     toast(res.message);
     if (location.hash === "#/" || !location.hash) { if (await loadCases()) drawDesk(); } else location.hash = "#/";
-  } catch (e) { got.error(e.refused || (e.error && e.error.what) || "Not reset."); }
+  } catch (e) {
+    done.fail();
+    done();
+    got.error(e.refused || (e.error && e.error.what) || "Not reset.");
+  }
 }
 
 // ------------------------------------------------------------------ signing in, loading and routing
@@ -518,15 +643,19 @@ async function newCase(picked) {
     return;
   }
   let look;
-  const done = busy("Copying the folder's files…");
+  const done = busy("Copying the folder's files…", { count: true });
+  const bytes = files.reduce((n, { f }) => n + f.size, 0);
+  let sent = 0;
   try {
     id = (await post(`/api/incoming/start?folder=${encodeURIComponent(id)}`, {})).started;
-    for (const { f, rel } of files) {
+    for (const [i, { f, rel }] of files.entries()) {
+      done.count(i + 1, files.length, sent, bytes);
       try {
         await post(`/api/incoming/file?folder=${encodeURIComponent(id)}&path=${encodeURIComponent(rel)}`, f, true);
       } catch (e) {
         notes.push(e.refused && e.refused.startsWith(rel) ? e.refused : `${rel}: not added (${e.refused || "error"})`);
       }
+      sent += f.size;
     }
     look = await get(`/api/incoming/look?folder=${encodeURIComponent(id)}`);
   } catch (e) {
@@ -589,6 +718,7 @@ async function load(nav) {
   $("#crumb").hidden = onCases;
   $("#case-tools").hidden = onCases;
   if (onCases || !S.cases.length) {
+    await attachRunning();
     if (!(await loadCases())) return;
   }
   $("#signout").hidden = !onCases;
@@ -617,18 +747,20 @@ async function load(nav) {
   if (switched) {
     try {
       const o = await get(api("/opening"));
-      done = busy(o.message);
-    } catch { done = busy("Loading…"); }
+      done = busy(o.message, { job: jobUrl(caseId) });
+    } catch { done = busy("Loading…", { job: jobUrl(caseId) }); }
   }
   try {
     const q = step === "trail" && S.victim ? `?victim=${encodeURIComponent(S.victim)}` : "";
-    const res = await get(api(`/step/${step}${q}`));
+    const res = await get(api(`/step/${step}${q}`), xjob(done));
+    if (done) done.ok();
     if (seq !== S.seq) return;
     S.head = res.head;
     S.body = res.body;
     draw();
     if (nav) { window.scrollTo(0, 0); }
   } catch (e) {
+    if (done) done.fail();
     if (seq === S.seq) $("#step").innerHTML = errorPanel(e);
   } finally { if (done) done(); }
 }
@@ -814,16 +946,21 @@ AFTER.files = () => {
   const up = $("#upload");
   if (up) up.addEventListener("change", async () => {
     const notes = [];
-    const done = busy("Copying and hashing…");
+    const done = busy("Copying and hashing…", { count: true });
+    const list = [...up.files];
+    const bytes = list.reduce((n, f) => n + f.size, 0);
+    let sent = 0;
     try {
-      for (const f of up.files) {
+      for (const [i, f] of list.entries()) {
+        done.count(i + 1, list.length, sent, bytes);
         const why = refusalOf(f.name);
-        if (why) { notes.push(`${f.name}: not added (${why})`); continue; }
+        if (why) { notes.push(`${f.name}: not added (${why})`); sent += f.size; continue; }
         try {
           const r = await post(api(`/upload?name=${encodeURIComponent(f.name)}&by=${encodeURIComponent(officer())}`),
             f, true);
           if (!r.saved) notes.push(r.message.startsWith(f.name) ? r.message : `${f.name}: ${r.message}`);
         } catch (e) { notes.push(`${f.name}: not added (${e.refused || "error"})`); }
+        sent += f.size;
       }
     } finally { done(); }
     if (notes.length) toast(notes.join(" "), true);
@@ -840,10 +977,82 @@ STEPS.readings = () => {
     `<button type="button" data-pick="${esc(f.id)}" title="${esc(f.path)}"${f.id === S.pick ? ' aria-current="true"'
       : ""}><div class="fn">${esc(f.file)}</div><div class="fk">${esc(f.kind)} ${w(f.state)}</div></button></li>`);
   return stepTitle() + `<div class="readings"><ul class="flist" style="list-style:none;margin:0" aria-label="Files">` +
-    `${list.join("")}</ul><div class="rpanel panel" id="rpanel"><p class="small">Loading…</p></div></div>`;
+    `${list.join("")}</ul><div class="rpanel panel" id="rpanel"><p class="small">Loading…</p></div></div>` +
+    `<div class="panel" id="whois"><p class="small">Loading…</p></div>`;
 };
 
-AFTER.readings = () => { if (S.body.files.length) loadPanel(); };
+AFTER.readings = () => { if (S.body.files.length) { loadPanel(); loadWhois(); } };
+
+/* Who is the victim (whois.py): files with no backstory (a statement alone) do not say whose money it is. The
+   officer finds the victim's payment among everything read (by UTR, account, name, amount or date; suggestions
+   with their reasons) and names it; the trail and the holds then follow it. Suggestions are a reading aid only. */
+async function loadWhois() {
+  const box = $("#whois");
+  if (!box) return;
+  const w = S.who && S.who.caseId === S.caseId ? S.who : (S.who = { caseId: S.caseId, q: "", side: "in", from: 0 });
+  let d;
+  try {
+    d = await get(api(`/whois?q=${encodeURIComponent(w.q)}&side=${w.side}&from=${w.from}`));
+  } catch (e) { box.innerHTML = `<p class="small">${esc(e.refused || "Not available.")}</p>`; return; }
+  if (!box.isConnected) return;
+  const sit = d.situation;
+  const named = (r) => r.state ? `<span class="w w-ok">${esc(r.state)}</span>`
+    : btn("Victim's payment", `data-whois="${esc(r.id)}"`, "", true);
+  const head = ["When", "", "Other party, as printed", "Amount", "UTR"];
+  const line = (r, last) => `<tr><td class="small" style="white-space:nowrap">${esc(r.when)}</td>` +
+    `<td class="small">${r.side === "in" ? "In" : r.side === "out" ? "Out" : "Between"}</td><td>${esc(r.other)}</td>` +
+    `<td class="num">${esc(r.amount)}</td><td><span class="mono">${esc(r.utr)}</span>` +
+    (r.status ? ` <span class="w">${esc(r.status)}</span>` : "") + `</td><td class="small">${last}</td>` +
+    `<td>${named(r)}</td></tr>`;
+  const sideBtn = (k, label) => `<button type="button" class="pill" data-who-side="${k}" aria-pressed="${w.side === k}">` +
+    `${label}</button>`;
+  const more = d.total > d.from + d.page;
+  box.innerHTML = `<div class="sec"><h2>Who is the victim?</h2>` +
+    info("A victim is known from a complaint, a trail report, or you. When the files do not say whose money it is "
+      + "(a bank statement alone), find the victim's payment here and name it. The suggestions are fixed rules with "
+      + "their reasons: a reading aid, never a finding. Nothing is held until a payment is named.", "About naming the victim") +
+    `</div><div class="lined${sit.state === "none" ? " warn" : ""}" style="margin:0 0 14px"><p>${esc(sit.words)}</p></div>` +
+    d.holders.map((h) => `<p class="small"><b>${esc(h.account)}</b>: ${esc(h.facts.join(" "))} ${esc(h.pattern)}</p>`).join("") +
+    `<div class="trail-tools" style="margin:12px 0"><span class="small">Whose statement is it?</span>` +
+    sideBtn("in", "It received the fraud money: look at money in") +
+    sideBtn("out", "It is the victim's own: look at money out") + `</div>` +
+    (d.suggest.length ? `<div class="sec"><h3>Look at these first</h3></div>` +
+      table([...head, "Why", ""], d.suggest.map((r) => line(r, esc(r.reasons.join("; "))))) :
+      `<p class="small">No payment meets two of the suggestion rules on this side.</p>`) +
+    `<div class="sec" style="margin-top:16px"><h3>Find a payment</h3></div>` +
+    `<form id="who-find" class="trail-tools" style="margin:0 0 10px"><input type="search" name="q" value="${esc(w.q)}" ` +
+    `placeholder="UTR, account, name, amount or date" aria-label="Find a payment" style="min-width:320px">` +
+    `<button type="submit" class="btn">Find</button><span class="small">${esc(plural(d.total, "payment"))}` +
+    `${d.total > d.page ? `, ${d.from + 1} to ${Math.min(d.total, d.from + d.page)}` : ""}</span>` +
+    (d.from ? `<button type="button" class="btn small ghost" data-who-page="-1">Previous</button>` : "") +
+    (more ? `<button type="button" class="btn small ghost" data-who-page="1">Next</button>` : "") + `</form>` +
+    (d.rows.length ? table([...head, "Balance after", ""], d.rows.map((r) => line(r, esc(r.balance))), { num: [3] })
+      : `<p class="small">No payment holds those words.</p>`);
+  const rows = new Map([...d.suggest, ...d.rows].map((r) => [r.id, r]));
+  $("#who-find").onsubmit = (ev) => {
+    ev.preventDefault();
+    w.q = new FormData(ev.target).get("q") || ""; w.from = 0; loadWhois();
+  };
+  box.onclick = (ev) => {
+    const s = ev.target.closest("[data-who-side]");
+    if (s) { w.side = s.dataset.whoSide; w.from = 0; loadWhois(); return; }
+    const pg = ev.target.closest("[data-who-page]");
+    if (pg) { w.from = Math.max(0, w.from + Number(pg.dataset.whoPage) * d.page); loadWhois(); return; }
+    const b = ev.target.closest("[data-whois]");
+    if (!b) return;
+    const r = rows.get(b.dataset.whois);
+    const empty = sit.victims.find((x) => !x.payments);
+    ask({ title: "Name the victim's payment", wide: false, submit: "Name it",
+      lead: `${r.amount}, ${r.when}, ${r.side === "in" ? "paid in by" : "paid out to"} ${r.other}` +
+        (r.utr ? ` (UTR ${r.utr})` : "") + ". The trail and the holds will follow this payment. You can withdraw it in " +
+        "step 4, Approve.",
+      fields: [{ type: "select", name: "victim_id", label: "Whose payment", value: empty ? empty.id : "",
+        options: [{ value: "", label: "A new victim" }, ...sit.victims.map((x) => ({ value: x.id,
+          label: `${x.name}${x.payments ? ` (${plural(x.payments, "payment")} named)` : " (no payment yet)"}` }))] },
+      { name: "label", label: "The victim's name, for a new victim", hint: "optional",
+        placeholder: r.side === "in" ? r.other : "Victim" }] }, "name_victim", { transfer_id: r.id });
+  };
+}
 
 async function loadPanel() {
   const box = $("#rpanel");
@@ -1005,7 +1214,11 @@ STEPS.trail = () => {
       `aria-pressed="${S.victim === x.id}">${esc(x.name)}</button>`).join("") +
     `<span style="margin-left:auto"></span>${tools}</div>` : `<div class="trail-tools"><span style="margin-left:auto">` +
     `</span>${tools}</div>`;
-  return stepTitle() + checks(b.serious) + `<div class="panel">` + pills +
+  const nobody = b.no_victim ? `<div class="lined warn" style="margin:0 0 14px"><p>${esc(b.no_victim)}</p>` +
+    `<p class="small">Until then the drawing shows the money in and out of each statement account: the largest ` +
+    `senders and receivers by name as printed (one name may be more than one person), the rest in one box. ` +
+    `<a href="#/${esc(S.caseId)}/readings">Name the victim on the Readings page</a>.</p></div>` : "";
+  return stepTitle() + checks(b.serious) + nobody + `<div class="panel">` + pills +
     (b.too_large ? `<p class="small">This trail has too many accounts to read in one drawing, so it is drawn one victim `
       + `at a time. Accounts with only ordinary traffic are left out of the drawing; every payment stays in the table.`
       + `</p>` : "") + `<div class="graph-box" id="graph"></div><div class="legend"><span class="l-hold">Money to hold ` +
@@ -1101,6 +1314,11 @@ function alsoLine(also) {
    as few arrows as possible (a few passes of the barycentre method). */
 function drawGraph() {
   const g = S.body.graph;
+  if (!g.nodes.length) {
+    $("#graph").innerHTML = `<p class="small" style="padding:16px">Nothing to draw: no payment here names an account, ` +
+      `a UPI ID or a name on both sides. Every payment is in the table below.</p>`;
+    return;
+  }
   const NW = 204, GX = 118, PX = 24, PY = 30, GAP = 22;
   const cols = [...new Set(g.nodes.map((n) => n.col))].sort((a, b) => a - b);
   const ci = new Map(cols.map((c, i) => [c, i]));
@@ -1190,7 +1408,8 @@ function drawGraph() {
   });
   const head = (["Victims", ...cols.slice(1).map((c) => (c === 99 ? "Cash out" : c === 50 ? "Other" : `Layer ${c}`))]);
   const heads = cols.map((c, i) => `<text x="${PX + i * (NW + GX)}" y="16" font-size="12" font-weight="700" ` +
-    `fill="#5D6670" font-family="Noto Sans, Segoe UI, sans-serif">${esc(c === 0 ? "Victims" : head[i])}</text>`);
+    `fill="#5D6670" font-family="Noto Sans, Segoe UI, sans-serif">${esc((g.heads && g.heads[c]) ||
+      (c === 0 ? "Victims" : head[i]))}</text>`);
   $("#graph").innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H + 10}" ` +
     `style="${fit ? `width:100%;height:auto;max-width:${W}px` : ""}" ` +
     `viewBox="0 0 ${W} ${H + 10}" role="img" aria-label="The money trail drawing"><defs>` +
@@ -1556,13 +1775,18 @@ async function typeStatement() {
   const rows = () => $$("#st-rows tr").map((tr) => Object.fromEntries($$("input", tr).map((i) => [i.dataset.col, i.value])));
   let got = await p;
   while (got) {
+    const done = busy("Reading the case again…", { job: jobUrl() });
     try {
       const res = await post(api("/act"), { action: "type_statement", by: officer(), evidence_id: S.pick,
-        ...got.vals, rows: rows() });
+        ...got.vals, rows: rows() }, false, xjob(done));
+      done.ok();
+      done();
       got.close();
       await load(false);
       return;
     } catch (e) {
+      done.fail();
+      done();
       got.error(e.refused || "Not recorded.");
       got = await new Promise((resolve) => {
         $("#form").onclose = () => resolve(null);

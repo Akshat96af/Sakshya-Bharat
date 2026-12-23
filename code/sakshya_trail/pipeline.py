@@ -24,6 +24,7 @@ from sakshya_trail import (
     holdcheck,
     intake,
     log,
+    progress,
     read,
     review,
     sort,
@@ -128,6 +129,7 @@ def reread(store: Store) -> None:
 def recompute(store: Store) -> Result:
     """Trail and split again from the stored readings and the officer's decisions. Every case copy is hashed
     again first: a copy changed since it was read makes the results provisional (HASH_CHANGED)."""
+    progress.begin(progress.TAIL, "trail")                # the loading bar only (no-op without a plan)
     intake.verify_copies(store)
     rows, outdated = review.rows_as_decided(store)        # the officer's corrections; the readings stay as read
     review.outdated_checks(store, outdated)
@@ -173,6 +175,7 @@ def recompute(store: Store) -> Result:
     log.record(store.case_id, revision, "split", "split_both_rules", text,
                counts=(len(transfers), len(transfers), 0, 0), duration_ms=int((perf_counter() - started) * 1000),
                warnings=[k.message for k in split_checks if k.severity == Severity.serious], runs_dir=store.runs_dir)
+    progress.end()
     return res
 
 

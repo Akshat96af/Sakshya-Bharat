@@ -29,6 +29,9 @@ Files are copied byte for byte, each with its SHA-256 recorded. When files are p
 kind goes into its kind's folder; an archive, an email or an unknown file stays where it is and is unpacked or sorted
 when the case is read. Unsupported types, such as videos, are refused with a reason.
 
+Long jobs (opening a case, reading new files, sending files, Reset) show a loading card with a percent bar. The bar
+never goes back and reaches 100% only when the job is done; a page reloaded during a job picks the job up again.
+
 ## The six steps
 
 A case is worked in six steps, listed down the side of the page: Files, Readings, Money trail, Approve, Report and
@@ -61,6 +64,12 @@ statement, signs of editing, a reused picture or a UTR claimed twice appear here
 screenshot readings are confirmed.
 
 The source viewer opens the original file at the page, row or picture region a value came from.
+
+**Who is the victim?** (below the files) helps when a case has a bank statement but no complaint and no trail report,
+so the files do not say whose money it is. It shows whether a victim is known, facts about each statement account,
+up to 20 payments worth looking at first (each with its reasons; a reading aid, never a finding), and a search over
+every payment read (UTR, account, UPI ID, name, amount or date). Mark a row **Victim's payment** to name it for a victim
+already in the case or a new one; the trail and the holds then follow it. You can withdraw it in the Approve step.
 
 ### 3. Money trail
 

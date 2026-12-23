@@ -18,6 +18,8 @@ data.
 | Account behaviour by fixed rules | [account-behaviour.md](account-behaviour.md) | none: facts beside the split, never money |
 | Any file type, read as its category: statements, complaints, trail reports and screenshots in every type a victim or bank sends (sheets, Word, web, text, PDF, photos incl. HEIC); the case sub-folder decides the category | [any-format.md](any-format.md) | none new: `UNKNOWN_LAYOUT`, `FILE_UNREADABLE`, `OCR_LOW_CONFIDENCE` with their reasons |
 | Every file a victim sends: ZIP, 7Z and emails taken apart, HEIC pictures, videos refused with a reason | [archives-uploads.md](archives-uploads.md) | `FILE_UNREADABLE` (warn) for files inside not taken or a damaged container, `PASSWORD_PENDING` (warn) for a locked one |
+| Loading bar: one percent bar on the long waits, quick from the start and speeding up towards the end, never past the work done | [progress-bar.md](progress-bar.md) | none: in memory only, never in the log |
+| Who is the victim: a statement alone, files with no backstory; the IO names the victim's payment (search, suggestions with reasons), the trail without a victim | [who-is-the-victim.md](who-is-the-victim.md) | none new |
 
 Every feature of the tool, built or planned, is listed in [master-feature-list.md](master-feature-list.md).
 

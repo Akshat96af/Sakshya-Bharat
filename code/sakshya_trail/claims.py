@@ -35,7 +35,7 @@ from datetime import datetime, timedelta
 from importlib import util as importlib_util
 from pathlib import Path
 
-from sakshya_trail import ocr, vlm
+from sakshya_trail import ocr, progress, vlm
 from sakshya_trail.common import dhash, hamming, make_check, source_of
 from sakshya_trail.contracts import (
     Check,
@@ -229,26 +229,58 @@ def _cache_put(key: str, reading: dict) -> None:
         pass                                                     # no cache is slower, never wrong
 
 
+def _engine_key(engine: str, sha256: str) -> tuple[str | None, str | None]:
+    """(why the engine cannot run here, None) or (None, the cache key of this picture's reading by it)."""
+    why_not = paddle_ready() if engine == "paddleocr" else tesseract_ready()
+    if why_not:
+        return why_not, None
+    return None, cache_key(sha256, engine, engine_label(engine))
+
+
+def cached_reading(sha256: str) -> dict | None:
+    """The reading ocr_reading would take from the cache for these bytes, without starting a worker; None when
+    ocr_reading would read the picture (the loading bar's plan weighs such a picture as a new one)."""
+    for engine in ocr.ENGINES:
+        why_not, key = _engine_key(engine, sha256)
+        if why_not:
+            continue
+        return _cache_get(key)
+    return None
+
+
+def worker_running() -> bool:
+    """The PaddleOCR worker process is up (its model is loaded), so the next new picture has no model start. Asked
+    only for the loading bar: a worker that cannot say (a test's stand-in) counts as not running."""
+    try:
+        return _worker is not None and _worker.pid() is not None
+    except Exception:  # noqa: BLE001 - the loading bar never stops the reading
+        return False
+
+
 def ocr_reading(path: Path, data: bytes, sha256: str) -> tuple[dict | None, bool, str | None, list[str]]:
     """(reading, from_cache, cache_key, notes). PaddleOCR, then Tesseract, each in its own worker process that reads
     the file only if its bytes still hash to sha256; None when neither could read the picture. Each engine's reading
     is looked up in the cache first. (data, the checked bytes, is kept for callers that read without a worker.)"""
     notes: list[str] = []
     for engine in ocr.ENGINES:
-        why_not = paddle_ready() if engine == "paddleocr" else tesseract_ready()
+        why_not, key = _engine_key(engine, sha256)
         if why_not:
             notes.append(f"{engine}: {why_not}")
             continue
-        label = engine_label(engine)
-        key = cache_key(sha256, engine, label)
         hit = _cache_get(key)
         if hit is not None:
             return hit, True, key, notes
+        starting = engine == "paddleocr" and not worker_running()
+        if starting:
+            progress.note("model start")                 # the loading bar's note only; nothing is logged
         try:
             reading = (worker() if engine == "paddleocr" else tess_worker()).read(path, (engine,), sha256)
         except WorkerFailed as e:
             notes.append(f"{engine}: {e}")
             continue
+        finally:
+            if starting:
+                progress.note(None)
         if not reading.get("engine"):
             notes.extend(reading.get("notes") or [f"{engine}: could not read the picture"])
             continue
@@ -481,7 +513,14 @@ def read_screenshot(ev: Evidence, data: bytes, case_id: str, *, picture: tuple[P
                                "check": line.conf < ocr.LOW_CONF}
     # the second reader (vlm.py): a local vision model, only where PaddleOCR missed or flagged a value; its values
     # are used only when they agree with OCR or are found in OCR's own text (the source rule)
-    second = vlm.read(data, sha, CACHE_DIR) if vlm.needed(fields, kind) else vlm.Seen(None)
+    if vlm.needed(fields, kind):
+        progress.note("second reader")                   # the loading bar's note only; nothing is logged
+        try:
+            second = vlm.read(data, sha, CACHE_DIR)
+        finally:
+            progress.note(None)
+    else:
+        second = vlm.Seen(None)
     if second.note:
         notes.append(second.note)
     merged = vlm.merge(fields, result.words, second, kind)

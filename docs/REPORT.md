@@ -201,7 +201,9 @@ rules to the court for sharing the held money among victims; the court decides.
 
 A local website on `127.0.0.1` with officer sign-in (salted PBKDF2 password hashes), a "Your cases" page, the six steps, a
 source viewer, a trail drawing that can be saved as SVG, the process log, and plain error messages with an error
-number. The interface is available in English, Hindi, Bengali, Marathi and Telugu. Values and legal papers are never
+number. Long jobs show a percent bar that never goes back. For a case with a statement but no complaint or trail
+report, a "Who is the victim?" panel lists payments worth checking first and lets the officer name the victim's
+payment; the trail and holds then follow it. The interface is available in English, Hindi, Bengali, Marathi and Telugu. Values and legal papers are never
 translated.
 
 ---
@@ -266,7 +268,7 @@ Each result is given as the number correct out of the total, with what it means.
 | Decoys left alone | 4 of 4 | None of the decoys, made to look like problems, raised a false alarm. |
 | Screenshot values read | 153 of 185 (83%) | The UTR, amount, payer, payee and time read from screenshots. The rest were left blank for the officer, never guessed. |
 | Values traced to their source | 314 of 314 | Every payment and check links back to the exact file it came from, confirmed by that file's SHA-256 hash. |
-| Processing time | 30 seconds | All twelve cases, from the case files to the split, on one laptop. |
+| Processing time | 7 to 30 seconds | All twelve cases, from the case files to the split, on one laptop: 7 s with the screenshots already in the OCR cache, 30 s in an earlier run. |
 
 ### 7.3 Feature checks
 

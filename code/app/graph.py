@@ -57,7 +57,12 @@ def _shown(v, victim: str | None, fold: bool) -> list:
     payments of accounts with only ordinary traffic (genuine parties) are left out of the drawing."""
     # a row that names no other party (interest, a charge, cash at the counter) is money in or out of the account,
     # not a payment between two accounts: it stays in the payments table, never as a box here (review B2)
-    out = [t for t in v.transfers if not (t.from_entity.startswith("unknown:") or t.to_entity.startswith("unknown:"))]
+    # ... unless the officer named that row's sender a victim (whois: a statement alone, no complaint)
+    def drawn(eid: str) -> bool:
+        e = v.entities.get(eid)
+        return not eid.startswith("unknown:") or (e is not None and e.party_class.value == "victim")
+
+    out = [t for t in v.transfers if drawn(t.from_entity) and drawn(t.to_entity)]
     if fold:
         genuine = {eid for eid, e in v.entities.items() if e.party_class.value == "genuine"}
         out = [t for t in out if t.from_entity not in genuine and t.to_entity not in genuine]
@@ -165,3 +170,71 @@ def dot(v, rule: str | None = None, victim: str | None = None, fold: bool = Fals
         lines.append(f"  {_q(t.from_entity)} -> {_q(t.to_entity)} [{', '.join(attrs)}];")
     lines.append("}")
     return "\n".join(lines)
+
+
+# ---------------------------------------------------------------- no victim known yet (whois)
+
+TOP_PARTIES = 4     # with no victim known: the biggest senders and receivers drawn one by one, the rest as one box
+
+
+def victim_known(v) -> bool:
+    """A victim's payment is confirmed, or proposed by a complaint or trail report: the trail can be drawn from it."""
+    return any(x.seed_transfer_ids for x in v.victims) or any(
+        p.state in ("proposed", "confirmed", "changed") for p in v.payments)
+
+
+def grouped(v, top: int = TOP_PARTIES) -> dict:
+    """The trail with no victim known (a statement alone, files with no backstory): each statement's account in the
+    middle, the money in on the left and out on the right. Parties printed by name only (no account, no UPI ID) are
+    grouped by that printed name, marked "name only, may be more than one person"; the `top` largest on each side
+    are drawn, the rest are one box. Payments between two statement accounts are drawn as they are. For looking only:
+    nothing here feeds the holds, which follow only payments named as a victim's (approve.name_victim_payment)."""
+    from sakshya_trail import whois
+
+    rows = [r for r in whois.rows(v.store) if r.side != "other" and r.status == "ok"]
+    nodes: dict[str, dict] = {}
+    edges: list[dict] = []
+    for holder in sorted({r.holder for r in rows if r.holder}):
+        mine = [r for r in rows if r.holder == holder]
+        ins = [r for r in mine if r.side == "in"]
+        outs = [r for r in mine if r.side == "out"]
+        nodes[holder] = {"id": holder, "name": v.entity_name(holder), "cls": "mule", "col": 2, "hold": None,
+                         "dashed": False, "serious": False, "full": holder, "also": [],
+                         "lines": ["statement account", f"{len(ins)} payments in, {len(outs)} out"]}
+        for side, group, col in (("in", ins, 1), ("out", outs, 3)):
+            by: dict[str, list] = {}
+            for r in group:
+                by.setdefault(r.other_id if not r.other_id.startswith("unknown:") else "name:" + whois._key(r.other),
+                              []).append(r)
+            ranked = sorted(by.items(), key=lambda kv: (-sum(r.amount_paise for r in kv[1]), kv[0]))
+            for key, rs_ in ranked[:top]:
+                name_only = key.startswith("name:")
+                nid = f"group:{holder}:{side}:{key}"
+                nodes[nid] = {"id": nid, "name": rs_[0].other if name_only else v.entity_name(key), "cls": "group",
+                              "col": col, "hold": None, "dashed": True, "serious": False, "also": [],
+                              "full": rs_[0].other if name_only else key,
+                              "lines": [f"{len(rs_)} payment{'s' if len(rs_) > 1 else ''}"]
+                              + (["name only, may be more than one person"] if name_only else [])}
+                edges.append(_group_edge(nid, holder, side, rs_))
+            rest = [r for _, rs_ in ranked[top:] for r in rs_]
+            if rest:
+                nid = f"group:{holder}:{side}:+"
+                k = len(ranked) - top
+                nodes[nid] = {"id": nid, "name": f"+ {k} more {'senders' if side == 'in' else 'receivers'}",
+                              "cls": "group", "col": col, "hold": None, "dashed": True, "serious": False,
+                              "also": [], "full": f"{k} more", "lines": [f"{len(rest)} payments"]}
+                edges.append(_group_edge(nid, holder, side, rest))
+    for r in rows:                                     # money between two statement accounts: drawn as it is
+        if r.side == "between" and r.other_id in nodes:
+            edges.append({"id": r.transfer_id, "from": r.other_id, "to": r.holder, "amount": rs(r.amount_paise),
+                          "time": _hm(r.ts), "ok": True, "status": "ok", "dashed": False, "serious": False})
+    return {"nodes": list(nodes.values()), "edges": edges,
+            "heads": {"1": "Paid in by", "2": "Statement account", "3": "Paid out to"}}
+
+
+def _group_edge(nid: str, holder: str, side: str, rows: list) -> dict:
+    one = len(rows) == 1
+    return {"id": nid, "from": nid if side == "in" else holder, "to": holder if side == "in" else nid,
+            "amount": rs(sum(r.amount_paise for r in rows)),
+            "time": _hm(rows[0].ts) if one else f"{len(rows)} payments", "ok": True, "status": "ok",
+            "dashed": False, "serious": False}

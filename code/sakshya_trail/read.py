@@ -50,7 +50,7 @@ from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from pathlib import Path
 from time import perf_counter
 
-from sakshya_trail import anyfile, formats, log, pdfread, printout, tables
+from sakshya_trail import anyfile, formats, log, pdfread, printout, progress, tables
 from sakshya_trail.common import cut_handle, make_check, norm, norm_label, plural, snake, source_of
 from sakshya_trail.contracts import (
     IST,
@@ -1374,6 +1374,29 @@ def printed_details(path, data: bytes | None = None) -> list[dict]:
     return out
 
 
+def progress_plan(todo: list[Evidence]) -> list[tuple[str, float]]:
+    """(file, units) for the loading bar (progress.py): a picture not in the OCR cache weighs PICTURE_NEW, the first
+    of them also MODEL_START when the OCR worker is not running yet; every other file OTHER. A picture is any file
+    read by OCR: a screenshot, or a statement or complaint saved as a photo (anyfile reads those by the same OCR,
+    cached by the same sha256). A scanned PDF is not known here and weighs OTHER: its pages hold the bar, with the
+    note "scanned page i of n"."""
+    def is_picture(ev: Evidence) -> bool:
+        return ev.kind == EvidenceKind.screenshot or Path(ev.stored_path).suffix.lower() in formats.IMAGES
+
+    if not any(is_picture(ev) for ev in todo):
+        return [(ev.file, progress.OTHER) for ev in todo]
+    from sakshya_trail import claims  # OCR is loaded only when a case has pictures
+
+    start = claims.paddle_ready() is None and not claims.worker_running()
+    out = []
+    for ev in todo:
+        units = progress.OTHER
+        if is_picture(ev) and claims.cached_reading(ev.sha256) is None:
+            units, start = progress.PICTURE_NEW + (progress.MODEL_START if start else 0.0), False
+        out.append((ev.file, units))
+    return out
+
+
 def run(case_id: str, db) -> list[Observation]:
     """Read every statement, trail report and screenshot of the case; store observations, statements, screenshot
     readings and reading checks. Files the officer removed are left out."""
@@ -1383,10 +1406,13 @@ def run(case_id: str, db) -> list[Observation]:
     changed = verify_copies(db)                           # old R4: every case copy must be the file as received
     removed = removed_files(db)
     typed = typed_statements(db)
-    for ev in db.all("evidence"):
-        if ev.status != EvidenceStatus.ok or ev.kind not in READ_KINDS or ev.evidence_id in removed:
-            continue
+    todo = [ev for ev in db.all("evidence")
+            if ev.status == EvidenceStatus.ok and ev.kind in READ_KINDS and ev.evidence_id not in removed]
+    if progress.active():                                 # the website's loading bar only; nothing is logged
+        progress.plan(progress_plan(todo), tail=progress.TRAIL)
+    for i, ev in enumerate(todo):
         files.append(ev)
+        progress.begin(i, ev.file)
         before = len(r.obs)
         if ev.evidence_id in changed:                     # HASH_CHANGED (group "integrity") says so
             continue
@@ -1434,6 +1460,7 @@ def run(case_id: str, db) -> list[Observation]:
                     "a damaged file or a layout the reader does not handle", "Open the file; replace or enter it.",
                     sources=[source_of(ev)])
         gave_rows += len(r.obs) > before
+    progress.end()
     db.replace("observations", [(o.obs_id, o) for o in r.obs], group="read")
     db.replace("statements", [(s.statement_id, s) for s in r.statements], group="read")
     db.replace("checks", [(k.check_id, k) for k in r.checks], group="read")

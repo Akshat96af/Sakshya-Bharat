@@ -84,7 +84,7 @@ def test_reset_sets_the_reading_cache_aside_and_start_up_keeps_it(env, monkeypat
     cache.mkdir(parents=True, exist_ok=True)
     (cache / "read.json").write_text("{}", encoding="utf-8")
     monkeypatch.setattr(claims, "CACHE_DIR", cache)
-    monkeypatch.setattr(web, "index_every_case", lambda say=None: 0)   # no re-reading in this test
+    monkeypatch.setattr(web, "index_every_case", lambda *a, **k: 0)   # no re-reading in this test
     assert web.set_aside() is None and (cache / "read.json").is_file(), "start-up keeps the cache"
     where = web.reset_cases()
     assert where is not None and (where / "ocr_cache" / "read.json").is_file(), "set aside, never deleted"
@@ -98,6 +98,6 @@ def test_reset_leaves_a_cache_outside_the_runs_folder_alone(env, tmp_path, monke
     cache.mkdir(parents=True)
     (cache / "read.json").write_text("{}", encoding="utf-8")
     monkeypatch.setattr(claims, "CACHE_DIR", cache)
-    monkeypatch.setattr(web, "index_every_case", lambda say=None: 0)
+    monkeypatch.setattr(web, "index_every_case", lambda *a, **k: 0)
     web.reset_cases()
     assert (cache / "read.json").is_file()

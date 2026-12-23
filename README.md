@@ -35,7 +35,7 @@ or leave a victim's money unprotected.
 | **Verification** | Every screenshot is treated as a *claim* and checked against the bank's own rows. Edited, reused or duplicate pictures and UTRs are flagged. |
 | **Money trail** | The trail report is checked row by row against the statements (UTR and exact amount); gaps, mismatches, loops and cash-outs are flagged. |
 | **Split** | Held money is divided among victims under both MHA SOP rules (sequence and pro-rata), with the working shown line by line. |
-| **Officer review** | The officer confirms, corrects or rejects every reading and approves every hold. Every action is logged under the signed-in officer. |
+| **Officer review** | The officer confirms, corrects or rejects every reading and approves every hold. When a case has only a bank statement, the officer names the victim's payment from a search and a short list of payments worth checking first. Every action is logged under the signed-in officer. |
 | **Papers** | Hold notices (s.106 BNSS), next-bank notices, the seizure report to the Magistrate, the s.107 application, the s.63 BSA evidence register and a process report, downloadable as Word documents. |
 
 ### Design principles

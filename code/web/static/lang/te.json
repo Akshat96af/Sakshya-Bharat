@@ -666,5 +666,14 @@
  "a program is never case evidence": "ప్రోగ్రామ్ ఎప్పుడూ కేసు సాక్ష్యం కాదు",
  "a phone app is never read as case evidence": "ఫోన్ యాప్‌ను ఎప్పుడూ కేసు సాక్ష్యంగా చదవరు",
  "{0} is not a file type a case uses (pictures, PDF, Excel, CSV, Word, text, emails, ZIP or 7Z)": "{0} కేసులో వాడే ఫైల్ రకం కాదు (చిత్రాలు, PDF, Excel, CSV, Word, టెక్స్ట్, ఈమెయిల్‌లు, ZIP లేదా 7Z)",
- "a file without a type is not a file type a case uses (pictures, PDF, Excel, CSV, Word, text, emails, ZIP or 7Z)": "రకం లేని ఫైల్ కేసులో వాడబడదు (చిత్రాలు, PDF, Excel, CSV, Word, టెక్స్ట్, ఈమెయిల్‌లు, ZIP లేదా 7Z)"
+ "a file without a type is not a file type a case uses (pictures, PDF, Excel, CSV, Word, text, emails, ZIP or 7Z)": "రకం లేని ఫైల్ కేసులో వాడబడదు (చిత్రాలు, PDF, Excel, CSV, Word, టెక్స్ట్, ఈమెయిల్‌లు, ZIP లేదా 7Z)",
+ "Sending file {0} of {1}": "ఫైల్ {0} / {1} పంపుతోంది",
+ "Still working…": "ఇంకా పని జరుగుతోంది…",
+ "Still working: second reader…": "ఇంకా పని జరుగుతోంది: రెండవ రీడర్…",
+ "Reading case {0} of {1}": "కేసు {0} / {1} చదువుతోంది",
+ "Reading the new files…": "కొత్త ఫైళ్లను చదువుతోంది…",
+ "Reading the case again…": "కేసును మళ్లీ చదువుతోంది…",
+ "Resetting every case…": "ప్రతి కేసును రీసెట్ చేస్తోంది…",
+ "{0}% done": "{0}% పూర్తయింది",
+ "Stopped.": "ఆగిపోయింది."
 }

@@ -33,6 +33,7 @@ import tempfile
 import threading
 import traceback
 import urllib.parse
+from contextlib import nullcontext
 from datetime import date, datetime
 from enum import Enum
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -68,6 +69,7 @@ from sakshya_trail import (  # noqa: E402
     read,
     review,
     tables,
+    whois,
 )
 from sakshya_trail.common import plural  # noqa: E402
 from sakshya_trail.contracts import (  # noqa: E402
@@ -81,7 +83,7 @@ from sakshya_trail.contracts import (  # noqa: E402
     Source,
 )
 from sakshya_trail.store import Store  # noqa: E402
-from web import auth, check_place, incoming  # noqa: E402
+from web import auth, check_place, incoming, jobs  # noqa: E402
 
 STATIC = Path(__file__).resolve().parent / "static"
 FONTS = CODE / "app" / "static" / "fonts"
@@ -635,9 +637,13 @@ def _claim(v, e, read_as, now: dict, noun: str = "picture", chat: bool = False) 
 
 def trail_body(v, victim: str | None) -> dict:
     serious = [check_json(k) for k in check_place.shown(v, v.serious) if k.stage.value in ("reading", "trail")]
-    large = gr.too_large(v)
-    names = [{"id": x.victim_id, "name": x.name_label} for x in v.victims]
-    graph = trail_graph(v, victim=victim, fold=large and victim is not None)
+    known = gr.victim_known(v)
+    large = known and gr.too_large(v)
+    names = [{"id": x.victim_id, "name": x.name_label} for x in v.victims] if known else []
+    if known:
+        graph = trail_graph(v, victim=victim, fold=large and victim is not None)
+    else:                                              # no victim known: the money around each statement account
+        graph = {**gr.grouped(v), "rule": cs.rule_name(v.rule.value if v.rule else "sequence")}
     support = claims.supports(v.store, v.transfers)
     shots = {o.obs_id: o.source.file for o in v.observations if o.kind.value == "claim"}
     seen = tr.seen_in_files(v, support)                  # a complaint is named as a complaint (app check 2 bug 4)
@@ -652,7 +658,42 @@ def trail_body(v, victim: str | None) -> dict:
                      "status": "" if t.status.value == "ok" else t.status.value, "pics": pics,
                      "sources": sources(t.sources)})
     return {"serious": serious, "too_large": large, "victims": names, "victim": victim, "graph": graph,
-            "payments": pays, "rule": cs.rule_name(v.rule) if v.rule else None, "behaviour": behaviour_panels(v)}
+            "no_victim": None if known else whois.situation(v.store)["words"], "payments": pays,
+            "rule": cs.rule_name(v.rule) if v.rule else None, "behaviour": behaviour_panels(v)}
+
+
+WHOIS_PAGE = 25
+
+
+def whois_body(store, v, q: dict) -> dict:
+    """Who is the victim (whois.py): the situation in words, the victims already in the case, the suggested
+    payments with their reasons (side in or out), the statement accounts' facts, and one page of the search."""
+    rows = whois.rows(store)
+    side = q.get("side") if q.get("side") in ("in", "out") else None
+    found = whois.search(rows, q.get("q", ""), side)
+    start = max(0, int(q.get("from") or 0))
+    names = {x.victim_id: x.name_label for x in v.victims}
+
+    def money(text: str) -> str:
+        return re.sub(r"\bRs (?=\d)", "\u20b9", text)
+
+    def row(r) -> dict:
+        state = (f"{names.get(r.victim_id, r.victim_id)}'s payment" + (", proposed" if r.state == "proposed" else "")
+                 if r.state in ("confirmed", "proposed", "changed") else "")
+        return {"id": r.transfer_id, "when": when(r.ts), "side": r.side,
+                "account": v.entity_name(r.holder) if r.holder else "", "other": r.other,
+                "amount": rs(r.amount_paise), "utr": r.utr or "",
+                "balance": rs(r.balance_after_paise) if r.balance_after_paise is not None else "",
+                "status": "" if r.status == "ok" else r.status, "state": state, "confirmed": r.state == "confirmed",
+                "sources": sources(r.sources, 3)}
+
+    return {"situation": whois.situation(store, rows),
+            "suggest": [{**row(s.row), "reasons": [money(w) for w in s.reasons]}
+                        for s in whois.suggest(rows, side or "in")],
+            "holders": [{**h, "account": v.entity_name(h["holder"]), "facts": [money(f) for f in h["facts"]]}
+                        for h in whois.holder_facts(rows)],
+            "rows": [row(r) for r in found[start:start + WHOIS_PAGE]], "total": len(found), "from": start,
+            "page": WHOIS_PAGE}
 
 
 def behaviour_panels(v) -> list[dict]:
@@ -1171,6 +1212,17 @@ def act(o: Open, body: dict) -> dict:
         p = next(p for p in v.payments if p.transfer_id == body["transfer_id"])
         approve.confirm_payment(s, p.transfer_id, p.victim_id, by, ack=p.ack)
         message = f"{sp._victim(v, p.victim_id)}'s payment of {rs(p.amount_paise)} is confirmed."
+    elif name == "name_victim":                     # whois: a payment read from the files is a victim's
+        t = next((t for t in v.transfers if t.transfer_id == body.get("transfer_id")), None)
+        if t is None:
+            raise Refused("That payment is not in the case.")
+        vid = str(body.get("victim_id") or "").strip() or None
+        try:
+            approve.name_victim_payment(s, t.transfer_id, by, victim_id=vid, label=str(body.get("label") or ""))
+        except ValueError as e:
+            raise Refused(f"Not recorded: {e}.") from None
+        who = sp._victim(v, vid) if vid else (str(body.get("label") or "").strip() or "a new victim")
+        message = f"The payment of {rs(t.amount_paise)} is named as {who}'s payment; the trail and holds follow it."
     elif name == "confirm_all_payments":
         todo = [p for p in v.payments if p.state in ("proposed", "changed")]
         for p in todo:
@@ -1225,6 +1277,7 @@ def act(o: Open, body: dict) -> dict:
 
 # ------------------------------------------------------------------ HTTP
 
+JOB_KINDS = {"read_new": "read_new", "set_kind": "reread", "type_statement": "reread"}   # actions that read files
 ROUTES = re.compile(r"^/api/case/(?P<case>[A-Za-z0-9_-]+)(?P<rest>/.*)?$")
 
 
@@ -1261,17 +1314,20 @@ class Handler(BaseHTTPRequestHandler):
 
     # -------------------------------------------------- replies
     def _send(self, code: int, body: bytes, ctype: str, extra: dict | None = None):
-        self.send_response(code)
-        self.send_header("Content-Type", ctype)
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("Referrer-Policy", "no-referrer")
-        for k, val in (extra or {}).items():
-            self.send_header(k, val)
-        self.end_headers()
-        if self.command != "HEAD":
-            self.wfile.write(body)
+        try:
+            self.send_response(code)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Referrer-Policy", "no-referrer")
+            for k, val in (extra or {}).items():
+                self.send_header(k, val)
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            self.close_connection = True              # the page was closed or reloaded: not an error to report
 
     def _json(self, obj, code: int = 200):
         self._send(code, json.dumps(obj, default=_json, ensure_ascii=False).encode("utf-8"),
@@ -1282,16 +1338,21 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, data, ctype, {"Content-Disposition": f"attachment; filename*=UTF-8''{quoted}"})
 
     def _error(self, exc: BaseException, step: str, case_id: str):
+        token, job_case = self.headers.get("X-Job"), case_id or jobs.SITE    # the loading bar's job, if any
         if isinstance(exc, Refused):
+            jobs.attach_error(job_case, token, {"refused": str(exc)}, "refused")
             self._json({"refused": str(exc)}, 400)
             return
         if isinstance(exc, ValueError):           # the engine refuses an action: it says why, nothing changes
             first = "Nothing recorded" if self.command == "POST" else "Not shown"
+            jobs.attach_error(job_case, token, {"refused": f"{first}: {exc}."}, "refused")
             self._json({"refused": f"{first}: {exc}."}, 400)
             return
-        d = errors.diagnose(exc, step=step, case_id=case_id)
-        self._json({"error": {"kind": d.kind, "what": d.what, "where": d.where, "likely": d.likely, "todo": d.todo,
-                              "error_id": d.error_id, "report": d.report}}, 500)
+        d = errors.diagnose(exc, step=step, case_id=case_id)  # built once: one report file, one error_id
+        err = {"kind": d.kind, "what": d.what, "where": d.where, "likely": d.likely, "todo": d.todo,
+               "error_id": d.error_id, "report": d.report}
+        jobs.attach_error(job_case, token, err)
+        self._json({"error": err}, 500)
 
     # -------------------------------------------------- GET
     def do_GET(self):  # noqa: N802
@@ -1331,6 +1392,9 @@ class Handler(BaseHTTPRequestHandler):
                 except incoming.Refused as exc:
                     self._json({"refused": str(exc)}, 400)
                 return
+            if path == "/api/progress":                # every running job (a reloaded page); never takes LOCK
+                self._json({"jobs": jobs.running()})
+                return
             m = ROUTES.match(path)
             if not m:
                 raise Refused("No such page.")
@@ -1342,8 +1406,15 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({"first": first, "pictures": pictures,
                             "message": f"Loading FIR {meta.fir_no}/{meta.fir_year}…"})
                 return
-            with LOCK, Open(case_id) as o:
-                self._get(o, rest, q)
+            if rest == "/progress":                    # the loading bar: in memory, never takes LOCK or a store
+                self._json(jobs.snapshot(case_id, q.get("job")))
+                return
+            with LOCK:
+                # a first open reads the case folder: its job shows once the engine plans the reading
+                with jobs.track(case_id, "first_open", self.headers.get("X-Job"), lazy=True):
+                    o = Open(case_id)
+                with o:
+                    self._get(o, rest, q)
         except Exception as exc:  # noqa: BLE001 - every error is a plain diagnosis
             self._error(exc, step, case_id)
 
@@ -1366,6 +1437,8 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"head": head(v), "body": body})
         elif what == "reading":
             self._json(reading_panel(o.store, v, parts[1]))
+        elif what == "whois":                          # who is the victim: search, suggestions, the situation
+            self._json(whois_body(o.store, v, q))
         elif what == "log":
             self._json(log_body(v))
         elif what == "developer":
@@ -1447,7 +1520,9 @@ class Handler(BaseHTTPRequestHandler):
             self.rfile.read(min(int(self.headers.get("Content-Length") or 0), 4096))
             try:
                 with LOCK:
-                    where = reset_cases()
+                    with jobs.track(jobs.SITE, "reset", self.headers.get("X-Job"), engine=False) as job:
+                        where = reset_cases(step=job.count)
+                    jobs.clear_cases()
                 self._json({"reset": True, "message": "Every case is back to Not started." + (
                     f" The earlier work is kept in {where}." if where else ""),
                     "note": RESET_NOTE})
@@ -1502,7 +1577,10 @@ class Handler(BaseHTTPRequestHandler):
                         raise Refused("An action is sent as JSON.")
                     body = json.loads(data.decode("utf-8") or "{}")
                     body["by"] = officer["name"]           # the signed-in officer, never a name the page sends
-                    self._json(act(o, body))
+                    kind = JOB_KINDS.get(body.get("action"))  # a reading: the loading bar follows it
+                    with jobs.track(case_id, kind, self.headers.get("X-Job")) if kind else nullcontext():
+                        out = act(o, body)
+                    self._json(out)
                 else:
                     raise Refused("No such action.")
         except Exception as exc:  # noqa: BLE001 - every error is a plain diagnosis
@@ -1589,26 +1667,29 @@ def fresh_start(say=print) -> None:
         flush=True)
 
 
-def index_every_case(say=None) -> int:
+def index_every_case(say=None, step=None) -> int:
     """Read every case once in a scratch folder (warms the reading cache; that run's stores and log go with the
     folder) and build the real cross-case index (runs/index.sqlite) from those reads, so a case shows its links
-    to the other cases the first time it is opened. Returns how many cases were read."""
+    to the other cases the first time it is opened. Returns how many cases were read. say: the console count at
+    start-up; step(i, n): case i of n is starting (Reset's loading bar). Neither writes to any log."""
     cases, _ = cs.scan_cases()
     with tempfile.TemporaryDirectory(prefix="sakshya_warm_", ignore_cleanup_errors=True) as tmp:
-        for m in cases:
+        for i, m in enumerate(cases, 1):
             if say:
-                say(f"  reading {m.case_id} once, for the cache ...", flush=True)
+                say(f"  Getting the cases ready: {i} of {len(cases)}", flush=True)
+            if step:
+                step(i, len(cases))
             store, _ = pipeline.run_folder(cs.cases_dir() / m.case_id, runs_dir=Path(tmp))
             store.close()
         crosscase.rebuild(cs.runs_dir(), from_dir=Path(tmp))
     return len(cases)
 
 
-def reset_cases() -> Path | None:
+def reset_cases(step=None) -> Path | None:
     """The Developer panel's Reset: every case's work set aside (set_aside), the reading cache set aside too (so every
-    picture is read again, as on a new PC), the cases added on the website (Open a new case) set aside too, so their
-    folders can be picked and added again; then the cross-case index built again from the cases in the case folder,
-    so no link to work that was set aside or a case that is gone stays. Start-up (fresh_start) keeps the cache."""
+    picture is read again), the cases added on the website (Open a new case) set aside too, so their folders can be
+    picked and added again; then the cross-case index built again from the cases in the case folder, so no link to
+    work that was set aside or a case that is gone stays. Start-up (fresh_start) keeps the cache."""
     where = set_aside()
     cache = claims.CACHE_DIR                          # only a cache inside the runs folder being reset (the default)
     if cache.parent.resolve() == cs.runs_dir().resolve() and cache.is_dir() and any(cache.iterdir()):
@@ -1624,7 +1705,7 @@ def reset_cases() -> Path | None:
         for d in added:
             (where / "added_cases").mkdir(parents=True, exist_ok=True)
             shutil.move(str(d), str(where / "added_cases" / d.name))
-    index_every_case()
+    index_every_case(step=step)
     return where
 
 

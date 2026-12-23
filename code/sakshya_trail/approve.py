@@ -3,6 +3,10 @@
     approve.victim_payments(store)                     each payment proposed as, or decided to be, a victim's
     approve.confirm_payment(store, tid, victim_id, by) Decision seed/confirm_seed with exactly the v2.3 keys (#34)
     approve.withdraw_payment(store, tid, by, note)     Decision seed/reject (CONTRACTS: withdrawing one)
+    approve.name_victim_payment(store, tid, by, victim_id=None, label="")
+                                                       the officer says a payment read from the files is a
+                                                       victim's when no complaint or trail report says so (a
+                                                       statement alone): a new victim with a stand-in NCRP number
     approve.choose_rule(store, rule, by)               Decision rule_choice/choose_rule: the rule the officer
                                                        recommends to the court for sharing the held money
     approve.hold_candidates(store, rule)               [HoldCandidate] proposed | approved | rejected | stale
@@ -26,6 +30,7 @@ so it raises the revision; approving a hold or choosing a rule does not change a
 
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -49,6 +54,8 @@ from sakshya_trail.fmt import fmt_rs, fmt_when
 RULE_TARGET = "case"            # one rule for the whole case (a per-account choice is an extra)
 HOLD_BASIS = Rule.sequence      # any rule gives the same hold amounts; this one is used to work them out
 KIND_WORDS = {HoldKind.exact.value: "exact", HoldKind.ceiling.value: "up to (no statement yet)"}
+NAMED_VICTIM = "victim named by the officer: "     # starts the note of a payment named with no complaint; then the name
+STAND_IN = "0000"               # a stand-in NCRP number starts so (web/incoming.PLACEHOLDER): no portal number does
 
 
 @dataclass
@@ -130,6 +137,43 @@ def confirm_payment(store, transfer_id: str, victim_id: str, by: str, ack: str |
     log.record(store.case_id, store.revision(), "decision", "confirm_seed",
                f"{by} confirmed the payment of {fmt_rs(t.amount_paise)} (UTR {t.utr or 'none'}) as "
                f"{victim.name_label}'s payment.", counts=(1, 1, 0, 0), actor=Actor.officer, runs_dir=store.runs_dir)
+    return d
+
+
+def stand_in_ack(case_id: str, key: str) -> str:
+    """A 14-digit stand-in NCRP acknowledgement number (0000 + 10 digits) for a victim the officer named with no
+    complaint: the same for the same case and payment, different between victims and cases."""
+    return STAND_IN + str(int(hashlib.sha256(f"{case_id}:{key}".encode()).hexdigest(), 16))[-10:]
+
+
+def name_victim_payment(store, transfer_id: str, by: str, victim_id: str | None = None, label: str = "") -> Decision:
+    """The officer says a payment read from the files is a victim's, where no complaint or trail report says so
+    (a bank statement alone, files from outside with no backstory). With victim_id, the payment is confirmed for
+    that victim (one person may have paid more than once). Without, a new victim is named: a stand-in NCRP number
+    (stand_in_ack, never a portal number) and the officer's label, or the sender's printed name, or "Victim n". The
+    Decision is the usual confirmation (seed/confirm_seed, exactly SEED_KEYS); the note keeps the label, which the
+    trail reads back (trail._named). The holds then follow the payment as any confirmed victim's payment."""
+    if victim_id:
+        return confirm_payment(store, transfer_id, victim_id, by)
+    by = officer(by)
+    t = store.get("transfers", transfer_id)
+    if t is None:
+        raise ValueError(f"{transfer_id} is not a payment of this case")
+    d = store.latest_decisions().get((DecisionTargetType.seed.value, transfer_id))
+    if d is not None and d.action == DecisionAction.confirm_seed:
+        raise ValueError("this payment is already confirmed as a victim's payment")
+    n = len(store.all("victims")) + 1
+    printed = next((o.counterparty_raw for o in (store.get("observations", x) for x in t.obs_ids)
+                    if o is not None and o.counterparty_raw and t.from_entity.startswith("unknown:")), None)
+    label = " ".join(str(label or printed or "").split())[:80] or f"Victim {n}"
+    ack = stand_in_ack(store.case_id, transfer_id)
+    value = dict(zip(SEED_KEYS, (f"V{n}", ack, t.utr, t.amount_paise, t.from_entity, t.to_entity), strict=True))
+    d = _decide(store, DecisionTargetType.seed, transfer_id, DecisionAction.confirm_seed, new=value,
+                note=NAMED_VICTIM + label, by=by, bump=True)
+    log.record(store.case_id, store.revision(), "decision", "name_victim",
+               f"{by} named the payment of {fmt_rs(t.amount_paise)} (UTR {t.utr or 'none'}) as the payment of a "
+               f"victim, {label}, with no complaint in the case; stand-in NCRP number {ack} (not a portal number).",
+               counts=(1, 1, 0, 0), actor=Actor.officer, runs_dir=store.runs_dir)
     return d
 
 

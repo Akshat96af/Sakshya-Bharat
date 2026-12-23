@@ -313,9 +313,11 @@ class View:
 
     def entity_name(self, entity_id: str) -> str:
         """Bank and account ending, or the holder or place: what an account is called in prose."""
-        if entity_id.startswith("unknown:"):           # a row that names no other party (interest, a charge, cash):
-            return "No other party named"              # never the end of the row id (review B2)
         e = self.entities.get(entity_id)
+        if entity_id.startswith("unknown:"):           # a row that names no other party (interest, a charge, cash):
+            if e is not None and e.party_class.value == "victim" and e.names:
+                return e.names[0]                      # unless the officer named its sender a victim (whois)
+            return "No other party named"              # never the end of the row id (review B2)
         if e is None:
             return entity_id
         if e.party_class.value == "victim":

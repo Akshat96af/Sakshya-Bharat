@@ -666,5 +666,14 @@
  "a program is never case evidence": "कोई प्रोग्राम कभी केस का सबूत नहीं होता",
  "a phone app is never read as case evidence": "फ़ोन ऐप को कभी केस के सबूत के रूप में नहीं पढ़ा जाता",
  "{0} is not a file type a case uses (pictures, PDF, Excel, CSV, Word, text, emails, ZIP or 7Z)": "{0} ऐसी फ़ाइल का प्रकार नहीं है जो केस में इस्तेमाल होता है (तस्वीरें, PDF, Excel, CSV, Word, टेक्स्ट, ईमेल, ZIP या 7Z)",
- "a file without a type is not a file type a case uses (pictures, PDF, Excel, CSV, Word, text, emails, ZIP or 7Z)": "बिना प्रकार की फ़ाइल केस में इस्तेमाल नहीं होती (तस्वीरें, PDF, Excel, CSV, Word, टेक्स्ट, ईमेल, ZIP या 7Z)"
+ "a file without a type is not a file type a case uses (pictures, PDF, Excel, CSV, Word, text, emails, ZIP or 7Z)": "बिना प्रकार की फ़ाइल केस में इस्तेमाल नहीं होती (तस्वीरें, PDF, Excel, CSV, Word, टेक्स्ट, ईमेल, ZIP या 7Z)",
+ "Sending file {0} of {1}": "फ़ाइल {0} / {1} भेजी जा रही है",
+ "Still working…": "अभी काम चल रहा है…",
+ "Still working: second reader…": "अभी काम चल रहा है: दूसरा रीडर…",
+ "Reading case {0} of {1}": "केस {0} / {1} पढ़ा जा रहा है",
+ "Reading the new files…": "नई फ़ाइलें पढ़ी जा रही हैं…",
+ "Reading the case again…": "केस फिर से पढ़ा जा रहा है…",
+ "Resetting every case…": "हर केस रीसेट हो रहा है…",
+ "{0}% done": "{0}% पूरा",
+ "Stopped.": "रुक गया।"
 }

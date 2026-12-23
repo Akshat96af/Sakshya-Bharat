@@ -666,5 +666,14 @@
  "a program is never case evidence": "কোনো প্রোগ্রাম কখনো মামলার প্রমাণ নয়",
  "a phone app is never read as case evidence": "ফোন অ্যাপ কখনো মামলার প্রমাণ হিসেবে পড়া হয় না",
  "{0} is not a file type a case uses (pictures, PDF, Excel, CSV, Word, text, emails, ZIP or 7Z)": "{0} মামলায় ব্যবহৃত ফাইলের ধরন নয় (ছবি, PDF, Excel, CSV, Word, টেক্সট, ইমেল, ZIP বা 7Z)",
- "a file without a type is not a file type a case uses (pictures, PDF, Excel, CSV, Word, text, emails, ZIP or 7Z)": "ধরনহীন ফাইল মামলায় ব্যবহৃত হয় না (ছবি, PDF, Excel, CSV, Word, টেক্সট, ইমেল, ZIP বা 7Z)"
+ "a file without a type is not a file type a case uses (pictures, PDF, Excel, CSV, Word, text, emails, ZIP or 7Z)": "ধরনহীন ফাইল মামলায় ব্যবহৃত হয় না (ছবি, PDF, Excel, CSV, Word, টেক্সট, ইমেল, ZIP বা 7Z)",
+ "Sending file {0} of {1}": "ফাইল {0} / {1} পাঠানো হচ্ছে",
+ "Still working…": "এখনও কাজ চলছে…",
+ "Still working: second reader…": "এখনও কাজ চলছে: দ্বিতীয় রিডার…",
+ "Reading case {0} of {1}": "মামলা {0} / {1} পড়া হচ্ছে",
+ "Reading the new files…": "নতুন ফাইল পড়া হচ্ছে…",
+ "Reading the case again…": "মামলাটি আবার পড়া হচ্ছে…",
+ "Resetting every case…": "সব মামলা রিসেট হচ্ছে…",
+ "{0}% done": "{0}% সম্পন্ন",
+ "Stopped.": "থেমে গেছে।"
 }

@@ -17,6 +17,9 @@ Victims: one per complaint (acknowledgement number), in case_meta order (V1, V2,
 is proposed as the seed (SEED_PROPOSED) and counts only once the officer confirms it (Decision target seed,
 action confirm_seed). Missing or wrong UTR: exact amount from the victim's account within 10 minutes of the
 complaint's time; one match is proposed, several abstain.
+Victims named by the officer (approve.name_victim_payment): when no complaint or trail report names a victim (a
+statement alone), the officer's confirmed payment carries a stand-in acknowledgement number; each such number is a
+victim after the listed ones, labelled as the officer wrote, and the payment's sender is the victim's account.
 Transfer ids stay the same when the case is read again: "T" + UTR for payments, content-based for cash-outs.
 """
 
@@ -26,6 +29,7 @@ from datetime import timedelta
 from time import perf_counter
 
 from sakshya_trail import log
+from sakshya_trail.approve import NAMED_VICTIM
 from sakshya_trail.common import make_check, plural
 from sakshya_trail.contracts import (
     CaseMeta,
@@ -187,6 +191,8 @@ class _Trail:
         self.cash_places: dict[str, str] = {}
         self.stmt_utrs: set[str] = set()
         self.report_utrs: set[str] = set()
+        self.named_labels: dict[str, str] = {}          # ack -> label of a victim the officer named (no complaint)
+        self.victim_labels: dict[str, str | None] = {}  # victim account -> that label
 
     # ------------------------------------------------------------ helpers
 
@@ -690,6 +696,8 @@ class _Trail:
             bank(acct, o.raw.get("bank"))
             if o.raw.get("complainant"):
                 ent(acct)["names"].append(o.raw["complainant"])
+            elif self.victim_labels.get(acct):            # a victim the officer named: the officer's label
+                ent(acct)["names"].append(self.victim_labels[acct])
         for ev in self.money_events:
             give(ev.payee, PartyClass.mule, 0.95)
             printed_layer(ev.payee, ev.layer)
@@ -805,8 +813,9 @@ class _Trail:
                         "they are added as victims after the listed ones.",
                         "a complaint joined to the case after the case details were typed",
                         "Add the acknowledgement number(s) to the case details, or remove the report.")
+        named = self._named(set(listed) | set(extra))
         out, by_acct = [], {}
-        for i, ack in enumerate(listed + extra, 1):
+        for i, ack in enumerate(listed + extra + list(named), 1):
             one: dict[tuple, Observation] = {}            # a payment printed twice (other times) is one payment
             for o in sorted(by_ack.get(ack, []), key=lambda o: (o.ts, o.source.file, o.source.row or 0)):
                 one.setdefault((_ukey(o.utr), o.amount_paise) if o.utr else (None, o.amount_paise, o.ts), o)
@@ -816,11 +825,43 @@ class _Trail:
                 if _payer(o):
                     by_acct.setdefault(_payer(o), o)
             if not rows:
+                self._confirmed_senders(ack, by_acct)        # no complaint rows: the officer's confirmed payments
+            if not rows and ack not in named:
                 self._check(CheckCode.CLAIM_NOT_FOUND, Severity.warn,
                             f"Complaint {ack} has no trail report in the case, so its payments are not known.",
                             "the trail report of this complaint has not been added",
                             "Download the complaint's trail report and add it to the case.")
         return out, by_acct
+
+    def _confirmed(self) -> list[tuple[str, dict, object]]:
+        """(transfer id, confirmed value, decision) of every payment the officer confirmed as a victim's, in the order
+        decided."""
+        out = [(tid, d.new_value_json, d) for (tt, tid), d in self.decisions.items()
+               if tt == "seed" and d.action == DecisionAction.confirm_seed and isinstance(d.new_value_json, dict)]
+        return sorted(out, key=lambda x: (x[2].decided_at, x[2].decision_id))
+
+    def _named(self, known: set[str]) -> dict[str, str]:
+        """ack -> label of each victim the officer named with no complaint (approve.name_victim_payment): a confirmed
+        payment whose acknowledgement number no complaint, report or case detail lists. The label is the decision's
+        note after NAMED_VICTIM."""
+        out: dict[str, str] = {}
+        for _, cv, d in self._confirmed():
+            ack = cv.get("ack")
+            if ack and ack not in known and ack not in out:
+                note = d.note or ""
+                out[ack] = note[len(NAMED_VICTIM):].strip() if note.startswith(NAMED_VICTIM) else f"Victim {ack}"
+        self.named_labels = out
+        return out
+
+    def _confirmed_senders(self, ack: str, by_acct: dict[str, Observation]) -> None:
+        """A victim with no complaint rows (named by the officer, or a complaint number with no trail report): the
+        sender of each payment confirmed for it is the victim's account."""
+        by_tid = {e["tid"]: e for e in self.tx}
+        for tid, cv, _ in self._confirmed():
+            e = by_tid.get(tid)
+            if cv.get("ack") == ack and e is not None and e["rows"]:
+                by_acct.setdefault(e["from"], e["rows"][0])
+                self.victim_labels.setdefault(e["from"], self.named_labels.get(ack))
 
     def _seed_for(self, vid: str, label: str, ack: str, o: Observation) -> dict | None:
         payer = _payer(o)
@@ -941,10 +982,16 @@ class _Trail:
                         obs_ids=[o.obs_id], transfer_ids=[e["tid"]], entity_ids=[e["from"]], sources=[o.source])
         victims = []
         for vid, ack, rows in plan:
-            label = (rows[0].raw.get("complainant") if rows else None) or f"Complainant {ack}"
+            label = ((rows[0].raw.get("complainant") if rows else None) or self.named_labels.get(ack)
+                     or f"Complainant {ack}")
             gross = sum(o.amount_paise for o in rows)
             reasons = [f"{fmt_rs(o.amount_paise)} paid {_when(o)} (UTR {o.utr or 'not printed'}), as listed "
                        f"in the trail report ({o.source.file}, row {o.source.row})" for o in rows]
+            if not rows:                                  # no complaint rows: the payments the officer confirmed
+                mine_now = [cv for t, cv in confirmed.items() if mine(cv, vid, ack)]
+                gross = sum(int(cv.get("amount_paise") or 0) for cv in mine_now)
+                reasons = [f"{fmt_rs(int(cv.get('amount_paise') or 0))} (UTR {cv.get('utr') or 'not printed'}), "
+                           "named as a victim's payment by the officer" for cv in mine_now]
             victims.append(Victim(
                 victim_id=vid, case_id=self.case_id, name_label=label, complaint_evidence_id=None, ncrp_ack_no=ack,
                 state=self.meta.state if self.meta else "not given", loss_gross_paise=gross, loss_net_paise=gross,

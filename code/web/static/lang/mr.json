@@ -666,5 +666,14 @@
  "a program is never case evidence": "प्रोग्राम कधीही प्रकरणाचा पुरावा नसतो",
  "a phone app is never read as case evidence": "फोन ॲप कधीही प्रकरणाचा पुरावा म्हणून वाचले जात नाही",
  "{0} is not a file type a case uses (pictures, PDF, Excel, CSV, Word, text, emails, ZIP or 7Z)": "{0} हा प्रकरणात वापरला जाणारा फाइल प्रकार नाही (चित्रे, PDF, Excel, CSV, Word, मजकूर, ईमेल, ZIP किंवा 7Z)",
- "a file without a type is not a file type a case uses (pictures, PDF, Excel, CSV, Word, text, emails, ZIP or 7Z)": "प्रकार नसलेली फाइल प्रकरणात वापरली जात नाही (चित्रे, PDF, Excel, CSV, Word, मजकूर, ईमेल, ZIP किंवा 7Z)"
+ "a file without a type is not a file type a case uses (pictures, PDF, Excel, CSV, Word, text, emails, ZIP or 7Z)": "प्रकार नसलेली फाइल प्रकरणात वापरली जात नाही (चित्रे, PDF, Excel, CSV, Word, मजकूर, ईमेल, ZIP किंवा 7Z)",
+ "Sending file {0} of {1}": "{1} पैकी फाइल {0} पाठवत आहे",
+ "Still working…": "अजून काम सुरू आहे…",
+ "Still working: second reader…": "अजून काम सुरू आहे: दुसरा वाचक…",
+ "Reading case {0} of {1}": "{1} पैकी प्रकरण {0} वाचत आहे",
+ "Reading the new files…": "नवीन फायली वाचत आहे…",
+ "Reading the case again…": "प्रकरण पुन्हा वाचत आहे…",
+ "Resetting every case…": "प्रत्येक प्रकरण रीसेट करत आहे…",
+ "{0}% done": "{0}% पूर्ण",
+ "Stopped.": "थांबले."
 }
