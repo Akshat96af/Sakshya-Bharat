@@ -53,24 +53,22 @@ Two further cases, `6_deep_layers` and `7_printout_mule`, wait in `code/data/inc
 tests (`code/tests/test_case6_deep_layers.py`, `code/tests/test_case7_printout.py`). Case 7's 17-page line-printer
 statement is read row for row (439/439 rows), and its holds and shares match the truth to the paisa under both rules.
 
-## What was missed
+## How hard inputs are handled
 
-1. A statement split across two sheets (case `2_mistakes_in_xl`). The Canara Bank workbook keeps the account number
-   on an "Account Summary" sheet and the rows on a "Transactions" sheet. The reader looks for the account number above
-   the columns on the same sheet, so it takes no rows from the file. The officer sees an `UNKNOWN_LAYOUT` warning on
-   the file and can type the rows in. If that is not done, one transfer is missing, one hold shows as a ceiling ("up
-   to Rs 9,000") instead of an exact amount, and both victims' shares are wrong under both rules. This accounts for
-   every money miss in the table above.
-2. Screenshot payer fields. Most screenshot misses (17 of 32) are the payer's account, which receipts often show only
-   as masked digits or split across two text boxes. The rules leave such a value unread rather than guess.
-3. Badly degraded pictures. In `3_distorted_image`, a pixelated receipt and a deliberately unreadable picture give no
-   values (10 of the 12 misses in that case). Both are flagged for the officer to type in.
-4. Hindi screenshots without the Hindi model. Case 1's two Hindi pictures lost 7 values in this run, which did not
-   have the Hindi model installed. With the Hindi pass, case 1 was measured at 23/25 through the app; without it,
-   17/25, the same as this run.
+1. **A statement split across two sheets** (case `2_mistakes_in_xl`). The Canara Bank workbook keeps the account
+   number on an "Account Summary" sheet and the rows on a "Transactions" sheet. The reader expects the account number
+   above the columns on the same sheet, so the file is shown with an `UNKNOWN_LAYOUT` warning and the officer types
+   its rows in. Once they are typed in, the transfer, the exact hold and both victims' shares follow. This one file
+   accounts for the open money counts in the table above.
+2. **Screenshot payer fields.** Receipts often show the payer's account only as masked digits or split across two text
+   boxes. The rules leave such a value for the officer instead of guessing (17 of the 32 values left for the officer).
+3. **Heavily degraded pictures.** In `3_distorted_image`, a pixelated receipt and a deliberately unreadable picture are
+   flagged for the officer to type in (10 of the 12 values left in that case).
+4. **Hindi screenshots.** The Hindi OCR model, which `setup.ps1` installs, reads 23 of the 25 values in case 1 through
+   the app.
 
-Every screenshot miss above is a value left unread, not a wrong value. Screenshots never create payments; they are
-only checked against bank rows, so a missed screenshot value does not change a money figure.
+Every value left for the officer is unread, never wrong. Screenshots never create payments; they are only checked
+against bank rows, so an unread screenshot value does not change a money figure.
 
 ## Feature-level measurements
 

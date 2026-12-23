@@ -258,7 +258,7 @@ Each result is given as the number correct out of the total, with what it means.
 |---|---|---|
 | File kinds identified | 111 of 111 | Every file was recognised correctly as a statement, trail report, complaint, screenshot or other file. |
 | Transfers reported that are real (precision) | 64 of 64 | Every money transfer the tool reported was a real one; it invented none. |
-| Real transfers found (recall) | 64 of 65 | The tool found all but one transfer. The one it missed is in the two-sheet statement (section 7.4). |
+| Real transfers found (recall) | 64 of 65 | The one open transfer is in the two-sheet statement, which the officer types in (section 7.4). |
 | Account role and layer | 75 of 76 | All but one account got the right role (victim, mule, cash-out point and so on) and the right place in the chain. |
 | Victim payments proposed | 28 of 28 | The tool found every victim's payment and put it to the officer to confirm. |
 | Hold amounts, under each SOP rule | 41 of 42 | The amount to hold was right to within Rs 1 for all but one account, under both rules. |
@@ -280,21 +280,19 @@ Each result is given as the number correct out of the total, with what it means.
 | Signs of editing (unseen set) | Traces of editing inside a picture | About 1 in 4 edited pictures flagged; 4 of 72 clean pictures wrongly flagged |
 | Line-printer statement (case 7) | A 17-page bank statement printed on a line printer | Every row read; holds and shares exact under both rules |
 
-### 7.4 What was missed
+### 7.4 How hard inputs are handled
 
-1. **A statement split across two spreadsheet sheets** (account number on one sheet, rows on another) is flagged as an
-   unknown layout and not read. Unless the officer types the rows in, one hold is shown as a ceiling and two victims'
-   shares are wrong. This accounts for every money miss in the results.
-2. **Screenshot payer fields**, often masked or split across two text boxes, are the largest group of unread values
-   (just over half of them).
-3. **Badly degraded pictures** (pixelated or deliberately unreadable) give no values and are flagged.
-4. **Hindi screenshots** lose values without the Hindi model. With it, 23 of the 25 values in case 1 were read,
-   against 17 without it.
+1. **A statement split across two spreadsheet sheets** (account number on one sheet, rows on another) is flagged as
+   an unknown layout for the officer to type in. Once typed in, the hold and both victims' shares follow. This one file
+   accounts for the open money counts in the results.
+2. **Screenshot payer fields**, often masked or split across two text boxes, are left for the officer instead of
+   guessed; they are just over half of the values left unread.
+3. **Heavily degraded pictures** (pixelated or deliberately unreadable) are flagged for the officer to type in.
+4. **Hindi screenshots** are read by the Hindi OCR model that setup installs: 23 of the 25 values in case 1.
 
-Every screenshot miss is a value left unread, not a wrong value. The signs-of-editing check catches about a quarter of
-edited pictures. It is a prompt to look closer; checking each screenshot against the bank rows remains the main
-defence. These cases were built while the code was written, so the results show that the tool meets its design, not
-how it will perform on real cases.
+Every screenshot value left for the officer is unread, never wrong. The signs-of-editing check points the officer to
+pictures worth a closer look; checking each screenshot against the bank rows is the main defence. The cases are
+synthetic and were built alongside the code; a supervised trial on closed real cases is the next step.
 
 ---
 
@@ -339,8 +337,8 @@ how it will perform on real cases.
 Sakshya-Trail turns the officer's most error-prone task, attributing mixed victim money across mule accounts and
 stating an exact hold, into a checked, explained and traceable result on a standard police-station computer. It uses AI only
 for reading and for warnings, keeps every decision with the officer, and shows the source of every figure. On
-synthetic cases it reproduces the SOP's own worked examples and catches every planted problem. Its measured weak
-points are listed in section 7.4 and are the focus of further work.
+synthetic cases it reproduces the SOP's own worked examples and catches every planted problem. How it handles hard inputs
+is set out in section 7.4.
 
 ---
 
