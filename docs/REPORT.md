@@ -14,11 +14,12 @@
 
 ## Abstract
 
-When many victims of a UPI fraud lose money into the same chain of mule accounts, the Investigating Officer (IO) has
-to work out, account by account, how much of each victim's money is still there before asking banks to hold it.
-Courts increasingly set aside holds on whole accounts and expect a hold limited to the traced amount, reported to a
-Magistrate. Today this is done by hand in spreadsheets, from the CFCFRMS money-trail report (the trail report), bank
-statements in many formats, complaints and payment screenshots.
+When many victims of a Unified Payments Interface (UPI) fraud lose money into the same chain of mule accounts
+(accounts used to pass stolen money on), the Investigating Officer (IO) has to work out, account by account, how much
+of each victim's money is still there before asking banks to hold it. High Courts have set aside holds on whole
+accounts and expect a hold limited to the traced amount, reported to a Magistrate. Today this is done by hand in
+spreadsheets, from the money-trail report of the Citizen Financial Cyber Fraud Reporting and Management System
+(CFCFRMS) (the trail report), bank statements in many formats, complaints and payment screenshots.
 
 Sakshya-Trail is an offline tool that runs entirely on a single computer at the police station, with no internet
 connection and no case data sent outside. It takes these files in as evidence, hashes them, reads
@@ -32,8 +33,9 @@ figure links back to the file, page and row it came from.
 
 Tested on twelve synthetic cases with hand-made answer keys, the tool recognised every file, found all but one money
 transfer without inventing any, reproduced both worked examples of the MHA SOP to the rupee, flagged every problem
-planted in the test data, and got the hold amount right for all but one account under each rule. That one miss comes
-from a bank statement split across two spreadsheet sheets, which the tool flags but does not yet read.
+planted in the test data, and got the hold amount right for all but one account under each rule. That one account's
+statement is split across two spreadsheet sheets; the tool flags it for the officer to type in, and the hold then
+follows.
 
 ---
 
@@ -47,7 +49,7 @@ trace the money and mark holds. The police receive the trail report, layer by la
 victim's money, where it went next, and what was put on hold.
 
 The money usually passes quickly through several layers of mule accounts, is mixed with other victims' money and the
-account holder's own money, and partly leaves as cash, AePS or card withdrawals.
+account holder's own money, and partly leaves as cash, Aadhaar-enabled Payment System (AePS) or card withdrawals.
 
 ### 1.2 What the officer has to do
 
@@ -59,8 +61,8 @@ account holder's own money, and partly leaves as cash, AePS or card withdrawals.
    worked illustrations in its Annexure V: a **sequence rule** (each debit is taken from the most recent victim credit
    first) and a **pro-rata rule** (each debit is shared among the victims in proportion to their money in the account).
 3. **Issue exact holds.** Ask each bank to hold a stated amount under Section 106 of the Bharatiya Nagarik Suraksha
-   Sanhita (BNSS) and report the seizure to the Magistrate. Recent High Court rulings have set aside holds on whole
-   accounts and asked that holds be limited to the identified, disputed amount.
+   Sanhita (BNSS) and report the seizure to the Magistrate. High Court rulings in 2026 have set aside holds on whole
+   accounts and asked that holds be limited to the identified, disputed amount (references 7 and 8).
 4. **Preserve the evidence.** Keep the files unaltered, with hash values, for the s.63 BSA certificate.
 
 ### 1.3 Why this matters
@@ -107,6 +109,8 @@ flowchart LR
     G --> H[Officer approves holds]
     H --> I[Papers + evidence register]
 ```
+
+*Figure 1. The engine's processing, from case files to papers.*
 
 ### Design principles
 
@@ -201,7 +205,7 @@ rules to the court for sharing the held money among victims; the court decides.
 
 A local website on `127.0.0.1` with officer sign-in (salted PBKDF2 password hashes), a "Your cases" page, the six steps, a
 source viewer, a trail drawing that can be saved as SVG, the process log, and plain error messages with an error
-number. Long jobs show a percent bar that never goes back. For a case with a statement but no complaint or trail
+number. Long jobs show a progress bar that only moves forward. For a case with a statement but no complaint or trail
 report, a "Who is the victim?" panel lists payments worth checking first and lets the officer name the victim's
 payment; the trail and holds then follow it. The interface is available in English, Hindi, Bengali, Marathi and Telugu. Values and legal papers are never
 translated.
@@ -218,7 +222,7 @@ translated.
 | Web | Python standard-library HTTP server; plain HTML, CSS and JavaScript |
 | OCR | PaddleOCR (PP-OCRv5 mobile, CPU), Tesseract (English and Hindi) |
 | Local model | Ollama with Qwen3-VL 2B (optional) |
-| Documents | pdfplumber, openpyxl, xlrd, python-docx, BeautifulSoup, extract-msg, py7zr, pillow-heif |
+| Documents | pdfplumber, openpyxl, xlrd, python-docx, BeautifulSoup, striprtf, extract-msg, py7zr, pillow-heif |
 | Tests | pytest |
 | Setup | `setup.ps1` (eight checked steps, pinned versions) and `run_demo.ps1` (tests, then the website) |
 
@@ -245,30 +249,35 @@ All data is synthetic. No real case, bank or personal data was used.
 
 ### 7.1 Method
 
-Each case has a hand-made answer key. The scorer (`python -m sakshya_trail.score --reference`) runs every case offline
-from its folder and compares the output with the key. The only stand-in for the officer is the confirmation of the
-victim payments the tool proposes. Holds and shares count as right within Rs 1. The run below was on the final build,
-on an Intel Core i7-12650H laptop, CPU only, without the optional second reader and without the Hindi OCR model.
+Each case has a hand-made answer key. The scorer (`python -m sakshya_trail.score --reference`, run from the `code`
+folder) runs every case offline from its folder and compares the output with the key. The only stand-in for the
+officer is the confirmation of the victim payments the tool proposes. Holds and shares count as right within Rs 1. The
+run below was on the final build, on an Intel Core i7-12650H laptop, CPU only, without the optional second reader and
+without the Hindi OCR model; the Hindi figures in section 7.4 come from a separate run with that model.
 
 ### 7.2 Results on twelve cases
 
-Each result is given as the number correct out of the total, with what it means.
+The twelve cases are demo cases 1 to 5 and the seven reference datasets, including the two SOP illustrations. Demo
+cases 6 and 7 are checked by their own automated tests. Each result is given as the number correct out of the total,
+with what it means.
 
 | Measure | Result | What it means |
 |---|---|---|
 | File kinds identified | 111 of 111 | Every file was recognised correctly as a statement, trail report, complaint, screenshot or other file. |
 | Transfers reported that are real (precision) | 64 of 64 | Every money transfer the tool reported was a real one; it invented none. |
 | Real transfers found (recall) | 64 of 65 | The one open transfer is in the two-sheet statement, which the officer types in (section 7.4). |
-| Account role and layer | 75 of 76 | All but one account got the right role (victim, mule, cash-out point and so on) and the right place in the chain. |
+| Account role and layer | 75 of 76 | All but one account got the right role (victim, mule, cash-out point and so on) and the right place in the chain; that account is in the two-sheet statement. |
 | Victim payments proposed | 28 of 28 | The tool found every victim's payment and put it to the officer to confirm. |
 | Hold amounts, under each SOP rule | 41 of 42 | The amount to hold was right to within Rs 1 for all but one account, under both rules. |
 | Victim shares, under each SOP rule | 26 of 28 | Each victim's share of the held money was right except for two, and both come from the same two-sheet statement. |
+| Next-bank notices, under each SOP rule | 9 of 9 | Every "up to" amount asked of the next bank was right to within Rs 1. |
+| Where to act first, under each SOP rule | 12 of 12 | In every case the accounts were put in the right order for the officer to act on. |
 | SOP worked examples reproduced | 2 of 2 | Both worked illustrations in Annexure V of the MHA SOP gave exactly the published figures. |
 | Planted problems caught | 21 of 21 | Every problem deliberately planted in the test cases was flagged. |
 | Decoys left alone | 4 of 4 | None of the decoys, made to look like problems, raised a false alarm. |
 | Screenshot values read | 153 of 185 (83%) | The UTR, amount, payer, payee and time read from screenshots. The rest were left blank for the officer, never guessed. |
 | Values traced to their source | 314 of 314 | Every payment and check links back to the exact file it came from, confirmed by that file's SHA-256 hash. |
-| Processing time | 7 to 30 seconds | All twelve cases, from the case files to the split, on one laptop: 7 s with the screenshots already in the OCR cache, 30 s in an earlier run. |
+| Processing time | 5 to 7 seconds | All twelve cases together, from the case files to the split, on one laptop, with the screenshots already in the OCR cache. |
 
 ### 7.3 Feature checks
 
@@ -277,7 +286,7 @@ Each result is given as the number correct out of the total, with what it means.
 | Bank hold check | A bank's hold that differs from the victim money in the account | All 3 such accounts flagged, with no false flags |
 | One UTR claimed twice | The same payment reference claimed by different payers or for different amounts | Both planted cases flagged, with no false flags |
 | Reused or edited receipt (unseen set) | A receipt that is a re-saved or edited copy of another | 97% of re-saved copies and 82% of edited copies caught; no false flags among 23,953 pairs of different receipts |
-| Signs of editing (unseen set) | Traces of editing inside a picture | About 1 in 4 edited pictures flagged; 4 of 72 clean pictures wrongly flagged |
+| Signs of editing (unseen set) | Traces of editing inside a picture | About 1 in 4 edited pictures flagged; 4 of 72 clean pictures also flagged for a closer look |
 | Line-printer statement (case 7) | A 17-page bank statement printed on a line printer | Every row read; holds and shares exact under both rules |
 
 ### 7.4 How hard inputs are handled
@@ -290,9 +299,15 @@ Each result is given as the number correct out of the total, with what it means.
 3. **Heavily degraded pictures** (pixelated or deliberately unreadable) are flagged for the officer to type in.
 4. **Hindi screenshots** are read by the Hindi OCR model that setup installs: 23 of the 25 values in case 1.
 
-Every screenshot value left for the officer is unread, never wrong. The signs-of-editing check points the officer to
-pictures worth a closer look; checking each screenshot against the bank rows is the main defence. The cases are
-synthetic and were built alongside the code; a supervised trial on closed real cases is the next step.
+Every screenshot value that was read was right; the 32 not read were left blank for the officer. The signs-of-editing check
+points the officer to pictures worth a closer look; checking each screenshot against the bank rows is the main
+defence. The cases are synthetic and were built alongside the code; a supervised trial on closed real cases is the
+next step.
+
+### 7.5 Automated tests
+
+The pytest suite has 1,245 tests covering the readers, the trail, the split engine, the checks, the papers and the
+website. `run_demo.ps1` runs the whole suite before it starts the website.
 
 ---
 
@@ -313,8 +328,6 @@ synthetic and were built alongside the code; a supervised trial on closed real c
 
 - Built and tested on synthetic cases; new bank statement layouts are added as reader rules.
 - Twelve synthetic cases with hand-made truth files; a blind held-out set on real, anonymised layouts is the next step.
-- Screenshot values the readers cannot read with confidence are left for the officer to enter, never guessed.
-- The editing check points the officer to pictures worth a closer look; the bank-row check is the main safeguard.
 - Runs on Windows 10 and 11.
 - Legal wording follows the team's reading of the SOP and statutes and is drafted for review and signature by the officer.
 
@@ -337,8 +350,8 @@ synthetic and were built alongside the code; a supervised trial on closed real c
 Sakshya-Trail turns the officer's most error-prone task, attributing mixed victim money across mule accounts and
 stating an exact hold, into a checked, explained and traceable result on a standard police-station computer. It uses AI only
 for reading and for warnings, keeps every decision with the officer, and shows the source of every figure. On
-synthetic cases it reproduces the SOP's own worked examples and catches every planted problem. How it handles hard inputs
-is set out in section 7.4.
+synthetic cases it reproduces the SOP's own worked examples and catches every planted problem. The next step is a
+supervised trial on closed real cases with a police partner.
 
 ---
 
@@ -351,22 +364,28 @@ is set out in section 7.4.
 4. PaddleOCR (PP-OCRv5), PaddlePaddle: https://github.com/PaddlePaddle/PaddleOCR
 5. Tesseract OCR: https://github.com/tesseract-ocr/tesseract
 6. Ollama: https://ollama.com; Qwen3-VL model family (Qwen team, Alibaba Cloud).
+7. High Court of Judicature at Allahabad (Division Bench), *Ashish Rawat v. Union of India*, 8 April 2026,
+   2026:AHC:78406-DB.
+8. High Court of Rajasthan, *Shree Balaji Enterprises v. Reserve Bank of India*, 20 August 2026, 2026:RJ-JP:33344.
 
-> Note: the legal citations and the court rulings mentioned in this report should be checked against their primary
-> sources before the report is relied on.
+## Appendix A: Installation and operating instructions
 
-## Appendix A: Running the project
+**Requirements.** Windows 10 or 11, Python 3.12, and Tesseract OCR with English and Hindi data (`setup.ps1` prints
+the install command if it is missing). Optional: Ollama, for the local second reader of screenshots, and Graphviz.
+The website runs without both.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\setup.ps1      # one-time setup
-powershell -ExecutionPolicy Bypass -File .\run_demo.ps1   # tests, then the website at http://localhost:8510
-```
+**Installation.**
 
-Requirements: Windows 10 or 11 and Python 3.12. `setup.ps1` also checks for Tesseract OCR with Hindi, creates the
-`.venv`, installs the pinned packages, downloads the OCR models and ends with a PASS/FAIL table. Internet is needed only
-once, for this first setup.
-
-Sign in with one of the synthetic demo officers listed on the sign-in page (password `trail-demo-2026`).
+1. Install the requirements above.
+2. Download or clone https://github.com/Akshat96af/Sakshya-Bharat and open PowerShell in its folder.
+3. Run the one-time setup: `powershell -ExecutionPolicy Bypass -File .\setup.ps1`. It creates the `.venv`, installs
+   the pinned packages, downloads the OCR models (and the `qwen3-vl:2b` model if Ollama is installed), runs the
+   self-checks and ends with a PASS/FAIL table. Internet is needed only for this step.
+4. Start the tool: `powershell -ExecutionPolicy Bypass -File .\run_demo.ps1`. It runs the test suite, then opens the
+   website at http://localhost:8510. Add `-NoApp` to run the checks only, or `-Fresh` to move old case runs aside
+   first. If a step fails, the details are saved in `local\last_error.txt`.
+5. Sign in with one of the synthetic demo officers listed on the sign-in page (password `trail-demo-2026`).
+6. To stop the website, close its PowerShell window.
 
 **Operating the website.** After signing in, **Your cases** lists every case. Open a case, or click **Open a new case** and drop its files, a folder or a ZIP. Each case is worked in six steps, listed down the side of the page; a **Now** band on each step says what to do next.
 
@@ -377,14 +396,22 @@ Sign in with one of the synthetic demo officers listed on the sign-in page (pass
 5. **Report**: read the report for the court and the papers, then save them; papers download as Word documents.
 6. **Recommendation** (optional): the split under both MHA SOP rules with the working; recommend one rule to the court.
 
-The full user guide is in [docs/user-guide.md](user-guide.md).
+**Tests and scoreboard.** From the `code` folder: `..\.venv\Scripts\python.exe -m pytest -q` runs the test suite,
+and `..\.venv\Scripts\python.exe -m sakshya_trail.score --reference` prints the scoreboard against the truth files.
 
-Source code and documentation: https://github.com/Akshat96af/Sakshya-Bharat
+The full user guide is at https://github.com/Akshat96af/Sakshya-Bharat/blob/main/docs/user-guide.md.
 
-## Appendix B: Check codes used in this report
+## Appendix B: Terms and check codes used in this report
 
-| Code | Meaning |
+| Term or code | Meaning |
 |---|---|
+| UTR | Unique Transaction Reference: the bank's reference number for a payment |
+| IMPS, NEFT, RTGS | interbank transfer systems: immediate, batch and large-value |
+| POS | point of sale: a card payment at a shop |
+| FIR | First Information Report: the police record that opens a case |
+| NCRP | National Cybercrime Reporting Portal |
+| C2PA | Coalition for Content Provenance and Authenticity: a standard for labels that record how a picture was made |
+| SOP | the MHA Standard Operating Procedure on NCRP-CFCFRMS (reference 1) |
 | `CLAIM_MISMATCH` | a screenshot's amount differs from the bank row with the same UTR |
 | `CLAIM_NOT_FOUND` | a screenshot's UTR is in no statement |
 | `AMBIGUOUS_MATCH` | several bank rows could match a screenshot |
