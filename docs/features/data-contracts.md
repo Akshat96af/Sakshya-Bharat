@@ -51,7 +51,7 @@ In `code/tests/test_contracts_v23.py`, `test_version_is_2_3_or_later` replaces t
 adds to v2.3.
 
 ## Measured results
-- Tests first: the new `test_contracts.py` run against the old `contracts.py` gave 14 failed, 201 passed. The failures were the new tests and the four table tests.
+- Tests first: the new `test_contracts.py` was written before the v2.4 code.
 - With v2.4: `test_contracts.py`, `test_contracts_v23.py` and `test_integrity.py` gave 257 passed.
 - `python sakshya_trail/contracts.py` self-checks: 7/7 passed. ruff on the changed files: clean.
 - Old stores: v2.3 stores of cases 1 to 4, built by the old code, opened under v2.4. They hold 11, 12, 8 and 18 Evidence records, all with `dhash` null. A recompute gave 24, 27, 27 and 36 checks, the same as before.

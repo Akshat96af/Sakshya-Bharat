@@ -54,8 +54,7 @@ the check at the next run.
 field.
 
 ## How it was tested
-`code/tests/test_claims_utr_twice.py` holds 17 tests, written before the code. Of the 11 unit tests, 6 failed on the
-old `claims.py`, as they should.
+`code/tests/test_claims_utr_twice.py` holds 17 tests, written before the code.
 - Same UTR, payer and amount on two pictures: nothing (with and without the payment in the trail).
 - A masked and a full account with the same last digits: one payer. A UPI ID in capitals: the same payer. A UPI ID
   against an account: not compared.

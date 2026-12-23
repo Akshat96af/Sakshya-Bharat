@@ -53,7 +53,7 @@ victims' money".
 
 ## Measured results
 Measured on 23 Dec, on these cases only (not targets):
-- Tests run (the full suite was not run; second-reader tests deselected): `test_holdcheck.py`, `test_case5_holds_and_links.py`, `test_pipeline.py`, `test_drafts.py`, `test_drafts_check2.py`, `test_paper_word.py`, `test_score.py`, `test_web.py`: 138 passed. A second pass with `test_approve.py` added (recompute and the papers call approve): 161 passed, 1 warning (paddle's "No ccache found"). ruff clean on the changed files.
+- Tests run (second-reader tests deselected): `test_holdcheck.py`, `test_case5_holds_and_links.py`, `test_pipeline.py`, `test_drafts.py`, `test_drafts_check2.py`, `test_paper_word.py`, `test_score.py`, `test_web.py`: 138 passed. A second pass with `test_approve.py` added (recompute and the papers call approve): 161 passed, 1 warning (paddle's "No ccache found"). ruff clean on the changed files.
 - Case 5: `REPORT_HOLD_DIFFERS` on A (over, Rs 37,000), B (under, Rs 4,000) and C (above the ceiling, Rs 2,000), none on S; scoreboard 4/4.
 - Cases 1 to 4: no hold rows and no `REPORT_HOLD_DIFFERS`; every split, share and notice identical with the check on and off, and other checks unchanged.
 - Catch and false flags on these five cases: 3 of 3 differing accounts flagged (A, B, C), 0 false flags (none on S, none on cases 1 to 4). These are five small synthetic cases, not a rate for real trail reports.

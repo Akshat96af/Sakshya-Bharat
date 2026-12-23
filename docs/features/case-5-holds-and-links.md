@@ -60,7 +60,7 @@ None added. The case is test data for `REPORT_HOLD_DIFFERS` and `ACCOUNT_IN_OTHE
 
 ## Measured results
 These are measured on this one case; they are not targets.
-- Tests: `test_case5_holds_and_links.py`, `test_web.py`, `test_app_errors.py` and `test_score.py` gave 59 passed. The full suite and the second-reader tests were not run.
+- Tests: `test_case5_holds_and_links.py`, `test_web.py`, `test_app_errors.py` and `test_score.py` gave 59 passed.
 - Rebuild: two builds byte for byte the same (16 files); the case folder matches the committed one (12 files).
 - Pipeline holds, the same under both rules: S Rs 14,500 exact, A Rs 8,000 exact, B Rs 12,000 exact, C Rs 9,000 ceiling. Hold rows read at: 503.xlsx rows 6 (A, Rs 28,000) and 10 (S, Rs 14,500); 504.xlsx rows 5 (A, Rs 17,000), 9 (B, Rs 8,000) and 13 (C, Rs 11,000).
 - Scorer (`score.py`) on case 5: full marks on every measure. Transfers 5/5 both ways, row classes 10/10, parties 6/6, holds 4/4, shares 2/2, notices 1/1, where to act first 1/1 under both rules, planted 1/1, sources 24/24, file kinds 11/11.

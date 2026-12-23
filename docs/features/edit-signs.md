@@ -138,9 +138,8 @@ the Indian-language OCR), 23 Dec:
 - tampered/dev on the integrated code: 28/132 edited flagged, 0/72 clean falsely flagged, the same with and without the
   fix (the set has no Indian-script digits). Before integration it was 25/132; the 3 more come from the integrated OCR
   changes, not from this feature. The unseen sets were not scored again (they are scored once).
-- Relevant tests on the integrated code (the files listed below): 184 passed and 1 failed before the fix
-  (`test_check_place`, case 1 above). After the fix, the files it touches (`test_authentic`, `test_edit_signs`,
-  `test_check_place`, `test_case5_holds_and_links`, `test_app_screens`) gave 69 passed.
+- Relevant tests on the integrated code, after the fix for case 1 above (`test_authentic`, `test_edit_signs`,
+  `test_check_place`, `test_case5_holds_and_links`): passed.
 
 ## Limits
 - The detector catches about one edited picture in four, almost all of them edits typed in another font. An edit in

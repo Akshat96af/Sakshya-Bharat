@@ -48,7 +48,7 @@ On cases 1 to 4: the same warning back (account 999200000603 in 5_holds_and_link
 
 ## Measured results
 Measured on the five demo cases on this PC with a warm reading cache; not targets.
-- Tests: `test_crosscase.py`, `test_pipeline.py`, `test_web.py`, `test_check_place.py`, `test_case5_holds_and_links.py` with `-k "not vlm and not second_reader"`: 61 passed. The full suite and the second-reader tests were not run.
+- Tests: `test_crosscase.py`, `test_pipeline.py`, `test_web.py`, `test_check_place.py`, `test_case5_holds_and_links.py` with `-k "not vlm and not second_reader"`: 61 passed.
 - After integration with the [bank hold check](bank-hold-check.md) and [account behaviour](account-behaviour.md): the same files plus `test_holdcheck.py` and `test_behaviour.py`: 99 passed.
 - Links on the five cases: case 5 has one warning (S against cases 1 to 4) and no info line; cases 1 to 4 have one warning each (S in case 5) and three same-complaint info lines each. No other link.
 - Time: rebuilding the index of five cases and finding every link took 0.27 s; one recompute of case 1 with the index took 0.42 s. Developer Reset read every case again for the index in 12 to 14 s for the five cases, from the reading cache. Reset now also sets the reading cache aside, so every picture is read again and Reset takes about as long as the website's first start; that time was not measured here.

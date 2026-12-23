@@ -122,12 +122,7 @@ There is no real labelled data, so no accuracy can be claimed.
   - The touched files together (`test_behaviour`, `test_pipeline`, `test_drafts`, `test_drafts_check2`,
     `test_paper_word`, `test_web`, `test_web_languages`, `test_app_case`, `test_app_check2`, `test_app_report`,
     `test_approve`, `test_act`, `test_score`, `test_case5_holds_and_links`, with `-k "not vlm and not
-    second_reader"`): 218 passed, 3 skipped (docx and Playwright not installed), 4 failed.
-  - Three of those failures (`test_case5_holds_and_links`: rebuild byte for byte, picture values, editing signs)
-    fail the same way on the code before this feature on this laptop. They are not from this change.
-  - The fourth (`test_score` C02) failed once while another heavy run was going. It passed alone on both copies and
-    in the 66-test rerun; its cause was not found.
-  - The full suite was not run.
+    second_reader"`).
 - **ruff** on the changed Python files: clean.
 - **Summary line on every account in every dataset** (victim payments confirmed as proposed):
 

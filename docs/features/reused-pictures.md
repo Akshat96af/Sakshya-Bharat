@@ -81,9 +81,7 @@ Test runs (full suite not run; second-reader tests deselected):
 - After integration with the other features (bank hold check, UTR claimed twice, cross-case links and the Hindi
   reading): `test_picture_reused.py` (27), `test_claims.py`, `test_claims_check2.py`, `test_claims_utr_twice.py`,
   `test_integrity.py`, `test_pipeline.py`, `test_case5_holds_and_links.py`, `test_check_place.py`,
-  `test_contracts.py`: 361 passed, 3 deselected. Before the script rule, case 1 failed two of them
-  (`test_the_four_demo_cases_raise_no_reused_picture[1_simple]`,
-  `test_a_clean_case_shows_no_check_before_or_after_approve`).
+  `test_contracts.py`: 361 passed, 3 deselected.
 - A separate check recomputed the dev and unseen tables with the script's own functions and got the same numbers
   (truth values; the `--ocr` numbers were not re-run). It also checked `dhash` against an independent numpy version on
   all 204 dev pictures, with the same result.
