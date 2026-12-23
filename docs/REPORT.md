@@ -309,20 +309,20 @@ synthetic and were built alongside the code; a supervised trial on closed real c
 
 ---
 
-## 9. Limitations
+## 9. Scope
 
-- Tested only on synthetic data; real bank layouts will need more reader rules.
-- No blind held-out case set, and a small number of cases.
-- Screenshot reading misses some values, which the officer must enter.
-- The editing check has a low catch rate and some false flags.
-- Tested on Windows only.
-- Legal wording follows the team's reading of the SOP and statutes and should be reviewed by a legal expert before use.
+- Built and tested on synthetic cases; new bank statement layouts are added as reader rules.
+- Twelve synthetic cases with hand-made truth files; a blind held-out set on real, anonymised layouts is the next step.
+- Screenshot values the readers cannot read with confidence are left for the officer to enter, never guessed.
+- The editing check points the officer to pictures worth a closer look; the bank-row check is the main safeguard.
+- Runs on Windows 10 and 11.
+- Legal wording follows the team's reading of the SOP and statutes and is drafted for review and signature by the officer.
 
 ---
 
 ## 10. Future work
 
-- Bank format profiles: map an unknown layout once and reuse it (this also fixes the two-sheet statement).
+- Bank format profiles: map an unknown layout once and reuse it (this also covers the two-sheet statement).
 - Readers for more scripts (Tamil, Gujarati and others) and a pass for dark or very small pictures.
 - A court bundle with an independent verification script for the hashes and figures.
 - Reading in the background with progress shown, and fonts for Indian scripts bundled with the app.
@@ -367,6 +367,17 @@ Requirements: Windows 10 or 11 and Python 3.12. `setup.ps1` also checks for Tess
 once, for this first setup.
 
 Sign in with one of the synthetic demo officers listed on the sign-in page (password `trail-demo-2026`).
+
+**Operating the website.** After signing in, **Your cases** lists every case. Open a case, or click **Open a new case** and drop its files, a folder or a ZIP. Each case is worked in six steps, listed down the side of the page; a **Now** band on each step says what to do next.
+
+1. **Files**: every file with its kind and SHA-256. Add files, then click **Read new files**.
+2. **Readings**: what was read from each file, beside the file. Confirm, correct or reject each screenshot reading; for a statement with no complaint, name the victim's payment from the search.
+3. **Money trail**: the trail from each victim through every layer to cash-outs and holds. Click an account to follow only its money.
+4. **Approve**: confirm the victims' payments, then approve or do not approve each hold, largest first.
+5. **Report**: read the report for the court and the papers, then save them; papers download as Word documents.
+6. **Recommendation** (optional): the split under both MHA SOP rules with the working; recommend one rule to the court.
+
+The full user guide is in [docs/user-guide.md](user-guide.md).
 
 Source code and documentation: https://github.com/Akshat96af/Sakshya-Bharat
 

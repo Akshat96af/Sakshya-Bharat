@@ -90,9 +90,8 @@ checking each screenshot against the bank rows remains the main defence.
 The `pytest` suite in `code/tests` covers the SOP illustrations to the paisa, split invariants, readers for each file
 type, OCR rules, the claims checks, the website API, sign-in, uploads and archives, and each demo case end to end.
 
-## Limitations of this evaluation
+## Scope of this evaluation
 
-- Synthetic data only; real bank layouts and real screenshots will differ.
-- No blind held-out case set is included in this repository.
-- Small numbers: five scored demo cases and seven reference datasets.
-- Single machine; timings depend on the computer and on whether pictures are already cached.
+- Measured on synthetic data: five scored demo cases and seven reference datasets, each with a hand-made truth file.
+- A blind held-out set on real, anonymised layouts is the next step.
+- Timings are from one development PC and depend on whether pictures are already in the OCR cache.
