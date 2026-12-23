@@ -1,15 +1,18 @@
 # Data contracts v2.4
 
 ## What it does
-CONTRACTS v2.4 adds the shared names that the later features need. It adds names only: on its own it raises none of the new codes, fills no new field and drafts no new paper, so the app behaves exactly as before. The [bank hold check](bank-hold-check.md), [edit signs](edit-signs.md), [reused pictures](reused-pictures.md), [UTR claimed twice](utr-claimed-twice.md) and [cross-case links](cross-case-links.md) features use these names.
+Version 2.4 of the data contracts added the shared names that later features needed. It added names only: the change
+on its own raised none of the new codes, filled no new field and drafted no new paper, so the app behaved exactly as
+before. The [bank hold check](bank-hold-check.md), [edit signs](edit-signs.md), [reused pictures](reused-pictures.md)
+and [UTR claimed twice](utr-claimed-twice.md) features use these names.
 
 It adds:
 - three check codes, always raised as `warn`:
-  - `PICTURE_EDIT_SIGNS` (reading stage): a screenshot shows signs of editing. These are reasons to look closer, never proof. Used by the edit-signs check.
-  - `PICTURE_REUSED` (reading stage): the same picture, or a near copy of it, was sent twice. Exact same bytes stay `DUPLICATE_FILE`. Used by the reused-picture check.
-  - `UTR_CLAIMED_TWICE` (trail stage): two files claim one UTR for different payers or amounts. Used by the UTR-claimed-twice check.
-- `Evidence.dhash`: a picture's fingerprint (a 64-bit difference hash), 16 lowercase hex characters, or null. It is filled at intake for pictures only (reused pictures) and also used across cases (cross-case links).
-- the paper type `hold_release_request`: asks a bank to release money frozen above the victim money and keep the rest on hold. Used by the bank hold check.
+  - `PICTURE_EDIT_SIGNS` (reading stage): a screenshot shows signs of editing. These are reasons to look closer, never proof. Raised by the edit-signs check.
+  - `PICTURE_REUSED` (reading stage): the same picture, or a near copy of it, was sent twice. A file with exactly the same bytes stays `DUPLICATE_FILE`. Raised by the reused-picture check.
+  - `UTR_CLAIMED_TWICE` (trail stage): two files claim one UTR for different payers or amounts. Raised by the UTR-claimed-twice check.
+- `Evidence.dhash`: a picture's fingerprint (a 64-bit difference hash) as 16 lowercase hex characters, or null. It is filled at intake for pictures only and used by the reused-picture check.
+- the paper type `hold_release_request`: asks a bank to release money held above the victim money and keep the rest on hold. Drafted by the bank hold check.
 
 Like every check, the new codes only flag. They never change a money figure.
 
@@ -22,10 +25,11 @@ Like every check, the new codes only flag. They never change a money figure.
   - `Evidence.dhash: DHash | None = None`
 - `code/tests/test_contracts.py`, `code/tests/test_contracts_v23.py`: the tests.
 
-No other place in the code keeps a list of check codes or paper types, so nothing else needed updating.
+No other place in the code keeps a full list of check codes or paper types, so nothing else needed updating.
 
 ## What the officer sees
-Nothing from this change alone. The website shows the new checks and the new paper through the features that raise and draft them (bank hold check, edit signs, reused pictures, UTR claimed twice).
+Nothing from this change alone. The website shows the new checks and the new paper through the features that raise
+and draft them (bank hold check, edit signs, reused pictures, UTR claimed twice).
 
 ## Old data
 `dhash` is optional and null by default. A store written before v2.4 (Evidence with no `dhash`) still loads.
@@ -43,20 +47,21 @@ New tests in `code/tests/test_contracts.py`:
 - `test_an_older_sqlite_store_with_evidence_without_dhash_still_loads`
 - the field, optional-field, enum and check-code tables now include the new items.
 
-`code/tests/test_contracts_v23.py`: `test_version_is_2_3_or_later` replaces the exact 2.3 check, because v2.4 only adds to v2.3.
+In `code/tests/test_contracts_v23.py`, `test_version_is_2_3_or_later` replaces the exact 2.3 check, because v2.4 only
+adds to v2.3.
 
 ## Measured results
-- Tests first: the new `test_contracts.py` run against the old `contracts.py` gave 14 failed, 201 passed. These were the new tests and the four table tests.
+- Tests first: the new `test_contracts.py` run against the old `contracts.py` gave 14 failed, 201 passed. The failures were the new tests and the four table tests.
 - With v2.4: `test_contracts.py`, `test_contracts_v23.py` and `test_integrity.py` gave 257 passed.
 - `python sakshya_trail/contracts.py` self-checks: 7/7 passed. ruff on the changed files: clean.
 - Old stores: v2.3 stores of cases 1 to 4, built by the old code, opened under v2.4. They hold 11, 12, 8 and 18 Evidence records, all with `dhash` null. A recompute gave 24, 27, 27 and 36 checks, the same as before.
 - No behaviour change: all four demo cases were run with the old and the new code. The checks, account splits under both rules, victim shares and transfers were identical. The only difference is a `"dhash": null` key in the stored Evidence.
-- Catch and false-flag rates do not apply here: v2.4 raises no check. They are measured by the features that raise the codes.
+- Catch and false-flag rates do not apply here, because v2.4 raises no check. They are measured by the features that raise the codes.
 
 ## Limits
-- The codes, the field and the paper are names only until the features above use them.
+- The codes, the field and the paper were names only until the features above used them.
 - `dhash` is stricter than a plain string: only 16 lowercase hex characters are accepted.
-- The severity is not part of the code itself. "Always warn" is a written rule of the contract; each feature must raise its check as `warn`.
+- Severity is not part of the code itself. "Always warn" is a written rule of the contract; each feature must raise its check as `warn`.
 
 ## How to run its tests
 From `code/`:

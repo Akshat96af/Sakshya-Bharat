@@ -3,33 +3,33 @@
 ## What it does
 Victims and banks send case files in many forms: loose files, a ZIP of a phone folder, an email with the statement
 attached, an Outlook `.msg`, an iPhone photo (HEIC). One list of file families (`code/sakshya_trail/formats.py`)
-now decides, at every stage, what a case takes:
+decides, at every stage, what a case takes:
 
 - **Taken:** pictures (JPEG, PNG, WEBP, TIFF, BMP, GIF, HEIC/HEIF), PDF, sheets (CSV, TSV, XLSX, XLSM, XLS, ODS),
-  text and Word (TXT, DOCX, ODT, RTF, HTML), emails (EML, MSG) and archives (ZIP, 7Z).
+  text and Word (TXT, DOCX, ODT, RTF, HTML/HTM), emails (EML, MSG) and archives (ZIP, 7Z).
 - **Refused, with a plain reason:** videos ("a video cannot be used as evidence of a payment here; add screenshots
   of the payment instead"), voice recordings, RAR, old Word `.doc`, binary Excel `.xlsb`, programs and phone apps;
   any other type says which types a case uses.
 
-A container (ZIP, 7Z, EML, MSG) is kept as a case file itself, with its sha256, and every file inside is taken out
+A container (ZIP, 7Z, EML, MSG) is kept as a case file itself, with its SHA-256, and every file inside is taken out
 and added as its own case file, copied and hashed, named `<container>/<path inside>`. The folder inside is kept, so
 `bundle.zip/statements/M1.pdf` is still in a `statements/` folder (`formats.kind_of_folder`). An email gives
 `message.txt` (From, To, Cc, Date, Subject, then the body; an HTML-only body turned into text, table cells kept
-apart by a tab), `message.html` when the body is HTML, and each attachment under its own name. A container inside a
-container is opened in turn, up to three levels.
+apart by a tab), `message.html` when the body is HTML, and each attachment under its own file name (any folder or
+drive in the name is dropped). A container inside a container is opened in turn, up to three levels.
 
 ## Safety limits (per container given, everything inside it counted together)
 | Limit | Value | What the officer reads |
 |---|---|---|
 | Files taken out | 500 | "it holds more than 500 files; send the files of this case only" |
-| Bytes taken out | 200 MB | "its files come to more than 200 MB when taken out; send them in smaller parts" |
+| Bytes taken out | 200 MB (a container file over 200 MB is refused unread) | "its files come to more than 200 MB when taken out; send them in smaller parts" |
 | Growth of one file (zip bomb) | over 100 times its packed size, for files over 1 MB | "a file in it would grow more than 100 times when taken out (a 'zip bomb'), so nothing is taken out; ask for the files themselves" |
 | Levels opened | 3 (a fourth-level container is kept, not opened) | "it is inside 3 levels of archives or emails; it is kept but not opened; send its files separately" |
 | Password | refused whole | "it is locked with a password, so its files cannot be taken out; ask for it without a password" |
 | Damaged | refused whole | "it is damaged or not what its name says, so its files cannot be taken out; ask for a fresh copy" |
 | Path leaving the container (`..`, `/x`, `C:`, `a:stream`) | that entry only | "its path leads outside the container (a drive, '..' or a full path), so it is not taken" |
 | Link (symlink) | that entry only | "it is a link to another file, not a file, so it is not taken" |
-| Junk the packing computer made (`__MACOSX/`, `._x`, `.DS_Store`, `Thumbs.db`, `desktop.ini`, `~$` lock files) | skipped | listed in the process log only |
+| Junk the packing computer made (`__MACOSX/`, `._x` and other names starting with `.`, `Thumbs.db`, `ehthumbs.db`, `desktop.ini`, `~$` lock files) | skipped | listed in the process log only |
 
 A limit hit anywhere inside stops the whole container (nothing of it is taken); a locked or damaged container
 inside another stops only itself. Nothing is written to disk while unpacking: intake writes and hashes what it gets.
@@ -43,8 +43,9 @@ inside another stops only itself. Nothing is written to disk while unpacking: in
   Evidence per path, then the files taken out. HEIC: `pillow_heif.register_heif_opener()`, `IMAGE_SUFFIXES =
   formats.IMAGES`; `fingerprint()` turns a HEIC into PNG in memory first.
 - `code/sakshya_trail/pipeline.py`: `run_folder` sorts every file but the containers; `case_files` skips junk.
-- `code/web/incoming.py` (Open a new case) and `code/app/case.py` `save_upload` (Add files): take `formats.ACCEPTED`,
-  refuse anything else with `"<file>: not added (<reason>)"`. Both keep a ZIP whole; it is taken apart in one place,
+- `code/web/incoming.py` (Open a new case) and `code/app/case.py` `save_upload` (Add files): take `formats.ACCEPTED`
+  and refuse anything else with `"<file>: not added (<reason>)"`. Each uploaded file may be up to 50 MB
+  (`case.MAX_UPLOAD`); a new case takes at most 500 files. Both keep a ZIP whole; it is taken apart in one place,
   intake, when the case is read.
 - `code/web/server.py`: `GET /api/formats` gives the page the list and the reasons; `code/web/static/app.js`
   refuses a file before sending it with the server's words, skips junk, and sets the file picker's `accept` from it.
@@ -84,13 +85,12 @@ inside another stops only itself. Nothing is written to disk while unpacking: in
   write a real password ZIP).
 - A loose video put straight into a case folder (not through the website) is still kept as a case file of kind
   other, as before; only containers and the two website uploads refuse by type. A video inside a ZIP stays in
-  custody inside the ZIP, whose sha256 is kept.
+  custody inside the ZIP, whose SHA-256 is kept.
 - The origin of a file taken out is in its name (`<container>/<path>`) and in the process log; there is no
   `parent_evidence_id` field in the Evidence contract (that would be a contract change).
-- A HEIC picture has its EXIF and fingerprint at intake, but OCR and the picture view open only PNG, JPEG, WEBP, BMP,
-  GIF and TIFF (`common.PICTURE_FORMATS`, `claims.FORMATS`): reading a HEIC screenshot needs those lists to include
-  HEIF. This was handled later: a HEIC picture is turned into PNG before it is read (`anyfile.picture_png`;
-  see [any-format.md](any-format.md)).
+- OCR and the picture view open only PNG, JPEG, WEBP, BMP, GIF and TIFF (`common.PICTURE_FORMATS`,
+  `claims.FORMATS`). A HEIC picture has its EXIF and fingerprint at intake and is turned into PNG before it is read
+  (`anyfile.picture_png`; see [any-format.md](any-format.md)).
 - If the case copy of a file already in the case is missing and the same file comes again inside a container, the
   copy is not restored from the container (it is for a loose file); `HASH_CHANGED` still says so.
 

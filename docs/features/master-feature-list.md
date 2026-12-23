@@ -1,16 +1,16 @@
 # Sakshya-Trail: master feature list
 
-State on 23 Dec 2026. Each built feature has its own page in this folder (see [README.md](README.md)). Planned items
-are marked as planned; they are not built.
+State on 23 Dec 2026. Features with their own page in this folder are linked below and listed in
+[README.md](README.md). Planned items are not built.
 
 **Status:**
 - ✅ Built
-- 🟡 Built, not wired into the app yet / partly built
+- 🟡 Partly built, or not available on the website
 - 🔵 Planned
 
 **Built on 23 Dec:** bank hold check and release request, signs of editing in the app, reused or copied picture,
 UTR claimed twice, cross-case warning, account behaviour by rules, CONTRACTS v2.4, Hindi OCR pass, Indian-language
-reading rules, language dropdown, case 5.
+reading rules, language dropdown, archives and uploads, any file type, Open a new case, case 5.
 
 ---
 
@@ -18,41 +18,42 @@ reading rules, language dropdown, case 5.
 - ✅ Copy every file into the case; SHA-256 at intake
 - ✅ File size, EXIF of pictures kept
 - ✅ Same file added twice → registered once (`DUPLICATE_FILE`)
-- ✅ Hashes re-checked before sorting, reading and every split (`HASH_CHANGED`); a changed copy is restored from the original
+- ✅ Hashes re-checked before sorting, reading and every split (`HASH_CHANGED`); a changed or missing copy is restored when the original is added again
 - ✅ Original never edited; work on the case copy
 - ✅ Remove a file added by mistake
 - ✅ Read only new or changed files (cache by hash)
 - ✅ Picture fingerprint: `Evidence.dhash` filled at intake for pictures ([reused pictures](reused-pictures.md))
+- ✅ ZIP, 7Z, EML and Outlook MSG taken apart within safety limits; HEIC pictures taken; videos, RAR and other unsupported types refused with a reason ([page](archives-uploads.md))
 
 ## 2. Sorting and reading files
 - ✅ File kind found from content, not name: statement, trail report, complaint, screenshot, other
-- ✅ Bank statements: CSV, XLSX, text PDF, scanned PDF (OCR)
+- ✅ Bank statements: CSV, TSV, XLSX, XLS, ODS, text PDF, scanned PDF (OCR), Word, HTML, RTF, text and line-printer printouts ([any format](any-format.md))
 - ✅ Many column layouts; debit/credit or amount + Dr/Cr
 - ✅ Narration parser: UPI, IMPS, NEFT, RTGS, ATM, AePS, POS, cheque
 - ✅ Reversals and failed rows kept, never counted as money
 - ✅ Balance chain check (`BALANCE_BREAK`); overlaps and gaps between periods
 - ✅ Two accounts in one PDF
-- ✅ Password-locked PDF → asks for the password
+- ✅ Password-locked PDF → flagged (`PASSWORD_PENDING`); the officer adds an unlocked copy
 - ✅ CFCFRMS trail report: layers, rows, disputed amounts, hold rows
 - ✅ NCRP complaint PDFs: acknowledgement number, payments, row-level source
 - ✅ Officer can type a statement or a payment the app could not read
 - ✅ Call records, KYC sheets, notes kept as "other"
 - 🔵 Bank format profiles: map an unknown layout once, saved
 
-## 3. Screenshot reading (AI)
+## 3. Screenshot reading
 - ✅ PaddleOCR (PP-OCRv5) → Tesseract → officer form
 - ✅ OCR in its own process: time limits, crash-safe, network blocked
 - ✅ Rules pick UTR, amount, payer, payee, time, status
 - ✅ Tilted photos, cropped and forwarded pictures
 - ✅ Unsure value → left unread or flagged, never guessed
 - ✅ Second reader: local vision model (`qwen3-vl:2b`, Ollama, this PC only)
-  - asked only when OCR missed or flagged a value
+  - asked only when PaddleOCR missed or flagged the UTR, amount or payer (the payee, for a chat message)
   - **source rule:** a model value is used only if the OCR text holds it
   - tags shown: OCR / AI / OCR+AI
-- ✅ Unreadable picture: what each reader saw + AI suggestion → officer verifies
-- ✅ Reading cache by hash + engine/model + prompt version
-- ✅ **Hindi pass:** PaddleOCR Devanagari model on each new picture; 6+ Hindi letters → its reading is used
-  - choice remembered by sha256 (`script_hints.json`); `SAKSHYA_OCR_HINDI=off` turns it off
+- ✅ Unreadable picture: what each reader saw, plus a suggested matching payment from the case records → officer verifies
+- ✅ Reading cache: OCR by hash + engine version; second reader by hash + model digest + prompt version
+- ✅ **Hindi pass:** PaddleOCR Devanagari model on each new picture; 6 or more Hindi letters → its reading is used
+  - choice remembered by SHA-256 (`script_hints.json`); `SAKSHYA_OCR_HINDI=off` turns it off
   - case 1 through the app: 23/25 fields, 0 wrong (17/25 without the Hindi pass)
 - ✅ **Indian-language rules (Hindi, Marathi, Bengali, Telugu):**
   - a balance (शेष राशि, शिल्लक, ব্যালেন্স…) is never taken as the amount
@@ -67,7 +68,7 @@ reading rules, language dropdown, case 5.
 - ✅ Same UTR, other amount → `CLAIM_MISMATCH`
 - ✅ UTR not in any statement → `CLAIM_NOT_FOUND`
 - ✅ Several close matches → `AMBIGUOUS_MATCH`
-- ✅ **One UTR claimed for different payers → `UTR_CLAIMED_TWICE`** (2/2 planted on case 5, 0 on cases 1–4; [page](utr-claimed-twice.md))
+- ✅ **One UTR claimed for different payers or amounts → `UTR_CLAIMED_TWICE`** (2/2 planted on case 5, 0 on cases 1–4; [page](utr-claimed-twice.md))
 - ✅ A screenshot never adds a payment or moves money
 
 ## 5. Fake and edited screenshot checks
@@ -115,19 +116,19 @@ reading rules, language dropdown, case 5.
 - ✅ Confirm, correct or reject each reading; reason and name logged
 - ✅ Add a payment a complaint lists but the app could not read
 - ✅ Confirm victim payments
-- ✅ Rule recommendation; officer can change it
-- ✅ Approve each hold; approval goes stale if a file changes
-- ✅ Legal basis setting (s.106 / s.107)
+- ✅ Officer recommends a sharing rule to the court (optional, can be changed)
+- ✅ Approve each hold; an approval goes stale when a later file or correction changes the hold
+- 🟡 Legal basis (s.106 / s.107): read from the case's `case_meta.json` and decides which papers are drafted; shown in Case details, not editable on the website
 - ✅ Results marked provisional while a serious check is open
 
 ## 10. Papers and court outputs
-- ✅ s.106 hold notice per bank
+- ✅ s.106 BNSS hold notice per bank
 - ✅ Next-bank notice (asks for the statement)
-- ✅ Seizure report to the Magistrate
-- ✅ s.107 application
+- ✅ Report to the Magistrate under s.106(3) BNSS
+- ✅ s.107 BNSS application (when the case's legal basis is s.107)
 - ✅ s.63 BSA Part A: evidence register and hash list
-- ✅ Process report; court report
-- ✅ Download for Word (A4, fill marks kept)
+- ✅ Process report and court report (HTML downloads)
+- ✅ Papers download for Word (A4, fill marks kept)
 - ✅ **Hold release request:** money frozen above the victim money ([bank hold check](bank-hold-check.md))
 - ✅ **Account behaviour section** in the Magistrate report and the s.107 application, for approved accounts
 - 🔵 Chargesheet annexure (paper type exists, not drafted)
@@ -135,20 +136,20 @@ reading rules, language dropdown, case 5.
 
 ## 11. Officer website
 - ✅ Sign-in: officer ID + password (salted hash), session cookie
-- ✅ Cases page; one-line case header; case details
-- ✅ Six steps: Files → Readings → Money trail → Split → Approve → Papers
-- ✅ Each check shown on its own file; urgent items as "Now" bands
+- ✅ Your cases page; Open a new case (folder) and Open from files; one-line case header; case details
+- ✅ Six steps: Files → Readings → Money trail → Approve → Report → Recommendation
+- ✅ Each check shown on the file it is about (serious ones on the Money trail too); a "Now" band on each step says what to do next
 - ✅ Source viewer: opens the file at the page, row and box
-- ✅ Trail drawing: per victim, folded when large, full account labels, save as SVG
+- ✅ Trail drawing: per victim, one victim at a time when large, full account labels, save as SVG
 - ✅ Process log view
 - ✅ Plain error panel with an error number; full report saved
 - ✅ Every action recorded under the signed-in officer
-- ✅ Developer panel: truth, Reset (work set aside, never deleted)
+- ✅ Developer panel: truth, Reset (work set aside in `runs/_earlier`; the five most recent sets are kept)
 - ✅ Look: white, graphite and forest green, Noto Sans, no glow
 - ✅ One interface: the officer website (the earlier Streamlit screens are no longer started; their view helpers in `code/app` are shared)
 - ✅ **5 languages: English, हिन्दी, বাংলা, मराठी, తెలుగు**
   - dropdown top-right (sign-in page and top bar), remembered for the next visit
-  - 642 texts per language; values (names, amounts, UTRs, dates, accounts) never translated
+  - 668 texts per language; values (names, amounts, UTRs, dates, accounts) never translated
   - papers, log, checks' own sentences and source files stay English (legal record)
   - missing translation → English, never a guess
 - 🔵 Devanagari, Bengali, Telugu fonts bundled (today: the PC's own fonts)
@@ -157,8 +158,8 @@ reading rules, language dropdown, case 5.
 
 ## 12. Offline, security and privacy
 - ✅ Runs on one PC; nothing leaves it
-- ✅ Network blocked inside the OCR worker
-- ✅ Local model called only on this PC's own address
+- ✅ Network blocked inside the OCR worker (Python sockets; not a firewall)
+- ✅ Local model called only on a loopback address (other addresses refused)
 - ✅ Synthetic data only; no real case or bank data
 - ✅ Hash-chained process log; a cut or edit is detected and kept
 - ✅ Cross-case index stays on this PC (not a shared database)
@@ -167,7 +168,7 @@ reading rules, language dropdown, case 5.
 ## 13. Testing and proof
 - ✅ Full suite: 919 passed on the code before the 23 Dec features; each feature since has its own tests (feature pages list them)
 - ✅ Scoreboard (`score.py`) against hand-made truth files
-- ✅ **Five test cases:** simple, mistakes in Excel, distorted pictures, messy files, **holds and links**
+- ✅ **Five test cases** in `data/cases`: simple, mistakes in Excel, distorted pictures, messy files, **holds and links**; two more in `data/incoming`: deep layers, printout mule
 - ✅ Reference cases: C01, C02, SOP illustrations, D1, D2
 - ✅ OCR sets: dev, held-out (scored once), realistic GPT-made pictures, tampered sets, Indian-language bench
 - ✅ Scorers: `ocr_eval`, `vlm_eval`, `authentic_eval`, `indic_bench`

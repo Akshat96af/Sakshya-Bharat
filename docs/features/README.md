@@ -1,9 +1,8 @@
 # Features
 
-Every check described here only flags an item for the officer; none changes a money figure.
-
-Each feature has its own page: what it does, where the code is, its tests, what was measured and its limits.
-Numbers are measured on synthetic data, not targets.
+Each feature below has its own page: what it does, where the code is, its tests, what was measured and its limits.
+Every check only flags an item for the officer; none changes a money figure. All numbers are measured on synthetic
+data.
 
 | Feature | Page | Check codes |
 |---|---|---|
@@ -20,12 +19,12 @@ Numbers are measured on synthetic data, not targets.
 | Any file type, read as its category: statements, complaints, trail reports and screenshots in every type a victim or bank sends (sheets, Word, web, text, PDF, photos incl. HEIC); the case sub-folder decides the category | [any-format.md](any-format.md) | none new: `UNKNOWN_LAYOUT`, `FILE_UNREADABLE`, `OCR_LOW_CONFIDENCE` with their reasons |
 | Every file a victim sends: ZIP, 7Z and emails taken apart, HEIC pictures, videos refused with a reason | [archives-uploads.md](archives-uploads.md) | `FILE_UNREADABLE` (warn) for files inside not taken or a damaged container, `PASSWORD_PENDING` (warn) for a locked one |
 
-The list of every feature of the tool is in [master-feature-list.md](master-feature-list.md).
+Every feature of the tool, built or planned, is listed in [master-feature-list.md](master-feature-list.md).
 
 ## Case 5 end to end
 
-Run on 23 Dec: cases 1 to 5 read into one scratch runs folder (so the cross-case index holds all five), the proposed
-victim payments confirmed, every case worked out again. Checks raised on case 5, against
+Run on 23 Dec: cases 1 to 5 were read into one scratch runs folder (so the cross-case index held all five), the
+proposed victim payments were confirmed and every case was worked out again. Checks raised on case 5, compared with
 `data/truth/5_holds_and_links.expected_checks.json`:
 
 | Expected (truth) | Raised | Result |
@@ -47,9 +46,9 @@ victim payments confirmed, every case worked out again. Checks raised on case 5,
 Also raised on case 5, both right: `CLAIM_MISMATCH` on V2_receipt_edited.png (Rs 48,000 against the trail's
 Rs 40,000) and `REPORT_ROW_NO_STATEMENT` for the ATM cash at 999200000703, which has no statement. 11 checks in all.
 
-Money on cases 1 to 4: victim money, holds and their composition under both rules, shares and next-bank notices are
-identical to the code before these features. The new checks there are the cross-case lines above and, on case 1,
-`OCR_LOW_CONFIDENCE` on the Hindi-digit SMS added the same day (the intended flag of the Hindi reading).
+On cases 1 to 4, victim money, holds and their composition under both rules, shares and next-bank notices were
+identical to the code before these features. The only new checks there were the cross-case lines above and, on case
+1, `OCR_LOW_CONFIDENCE` on the Hindi-digit SMS added the same day (the intended flag of the Hindi reading).
 
-Scoreboard (`python -m sakshya_trail.score`, 23 Dec 08:17): case 5 has every count complete, including the hold
+Scoreboard (`python -m sakshya_trail.score`, 23 Dec 08:17): every count on case 5 was complete, including the hold
 check 4/4, planted problems 1/1, screenshot values 20/20 and sources 41/41.
