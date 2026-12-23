@@ -9,7 +9,7 @@ amount per account for every victim, and court-ready papers. Every figure links 
 Team DevSync, Graphic Era (Deemed to be University), Dehradun.
 Surakshit Bharat Innovation Challenge 2026, theme: *AI-Powered Tools to Analyse Digital Evidence*.
 
-[Presentation (PDF)](presentation/Sakshya-Trail-Judges-Day-2.pdf) ·
+[Presentation (PDF)](presentation/Sakshya-Trail-Final-Presentation.pdf) ·
 [Project report](docs/REPORT.md) ·
 [User guide](docs/user-guide.md) ·
 [Architecture](docs/architecture.md)
@@ -154,7 +154,7 @@ requirements*.txt  pinned dependencies; constraints.txt freezes every sub-depend
 - [Evaluation](docs/evaluation.md): test cases and measured results
 - [Features](docs/features/README.md): one page per feature, with its tests and measured results
 - [Project report](docs/REPORT.md), also as a [Word document](docs/Sakshya-Trail_Project_Report.docx)
-- [Presentation](presentation/Sakshya-Trail-Judges-Day-2.pdf), also as [PowerPoint](presentation/Sakshya-Trail-Judges-Day-2.pptx)
+- [Presentation](presentation/Sakshya-Trail-Final-Presentation.pdf), also as [PowerPoint](presentation/Sakshya-Trail-Final-Presentation.pptx)
 
 ## Scope
 
